@@ -21,7 +21,7 @@ window.KONFIGURASI = {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Playfair:wght@700&family=Poppins:wght@400;600&family=Spline+Sans+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&family=Poppins:wght@400;600&family=Spline+Sans+Mono:wght@500;700&display=swap">
 <style>
 /* Token dari log_aktivitas_design_system.md */
 :root {
@@ -35,7 +35,6 @@ window.KONFIGURASI = {
   --r-sm: 6px; --r: 10px; --r-md: 12px; --r-lg: 16px;
   --judul: "Playfair", Georgia, "Times New Roman", serif;
   --teks: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --arab: "Amiri", "Geeza Pro", "Noto Naskh Arabic", "Traditional Arabic", serif;
   --angka: "Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -181,31 +180,11 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .detail { display: flex; align-items: flex-start; gap: var(--sm); padding: 6px 0; overflow-wrap: anywhere; }
 .detail + .detail { border-top: 1px solid var(--high); }
 
-/* Bacaan doa & cerita */
-.kelompok-doa + .kelompok-doa { border-top: 1px solid var(--high); }
-.kepala-doa { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: var(--sm); text-align: left; }
-.kepala-doa .ik { transition: transform 120ms ease-out; color: var(--on-surface-variant); }
-.kepala-doa[aria-expanded="true"] .ik { transform: rotate(90deg); }
-.buka-doa { text-align: left; }
-.sentuh { display: grid; place-items: center; width: 40px; height: 44px; margin: -10px -4px -10px -8px; flex: none; cursor: pointer; }
-.lima { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; width: 100%; }
-.lima .tombol { padding: 0; min-height: 40px; font-size: 11px; }
-@media (max-width: 345px) { .lima .tombol { font-size: 9.5px; letter-spacing: -.3px; } }
-.tautan-baris { font: inherit; font-weight: 600; color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
-.arab { font-family: var(--arab); font-weight: 400; line-height: 2; text-align: right; overflow-wrap: break-word; }
-.isian-arab { font-family: var(--arab); font-size: 22px; line-height: 40px; text-align: right; }
-.latin { font-style: italic; color: var(--on-surface-variant); }
-.keping input[type="checkbox"] { margin: 0; }
-#doa-baca { width: min(480px, 100vw); max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0 auto; padding: 0; border: 0; background: var(--surface); color: var(--on-surface); }
-#doa-baca[open] { display: flex; flex-direction: column; }
-#doa-baca::backdrop { background: var(--surface); }
-.baca-kepala { padding: max(var(--lg), env(safe-area-inset-top)) var(--lg) var(--md); border-bottom: 1px solid var(--outline-variant); align-items: flex-start; }
-.baca-isi { flex: 1; min-height: 0; overflow-y: auto; padding: var(--lg); display: flex; flex-direction: column; gap: var(--lg); font-size: 15px; line-height: 24px; }
-.baca-kaki { padding: var(--md) var(--lg) max(var(--lg), env(safe-area-inset-bottom)); border-top: 1px solid var(--outline-variant); background: var(--lowest); display: flex; flex-direction: column; gap: var(--md); }
+/* Bacaan (PDF) & cerita */
+.bacaan { display: flex; min-height: 56px; align-items: center; gap: var(--md); padding: var(--sm) 0; color: inherit; text-decoration: none; }
+.bacaan + .bacaan { border-top: 1px solid var(--high); }
+.bacaan .ik { color: var(--primary); }
 button { touch-action: manipulation; }   /* ketukan cepat tidak memperbesar layar */
-.hitung { min-height: 64px !important; flex-direction: column; gap: 0 !important; user-select: none; -webkit-user-select: none; }
-.hitung .mono-besar { text-align: center; }
-dialog .kabar { bottom: auto; top: max(16px, env(safe-area-inset-top)); }
 .cerita { display: flex; flex-direction: column; gap: var(--md); font-size: 15px; line-height: 25px; overflow-wrap: anywhere; }
 .pratinjau { margin: var(--sm) 0 0; padding: var(--md); max-height: 320px; overflow: auto; background: var(--low); border-radius: var(--r-md); font: 400 12px/18px var(--teks); white-space: pre-wrap; overflow-wrap: anywhere; }
 summary { cursor: pointer; min-height: 32px; display: list-item; }
@@ -346,7 +325,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <a href="#/aktivitas" data-ke="aktivitas" aria-label="Aktivitas"><svg class="ik" aria-hidden="true"><use href="#i-edit_note"/></svg></a>
       <a href="#/makanan" data-ke="makanan" aria-label="Makanan dan air putih"><svg class="ik" aria-hidden="true"><use href="#i-restaurant"/></svg></a>
       <a href="#/tidur" data-ke="tidur" aria-label="Tidur"><svg class="ik" aria-hidden="true"><use href="#i-bedtime"/></svg></a>
-      <a href="#/ibadah" data-ke="ibadah" aria-label="Ibadah dan doa"><svg class="ik" aria-hidden="true"><use href="#i-mosque"/></svg></a>
+      <a href="#/ibadah" data-ke="ibadah" aria-label="Ibadah"><svg class="ik" aria-hidden="true"><use href="#i-mosque"/></svg></a>
       <a href="#/jurnal" data-ke="jurnal" aria-label="Jurnal Reflektif"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg></a>
       <a href="#/keuangan" data-ke="keuangan" aria-label="Keuangan"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg></a>
     </div>
@@ -516,11 +495,15 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <button id="ibadah-delete" type="button" class="tautan bahaya" hidden>Hapus data ibadah tanggal ini</button>
       <p id="ibadah-contoh" class="kecil petunjuk" data-dinamis hidden></p>
     </form>
+    <!-- Berkas PDF diletakkan di folder yang sama dengan index.html -->
     <section class="kartu">
-      <div class="antar"><h2 class="judul">Bacaan doa</h2><span id="doa-badge" class="lencana mono"></span></div>
-      <p id="doa-malam" class="kecil petunjuk" data-dinamis hidden></p>
-      <div id="doa-list" data-dinamis></div>
-      <button id="doa-atur" type="button" class="tautan">Atur daftar doa</button>
+      <h2 class="judul">Bacaan</h2>
+      <div>
+        <a class="bacaan" href="wirid.pdf" target="_blank" rel="noopener"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg>
+          <span class="isi-butir"><span class="judul-baris">Wirid setelah sholat</span><span class="kecil">Semua sholat fardhu • PDF</span></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
+        <a class="bacaan" href="tahlil.pdf" target="_blank" rel="noopener"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg>
+          <span class="isi-butir"><span class="judul-baris">Tahlil dan doa</span><span class="kecil">Setelah Maghrib • PDF</span></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
+      </div>
     </section>
   </main>
 
@@ -669,27 +652,6 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       </form>
     </section>
 
-    <section id="doa-atur-kartu" class="kartu">
-      <div class="tumpuk-xs"><h2 class="judul">Daftar doa</h2><p id="doa-summary" class="kecil" data-dinamis></p></div>
-      <div id="doa-items-list" class="tumpuk-sm" data-dinamis></div>
-      <button id="doa-awal" type="button" class="tombol">Isi daftar awal</button>
-      <p class="kecil">Nomor hadis di daftar awal mengikuti PDF Hadits 9 Imam. Cetakan lain bisa berbeda nomornya.</p>
-      <form id="doa-form" class="tumpuk garis-atas" novalidate>
-        <h3 id="doa-judul-form" class="judul-baris">Tambah doa</h3>
-        <label class="tumpuk-xs"><span class="label">Nama doa</span><input id="doa-title" class="isian" type="text" maxlength="120" placeholder="mis. Doa keluar rumah"></label>
-        <fieldset class="tumpuk-xs"><legend class="label" style="margin-bottom:4px">Dibaca kapan</legend><div id="doa-waktu" class="keping-grup"></div></fieldset>
-        <p class="kecil">Boleh lebih dari satu. Tanpa pilihan berarti koleksi: dibaca saat perlu dan tidak dihitung harian.</p>
-        <div id="doa-bagian" class="tumpuk" data-dinamis></div>
-        <button id="doa-tambah-bagian" type="button" class="tombol">Tambah bagian bacaan</button>
-        <label class="tumpuk-xs"><span class="label">Ulangi seluruh bacaan (kali)</span><input id="doa-putaran" class="isian angka" type="number" inputmode="numeric" min="1" max="100" value="1"></label>
-        <label class="tumpuk-xs"><span class="label">Sumber (opsional)</span><input id="doa-sumber" class="isian" type="text" maxlength="300" placeholder="mis. Muslim 4901, Kitab Dzikir"></label>
-        <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span><textarea id="doa-catatan" class="isian" rows="2" maxlength="1000"></textarea></label>
-        <label class="centang-kecil"><input id="doa-diperiksa" type="checkbox"><span class="kecil">Teksnya sudah saya cocokkan dengan sumbernya</span></label>
-        <div class="baris"><button class="tombol utama" type="submit"><span id="doa-submit-label">Simpan doa</span></button>
-          <button id="doa-cancel" class="tombol" type="button" hidden>Batal</button></div>
-      </form>
-    </section>
-
     <section id="admin-section" class="kartu" hidden>
       <div class="antar"><h2 class="judul">Manajemen user</h2><span id="user-count-badge" class="lencana mono" data-dinamis></span></div>
       <div id="admin-user-list" class="tumpuk-sm" data-dinamis></div>
@@ -736,13 +698,6 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   </main>
 </div>
 
-<dialog id="doa-baca" aria-labelledby="baca-judul">
-  <div class="antar baca-kepala"><div class="tumpuk-xs"><h2 id="baca-judul" class="judul" data-dinamis></h2><p id="baca-sub" class="kecil" data-dinamis></p></div>
-    <button id="baca-tutup" type="button" class="tombol ringkas">Tutup</button></div>
-  <div id="baca-isi" class="baca-isi" data-dinamis></div>
-  <div id="baca-kaki" class="baca-kaki" data-dinamis></div>
-</dialog>
-
 <div id="kabar" class="kabar" role="status" aria-live="polite" hidden></div>
 <noscript>Aplikasi ini membutuhkan JavaScript.</noscript>
 
@@ -781,28 +736,15 @@ const PRIORITAS_LAMA = { wajib_sekarang: 'Tinggi', penting_bisa_geser: 'Sedang',
 const SHOLAT = ['subuh', 'dzuhur', 'ashar', 'maghrib', 'isya'];
 const KOLOM_TANGGAL = {
   tasks: 'task_date', activity_logs: 'log_date', water_logs: 'log_date', food_logs: 'log_date',
-  sleep_logs: 'log_date', prayer_logs: 'log_date', doa_logs: 'log_date', journal_logs: 'log_date', finance_logs: 'log_date'
+  sleep_logs: 'log_date', prayer_logs: 'log_date', journal_logs: 'log_date', finance_logs: 'log_date'
 };
 const TABEL_HARIAN = Object.keys(KOLOM_TANGGAL);
-const TABEL_DATA = ['fixed_tasks', 'doa_items'].concat(TABEL_HARIAN);
+/* doa_items & doa_logs: riwayat bacaan doa lama. Tidak ditampilkan lagi, tetapi tetap ikut arsip dan pemulihan. */
+const TABEL_DATA = ['fixed_tasks', 'doa_items', 'doa_logs'].concat(TABEL_HARIAN);
 const NAMA_MODUL = {
-  tugas: 'Rencana Kegiatan', aktivitas: 'Aktivitas', makanan: 'Makanan & air putih', tidur: 'Tidur', ibadah: 'Ibadah & doa',
+  tugas: 'Rencana Kegiatan', aktivitas: 'Aktivitas', makanan: 'Makanan & air putih', tidur: 'Tidur', ibadah: 'Ibadah',
   jurnal: 'Jurnal reflektif', keuangan: 'Keuangan', ringkasan: 'Ringkasan & pencarian', pengaturan: 'Profil & pengaturan'
 };
-/* Daftar awal bacaan doa. Hanya masuk ke akun lewat tombol, dan selalu berstatus belum diperiksa.
-   Huruf Arabnya dicocokkan dengan teks sumber; harakat hadis, latin, dan artinya disusun Claude. */
-const DOA_AWAL = [
-  {"title": "Doa bangun tidur", "waktu": ["bangun_tidur"], "sumber": "Bukhari 5837, Kitab Do'a, Bab Bacaan saat akan tidur", "catatan": "", "putaran": 1, "bagian": [{"arab": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "latin": "Alhamdu lillaahil ladzii ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur.", "arti": "Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kebangkitan.", "kali": 1}]},
-  {"title": "Sayyidul istighfar", "waktu": ["pagi", "petang"], "sumber": "Bukhari 5831, Kitab Do'a, Bab Istighfar paling utama", "catatan": "", "putaran": 1, "bagian": [{"arab": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "latin": "Allaahumma anta rabbii laa ilaaha illaa anta, khalaqtanii wa ana 'abduka, wa ana 'alaa 'ahdika wa wa'dika mastatha'tu, a'uudzu bika min syarri maa shana'tu, abuu-u laka bi ni'matika 'alayya, wa abuu-u laka bi dzanbii faghfir lii, fa innahuu laa yaghfirudz dzunuuba illaa anta.", "arti": "Ya Allah, Engkau Tuhanku, tidak ada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku memegang perjanjian dan janji-Mu semampuku. Aku berlindung kepada-Mu dari buruknya apa yang kuperbuat. Aku mengakui nikmat-Mu kepadaku, dan aku mengakui dosaku, maka ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau.", "kali": 1}]},
-  {"title": "Ashbahna", "waktu": ["pagi"], "sumber": "Muslim 4901, Kitab Dzikir, Doa, Taubat dan Istighfar", "catatan": "Hadisnya memuat lengkap versi petang (Amsaina) dan menyebut pagi hari dibaca sama dengan awal \"Ashbahna wa ashbahal mulku lillah\". Kata \"hari ini\" sebagai ganti \"malam ini\" adalah penyesuaian, tidak tertulis di hadis itu.", "putaran": 1, "bagian": [{"arab": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "latin": "Ashbahnaa wa ashbahal mulku lillaah, wal hamdu lillaah, laa ilaaha illallaahu wahdahuu laa syariika lah, lahul mulku wa lahul hamdu wa huwa 'alaa kulli syai-in qadiir. Rabbi as-aluka khaira maa fii haadzal yaumi wa khaira maa ba'dah, wa a'uudzu bika min syarri maa fii haadzal yaumi wa syarri maa ba'dah. Rabbi a'uudzu bika minal kasali wa suu-il kibar. Rabbi a'uudzu bika min 'adzaabin fin naari wa 'adzaabin fil qabr.", "arti": "Kami memasuki pagi, dan kerajaan di pagi ini milik Allah. Segala puji bagi Allah. Tidak ada tuhan selain Allah semata, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu. Tuhanku, aku meminta kepada-Mu kebaikan yang ada pada hari ini dan kebaikan sesudahnya, dan aku berlindung kepada-Mu dari keburukan yang ada pada hari ini dan keburukan sesudahnya. Tuhanku, aku berlindung kepada-Mu dari kemalasan dan buruknya masa tua. Tuhanku, aku berlindung kepada-Mu dari azab di neraka dan azab di kubur.", "kali": 1}]},
-  {"title": "Subhanallah wa bihamdih", "waktu": ["pagi", "petang"], "sumber": "Muslim 4858, Kitab Dzikir, Doa, Taubat dan Istighfar", "catatan": "", "putaran": 1, "bagian": [{"arab": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "latin": "Subhaanallaahi wa bihamdih.", "arti": "Mahasuci Allah, dan segala puji bagi-Nya.", "kali": 100}]},
-  {"title": "Subhanallah wa bihamdih, 'adada khalqih", "waktu": ["pagi"], "sumber": "Muslim 4905, Kitab Dzikir, Doa, Taubat dan Istighfar", "catatan": "", "putaran": 1, "bagian": [{"arab": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ", "latin": "Subhaanallaahi wa bihamdih, 'adada khalqih, wa ridhaa nafsih, wa zinata 'arsyih, wa midaada kalimaatih.", "arti": "Mahasuci Allah dan segala puji bagi-Nya, sebanyak jumlah makhluk-Nya, sesuai keridaan-Nya, seberat Arasy-Nya, dan sebanyak tinta kalimat-kalimat-Nya.", "kali": 3}]},
-  {"title": "Tasbih, tahmid, takbir", "waktu": ["sholat"], "sumber": "Muslim 939, Kitab Masjid, Bab Sunahnya dzikir setelah shalat; lafalnya di Bukhari 798, Bab Dzikir Setelah Shalat", "catatan": "", "putaran": 1, "bagian": [{"arab": "سُبْحَانَ اللَّهِ", "latin": "Subhaanallaah.", "arti": "Mahasuci Allah.", "kali": 33}, {"arab": "الْحَمْدُ لِلَّهِ", "latin": "Alhamdu lillaah.", "arti": "Segala puji bagi Allah.", "kali": 33}, {"arab": "اللَّهُ أَكْبَرُ", "latin": "Allaahu akbar.", "arti": "Allah Mahabesar.", "kali": 33}, {"arab": "لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "latin": "Laa ilaaha illallaahu wahdahuu laa syariika lah, lahul mulku wa lahul hamdu wa huwa 'alaa kulli syai-in qadiir.", "arti": "Tidak ada tuhan selain Allah semata, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu.", "kali": 1}]},
-  {"title": "Amsaina", "waktu": ["petang"], "sumber": "Muslim 4901, Kitab Dzikir, Doa, Taubat dan Istighfar", "catatan": "", "putaran": 1, "bagian": [{"arab": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "latin": "Amsainaa wa amsal mulku lillaah, wal hamdu lillaah, laa ilaaha illallaahu wahdahuu laa syariika lah, lahul mulku wa lahul hamdu wa huwa 'alaa kulli syai-in qadiir. Rabbi as-aluka khaira maa fii haadzihil lailati wa khaira maa ba'dahaa, wa a'uudzu bika min syarri maa fii haadzihil lailati wa syarri maa ba'dahaa. Rabbi a'uudzu bika minal kasali wa suu-il kibar. Rabbi a'uudzu bika min 'adzaabin fin naari wa 'adzaabin fil qabr.", "arti": "Kami memasuki petang, dan kerajaan di petang ini milik Allah. Segala puji bagi Allah. Tidak ada tuhan selain Allah semata, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu. Tuhanku, aku meminta kepada-Mu kebaikan yang ada pada malam ini dan kebaikan sesudahnya, dan aku berlindung kepada-Mu dari keburukan yang ada pada malam ini dan keburukan sesudahnya. Tuhanku, aku berlindung kepada-Mu dari kemalasan dan buruknya masa tua. Tuhanku, aku berlindung kepada-Mu dari azab di neraka dan azab di kubur.", "kali": 1}]},
-  {"title": "Ayat Kursi", "waktu": ["sebelum_tidur"], "sumber": "Al-Baqarah 255; anjurannya di Bukhari 3033, Bab Sifat iblis dan tentaranya", "catatan": "", "putaran": 1, "bagian": [{"arab": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَيُّ ٱلْقَيُّومُۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلْأَرْضِۗ مَن ذَا ٱلَّذِي يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَاۚ وَهُوَ ٱلْعَلِيُّ ٱلْعَظِيمُ", "latin": "Allaahu laa ilaaha illaa huwal hayyul qayyuum. Laa ta'khudzuhuu sinatuw wa laa naum. Lahuu maa fis samaawaati wa maa fil ardh. Man dzal ladzii yasyfa'u 'indahuu illaa bi idznih. Ya'lamu maa baina aidiihim wa maa khalfahum. Wa laa yuhiithuuna bi syai-im min 'ilmihii illaa bi maa syaa'. Wasi'a kursiyyuhus samaawaati wal ardh. Wa laa ya-uuduhuu hifzhuhumaa, wa huwal 'aliyyul 'azhiim.", "arti": "Allah, tidak ada tuhan selain Dia, Yang Mahahidup, Yang terus-menerus mengurus makhluk-Nya. Dia tidak dikenai kantuk dan tidak pula tidur. Milik-Nya apa yang di langit dan apa yang di bumi. Siapa yang dapat memberi syafaat di sisi-Nya kecuali dengan izin-Nya? Dia mengetahui apa yang di hadapan mereka dan apa yang di belakang mereka, sedang mereka tidak menjangkau sedikit pun dari ilmu-Nya kecuali yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi, dan Dia tidak berat menjaga keduanya. Dialah Yang Mahatinggi, Mahaagung.", "kali": 1}]},
-  {"title": "Al-Ikhlas, Al-Falaq, An-Nas", "waktu": ["sebelum_tidur"], "sumber": "Al-Qur'an surat 112, 113, 114; amalannya di Bukhari 4630, Bab Keutamaan al-Mu'awwidzatain", "catatan": "Menurut hadisnya: kedua telapak tangan disatukan lalu ditiup, ketiga surat dibaca, kemudian diusapkan ke tubuh mulai dari kepala, wajah, dan bagian depan badan. Diulang tiga kali.", "putaran": 3, "bagian": [{"arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\nقُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾\nٱللَّهُ ٱلصَّمَدُ ﴿٢﴾\nلَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾\nوَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ ﴿٤﴾", "latin": "Bismillaahir rahmaanir rahiim. Qul huwallaahu ahad. Allaahush shamad. Lam yalid wa lam yuulad. Wa lam yakul lahuu kufuwan ahad.", "arti": "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang. Katakanlah: Dialah Allah, Yang Maha Esa. Allah tempat bergantung. Dia tidak beranak dan tidak diperanakkan. Dan tidak ada satu pun yang setara dengan-Nya.", "kali": 1}, {"arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾\nمِن شَرِّ مَا خَلَقَ ﴿٢﴾\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾\nوَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلْعُقَدِ ﴿٤﴾\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾", "latin": "Bismillaahir rahmaanir rahiim. Qul a'uudzu bi rabbil falaq. Min syarri maa khalaq. Wa min syarri ghaasiqin idzaa waqab. Wa min syarrin naffaatsaati fil 'uqad. Wa min syarri haasidin idzaa hasad.", "arti": "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang. Katakanlah: Aku berlindung kepada Tuhan yang menguasai subuh, dari kejahatan apa yang Dia ciptakan, dari kejahatan malam apabila gelap gulita, dari kejahatan para peniup buhul-buhul, dan dari kejahatan pendengki apabila ia dengki.", "kali": 1}, {"arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾\nمَلِكِ ٱلنَّاسِ ﴿٢﴾\nإِلَٰهِ ٱلنَّاسِ ﴿٣﴾\nمِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿٤﴾\nٱلَّذِي يُوَسْوِسُ فِي صُدُورِ ٱلنَّاسِ ﴿٥﴾\nمِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿٦﴾", "latin": "Bismillaahir rahmaanir rahiim. Qul a'uudzu bi rabbin naas. Malikin naas. Ilaahin naas. Min syarril waswaasil khannaas. Alladzii yuwaswisu fii shuduurin naas. Minal jinnati wan naas.", "arti": "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang. Katakanlah: Aku berlindung kepada Tuhan manusia, Raja manusia, Sembahan manusia, dari kejahatan bisikan yang bersembunyi, yang membisikkan ke dalam dada manusia, dari golongan jin dan manusia.", "kali": 1}]},
-  {"title": "Doa sebelum tidur", "waktu": ["sebelum_tidur"], "sumber": "Bukhari 5837, Kitab Do'a, Bab Bacaan saat akan tidur", "catatan": "", "putaran": 1, "bagian": [{"arab": "بِاسْمِكَ أَمُوتُ وَأَحْيَا", "latin": "Bismika amuutu wa ahyaa.", "arti": "Dengan nama-Mu aku mati dan aku hidup.", "kali": 1}]}
-];
 const KUNCI_SESI = 'log-aktivitas-sesi';        // token Supabase Auth
 const KUNCI_KONEKSI = 'log-aktivitas-koneksi';  // URL & publishable key, hanya bila tidak ditulis di KONFIGURASI
 const KUNCI_PULIH = 'log-aktivitas-pemulihan';  // penanda sedang membuat sandi baru (sessionStorage)
@@ -885,7 +827,7 @@ const adaIsi = s => String(s || '').trim() !== '';
 let kabarTimer = null;
 function kabari(teks, jenis) {
   const el = $('kabar');
-  (document.querySelector('dialog[open]') || document.body).append(el);   // di atas mode baca, bukan di belakangnya
+  document.body.append(el);
   el.textContent = teks;
   el.className = 'kabar' + (jenis === 'galat' ? ' galat' : '');
   el.hidden = false;
@@ -978,9 +920,9 @@ async function salin(teks) {
    2. STATE DI MEMORI (tidak ada data harian di localStorage)
    ============================================================ */
 const stateKosong = () => ({
-  uid: null, profil: null, tanggal: null, blok: [], doa: [], hari: null, galatHari: '',
+  uid: null, profil: null, tanggal: null, blok: [], hari: null, galatHari: '',
   rentang: {}, modul: 'tugas', tab: 'rekap', modeRekap: 'hari', saring: 'semua', cariTampil: 20,
-  edit: {}, admin: null, doaBuka: {}, tampilDoa: { ukuran: 30, latin: true, arti: true }, ubahCerita: false, gulirKe: null, detail: null, tambahKegiatan: false
+  edit: {}, admin: null, ubahCerita: false, detail: null, tambahKegiatan: false
 });
 let S = stateKosong();
 let epok = 0;            // naik setiap akun berganti; hasil dari epok lama dibuang
@@ -992,7 +934,6 @@ function bersihkanState() {
   epok++;
   S = stateKosong();
   parkirDetail();   // form detail dipindah dulu, supaya tidak ikut terhapus bersama daftarnya
-  if ($('doa-baca').open) $('doa-baca').close();
   $$('[data-dinamis]').forEach(el => { el.replaceChildren(); if (el.classList.contains('petunjuk') || el.id === 'backup-msg') el.hidden = true; });
   $$('form').forEach(f => f.reset());
   $$('#app-status-msg, #date-label, #date-day-name').forEach(el => { el.textContent = ''; });
@@ -1113,7 +1054,7 @@ async function masuk(user) {
     if (!profil) return keluar('Profil akun ini belum ada. Jalankan ulang berkas migrasi SQL di Supabase.', 'galat');
     if (profil.status !== 'Aktif') return keluar('Akun ini sedang dinonaktifkan. Hubungi Admin.', 'galat');
     S.profil = profil;
-    [S.blok, S.doa] = await Promise.all([ambilBlok(), ambilDoa()]);
+    S.blok = await ambilBlok();
     if (ep !== epok) return;
     S.modul = modulDariHash();
     layar('app');
@@ -1154,9 +1095,6 @@ const PESAN_GALAT = [
   [/target_air/, 'Target air putih harus antara 500 dan 10.000 ml.'],
   [/durasi_cek/, 'Durasi harus antara 1 dan 1.440 menit.'],
   [/blok_jadwal_wajib/, 'Jadwalnya tidak ditemukan. Muat ulang data.'],
-  [/doa_bukan_milik_akun/, 'Doa itu sudah tidak ada di daftar. Muat ulang data.'],
-  [/doa_logs_doa_id_fkey/, 'Doa ini sudah punya riwayat baca. Hapus centangnya untuk menonaktifkan.'],
-  [/doa_items_/, 'Isi doanya belum lengkap atau di luar batas.'],
   [/bukan_milik_akun/, 'Jadwal atau kegiatan itu sudah tidak ada. Muat ulang data lalu coba lagi.'],
   [/admin_terakhir/, 'Harus ada minimal satu Admin yang aktif.'],
   [/khusus_admin/, 'Hanya Admin yang boleh melakukan ini.'],
@@ -1305,17 +1243,17 @@ function pasangKerangka() {
     h('label', { class: 'keping' }, h('input', { type: 'checkbox', name: 'fixed-hari', value: String(d) }), h('span', {}, HARI_PENDEK[d]))));
   $('ibadah-baris').append(...SHOLAT.map(barisSholat));
 
-  window.addEventListener('hashchange', () => { if (layarKini !== 'app') return; S.modul = modulDariHash(); gambar(); window.scrollTo(0, 0); if (S.gulirKe) { $(S.gulirKe).scrollIntoView(); S.gulirKe = null; } if (S.tambahKegiatan) { S.tambahKegiatan = false; bukaTambahKegiatan(); } });
+  window.addEventListener('hashchange', () => { if (layarKini !== 'app') return; S.modul = modulDariHash(); gambar(); window.scrollTo(0, 0); if (S.tambahKegiatan) { S.tambahKegiatan = false; bukaTambahKegiatan(); } });
   $('date-prev-btn').onclick = () => muatHari(geser(S.tanggal, -1));
   $('date-next-btn').onclick = () => muatHari(geser(S.tanggal, 1));
   $('date-today-btn').onclick = () => muatHari(hariIni());
   $('date-pilih').addEventListener('change', e => { if (e.target.value) muatHari(e.target.value); });
   $('galat-hari').querySelector('button').onclick = () => muatHari(S.tanggal);
   $('app-sync-btn').onclick = () => aksi($('app-sync-btn'), async () => {
-    const [profil, blok, doa] = await Promise.all([
-      panggil(() => sb.from('profiles').select('*').eq('id', S.uid).maybeSingle()), ambilBlok(), ambilDoa()]);
+    const [profil, blok] = await Promise.all([
+      panggil(() => sb.from('profiles').select('*').eq('id', S.uid).maybeSingle()), ambilBlok()]);
     if (!profil || profil.status !== 'Aktif') return keluar('Akun ini sedang dinonaktifkan. Hubungi Admin.', 'galat');
-    S.profil = profil; S.blok = blok; S.doa = doa; S.rentang = {}; S.admin = null;
+    S.profil = profil; S.blok = blok; S.rentang = {}; S.admin = null;
     await muatHari(S.tanggal);
     if (!S.galatHari) kabari('Data terbaru sudah dimuat.');
   });
@@ -1849,7 +1787,6 @@ function gambarIbadah() {
   $('ibadah-delete').hidden = !x;
   $('ibadah-contoh').hidden = !contoh;
   $('ibadah-contoh').textContent = contoh ? 'Contoh: ' + SHOLAT.filter(n => contoh.prayers[n] && contoh.prayers[n].done).map(n => n + ' ' + (contoh.prayers[n].time || '')).join(', ') + '. Simpan data asli untuk menggantinya.' : '';
-  gambarDoa(); gambarBaca();
 }
 function pasangIbadah() {
   saatKirim($('ibadah-form'), async () => {
@@ -1865,254 +1802,9 @@ function pasangIbadah() {
     gambar(); kabari('Ibadah tersimpan.');
   });
   tautanHapus($('ibadah-delete'), async () => { await hapusBaris('prayer_logs', catatanHarian('prayer_logs').baris.id); gambar(); kabari('Data ibadah dihapus.'); });
-  pasangDoa();
 }
 
-/* ---- Bacaan doa: satu baris doa_logs = satu doa sudah dibaca. Tidak ada baris = belum diisi. ---- */
 const kapital = s => s.charAt(0).toUpperCase() + s.slice(1);
-const WAKTU_DOA = [['bangun_tidur', 'Bangun tidur'], ['pagi', 'Pagi'], ['sholat', 'Setelah sholat'], ['petang', 'Petang'], ['sebelum_tidur', 'Sebelum tidur']];
-const NAMA_WAKTU = Object.fromEntries(WAKTU_DOA.concat(SHOLAT.map(n => [n, 'Setelah ' + kapital(n)])));
-const cocokWaktu = (dicatat, waktu) => waktu === 'sholat' ? SHOLAT.includes(dicatat) : dicatat === waktu;
-const cariDoa = id => S.doa.find(d => d.id === id) || null;
-const logDoa = (id, waktu) => S.hari ? S.hari.doa_logs.find(l => l.doa_id === id && l.waktu === waktu) || null : null;
-const ambilDoa = async () => (await ambilSemua('doa_items', null, null, false)).sort((a, b) => a.urutan - b.urutan || a.id - b.id);
-/* Hanya menentukan kelompok mana yang tampil dulu, bukan batas waktu membaca */
-function waktuDoaKini() {
-  const j = new Date().getHours();
-  return j < 3 || j >= 20 ? 'sebelum_tidur' : j < 5 ? 'bangun_tidur' : j < 11 ? 'pagi' : j < 15 ? 'sholat' : 'petang';
-}
-/* Doa aktif, ditambah doa nonaktif yang memang dibaca pada tanggal itu */
-const doaUntuk = waktu => S.doa.filter(d => (d.active && d.waktu.includes(waktu)) || nyata(S.hari.doa_logs).some(l => l.doa_id === d.id && cocokWaktu(l.waktu, waktu)));
-const ulanganDoa = d => {
-  const k = Array.from(new Set(d.bagian.map(b => b.kali)));
-  return gabung(d.bagian.length > 1 && d.bagian.length + ' bagian', k.length === 1 ? k[0] > 1 && k[0] + 'x' : Math.max(...k) + 'x', d.putaran > 1 && 'diulang ' + d.putaran + 'x');
-};
-
-async function catatDoa(daftar, waktu, sudah) {
-  wajibTermuat();
-  const tanggal = S.tanggal, jam = tanggal === hariIni() ? jamKini() : null;
-  if (!sudah) {
-    for (const d of daftar) { const l = logDoa(d.id, waktu); if (l) await hapusBaris('doa_logs', l.id); }
-    return;
-  }
-  const baru = daftar.filter(d => !logDoa(d.id, waktu)).map(d => ({ user_id: S.uid, log_date: tanggal, doa_id: d.id, waktu, time_label: jam, is_demo: false }));
-  if (!baru.length) return;
-  (await panggil(() => sb.from('doa_logs').upsert(baru, { onConflict: 'user_id,log_date,doa_id,waktu' }).select())).forEach(b => pasang('doa_logs', b));
-}
-const aksiDoa = (el, daftar, waktu, sudah) => aksi(el, async () => { try { await catatDoa(daftar, waktu, sudah); } finally { gambar(); } });
-
-function gambarDoa() {
-  const wadah = $('doa-list'), badge = $('doa-badge');
-  badge.textContent = ''; $('doa-atur').hidden = !S.doa.length; $('doa-malam').hidden = true;
-  if (!S.hari) { isiUlang(wadah, kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); return; }
-  if (!S.doa.length) {
-    const b = h('button', { type: 'button', class: 'tombol utama', onclick: () => aksi(b, isiDaftarAwal) }, 'Isi daftar awal (' + DOA_AWAL.length + ' bacaan)');
-    isiUlang(wadah, kosongkan('Belum ada daftar doa. Mulai dari daftar awal bersumber Bukhari dan Muslim, atau susun sendiri.'), h('div', { class: 'baris' }, b),
-      h('button', { type: 'button', class: 'tautan', onclick: bukaAturDoa }, 'Susun sendiri'));
-    return;
-  }
-  const n = nyata(S.hari.doa_logs).length, iniHari = S.tanggal === hariIni(), kini = waktuDoaKini();
-  badge.textContent = n ? n + ' dibaca' : 'belum diisi';
-  if (iniHari && new Date().getHours() < 3) {
-    const kemarin = geser(S.tanggal, -1);
-    $('doa-malam').hidden = false;
-    isiUlang($('doa-malam'), 'Sudah lewat tengah malam. Bacaan sebelum tidur untuk malam ' + tglPendek(kemarin) + ' sebaiknya dicatat di sana. ',
-      h('button', { type: 'button', class: 'tautan-baris', onclick: () => bukaTanggal(kemarin, 'ibadah') }, 'Buka ' + tglPendek(kemarin)));
-  }
-  const urut = WAKTU_DOA.map(w => w[0]);
-  if (iniHari) urut.sort((a, b) => (b === kini) - (a === kini));
-  const kelompok = urut.map(w => ({ w, nama: NAMA_WAKTU[w], doa: doaUntuk(w) })).concat({ w: null, nama: 'Koleksi (dibaca saat perlu)', doa: S.doa.filter(d => d.active && !d.waktu.length) }).filter(k => k.doa.length);
-  isiUlang(wadah, kelompok.map(k => {
-    const kunci = k.w || 'koleksi', buka = S.doaBuka[kunci] ?? (iniHari && k.w === kini);
-    const total = k.w === 'sholat' ? k.doa.length * 5 : k.doa.length;
-    const sudah = nyata(S.hari.doa_logs).filter(l => k.w && cocokWaktu(l.waktu, k.w)).length;
-    const sisa = k.w && k.w !== 'sholat' ? k.doa.filter(d => !logDoa(d.id, k.w)) : [];
-    const semua = h('button', { type: 'button', class: 'tombol ringkas', style: 'align-self:flex-start', onclick: () => aksiDoa(semua, sisa, k.w, true) }, 'Tandai semua dibaca');
-    return h('div', { class: 'kelompok-doa' },
-      h('button', { type: 'button', class: 'kepala-doa', 'aria-expanded': String(buka), onclick: () => { S.doaBuka[kunci] = !buka; gambarDoa(); } },
-        h('span', { class: 'judul-baris' }, k.nama), h('span', { class: 'baris' }, k.w && h('span', { class: 'lencana mono' }, sudah + '/' + total), ikon('chevron_right'))),
-      buka && h('div', { class: 'tumpuk-sm', style: 'padding-bottom:12px' }, k.doa.map(d => butirDoa(d, k)), sisa.length > 1 && semua));
-  }));
-}
-function keping5(d) {
-  return h('div', { class: 'lima' }, SHOLAT.map(n => {
-    const ada = !!logDoa(d.id, n);
-    const b = h('button', { type: 'button', class: 'tombol ringkas' + (ada ? ' aktif' : ''), 'aria-pressed': String(ada), 'aria-label': d.title + ', setelah ' + n, onclick: () => aksiDoa(b, [d], n, !ada) }, kapital(n));
-    return b;
-  }));
-}
-function butirDoa(d, k) {
-  const l = k.w && k.w !== 'sholat' ? logDoa(d.id, k.w) : null;
-  const buka = () => bukaBaca(k.doa.map(x => x.id), k.doa.indexOf(d), k.w);
-  const cb = k.w && k.w !== 'sholat' && h('input', { type: 'checkbox', checked: !!l, 'aria-label': 'Sudah dibaca: ' + d.title, onchange: () => aksiDoa(cb, [d], k.w, cb.checked) });
-  return h('div', { class: 'butir', style: 'flex-wrap:wrap' }, cb && h('label', { class: 'sentuh' }, cb),
-    h('button', { type: 'button', class: 'isi-butir buka-doa', onclick: buka }, h('span', { class: 'judul-baris' }, d.title),
-      h('span', { class: 'kecil' }, gabung(ulanganDoa(d), l && (l.time_label ? 'dibaca ' + l.time_label : 'sudah dibaca'), !d.diperiksa && 'teks belum diperiksa') || 'Ketuk untuk membaca')),
-    h('div', { class: 'aksi' }, tombolIkon('Baca ' + d.title, 'menu_book', buka)),
-    k.w === 'sholat' && keping5(d));
-}
-
-/* ---- Mode baca ---- */
-let baca = null;   // { ids, i, waktu, langkah, hitung }
-function bukaBaca(ids, i, waktu) {
-  baca = { ids, i, waktu, langkah: 0, hitung: 0 };
-  gambarBaca();
-  if (!$('doa-baca').open) $('doa-baca').showModal();
-  $('baca-isi').scrollTop = 0;
-}
-function langkahDoa(d) { const r = []; for (let p = 1; p <= d.putaran; p++) d.bagian.forEach((b, i) => r.push({ b, i, p })); return r; }
-function pindahBaca(n) { bukaBaca(baca.ids, baca.i + n, baca.waktu); }
-function ketukBaca() {
-  const d = cariDoa(baca.ids[baca.i]), L = langkahDoa(d), kini = L[baca.langkah];
-  if (!kini) return;
-  baca.hitung++;
-  if (baca.hitung >= kini.b.kali) {
-    baca.langkah++; baca.hitung = 0;
-    try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) { /* tidak didukung */ }
-    if (L[baca.langkah]) $('baca-isi').scrollTop = 0;
-    else if (baca.waktu && baca.waktu !== 'sholat' && !logDoa(d.id, baca.waktu)) {
-      gambarBaca();
-      const waktu = baca.waktu;
-      aksi($$('#baca-kaki button'), async () => { await catatDoa([d], waktu, true); kabari('Tercatat sudah dibaca.'); }).then(() => gambar());
-      return;
-    }
-  }
-  gambarBaca();
-}
-function mundurBaca() {
-  const L = langkahDoa(cariDoa(baca.ids[baca.i]));
-  if (baca.hitung > 0) baca.hitung--;
-  else if (baca.langkah > 0) { baca.langkah--; baca.hitung = L[baca.langkah].b.kali - 1; }
-  gambarBaca();
-}
-function gambarBaca() {
-  if (!baca) return;
-  const d = cariDoa(baca.ids[baca.i]);
-  if (!d) { $('doa-baca').close(); return; }
-  const L = langkahDoa(d), selesai = baca.langkah >= L.length, x = L[Math.min(baca.langkah, L.length - 1)], b = x.b, T = S.tampilDoa;
-  const l = baca.waktu && baca.waktu !== 'sholat' ? logDoa(d.id, baca.waktu) : null;
-  $('baca-judul').textContent = d.title;
-  $('baca-sub').textContent = gabung(baca.waktu ? NAMA_WAKTU[baca.waktu] : 'Koleksi', baca.ids.length > 1 && (baca.i + 1) + ' dari ' + baca.ids.length,
-    d.bagian.length > 1 && 'bagian ' + (x.i + 1) + '/' + d.bagian.length, d.putaran > 1 && 'putaran ' + x.p + '/' + d.putaran);
-  const cek = h('button', { type: 'button', class: 'tombol ringkas', style: 'align-self:flex-start', onclick: () => aksi(cek, async () => {
-    await simpanBaris('doa_items', d.id, { diperiksa: true }); S.doa = await ambilDoa(); gambar(); kabari('Ditandai sudah dicocokkan.');
-  }) }, 'Sudah saya cocokkan');
-  isiUlang($('baca-isi'),
-    adaIsi(b.arab) && h('div', { class: 'arab', lang: 'ar', dir: 'rtl', style: 'font-size:' + T.ukuran + 'px' }, b.arab.split('\n').map(t => h('p', {}, t))),
-    T.latin && adaIsi(b.latin) && h('p', { class: 'latin' }, b.latin),
-    T.arti && adaIsi(b.arti) && h('p', {}, b.arti),
-    adaIsi(d.catatan) && h('p', { class: 'kecil petunjuk' }, d.catatan),
-    h('p', { class: 'kecil' }, adaIsi(d.sumber) ? 'Sumber: ' + d.sumber : 'Sumber belum diisi.'),
-    !d.diperiksa && h('div', { class: 'kotak tumpuk-sm' }, h('p', { class: 'kecil' }, 'Teks ini belum kamu cocokkan dengan sumbernya: harakat, latin, dan artinya.'), cek));
-  const ukur = (label, teks, n) => h('button', { type: 'button', class: 'tombol ringkas', 'aria-label': label, disabled: T.ukuran + n < 22 || T.ukuran + n > 48, onclick: () => { T.ukuran += n; gambarBaca(); } }, teks);
-  const saklar = (kunci, teks) => h('button', { type: 'button', class: 'tombol ringkas' + (T[kunci] ? ' aktif' : ''), 'aria-pressed': String(T[kunci]), onclick: () => { T[kunci] = !T[kunci]; gambarBaca(); } }, teks);
-  const mulaiHitung = baca.langkah > 0 || baca.hitung > 0;
-  isiUlang($('baca-kaki'),
-    h('div', { class: 'baris', style: 'flex-wrap:wrap;gap:6px' }, ukur('Perkecil huruf Arab', 'A−', -4), ukur('Perbesar huruf Arab', 'A+', 4), saklar('latin', 'Latin'), saklar('arti', 'Arti')),
-    selesai
-      ? h('div', { class: 'antar' }, h('p', { class: 'hijau', style: 'font-weight:600' }, baca.waktu === 'sholat' ? 'Selesai. Tandai sholatnya di bawah.' : l ? 'Sudah dibaca' + (l.time_label ? ' ' + l.time_label : '') + '.' : baca.waktu ? 'Selesai, belum tercatat.' : 'Selesai.'),
-          baca.waktu && baca.waktu !== 'sholat' && !l && (() => { const c = h('button', { type: 'button', class: 'tombol ringkas aktif', onclick: () => aksiDoa(c, [d], baca.waktu, true) }, 'Catat'); return c; })(),
-          h('button', { type: 'button', class: 'tombol ringkas', onclick: () => { baca.langkah = 0; baca.hitung = 0; gambarBaca(); $('baca-isi').scrollTop = 0; } }, 'Ulangi'))
-      : h('div', { class: 'baris' },
-          h('button', { type: 'button', class: 'tombol utama hitung', onclick: ketukBaca },
-            b.kali > 1 ? [h('span', { class: 'mono-besar' }, baca.hitung + ' / ' + b.kali), h('span', {}, 'ketuk tiap selesai satu')] : baca.langkah < L.length - 1 ? 'Selesai, lanjut' : 'Selesai dibaca'),
-          mulaiHitung && h('button', { type: 'button', class: 'tombol', 'aria-label': 'Kurangi satu hitungan', onclick: mundurBaca }, '−1')),
-    baca.waktu === 'sholat' && keping5(d),
-    baca.ids.length > 1 && h('div', { class: 'dua' },
-      h('button', { type: 'button', class: 'tombol', hidden: baca.i === 0, onclick: () => pindahBaca(-1) }, 'Sebelumnya'),
-      h('button', { type: 'button', class: 'tombol' + (selesai ? ' aktif' : ''), style: 'grid-column:2', hidden: baca.i === baca.ids.length - 1, onclick: () => pindahBaca(1) }, 'Berikutnya')));
-}
-function bukaAturDoa() {
-  S.gulirKe = 'doa-atur-kartu';
-  location.hash = '#/pengaturan';
-}
-
-/* ---- Daftar doa di Pengaturan ---- */
-async function isiDaftarAwal() {
-  const ada = new Set(S.doa.map(d => d.title)), mulai = Math.max(0, ...S.doa.map(d => d.urutan));
-  const baru = DOA_AWAL.filter(d => !ada.has(d.title)).map((d, i) => Object.assign({}, d, { user_id: S.uid, urutan: mulai + i + 1 }));
-  if (baru.length) await panggil(() => sb.from('doa_items').insert(baru).select());
-  S.doa = await ambilDoa();
-  gambar(); kabari(baru.length + ' bacaan ditambahkan. Cocokkan teksnya sebelum diamalkan.');
-}
-function gambarDaftarDoa() {
-  const aktif = S.doa.filter(d => d.active), belum = aktif.filter(d => !d.diperiksa).length;
-  $('doa-summary').textContent = S.doa.length ? aktif.length + ' doa aktif' + (belum ? ', ' + belum + ' teksnya belum diperiksa.' : '.') : 'Isi dari daftar awal, atau tambahkan sendiri di bawah.';
-  isiUlang($('doa-items-list'), S.doa.map(d => {
-    const cb = h('input', { type: 'checkbox', checked: d.active, 'aria-label': 'Doa aktif', onchange: () => aksi(cb, async () => { try { await simpanBaris('doa_items', d.id, { active: cb.checked }); S.doa = await ambilDoa(); } finally { gambar(); } }) });
-    return h('div', { class: 'butir' }, h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
-      h('span', { class: 'judul-baris' + (d.active ? '' : ' coret') }, d.title),
-      h('span', { class: 'kecil' }, gabung(d.waktu.length ? WAKTU_DOA.filter(w => d.waktu.includes(w[0])).map(w => w[1]).join(', ') : 'Koleksi', ulanganDoa(d))),
-      h('span', { class: 'kecil' }, adaIsi(d.sumber) ? d.sumber : 'Sumber belum diisi'),
-      !d.diperiksa && h('span', { class: 'baris' }, h('span', { class: 'lencana duluan' }, 'Belum diperiksa')))),
-      h('div', { class: 'aksi' }, tombolIkon('Edit doa ' + d.title, 'edit', () => bukaDoa(d)), tombolHapus('Hapus doa ' + d.title, () => hapusDoa(d))));
-  }));
-  const sisa = DOA_AWAL.filter(a => !S.doa.some(d => d.title === a.title)).length;
-  $('doa-awal').hidden = !sisa;
-  $('doa-awal').textContent = S.doa.length ? 'Tambahkan ' + sisa + ' bacaan dari daftar awal' : 'Isi daftar awal (' + sisa + ' bacaan)';
-}
-async function hapusDoa(d) {
-  const pakai = await panggil(() => sb.from('doa_logs').select('id').eq('user_id', S.uid).eq('doa_id', d.id).limit(1));
-  if (pakai.length) throw new Galat('Doa ini sudah punya riwayat baca. Hapus centangnya untuk menonaktifkan.');
-  await hapusBaris('doa_items', d.id);
-  S.doa = await ambilDoa();
-  if (S.edit.doa && S.edit.doa.id === d.id) resetDoa();
-  gambar();
-}
-function tambahBagian(b) {
-  const isian = (label, kelas, baris, nilai, atribut) => h('label', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, label), h('textarea', Object.assign({ class: 'isian ' + kelas, rows: baris, maxlength: 4000, value: nilai || '' }, atribut)));
-  const el = h('div', { class: 'kotak tumpuk-sm', 'data-bagian': '' },
-    h('div', { class: 'antar' }, h('span', { class: 'label', 'data-nomor': '' }), h('button', { type: 'button', class: 'tombol ringkas', 'data-buang': '', onclick: () => { el.remove(); nomoriBagian(); } }, 'Buang')),
-    isian('Teks Arab', 'isian-arab', 3, b && b.arab, { 'data-isi-bagian': 'arab', dir: 'rtl', lang: 'ar' }), isian('Latin', '', 2, b && b.latin, { 'data-isi-bagian': 'latin' }), isian('Arti', '', 2, b && b.arti, { 'data-isi-bagian': 'arti' }),
-    h('label', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Dibaca berapa kali'), h('input', { class: 'isian angka', type: 'number', inputmode: 'numeric', min: 1, max: 1000, 'data-isi-bagian': 'kali', value: b ? b.kali : 1 })));
-  $('doa-bagian').append(el); nomoriBagian();
-}
-function nomoriBagian() {
-  const semua = $$('[data-bagian]', $('doa-bagian'));
-  semua.forEach((el, i) => { el.querySelector('[data-nomor]').textContent = semua.length > 1 ? 'Bagian ' + (i + 1) : 'Bacaan'; el.querySelector('[data-buang]').hidden = semua.length === 1; });
-}
-function bukaDoa(d) {
-  S.edit.doa = d;
-  $('doa-title').value = d.title; $('doa-sumber').value = d.sumber; $('doa-catatan').value = d.catatan; $('doa-putaran').value = d.putaran; $('doa-diperiksa').checked = d.diperiksa;
-  $$('input[name="doa-waktu"]').forEach(e => { e.checked = d.waktu.includes(e.value); });
-  $('doa-bagian').replaceChildren(); d.bagian.forEach(tambahBagian);
-  $('doa-judul-form').textContent = 'Ubah doa'; $('doa-submit-label').textContent = 'Simpan perubahan doa'; $('doa-cancel').hidden = false;
-  $('doa-form').scrollIntoView({ block: 'start' });
-}
-function resetDoa() {
-  delete S.edit.doa;
-  ['doa-title', 'doa-sumber', 'doa-catatan'].forEach(i => { $(i).value = ''; });
-  $('doa-putaran').value = 1; $('doa-diperiksa').checked = false;
-  $$('input[name="doa-waktu"]').forEach(e => { e.checked = false; });
-  $('doa-bagian').replaceChildren(); tambahBagian(null);
-  $('doa-judul-form').textContent = 'Tambah doa'; $('doa-submit-label').textContent = 'Simpan doa'; $('doa-cancel').hidden = true;
-}
-function pasangDoa() {
-  WAKTU_DOA.forEach(([v, t]) => $('doa-waktu').append(h('label', { class: 'keping' }, h('input', { type: 'checkbox', name: 'doa-waktu', value: v }), h('span', {}, t))));
-  $('doa-atur').onclick = bukaAturDoa;
-  $('doa-awal').onclick = () => aksi($('doa-awal'), isiDaftarAwal);
-  $('doa-tambah-bagian').onclick = () => { if ($$('[data-bagian]').length >= 20) return kabari('Maksimal 20 bagian.', 'galat'); tambahBagian(null); };
-  $('doa-cancel').onclick = resetDoa;
-  $('baca-tutup').onclick = () => $('doa-baca').close();
-  $('doa-baca').addEventListener('close', () => { baca = null; document.body.append($('kabar')); });
-  saatKirim($('doa-form'), async () => {
-    const title = $('doa-title').value.trim(), putaran = Number($('doa-putaran').value);
-    if (!title) throw new Galat('Tulis nama doanya.');
-    const bagian = $$('[data-bagian]', $('doa-bagian')).map((el, i) => {
-      const v = k => el.querySelector('[data-isi-bagian="' + k + '"]').value.trim(), kali = Number(v('kali'));
-      if (!(v('arab') || v('latin') || v('arti'))) throw new Galat('Bacaan bagian ' + (i + 1) + ' masih kosong.');
-      if (!Number.isInteger(kali) || kali < 1 || kali > 1000) throw new Galat('Jumlah baca harus antara 1 dan 1.000.');
-      return { arab: v('arab'), latin: v('latin'), arti: v('arti'), kali };
-    });
-    if (!Number.isInteger(putaran) || putaran < 1 || putaran > 100) throw new Galat('Ulangan seluruh bacaan harus antara 1 dan 100.');
-    const isi = { title, bagian, putaran, waktu: $$('input[name="doa-waktu"]:checked').map(e => e.value), sumber: $('doa-sumber').value.trim(), catatan: $('doa-catatan').value.trim(), diperiksa: $('doa-diperiksa').checked };
-    const id = S.edit.doa ? S.edit.doa.id : null;
-    if (id === null) isi.urutan = Math.max(0, ...S.doa.map(d => d.urutan)) + 1;
-    await simpanBaris('doa_items', id, isi);
-    S.doa = await ambilDoa();
-    resetDoa(); gambar(); kabari('Doa tersimpan.');
-  });
-}
 
 const JURNAL = [['syukur', 'jurnal-syukur'], ['tantangan', 'jurnal-tantangan'], ['rencana', 'jurnal-rencana'], ['bebas', 'jurnal-bebas'], ['fakta_vs_kesan', 'jurnal-fakta']];
 const JURNAL_KOSONG = { syukur: '', tantangan: '', rencana: '', bebas: '', fakta_vs_kesan: null };
@@ -2171,8 +1863,6 @@ function bahanCerita() {
 
   const p = H.prayer_logs[0];
   bagian('SHOLAT', p ? SHOLAT.map(n => { const v = p.prayers && p.prayers[n]; return kapital(n) + ': ' + (!v || typeof v.done !== 'boolean' ? KOSONG : v.done ? 'dikerjakan' + (v.time ? ' pukul ' + v.time : ', jamnya tidak dicatat') : 'terlewat'); }).concat(adaIsi(p.note) ? 'catatan: ' + p.note : []) : []);
-
-  bagian('BACAAN DOA', WAKTU_DOA.map(w => w[0]).flatMap(w => w === 'sholat' ? SHOLAT : w).map(w => { const d = H.doa_logs.filter(l => l.waktu === w).map(l => (cariDoa(l.doa_id) || { title: 'doa' }).title); return d.length && NAMA_WAKTU[w] + ': ' + d.join('; '); }).filter(Boolean));
 
   const jam = x => x.tugas && x.tugas.schedule_fit === 'geser_slot' && x.tugas.time_label;
   const rinci = a => gabungKoma((rentangJam(a) ? rentangJam(a) + ' ' : '') + a.name, a.duration_minutes && a.duration_minutes + ' menit', adaIsi(a.adhoc_trigger) && 'pemicu: ' + a.adhoc_trigger,
@@ -2269,7 +1959,7 @@ function resetSemuaForm() {
   resetTugas(); resetAct(); [air, makan, uang].forEach(o => o.reset());
   Object.keys(terisiUntuk).forEach(k => { delete terisiUntuk[k]; });
   $('admin-user-form').hidden = true;
-  resetBlok(); resetDoa(); S.doaBuka = {}; S.ubahCerita = false;
+  resetBlok(); S.ubahCerita = false;
 }
 
 /* ============================================================
@@ -2324,7 +2014,7 @@ function hitungRekap(dari, sampai, d) {
     air: jumlah(d.water_logs, x => x.amount_ml), airHari: new Set(d.water_logs.map(x => x.log_date)).size, makan: d.food_logs.filter(x => !minuman(x)).length, minuman: d.food_logs.filter(minuman).length,
     tidurRata: tidur.length ? Math.round(jumlah(tidur, x => x) / tidur.length) : null, tidurHari: tidur.length,
     sudah, lewat, sholatKosong: n * 5 - sudah - lewat, jurnal: d.journal_logs.filter(adaJurnal).length, cerita: d.journal_logs.filter(x => adaIsi(x.cerita)).length,
-    doa: d.doa_logs.length, doaHari: new Set(d.doa_logs.map(x => x.log_date)).size, doaPer: WAKTU_DOA.map(([w, nama]) => [nama, d.doa_logs.filter(x => cocokWaktu(x.waktu, w)).length]).filter(x => x[1]), masukRp, keluarRp, transaksi: d.finance_logs.length };
+    masukRp, keluarRp, transaksi: d.finance_logs.length };
 }
 const BELUM = 'Belum diisi';
 function barisRekap(r) {
@@ -2335,8 +2025,7 @@ function barisRekap(r) {
     ['makanan', 'Air putih & makan', r.airHari ? angka(r.air) + ' ml' : BELUM, r.makan + 'x makan' + (r.minuman ? ' • ' + r.minuman + 'x minuman' : '') + (perHari ? ' • air putih diisi ' + r.airHari + '/' + r.n + ' hari' : '')],
     ['tidur', 'Tidur', r.tidurHari ? fmtLama(r.tidurRata) : BELUM, perHari ? 'Rata-rata • diisi ' + r.tidurHari + '/' + r.n + ' hari' : 'Malam sebelumnya'],
     ['ibadah', 'Ibadah sholat', r.sudah + r.lewat ? r.sudah + ' sudah' : BELUM, r.lewat + ' terlewat • ' + r.sholatKosong + ' belum diisi'],
-    ['jurnal', 'Jurnal', r.jurnal ? (perHari ? r.jurnal + '/' + r.n + ' hari' : 'Tersimpan') : BELUM, 'Refleksi harian' + (r.cerita ? ' • cerita ' + (perHari ? r.cerita + ' hari' : 'tersimpan') : '')],
-    ['ibadah', 'Bacaan doa', r.doa ? angka(r.doa) + ' dibaca' : BELUM, r.doa ? gabung(r.doaPer.map(([nama, n]) => nama + ' ' + n), perHari && 'diisi ' + r.doaHari + '/' + r.n + ' hari') : 'Pagi, petang, setelah sholat, tidur']
+    ['jurnal', 'Jurnal', r.jurnal ? (perHari ? r.jurnal + '/' + r.n + ' hari' : 'Tersimpan') : BELUM, 'Refleksi harian' + (r.cerita ? ' • cerita ' + (perHari ? r.cerita + ' hari' : 'tersimpan') : '')]
   ];
 }
 async function gambarRekap() {
@@ -2411,7 +2100,6 @@ function hitungAnalisa(tanggal, d) {
     const isiP = p ? SHOLAT.filter(n => p.prayers && p.prayers[n] && typeof p.prayers[n].done === 'boolean') : [];
     return { iso, tidur: s ? lamaTidur(s.start_time, s.end_time) : null, air: a.length ? jumlah(a, y => y.amount_ml) : null, makan: m.filter(y => !minuman(y)).length || null, minuman: m.filter(minuman).length || null,
       sholat: isiP.length ? isiP.filter(n => p.prayers[n].done).length : null,
-      doa: d.doa_logs.filter(y => y.log_date === iso).length || null,
       kas: f.length ? jumlah(f, y => y.tx_type === 'Masuk' ? y.amount : -y.amount) : null,
       blokOk: x.blok.filter(b => b.tuntas).length, blokN: x.blok.filter(dihitung).length, blokLewati: x.blok.filter(b => !dihitung(b)).length, adhoc: x.adhoc.length };
   });
@@ -2486,7 +2174,7 @@ async function gambarAnalisa() {
       kartu('Kaitan dengan modul lain',
         h('div', { class: 'gulir' }, h('table', { class: 'tabel' }, h('thead', {}, kepala()), h('tbody', {},
           barisDukung('Tidur', x => x.tidur === null ? null : Math.floor(x.tidur / 60) + 'j' + dua(x.tidur % 60)), barisDukung('Air putih (ml)', x => x.air === null ? null : angka(x.air)),
-          barisDukung('Makan', x => x.makan && x.makan + 'x'), A.dukung.some(x => x.minuman) && barisDukung('Minuman', x => x.minuman && x.minuman + 'x'), barisDukung('Sholat', x => x.sholat === null ? null : x.sholat + '/5'), barisDukung('Doa', x => x.doa),
+          barisDukung('Makan', x => x.makan && x.makan + 'x'), A.dukung.some(x => x.minuman) && barisDukung('Minuman', x => x.minuman && x.minuman + 'x'), barisDukung('Sholat', x => x.sholat === null ? null : x.sholat + '/5'),
           barisDukung('Arus kas', x => x.kas === null ? null : kasPendek(x.kas)), barisDukung('Jadwal terpenuhi', x => x.blokN ? x.blokOk + '/' + x.blokN : x.blokLewati ? '×' : null)))),
         h('p', { class: 'kecil' }, '– berarti belum diisi, bukan nol.' + (A.dukung.some(x => !x.blokN && x.blokLewati) ? ' × berarti semua jadwal hari itu ditandai tidak dikerjakan.' : '')),
         A.banding.length ? h('ul', { class: 'daftar-titik' }, A.banding.map(b => h('li', {}, kalimatBanding(b)))) : h('p', {}, 'Belum cukup variasi data untuk dibandingkan. Butuh minimal dua hari terisi dengan keadaan berbeda, di luar hari ini.'),
@@ -2507,7 +2195,7 @@ function teksAnalisa(A) {
   L.push('', 'AD-HOC: ' + A.adhoc.length + ' item'); A.pemicu.forEach(([p, n]) => L.push('- Pemicu "' + p + '": ' + n + 'x')); if (A.tanpaPemicu) L.push('- Tanpa pemicu: ' + A.tanpaPemicu);
   L.push('', 'BIAYA GESER'); A.korban.forEach(k => L.push('- ' + k.nama + ': digeser ' + k.geser + 'x, terlewat ' + k.lowong + 'x')); A.catatanKorban.forEach(k => L.push('- ' + tglPendek(k.iso) + ', ' + k.nama + ': ' + k.teks));
   L.push('', 'MODUL PENDUKUNG (kosong = belum diisi)');
-  A.dukung.forEach(x => L.push('- ' + tglPendek(x.iso) + ': tidur ' + (x.tidur === null ? 'kosong' : fmtLama(x.tidur)) + ', air putih ' + (x.air === null ? 'kosong' : x.air + ' ml') + ', makan ' + (x.makan ? x.makan + 'x' : 'kosong') + (x.minuman ? ', minuman ' + x.minuman + 'x' : '') + ', sholat ' + (x.sholat === null ? 'kosong' : x.sholat + '/5') + ', doa ' + (x.doa || 'kosong') + ', arus kas ' + (x.kas === null ? 'kosong' : rupiah(x.kas)) + ', jadwal ' + x.blokOk + '/' + x.blokN + (x.blokLewati ? ' (' + x.blokLewati + ' tidak dikerjakan)' : '') + ', ad-hoc ' + x.adhoc));
+  A.dukung.forEach(x => L.push('- ' + tglPendek(x.iso) + ': tidur ' + (x.tidur === null ? 'kosong' : fmtLama(x.tidur)) + ', air putih ' + (x.air === null ? 'kosong' : x.air + ' ml') + ', makan ' + (x.makan ? x.makan + 'x' : 'kosong') + (x.minuman ? ', minuman ' + x.minuman + 'x' : '') + ', sholat ' + (x.sholat === null ? 'kosong' : x.sholat + '/5') + ', arus kas ' + (x.kas === null ? 'kosong' : rupiah(x.kas)) + ', jadwal ' + x.blokOk + '/' + x.blokN + (x.blokLewati ? ' (' + x.blokLewati + ' tidak dikerjakan)' : '') + ', ad-hoc ' + x.adhoc));
   A.banding.forEach(b => L.push('- ' + kalimatBanding(b)));
   if (A.fakta.length) { L.push('', 'FAKTA VS KESAN'); A.fakta.forEach(f => L.push('- ' + tglPendek(f.iso) + ': ' + f.teks)); }
   L.push('', 'Catatan: ' + BATAS_ANALISA);
@@ -2516,7 +2204,7 @@ function teksAnalisa(A) {
 function bukaTanggal(iso, modul) { S.modul = modul; location.hash = '#/' + modul; muatHari(iso); window.scrollTo(0, 0); }
 
 /* ---- Pencarian ---- */
-const MODUL_CARI = [['', 'Semua modul'], ['tugas', 'Rencana Kegiatan'], ['aktivitas', 'Aktivitas'], ['makanan', 'Makanan'], ['air', 'Air putih'], ['tidur', 'Tidur'], ['ibadah', 'Ibadah'], ['doa', 'Bacaan doa'], ['jurnal', 'Jurnal'], ['keuangan', 'Keuangan']];
+const MODUL_CARI = [['', 'Semua modul'], ['tugas', 'Rencana Kegiatan'], ['aktivitas', 'Aktivitas'], ['makanan', 'Makanan'], ['air', 'Air putih'], ['tidur', 'Tidur'], ['ibadah', 'Ibadah'], ['jurnal', 'Jurnal'], ['keuangan', 'Keuangan']];
 const statusTugas = x => x.done ? 'selesai' : dilewati(x) ? 'tidak' : 'belum';
 const NAMA_STATUS = { selesai: 'Selesai', belum: 'Belum selesai', tidak: 'Tidak dikerjakan' };
 function kumpulkanCari(d) {
@@ -2527,7 +2215,6 @@ function kumpulkanCari(d) {
   d.water_logs.forEach(x => t('air', 'makanan', x.log_date, x.time_label, angka(x.amount_ml) + ' ml', gabung(x.time_label, 'Air putih'), x, ['air putih air minum', x.amount_ml + ' ml']));
   d.sleep_logs.forEach(x => t('tidur', 'tidur', x.log_date, '', x.start_time + ' s.d. ' + x.end_time, gabung(fmtLama(lamaTidur(x.start_time, x.end_time)), x.note), x, ['tidur', x.note, x.start_time, x.end_time]));
   d.prayer_logs.forEach(x => { const s = SHOLAT.filter(n => x.prayers && x.prayers[n] && x.prayers[n].done); t('ibadah', 'ibadah', x.log_date, '', s.length + '/5 sholat', gabung(s.join(', '), x.note), x, ['sholat ibadah', s.join(' '), x.note]); });
-  Array.from(new Set(d.doa_logs.map(x => x.log_date))).forEach(iso => { const l = d.doa_logs.filter(x => x.log_date === iso), nama = Array.from(new Set(l.map(x => (cariDoa(x.doa_id) || { title: 'Doa' }).title))); t('doa', 'ibadah', iso, '', l.length + ' bacaan doa', nama.join(', '), l[0], ['doa dzikir bacaan'].concat(nama, l.map(x => NAMA_WAKTU[x.waktu]))); });
   d.journal_logs.forEach(x => { const s = JURNAL.map(([k]) => x[k]).concat(x.cerita).filter(adaIsi); t('jurnal', 'jurnal', x.log_date, '', s[0] || 'Jurnal', adaJurnal(x) ? (adaIsi(x.cerita) ? 'Jurnal dan cerita harian' : 'Refleksi harian') : 'Cerita harian', x, s); });
   d.finance_logs.forEach(x => t('keuangan', 'keuangan', x.log_date, x.time_label, x.note, gabung(x.tx_type, rupiah(x.amount)), x, [x.note, x.tx_type, String(x.amount)]));
   return r.sort((a, b) => a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : (b.jam < a.jam ? -1 : 1));
@@ -2590,7 +2277,7 @@ function gambarPengaturan() {
   if (perluIsiProfil()) { $('prof-name').value = p.name; $('prof-email').value = p.email; $('prof-water').value = p.water_target; }
   $('active-role-badge').textContent = p.role;
   $('active-role-badge').className = 'lencana' + (p.role === 'Admin' ? ' admin' : '');
-  gambarBlok(); gambarDaftarDoa();
+  gambarBlok();
   $('admin-section').hidden = p.role !== 'Admin';
   if (p.role === 'Admin') gambarAdmin();
   const lama = dataLamaPerangkat();
@@ -2678,7 +2365,7 @@ async function pulihkan() {
   await segarkanSemua();
   pesan(msg, n ? n + ' catatan dikembalikan. Catatan yang masih ada tidak ditimpa.' : 'Tidak ada yang hilang; semua isi arsip masih ada di akun ini.', 'baik');
 }
-async function segarkanSemua() { S.rentang = {}; [S.blok, S.doa] = await Promise.all([ambilBlok(), ambilDoa()]); await muatHari(S.tanggal); }
+async function segarkanSemua() { S.rentang = {}; S.blok = await ambilBlok(); await muatHari(S.tanggal); }
 
 /* ---- Pemindahan sekali jalan dari versi lama (localStorage / "Salin JSON" lama) ---- */
 const POLA_LAMA = /^(?:u(\d+)_)?log_aktivitas_(tugas|fixed_tasks|entries|water|food|sleep|ibadah|jurnal|keuangan)_v1(?:_(\d{4}-\d{2}-\d{2}))?$/;
