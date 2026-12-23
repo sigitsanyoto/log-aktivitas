@@ -106,6 +106,9 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .tombol.utama { flex: 1; min-height: 48px; background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .tombol.utama:hover { background: var(--primary-container); }
 .tombol.ringkas { white-space: nowrap; min-height: 36px; padding: var(--xs) var(--md); border-radius: var(--r); font-size: 12px; line-height: 16px; }
+.sisi-sholat { width: 92px; }
+@media (max-width: 389px) { .sisi-sholat.sisi-sholat { width: 76px; padding-inline: 4px; } }
+@media (max-width: 359px) { .sisi-sholat.sisi-sholat { width: 62px; } }
 .tombol.aktif { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .tombol-ikon { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: var(--r); background: var(--lowest); border: 1px solid var(--outline-variant); color: var(--on-surface); text-decoration: none; }
 .tombol-ikon:hover { background: var(--low); }
@@ -498,7 +501,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <form id="ibadah-form" class="kartu" novalidate>
       <div class="antar"><h2 class="judul">Sholat 5 waktu</h2><span id="ibadah-badge" class="lencana mono"></span></div>
       <div id="ibadah-baris"></div>
-      <p class="kecil">Yang tidak ditandai dihitung "belum diisi", bukan "tidak sholat".</p>
+      <p class="kecil">Yang tidak ditandai dihitung "belum diisi", bukan "tidak sholat". Wirid ikut bertanda saat sholat dicentang; ketuk untuk melepasnya.</p>
       <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span>
         <input id="ibadah-note" class="isian" type="text" maxlength="500" placeholder="mis. berjamaah di masjid, qobliyah subuh"></label>
       <div class="baris"><button class="tombol utama" type="submit"><span id="ibadah-submit-label">Simpan ibadah hari ini</span></button></div>
@@ -2052,14 +2055,19 @@ function pasangTidur() {
 
 /* Sholat: sudah / terlewat / belum diisi. Kunci yang tidak ada = belum diisi. */
 const sholatDraf = {};
+/* Wirid menempel pada sholat yang dikerjakan: ikut bertanda saat sholat dicentang, ketuk untuk melepas.
+   Catatan lama tanpa kunci wirid tetap tidak bertanda. */
+const wiridDraf = {};
 function barisSholat(n) {
-  const cb = h('input', { type: 'checkbox', id: 'cb-' + n, onchange: () => { sholatDraf[n] = cb.checked ? true : null; gambarSholat(); } });
-  const jam = h('input', { id: 'tm-' + n, class: 'isian angka tengah', type: 'text', inputmode: 'decimal', maxlength: 5, placeholder: 'jam', 'aria-label': 'Jam ' + n, style: 'width:92px;min-height:40px;padding:4px 8px',
+  const cb = h('input', { type: 'checkbox', id: 'cb-' + n, onchange: () => { sholatDraf[n] = cb.checked ? true : null; wiridDraf[n] = cb.checked; gambarSholat(); } });
+  const jam = h('input', { id: 'tm-' + n, class: 'isian angka tengah sisi-sholat', type: 'text', inputmode: 'decimal', maxlength: 5, placeholder: 'jam', 'aria-label': 'Jam ' + n, style: 'min-height:40px;padding-block:4px',
     onblur: () => { try { jam.value = rapikanJam(jam.value) || ''; } catch (e) { kabari(e.message, 'galat'); } } });
-  const lewat = h('button', { type: 'button', id: 'lw-' + n, class: 'tombol ringkas', style: 'width:92px', 'aria-pressed': 'false',
+  const lewat = h('button', { type: 'button', id: 'lw-' + n, class: 'tombol ringkas sisi-sholat', 'aria-pressed': 'false',
     onclick: () => { sholatDraf[n] = sholatDraf[n] === false ? null : false; gambarSholat(); } }, 'Terlewat');
+  const wirid = h('button', { type: 'button', id: 'wr-' + n, class: 'tombol ringkas sisi-sholat', 'aria-pressed': 'false', 'aria-label': 'Wirid setelah ' + n,
+    onclick: () => { wiridDraf[n] = !wiridDraf[n]; gambarSholat(); } }, 'Wirid');
   return h('div', { class: 'antar', style: 'padding:10px 0;border-bottom:1px solid var(--high)' },
-    h('label', { class: 'centang', style: 'align-items:center' }, cb, h('span', { class: 'label', style: 'font-size:14px;color:var(--on-surface)' }, n)), jam, lewat);
+    h('label', { class: 'centang', style: 'align-items:center' }, cb, h('span', { class: 'label', style: 'font-size:14px;color:var(--on-surface)' }, n)), jam, lewat, wirid);
 }
 function gambarSholat() {
   SHOLAT.forEach(n => {
@@ -2069,6 +2077,11 @@ function gambarSholat() {
     $('lw-' + n).hidden = s === true;
     $('lw-' + n).classList.toggle('aktif', s === false);
     $('lw-' + n).setAttribute('aria-pressed', String(s === false));
+    const w = s === true && wiridDraf[n] === true;
+    $('wr-' + n).hidden = s !== true;
+    $('wr-' + n).classList.toggle('aktif', w);
+    $('wr-' + n).setAttribute('aria-pressed', String(w));
+    $('wr-' + n).textContent = w ? '✓ Wirid' : 'Wirid';
   });
   const sudah = SHOLAT.filter(n => sholatDraf[n] === true).length, terisi = SHOLAT.filter(n => typeof sholatDraf[n] === 'boolean').length;
   $('ibadah-badge').textContent = terisi ? sudah + '/5' : 'belum diisi';
@@ -2079,6 +2092,7 @@ function gambarIbadah() {
     SHOLAT.forEach(n => {
       const d = x && x.prayers && x.prayers[n];
       sholatDraf[n] = d && typeof d.done === 'boolean' ? d.done : null;
+      wiridDraf[n] = !!d && d.done === true && d.wirid === true;
       $('tm-' + n).value = (d && d.time) || '';
     });
     $('ibadah-note').value = x ? x.note || '' : '';
@@ -2095,7 +2109,7 @@ function pasangIbadah() {
     wajibTermuat();
     const prayers = {};
     SHOLAT.forEach(n => {
-      if (sholatDraf[n] === true) prayers[n] = { done: true, time: rapikanJam($('tm-' + n).value) };
+      if (sholatDraf[n] === true) prayers[n] = Object.assign({ done: true, time: rapikanJam($('tm-' + n).value) }, wiridDraf[n] && { wirid: true });
       else if (sholatDraf[n] === false) prayers[n] = { done: false, time: null };
     });
     const note = $('ibadah-note').value.trim();
@@ -2421,15 +2435,15 @@ function hitungRekap(dari, sampai, d) {
   const hari = semua.map(iso => hariUtuh(iso, d));
   const blok = hari.flatMap(x => x.blok), tugas = hari.flatMap(x => x.adhocTugas);
   const tidur = d.sleep_logs.map(x => lamaTidur(x.start_time, x.end_time)).filter(m => m !== null);
-  let sudah = 0, lewat = 0;
-  d.prayer_logs.forEach(p => SHOLAT.forEach(s => { const v = p.prayers && p.prayers[s]; if (v && v.done === true) sudah++; else if (v && v.done === false) lewat++; }));
+  let sudah = 0, lewat = 0, wirid = 0;
+  d.prayer_logs.forEach(p => SHOLAT.forEach(s => { const v = p.prayers && p.prayers[s]; if (v && v.done === true) { sudah++; if (v.wirid === true) wirid++; } else if (v && v.done === false) lewat++; }));
   const masukRp = jumlah(d.finance_logs.filter(x => x.tx_type === 'Masuk'), x => x.amount), keluarRp = jumlah(d.finance_logs.filter(x => x.tx_type === 'Keluar'), x => x.amount);
   return { dari, sampai, n,
     blokTuntas: blok.filter(x => x.tuntas).length, blokTotal: blok.filter(dihitung).length, blokLewati: blok.filter(x => !dihitung(x)).length, tugasTuntas: tugas.filter(x => x.tuntas).length, tugasTotal: tugas.length,
     menit: jumlah(d.activity_logs, a => a.duration_minutes), entri: d.activity_logs.length, tanpaDurasi: d.activity_logs.filter(a => !a.duration_minutes).length,
     air: jumlah(d.water_logs, x => x.amount_ml), airHari: new Set(d.water_logs.map(x => x.log_date)).size, makan: d.food_logs.filter(x => !minuman(x)).length, minuman: d.food_logs.filter(minuman).length,
     tidurRata: tidur.length ? Math.round(jumlah(tidur, x => x) / tidur.length) : null, tidurHari: tidur.length,
-    sudah, lewat, sholatKosong: n * 5 - sudah - lewat, jurnal: d.journal_logs.filter(adaJurnal).length, cerita: d.journal_logs.filter(x => adaIsi(x.cerita)).length,
+    sudah, lewat, wirid, sholatKosong: n * 5 - sudah - lewat, jurnal: d.journal_logs.filter(adaJurnal).length, cerita: d.journal_logs.filter(x => adaIsi(x.cerita)).length,
     masukRp, keluarRp, transaksi: d.finance_logs.length };
 }
 const BELUM = 'Belum diisi';
@@ -2440,7 +2454,7 @@ function barisRekap(r) {
     ['aktivitas', 'Durasi aktivitas', r.entri ? angka(r.menit) + ' mnt' : BELUM, r.entri + ' detail' + (r.tanpaDurasi ? ' • ' + r.tanpaDurasi + ' tanpa durasi' : '')],
     ['makanan', 'Air putih & makan', r.airHari ? angka(r.air) + ' ml' : BELUM, r.makan + 'x makan' + (r.minuman ? ' • ' + r.minuman + 'x minuman' : '') + (perHari ? ' • air putih diisi ' + r.airHari + '/' + r.n + ' hari' : '')],
     ['tidur', 'Tidur', r.tidurHari ? fmtLama(r.tidurRata) : BELUM, perHari ? 'Rata-rata • diisi ' + r.tidurHari + '/' + r.n + ' hari' : 'Malam sebelumnya'],
-    ['ibadah', 'Ibadah sholat', r.sudah + r.lewat ? r.sudah + ' sudah' : BELUM, r.lewat + ' terlewat • ' + r.sholatKosong + ' belum diisi'],
+    ['ibadah', 'Ibadah sholat', r.sudah + r.lewat ? 'Sholat ' + r.sudah + '/' + r.n * 5 + (r.wirid ? ' • Wirid ' + r.wirid : '') : BELUM, r.lewat + ' terlewat • ' + r.sholatKosong + ' belum diisi'],
     ['jurnal', 'Jurnal', r.jurnal ? (perHari ? r.jurnal + '/' + r.n + ' hari' : 'Tersimpan') : BELUM, 'Refleksi harian' + (r.cerita ? ' • cerita ' + (perHari ? r.cerita + ' hari' : 'tersimpan') : '')]
   ];
 }
