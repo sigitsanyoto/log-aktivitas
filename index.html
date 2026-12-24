@@ -149,6 +149,12 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .navigasi a:hover { background: var(--low); }
 .navigasi a[aria-current="page"] { background: var(--primary); color: var(--on-primary); }
 
+/* Menu di balik tombol tiga titik */
+.wadah-menu { position: relative; flex: none; }
+.menu { position: absolute; z-index: 20; right: 0; top: calc(100% + 4px); width: 248px; padding: var(--sm); display: flex; flex-direction: column; background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-md); box-shadow: 0 8px 24px rgba(21, 31, 68, .16); }
+.menu-butir { display: flex; align-items: center; width: 100%; min-height: 44px; padding: var(--sm); border-radius: var(--r); font: 400 14px/20px var(--teks); color: var(--on-surface); text-align: left; text-decoration: none; }
+.menu-butir:hover { background: var(--low); }
+
 /* Ringkasan & analisa */
 .metrik { background: var(--low); border: 1px solid transparent; border-radius: var(--r-md); padding: var(--md); display: flex; flex-direction: column; gap: var(--xs); text-align: left; text-decoration: none; color: inherit; min-width: 0; }
 .metrik:hover { border-color: var(--primary); }
@@ -222,6 +228,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 <symbol id="i-event_repeat" viewBox="0 -960 960 960"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-60h65v60h340v-60h65v60h65q24 0 42 18t18 42v300h-60v-110H180v430h324v60H180ZM760 0q-73 0-127.5-45.5T564-160h62q13 44 49.5 72T760-60q58 0 99-41t41-99q0-58-41-99t-99-41q-29 0-54 10.5T662-300h58v60H560v-160h60v57q27-26 63-41.5t77-15.5q83 0 141.5 58.5T960-200q0 83-58.5 141.5T760 0ZM180-630h600v-130H180v130Zm0 0v-130 130Z"/></symbol>
 <symbol id="i-logout" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h299v60H180v600h299v60H180Zm486-185-43-43 102-102H360v-60h363L621-612l43-43 176 176-174 174Z"/></symbol>
 <symbol id="i-menu_book" viewBox="0 -960 960 960"><path d="M560-574v-48q33-14 67.5-21t72.5-7q26 0 51 4t49 10v44q-24-9-48.5-13.5T700-610q-38 0-73 9.5T560-574Zm0 220v-49q33-13.5 67.5-20.25T700-430q26 0 51 4t49 10v44q-24-9-48.5-13.5T700-390q-38 0-73 9t-67 27Zm0-110v-48q33-14 67.5-21t72.5-7q26 0 51 4t49 10v44q-24-9-48.5-13.5T700-500q-38 0-73 9.5T560-464ZM248-300q53.57 0 104.28 12.5Q403-275 452-250v-427q-45-30-97.62-46.5Q301.76-740 248-740q-38 0-74.5 9.5T100-707v434q31-14 70.5-20.5T248-300Zm264 50q50-25 98-37.5T712-300q38 0 78.5 6t69.5 16v-429q-34-17-71.82-25-37.82-8-76.18-8-54 0-104.5 16.5T512-677v427Zm-30 90q-51-38-111-58.5T248-239q-36.54 0-71.77 9T106-208q-23.1 11-44.55-3Q40-225 40-251v-463q0-15 7-27.5T68-761q42-20 87.39-29.5 45.4-9.5 92.61-9.5 63 0 122.5 17T482-731q51-35 109.5-52T712-800q46.87 0 91.93 9.5Q849-781 891-761q14 7 21.5 19.5T920-714v463q0 27.89-22.5 42.45Q875-194 853-208q-34-14-69.23-22.5Q748.54-239 712-239q-63 0-121 21t-109 58ZM276-489Z"/></symbol>
+<symbol id="i-more_horiz" viewBox="0 -960 960 960"><path d="M240-420q-25 0-42.500-17.500T180-480q0-25 17.500-42.500T240-540q25 0 42.500 17.500T300-480q0 25-17.500 42.500T240-420Zm240 0q-25 0-42.500-17.500T420-480q0-25 17.500-42.500T480-540q25 0 42.500 17.500T540-480q0 25-17.500 42.500T480-420Zm240 0q-25 0-42.500-17.500T660-480q0-25 17.500-42.500T720-540q25 0 42.500 17.500T780-480q0 25-17.500 42.500T720-420Z"/></symbol>
 <symbol id="i-mosque" viewBox="0 -960 960 960"><path d="M40-120v-509q-18-11-29-27T0-692.13q0-20.12 20.5-49Q41-770 70-798q29 28 49.5 56.87 20.5 28.88 20.5 49Q140-672 129-656q-11 16-29 27v189h110v-102q0-24 18.5-43t47.5-19q-13-22-19.5-43t-6.5-40.62q0-37.38 17.5-69.88Q285-790 316-810l164-110 164 110q31 20 48.5 52.5t17.5 69.88q0 19.62-6.5 40.62-6.5 21-19.5 43 29 0 47.5 19t18.5 43v102h110v-189q-18-11-29-27t-11-36.13q0-20.12 20.5-49Q861-770 890-798q29 28 49.5 56.87 20.5 28.88 20.5 49Q960-672 949-656q-11 16-29 27.39V-120H530v-160q0-21.25-14.32-35.63Q501.35-330 480.18-330q-21.18 0-35.68 14.37Q430-301.25 430-280v160H40Zm356-482h168q36.21 0 61.11-24.75Q650-651.5 650-687.5q0-22.5-10.5-41.5t-27.29-30.58L480-848l-132.21 88.42Q331-748 320.5-729T310-687.5q0 36 24.89 60.75Q359.79-602 396-602ZM100-180h270v-100q0-45.83 32.12-77.92 32.12-32.08 78-32.08T558-357.92q32 32.09 32 77.92v100h270v-200H690v-162H270v162H100v200Zm380-362Zm0-60Zm0-2Z"/></symbol>
 <symbol id="i-payments" viewBox="0 -960 960 960"><path d="M540-420q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM220-280q-24.75 0-42.37-17.63Q160-315.25 160-340v-400q0-24.75 17.63-42.38Q195.25-800 220-800h640q24.75 0 42.38 17.62Q920-764.75 920-740v400q0 24.75-17.62 42.37Q884.75-280 860-280H220Zm100-60h440q0-42 29-71t71-29v-200q-42 0-71-29t-29-71H320q0 42-29 71t-71 29v200q42 0 71 29t29 71Zm480 180H100q-24.75 0-42.37-17.63Q40-195.25 40-220v-460h60v460h700v60ZM220-340v-400 400Z"/></symbol>
 <symbol id="i-person" viewBox="0 -960 960 960"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Zm60-60h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></symbol>
@@ -305,16 +312,16 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 <!-- ===== APLIKASI: hanya tampil setelah sesi dan profil sah ===== -->
 <div data-layar="app" class="bingkai" hidden>
   <header class="tumpuk">
-    <div class="antar" style="align-items:flex-start">
-      <div class="tumpuk-xs">
-        <h1 class="judul-app">Log Aktivitas</h1>
-        <p class="kecil">Catat apa yang kamu lakukan, saat itu juga.</p>
-      </div>
+    <div class="tumpuk-xs">
+     <div class="antar">
+      <h1 class="judul-app">Log Aktivitas</h1>
       <div class="baris" style="gap:4px;flex:none">
         <a class="tombol-ikon" href="#/ringkasan" data-ke="ringkasan" aria-label="Ringkasan dan pencarian"><svg class="ik" aria-hidden="true"><use href="#i-bar_chart"/></svg></a>
         <button id="app-sync-btn" class="tombol-ikon" type="button" aria-label="Muat ulang data"><svg class="ik" aria-hidden="true"><use href="#i-sync"/></svg></button>
         <a class="tombol-ikon" href="#/pengaturan" data-ke="pengaturan" aria-label="Profil dan pengaturan"><svg class="ik" aria-hidden="true"><use href="#i-person"/></svg></a>
       </div>
+     </div>
+     <p class="kecil">Catat apa yang kamu lakukan, saat itu juga.</p>
     </div>
     <div id="bilah-tanggal" class="baris">
       <button id="date-prev-btn" class="tombol-ikon" type="button" aria-label="Tanggal sebelumnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_left"/></svg></button>
@@ -324,11 +331,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <input id="date-pilih" type="date" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer">
       </label>
       <button id="date-next-btn" class="tombol-ikon" type="button" aria-label="Tanggal berikutnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
-      <button id="date-today-btn" class="tombol" type="button" style="min-height:40px;padding:0 12px">Hari ini</button>
-    </div>
-    <div class="antar" style="padding:0 4px">
-      <span id="app-status-msg" class="kecil" data-dinamis></span>
-      <span id="date-day-name" class="label biru" style="flex:none"></span>
+      <button id="date-today-btn" class="tombol" type="button" style="min-height:40px;padding:0 12px" hidden>Hari ini</button>
     </div>
   </header>
 
@@ -349,20 +352,22 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- TUGAS -->
   <main data-modul="tugas" class="tumpuk-lg" hidden>
     <section class="tumpuk-sm">
-      <div class="antar" style="flex-wrap:wrap">
-        <h2 class="judul">Rencana kegiatan hari ini</h2>
-        <div class="baris" style="gap:4px;flex:none">
-          <button id="tugas-filter-active" type="button" class="tombol ringkas">Belum selesai</button>
-          <button id="tugas-filter-all" type="button" class="tombol ringkas">Semua</button>
+      <h2 class="judul"><span id="tugas-judul"></span> <span id="tugas-hari" class="kecil" style="font-family:var(--teks);font-weight:400;letter-spacing:0"></span></h2>
+      <div class="antar" style="padding-left:4px">
+        <h3 id="jadwal-count" class="label">Jadwal ideal</h3>
+        <div id="jadwal-menu-wadah" class="wadah-menu">
+          <button id="jadwal-menu-btn" type="button" class="tombol-ikon" aria-label="Pilihan jadwal ideal" aria-expanded="false" aria-controls="jadwal-menu"><svg class="ik" aria-hidden="true"><use href="#i-more_horiz"/></svg></button>
+          <div id="jadwal-menu" class="menu" hidden>
+            <div class="dua" role="group" aria-label="Tampilkan kegiatan" style="gap:4px;padding-bottom:4px">
+              <button id="tugas-filter-active" type="button" class="tombol ringkas" style="min-height:44px">Belum selesai</button>
+              <button id="tugas-filter-all" type="button" class="tombol ringkas" style="min-height:44px">Semua</button>
+            </div>
+            <a href="#/pengaturan" class="menu-butir">Atur jadwal</a>
+            <button id="jadwal-libur" type="button" class="menu-butir" hidden>Libur hari ini</button>
+          </div>
         </div>
       </div>
-      <div class="antar" style="padding:0 4px">
-        <div class="tumpuk-xs">
-          <h3 id="jadwal-count" class="label">Jadwal ideal</h3>
-          <a href="#/pengaturan" class="kecil" style="align-self:flex-start">Atur jadwal</a>
-        </div>
-        <button id="jadwal-libur" type="button" class="tombol ringkas" style="flex:none" hidden>Libur hari ini</button>
-      </div>
+      <p id="tugas-saring-info" class="kecil" style="padding:0 4px" hidden>Hanya yang belum selesai yang ditampilkan.</p>
       <div id="jadwal-list" class="tumpuk-sm" data-dinamis></div>
       <div id="jadwal-lepas" class="tumpuk-sm" data-dinamis></div>
       <div class="antar" style="padding:8px 4px 0">
@@ -646,6 +651,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <main data-modul="pengaturan" class="tumpuk-lg" hidden>
     <form id="profile-form" class="kartu" novalidate>
       <div class="antar"><h2 class="judul">Profil saya</h2><span id="active-role-badge" class="lencana" data-dinamis></span></div>
+      <p id="app-status-msg" class="kecil" data-dinamis></p>
       <label class="tumpuk-xs"><span class="label">Nama tampilan</span><input id="prof-name" class="isian" type="text" maxlength="80"></label>
       <label class="tumpuk-xs"><span class="label">Email</span><input id="prof-email" class="isian" type="email" autocapitalize="off"></label>
       <label class="tumpuk-xs"><span class="label">Target air putih (ml)</span><input id="prof-water" class="isian angka" type="number" inputmode="numeric" min="500" max="10000" step="100"></label>
@@ -1246,7 +1252,8 @@ function bersihkanState() {
   parkirDetail();   // form detail dipindah dulu, supaya tidak ikut terhapus bersama daftarnya
   $$('[data-dinamis]').forEach(el => { el.replaceChildren(); if (el.classList.contains('petunjuk') || el.id === 'backup-msg') el.hidden = true; });
   $$('form').forEach(f => f.reset());
-  $$('#app-status-msg, #date-label, #date-day-name').forEach(el => { el.textContent = ''; });
+  $('date-label').textContent = '';
+  tutupMenuJadwal();
   ['search-query', 'search-dari', 'search-sampai', 'rekap-dari', 'rekap-sampai', 'backup-json', 'backup-file'].forEach(id => { $(id).value = ''; });
   $('kabar').hidden = true;
   resetSemuaForm();
@@ -1523,17 +1530,29 @@ function gambar() {
   const m = S.modul;
   $$('[data-modul]').forEach(el => { el.hidden = el.dataset.modul !== m; });
   $$('[data-ke]').forEach(el => { el.dataset.ke === m ? el.setAttribute('aria-current', 'page') : el.removeAttribute('aria-current'); });
-  $('nama-modul').textContent = NAMA_MODUL[m];
-  $('bilah-tanggal').hidden = $('date-day-name').hidden = m === 'pengaturan';
-  $('app-status-msg').textContent = 'Masuk sebagai ' + S.profil.name + ' (' + S.profil.role + ')';
+  $('bilah-tanggal').hidden = m === 'pengaturan';
   $('date-label').textContent = tglPanjang(S.tanggal);
   $('date-pilih').value = S.tanggal;
-  $('date-day-name').textContent = HARI[hariKe(S.tanggal)];
-  $('date-today-btn').classList.toggle('aktif', S.tanggal === hariIni());
+  gambarKepala();
   $('galat-hari').hidden = !S.galatHari;
   $('galat-hari').firstElementChild.textContent = S.galatHari;
   ({ tugas: gambarTugas, aktivitas: gambarAktivitas, makanan: gambarMakanan, tidur: gambarTidur, ibadah: gambarIbadah,
      jurnal: gambarJurnal, keuangan: gambarKeuangan, ringkasan: gambarRingkasan, pengaturan: gambarPengaturan })[m]();
+}
+
+/* Bagian yang bergantung pada "hari ini": ikut diperbarui saat aplikasi dibuka lagi setelah lewat tengah malam */
+function gambarKepala() {
+  const m = S.modul, kini = S.tanggal === hariIni(), hari = HARI[hariKe(S.tanggal)];
+  $('nama-modul').hidden = m === 'tugas';   // halaman ini sudah punya judul sendiri
+  $('nama-modul').textContent = NAMA_MODUL[m] + (m === 'pengaturan' ? '' : ' · ' + hari);
+  $('tugas-judul').textContent = kini ? 'Rencana kegiatan hari ini' : 'Rencana kegiatan';
+  $('tugas-hari').textContent = '· ' + hari;
+  $('jadwal-libur').textContent = kini ? 'Libur hari ini' : 'Libur tanggal ini';
+  $('date-today-btn').hidden = kini;
+}
+function tutupMenuJadwal() {
+  $('jadwal-menu').hidden = true;
+  $('jadwal-menu-btn').setAttribute('aria-expanded', 'false');
 }
 
 function pasangKerangka() {
@@ -1554,7 +1573,8 @@ function pasangKerangka() {
   document.querySelector('[data-ke="keuangan"]').hidden = !PAKAI_KEUANGAN;
   $('ibadah-baris').append(...SHOLAT.map(barisSholat));
 
-  window.addEventListener('hashchange', () => { if (layarKini !== 'app') return; S.modul = modulDariHash(); gambar(); window.scrollTo(0, 0); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && layarKini === 'app' && S.profil && S.tanggal) gambarKepala(); });
+  window.addEventListener('hashchange', () => { tutupMenuJadwal(); if (layarKini !== 'app') return; S.modul = modulDariHash(); gambar(); window.scrollTo(0, 0); });
   $('date-prev-btn').onclick = () => muatHari(geser(S.tanggal, -1));
   $('date-next-btn').onclick = () => muatHari(geser(S.tanggal, 1));
   $('date-today-btn').onclick = () => muatHari(hariIni());
@@ -1630,8 +1650,10 @@ const dilewati = t => !!(t && t.tidak_dikerjakan && !t.done);
 
 function gambarTugas() {
   segarkanTugas();
-  $('tugas-filter-active').classList.toggle('aktif', S.saring === 'belum');
-  $('tugas-filter-all').classList.toggle('aktif', S.saring === 'semua');
+  [['tugas-filter-active', 'belum'], ['tugas-filter-all', 'semua']].forEach(([id, nilai]) => {
+    $(id).classList.toggle('aktif', S.saring === nilai); $(id).setAttribute('aria-pressed', String(S.saring === nilai));
+  });
+  $('tugas-saring-info').hidden = S.saring !== 'belum';
   const elJ = $('jadwal-list'), elT = $('tugas-list');
   if (!S.hari) {
     const t = S.galatHari ? 'Belum termuat.' : 'Memuat…';
@@ -1647,7 +1669,7 @@ function gambarTugas() {
   const nyata = jadwal.filter(x => !x.blok.is_demo);
   const lepas = nyata.filter(x => dilewati(x.tugas)), tersisa = jadwal.filter(x => !lepas.includes(x));
   const total = nyata.length - lepas.length, bisaLibur = nyata.filter(x => !beres(x) && !lepas.includes(x));
-  $('jadwal-count').textContent = 'Jadwal ideal' + (total || !lepas.length ? ' (' + nyata.filter(beres).length + '/' + total + ' selesai)' : '');
+  $('jadwal-count').textContent = 'Jadwal ideal' + (total || !lepas.length ? ' · ' + nyata.filter(beres).length + '/' + total + ' selesai' : '');
   const tampilJ = S.saring === 'belum' ? tersisa.filter(x => !beres(x)) : tersisa;
   isiUlang(elJ, tampilJ.length ? tampilJ.map(butirBlok)
     : tersisa.length ? kosongkan(lepas.length ? 'Tidak ada lagi jadwal yang belum selesai.' : 'Semua jadwal hari ini sudah selesai.')
@@ -1657,11 +1679,10 @@ function gambarTugas() {
   // sekali ketuk melepas semua yang belum dicentang; bisa dikembalikan dari baris "dilepas" di bawah daftar
   const libur = $('jadwal-libur');
   libur.hidden = !bisaLibur.length;
-  libur.textContent = S.tanggal === hariIni() ? 'Libur hari ini' : 'Libur tanggal ini';
-  libur.onclick = () => aksi([libur, ...$$('input, button', elJ)], async () => {
+  libur.onclick = () => { tutupMenuJadwal(); return aksi([libur, ...$$('input, button', elJ)], async () => {
     try { await tandaiBanyak(bisaLibur, true); } finally { gambar(); }
     kabari(bisaLibur.length + ' jadwal dilepas. Ketuk Tampilkan untuk mengembalikan.');
-  });
+  }); };
   gambarLepas();
 
   function gambarLepas() {
@@ -1716,7 +1737,7 @@ function gambarTugas() {
 
   const tugasAdhoc = tasks.filter(bukanBlok);
   const nyataT = tugasAdhoc.filter(t => !t.is_demo);
-  $('tugas-count').textContent = 'Kegiatan ad-hoc (' + nyataT.filter(t => t.done).length + '/' + nyataT.length + ' selesai)';
+  $('tugas-count').textContent = 'Kegiatan ad-hoc · ' + nyataT.filter(t => t.done).length + '/' + nyataT.length + ' selesai';
   const mendesak = t => !t.done && t.priority_tier === 'wajib_sekarang' ? 0 : t.done ? 2 : 1;
   const tampilT = (S.saring === 'belum' ? tugasAdhoc.filter(t => !t.done) : tugasAdhoc)
     .sort((a, b) => mendesak(a) - mendesak(b) || urutJam(t => t.time_label)(a, b));
@@ -1830,8 +1851,15 @@ function pasangTugas() {
   resetTugas();
   // 'input', bukan hanya 'change': tata letak tidak boleh bergeser tepat saat tombol Simpan diketuk
   ['input', 'change'].forEach(e => $('tugas-time').addEventListener(e, segarkanTugas));
-  $('tugas-filter-active').onclick = () => { S.saring = 'belum'; gambar(); };
-  $('tugas-filter-all').onclick = () => { S.saring = 'semua'; gambar(); };
+  $('tugas-filter-active').onclick = () => { S.saring = 'belum'; tutupMenuJadwal(); gambar(); };
+  $('tugas-filter-all').onclick = () => { S.saring = 'semua'; tutupMenuJadwal(); gambar(); };
+  $('jadwal-menu-btn').onclick = () => {
+    const buka = $('jadwal-menu').hidden;
+    $('jadwal-menu').hidden = !buka;
+    $('jadwal-menu-btn').setAttribute('aria-expanded', String(buka));
+  };
+  document.addEventListener('pointerdown', e => { if (!$('jadwal-menu-wadah').contains(e.target)) tutupMenuJadwal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('jadwal-menu').hidden) { tutupMenuJadwal(); $('jadwal-menu-btn').focus(); } });
   $('tugas-cancel').onclick = resetTugas;
   $('tugas-ke-form').onclick = bukaTambahKegiatan;
   saatKirim($('tugas-form'), async () => {
@@ -2755,6 +2783,7 @@ const labelHari = hari => { const u = hari.slice().sort((a, b) => (a || 7) - (b 
 function gambarPengaturan() {
   const p = S.profil;
   if (perluIsiProfil()) { $('prof-name').value = p.name; $('prof-email').value = p.email; $('prof-water').value = p.water_target; }
+  $('app-status-msg').textContent = 'Masuk sebagai ' + p.name;
   $('active-role-badge').textContent = p.role;
   $('active-role-badge').className = 'lencana' + (p.role === 'Admin' ? ' admin' : '');
   gambarBlok();
