@@ -78,7 +78,7 @@ a { color: var(--primary); }
 .mono-besar { font: 700 20px/26px var(--angka); font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
 .biru { color: var(--primary); } .judul-adhoc { color: var(--adhoc); } .hijau { color: var(--success); } .merah { color: var(--error); }
 .tengah { text-align: center; }
-.coret { text-decoration: line-through; color: var(--on-surface-variant); }
+.coret { text-decoration: line-through; color: var(--on-surface-variant); } .coret.judul-adhoc { color: var(--adhoc); }
 
 /* Kartu & kontrol */
 .kartu { background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-lg); padding: var(--lg); display: flex; flex-direction: column; gap: var(--md); min-width: 0; }
@@ -515,6 +515,22 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <button id="sleep-delete" type="button" class="tautan bahaya" hidden>Hapus data tidur tanggal ini</button>
       <p id="sleep-contoh" class="kecil petunjuk" data-dinamis hidden></p>
     </form>
+    <section class="kartu">
+      <div class="antar"><div class="tumpuk-xs"><h2 class="judul">Tidur lain</h2><p class="kecil">Tidur siang atau di waktu lain, pada tanggal ini.</p></div>
+        <div class="baris" style="flex:none"><span id="lain-total" class="lencana mono" hidden></span>
+          <button id="lain-tambah" type="button" class="tombol-ikon" aria-label="Tambah tidur lain" aria-expanded="false" aria-controls="lain-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button></div></div>
+      <form id="lain-form" class="kotak tumpuk" novalidate hidden>
+        <div class="dua">
+          <label class="tumpuk-xs"><span class="label">Jam tidur</span><span class="jam" data-jam="lain-start" data-ikon="bedtime"></span></label>
+          <label class="tumpuk-xs"><span class="label">Jam bangun</span><span class="jam" data-jam="lain-end" data-ikon="sunny"></span></label>
+        </div>
+        <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span>
+          <input id="lain-note" class="isian" type="text" maxlength="500" placeholder="mis. tidur siang"></label>
+        <div class="baris"><button class="tombol utama" type="submit"><span id="lain-submit-label">Simpan tidur lain</span></button>
+          <button id="lain-cancel" class="tombol" type="button">Batal</button></div>
+      </form>
+      <div id="lain-list" class="tumpuk-sm" data-dinamis></div>
+    </section>
   </main>
 
   <!-- IBADAH -->
@@ -1144,6 +1160,7 @@ function lamaTidur(mulai, bangun) {
   return a === null || b === null ? null : (b - a + 1440) % 1440;
 }
 const fmtLama = m => (m === null || m === undefined) ? '–' : Math.floor(m / 60) + 'j ' + dua(m % 60) + 'm';
+const fmtSingkat = m => m < 60 ? m + 'm' : fmtLama(m);
 const urutJam = f => (a, b) => (menit(f(a)) ?? 9999) - (menit(f(b)) ?? 9999);
 
 const angka = n => Number(n || 0).toLocaleString('id-ID');
@@ -1417,6 +1434,8 @@ function sesiHabis() {
 
 const galatJaringan = e => /fetch|network|load failed|timeout/i.test((e && e.message) || '') || (e && e.name === 'AuthRetryableFetchError');
 const PESAN_GALAT = [
+  [/'lain' column|column .*\blain\b.* does not exist/, 'Tidur lain belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_tidur_lain.sql di Supabase.'],
+  [/sleep_logs_satu_malam|sleep_logs_user_id_log_date_key/, 'Tidur semalam untuk tanggal ini sudah tercatat. Muat ulang data lalu coba lagi.'],
   [/tidak_dikerjakan/, 'Tanda "Tidak dikerjakan" belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_tidak_dikerjakan.sql di Supabase.'],
   [/null value in column "start_time"|activity_logs_jam_cek/, 'Jam detail belum bisa dikosongkan karena basis data belum diperbarui. Jalankan 03_migrasi_rencana_aktivitas.sql di Supabase.'],
   [/tasks_satu_blok_per_hari/, 'Jadwal ini sudah punya catatan di tanggal ini. Ubah catatan yang ada.'],
@@ -1780,7 +1799,7 @@ function gambarTugas() {
     }) });
     return h('div', { class: 'butir' + (t.is_demo ? ' contoh' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
-        h('span', { class: 'judul-baris ' + (t.done ? 'coret' : 'judul-adhoc') }, t.title),
+        h('span', { class: 'judul-baris judul-adhoc' + (t.done ? ' coret' : '') }, t.title),
         h('span', { class: 'kecil' }, adaIsi(t.time_label) && [h('span', { class: 'mono' }, t.time_label), ' • '], gabung('Ad-hoc', golongan(t), NAMA[t.priority_tier] || ('Prioritas ' + t.priority), t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + mnt + ' mnt')),
         h('span', { class: 'baris', style: 'flex-wrap:wrap;gap:4px' },
           !t.done && t.priority_tier === 'wajib_sekarang' && badgeDuluan(),
@@ -2069,6 +2088,10 @@ function pasangAktivitas() {
    8. MODUL PENDUKUNG
    ============================================================ */
 const nyata = daftar => daftar.filter(x => !x.is_demo);
+/* sleep_logs: satu "Tidur semalam" per tanggal, ditambah "Tidur lain" (lain = true) yang boleh berkali-kali. Catatan lama tanpa tanda = tidur semalam. */
+const tidurMalam = daftar => daftar.filter(x => x.lain !== true);
+const tidurLain = daftar => daftar.filter(x => x.lain === true).sort(urutJam(x => x.start_time));
+const lamaBaris = x => lamaTidur(x.start_time, x.end_time);
 
 /* Pola yang sama untuk air, makanan, dan keuangan: satu form + daftar */
 function pasangDaftarSederhana(o) {
@@ -2133,7 +2156,7 @@ function gambarMakanan() {
 
 /* Satu catatan per tanggal. Baris contoh ditampilkan terpisah, tidak pernah mengisi form. */
 function catatanHarian(tabel) {
-  const x = S.hari ? S.hari[tabel][0] : null;
+  const x = S.hari ? S.hari[tabel].find(y => y.lain !== true) : null;
   return { baris: x && !x.is_demo ? x : null, contoh: x && x.is_demo ? x : null };
 }
 const terisiUntuk = {};   // form singleton hanya diisi ulang bila datanya berubah, agar ketikan tidak hilang
@@ -2155,24 +2178,67 @@ function gambarTidur() {
   $('sleep-contoh').hidden = !contoh;
   $('sleep-contoh').textContent = contoh ? 'Contoh: ' + contoh.start_time + ' s.d. ' + contoh.end_time + ' (' + fmtLama(lamaTidur(contoh.start_time, contoh.end_time)) + '). Simpan data asli untuk menggantinya.' : '';
   pilTidur();
+  gambarTidurLain();
+}
+function gambarTidurLain() {
+  const daftar = S.hari ? tidurLain(S.hari.sleep_logs) : [], total = jumlah(nyata(daftar), lamaBaris);
+  $('lain-total').hidden = !total;
+  $('lain-total').textContent = fmtSingkat(total);
+  isiUlang($('lain-list'), !S.hari ? kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…') : daftar.length ? daftar.map(x => {
+    const jam = x.start_time + ' – ' + x.end_time;
+    return h('div', { class: 'butir' + (x.is_demo ? ' contoh' : '') },
+      h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, jam), h('span', { class: 'kecil' }, gabung(fmtSingkat(lamaBaris(x)), x.note)), lencanaContoh(x)),
+      h('div', { class: 'aksi' }, !x.is_demo && tombolIkon('Edit tidur ' + jam, 'edit', () => bukaTidurLain(x)),
+        tombolHapus('Hapus tidur ' + jam, async () => { await hapusBaris('sleep_logs', x.id); if (S.edit.lain && S.edit.lain.id === x.id) resetTidurLain(); gambar(); kabari('Tidur lain dihapus.'); })));
+  }) : kosongkan('Belum ada tidur lain untuk tanggal ini.'));
+}
+function resetTidurLain() {
+  delete S.edit.lain;
+  ['lain-start', 'lain-end', 'lain-note'].forEach(i => { $(i).value = ''; });
+  $('lain-form').hidden = true; $('lain-tambah').setAttribute('aria-expanded', 'false');
+}
+function bukaTidurLain(x) {
+  resetTidurLain();
+  if (x) { S.edit.lain = x; $('lain-start').value = x.start_time; $('lain-end').value = x.end_time; $('lain-note').value = x.note || ''; }
+  $('lain-submit-label').textContent = x ? 'Simpan perubahan' : 'Simpan tidur lain';
+  $('lain-form').hidden = false; $('lain-tambah').setAttribute('aria-expanded', 'true');
+  $('lain-form').scrollIntoView({ block: 'center' });
+}
+function bacaTidur(awalan) {
+  const a = rapikanJam($(awalan + '-start').value), z = rapikanJam($(awalan + '-end').value);
+  if (!a || !z) throw new Galat('Isi jam tidur dan jam bangun.');
+  const m = lamaTidur(a, z);
+  if (m < 1 || m > 960) throw new Galat('Lama tidur terhitung ' + fmtLama(m) + '. Batasnya 1 menit s.d. 16 jam; periksa jam tidur dan jam bangun.');
+  return { start_time: a, end_time: z, note: $(awalan + '-note').value.trim() };
+}
+/* Tidak memakai simpanHarian: sejak ada "Tidur lain", satu tanggal boleh punya beberapa baris. Yang tersimpan di server dilihat dulu. */
+async function simpanTidurMalam(isi) {
+  const iso = S.tanggal;   // tanggal bisa berganti selagi menunggu server
+  const ada = tidurMalam(await ambilSemua('sleep_logs', iso, iso, true))[0];
+  // kolom quality sengaja tidak dikirim supaya nilai lama tetap tersimpan; hanya nilai milik baris contoh yang dibuang
+  if (ada) return simpanBaris('sleep_logs', ada.id, Object.assign(ada.is_demo ? { quality: null, is_demo: false } : {}, isi));
+  return simpanBaris('sleep_logs', null, Object.assign({ log_date: iso }, isi));
 }
 function pilTidur() {
   const m = lamaTidur($('sleep-start').value, $('sleep-end').value);
-  $('sleep-duration-pill').textContent = m === null ? (S.hari && !S.hari.sleep_logs.some(x => !x.is_demo) ? 'belum diisi' : '–') : fmtLama(m);
+  $('sleep-duration-pill').textContent = m === null ? (S.hari && !catatanHarian('sleep_logs').baris ? 'belum diisi' : '–') : fmtLama(m);
 }
 function pasangTidur() {
   ['sleep-start', 'sleep-end'].forEach(i => ['input', 'change'].forEach(e => $(i).addEventListener(e, pilTidur)));
   saatKirim($('sleep-form'), async () => {
     wajibTermuat();
-    const a = rapikanJam($('sleep-start').value), z = rapikanJam($('sleep-end').value);
-    if (!a || !z) throw new Galat('Isi jam tidur dan jam bangun.');
-    const m = lamaTidur(a, z);
-    if (m < 1 || m > 960) throw new Galat('Lama tidur terhitung ' + fmtLama(m) + '. Batasnya 1 menit s.d. 16 jam; periksa jam tidur dan jam bangun.');
-    // kolom quality sengaja tidak dikirim supaya nilai lama tetap tersimpan; hanya nilai milik baris contoh yang dibuang
-    await simpanHarian('sleep_logs', Object.assign(catatanHarian('sleep_logs').contoh ? { quality: null } : {}, { start_time: a, end_time: z, note: $('sleep-note').value.trim() }));
+    await simpanTidurMalam(bacaTidur('sleep'));
     gambar(); kabari('Data tidur tersimpan.');
   });
   tautanHapus($('sleep-delete'), async () => { await hapusBaris('sleep_logs', catatanHarian('sleep_logs').baris.id); gambar(); kabari('Data tidur dihapus.'); });
+  $('lain-tambah').onclick = () => { if ($('lain-form').hidden || S.edit.lain) bukaTidurLain(null); else resetTidurLain(); };
+  $('lain-cancel').onclick = resetTidurLain;
+  saatKirim($('lain-form'), async () => {
+    wajibTermuat();
+    const isi = bacaTidur('lain'), lama = S.edit.lain;
+    await simpanBaris('sleep_logs', lama ? lama.id : null, lama ? isi : Object.assign(isi, { log_date: S.tanggal, lain: true }));
+    resetTidurLain(); gambar(); kabari(lama ? 'Perubahan tersimpan.' : 'Tidur lain tersimpan.');
+  });
 }
 
 /* Sholat: sudah / terlewat / belum diisi. Kunci yang tidak ada = belum diisi. */
@@ -2410,8 +2476,9 @@ function bahanCerita() {
   const bagian = (judul, baris) => L.push('', judul, ...(baris.length ? baris.map(b => '- ' + b) : ['- ' + KOSONG]));
   L.push('CATATAN ' + HARI[hariKe(iso)] + ', ' + tglPanjang(iso) + (kini ? ' (hari belum selesai, disalin pukul ' + jamKini() + ')' : ''));
 
-  const s = H.sleep_logs[0];
+  const s = tidurMalam(H.sleep_logs)[0], sl = tidurLain(H.sleep_logs);
   bagian('TIDUR SEMALAM', s ? [gabungKoma('tidur ' + s.start_time, 'bangun ' + s.end_time, 'lama ' + fmtLama(lamaTidur(s.start_time, s.end_time)), adaIsi(s.note) && 'catatan: ' + s.note)] : []);
+  if (sl.length) bagian('TIDUR LAIN', sl.map(x => gabungKoma('tidur ' + x.start_time, 'bangun ' + x.end_time, 'lama ' + fmtSingkat(lamaBaris(x)), adaIsi(x.note) && 'catatan: ' + x.note)));
 
   const p = H.prayer_logs[0];
   bagian('SHOLAT', p ? SHOLAT.map(n => { const v = p.prayers && p.prayers[n]; return kapital(n) + ': ' + (!v || typeof v.done !== 'boolean' ? KOSONG : v.done ? 'dikerjakan' + (v.time ? ' pukul ' + v.time : ', jamnya tidak dicatat') : 'terlewat'); }).concat(adaIsi(p.note) ? 'catatan: ' + p.note : []) : []);
@@ -2507,6 +2574,7 @@ function gambarKeuangan() {
 }
 
 function resetSemuaForm() {
+  resetTidurLain();
   if (!formT) return;
   resetTugas(); resetAct(); [air, makan, uang].forEach(o => o.reset());
   Object.keys(terisiUntuk).forEach(k => { delete terisiUntuk[k]; });
@@ -2556,7 +2624,7 @@ function hitungRekap(dari, sampai, d) {
   const semua = deretTanggal(dari, sampai), n = semua.length;
   const hari = semua.map(iso => hariUtuh(iso, d));
   const blok = hari.flatMap(x => x.blok), tugas = hari.flatMap(x => x.adhocTugas);
-  const tidur = d.sleep_logs.map(x => lamaTidur(x.start_time, x.end_time)).filter(m => m !== null);
+  const tidur = tidurMalam(d.sleep_logs).map(lamaBaris).filter(m => m !== null);
   let sudah = 0, lewat = 0, wirid = 0;
   d.prayer_logs.forEach(p => SHOLAT.forEach(s => { const v = p.prayers && p.prayers[s]; if (v && v.done === true) { sudah++; if (v.wirid === true) wirid++; } else if (v && v.done === false) lewat++; }));
   const masukRp = jumlah(d.finance_logs.filter(x => x.tx_type === 'Masuk'), x => x.amount), keluarRp = jumlah(d.finance_logs.filter(x => x.tx_type === 'Keluar'), x => x.amount);
@@ -2564,7 +2632,7 @@ function hitungRekap(dari, sampai, d) {
     blokTuntas: blok.filter(x => x.tuntas).length, blokTotal: blok.filter(dihitung).length, blokLewati: blok.filter(x => !dihitung(x)).length, tugasTuntas: tugas.filter(x => x.tuntas).length, tugasTotal: tugas.length,
     menit: jumlah(d.activity_logs, a => a.duration_minutes), entri: d.activity_logs.length, tanpaDurasi: d.activity_logs.filter(a => !a.duration_minutes).length,
     air: jumlah(d.water_logs, x => x.amount_ml), airHari: new Set(d.water_logs.map(x => x.log_date)).size, makan: d.food_logs.filter(x => !minuman(x)).length, minuman: d.food_logs.filter(minuman).length,
-    tidurRata: tidur.length ? Math.round(jumlah(tidur, x => x) / tidur.length) : null, tidurHari: tidur.length,
+    tidurRata: tidur.length ? Math.round(jumlah(tidur, x => x) / tidur.length) : null, tidurHari: tidur.length, tidurLain: jumlah(tidurLain(d.sleep_logs), lamaBaris),
     sudah, lewat, wirid, sholatKosong: n * 5 - sudah - lewat, jurnal: d.journal_logs.filter(adaJurnal).length, cerita: d.journal_logs.filter(x => adaIsi(x.cerita)).length,
     masukRp, keluarRp, transaksi: d.finance_logs.length };
 }
@@ -2575,7 +2643,7 @@ function barisRekap(r) {
     ['tugas', 'Rencana selesai', r.blokTotal + r.tugasTotal ? (r.blokTuntas + r.tugasTuntas) + '/' + (r.blokTotal + r.tugasTotal) : r.blokLewati ? '–' : BELUM, 'Jadwal ' + r.blokTuntas + '/' + r.blokTotal + ' • Ad-hoc ' + r.tugasTuntas + '/' + r.tugasTotal + (r.blokLewati ? ' • ' + r.blokLewati + ' tidak dikerjakan' : '')],
     ['aktivitas', 'Durasi aktivitas', r.entri ? angka(r.menit) + ' mnt' : BELUM, r.entri + ' detail' + (r.tanpaDurasi ? ' • ' + r.tanpaDurasi + ' tanpa durasi' : '')],
     ['makanan', 'Air putih & makan', r.airHari ? angka(r.air) + ' ml' : BELUM, r.makan + 'x makan' + (r.minuman ? ' • ' + r.minuman + 'x minuman' : '') + (perHari ? ' • air putih diisi ' + r.airHari + '/' + r.n + ' hari' : '')],
-    ['tidur', 'Tidur', r.tidurHari ? fmtLama(r.tidurRata) : BELUM, perHari ? 'Rata-rata • diisi ' + r.tidurHari + '/' + r.n + ' hari' : 'Malam sebelumnya'],
+    ['tidur', 'Tidur', r.tidurHari ? fmtLama(r.tidurRata) : BELUM, (perHari ? 'Rata-rata • diisi ' + r.tidurHari + '/' + r.n + ' hari' : 'Malam sebelumnya') + (r.tidurLain ? ' • ' + (perHari ? 'tidur lain total ' + fmtSingkat(r.tidurLain) : '+ ' + fmtSingkat(r.tidurLain) + ' tidur lain') : '')],
     ['ibadah', 'Ibadah sholat', r.sudah + r.lewat ? 'Sholat ' + r.sudah + '/' + r.n * 5 + (r.wirid ? ' • Wirid ' + r.wirid : '') : BELUM, r.lewat + ' terlewat • ' + r.sholatKosong + ' belum diisi'],
     ['jurnal', 'Jurnal', r.jurnal ? (perHari ? r.jurnal + '/' + r.n + ' hari' : 'Tersimpan') : BELUM, 'Refleksi harian' + (r.cerita ? ' • cerita ' + (perHari ? r.cerita + ' hari' : 'tersimpan') : '')]
   ];
@@ -2647,10 +2715,10 @@ function hitungAnalisa(tanggal, d) {
   });
   // D. modul pendukung
   const dukung = hari.map(x => {
-    const iso = x.iso, s = d.sleep_logs.find(y => y.log_date === iso), p = d.prayer_logs.find(y => y.log_date === iso);
+    const iso = x.iso, s = tidurMalam(d.sleep_logs).find(y => y.log_date === iso), p = d.prayer_logs.find(y => y.log_date === iso);
     const a = d.water_logs.filter(y => y.log_date === iso), f = PAKAI_KEUANGAN ? d.finance_logs.filter(y => y.log_date === iso) : [], m = d.food_logs.filter(y => y.log_date === iso);
     const isiP = p ? SHOLAT.filter(n => p.prayers && p.prayers[n] && typeof p.prayers[n].done === 'boolean') : [];
-    return { iso, tidur: s ? lamaTidur(s.start_time, s.end_time) : null, air: a.length ? jumlah(a, y => y.amount_ml) : null, makan: m.filter(y => !minuman(y)).length || null, minuman: m.filter(minuman).length || null,
+    return { iso, tidur: s ? lamaBaris(s) : null, tidurLain: jumlah(tidurLain(d.sleep_logs.filter(y => y.log_date === iso)), lamaBaris) || null, air: a.length ? jumlah(a, y => y.amount_ml) : null, makan: m.filter(y => !minuman(y)).length || null, minuman: m.filter(minuman).length || null,
       sholat: isiP.length ? isiP.filter(n => p.prayers[n].done).length : null,
       kas: f.length ? jumlah(f, y => y.tx_type === 'Masuk' ? y.amount : -y.amount) : null,
       blokOk: x.blok.filter(b => b.tuntas).length, blokN: x.blok.filter(dihitung).length, blokLewati: x.blok.filter(b => !dihitung(b)).length, adhoc: x.adhoc.length };
@@ -2725,7 +2793,7 @@ async function gambarAnalisa() {
 
       kartu('Kaitan dengan modul lain',
         h('div', { class: 'gulir' }, h('table', { class: 'tabel' }, h('thead', {}, kepala()), h('tbody', {},
-          barisDukung('Tidur', x => x.tidur === null ? null : Math.floor(x.tidur / 60) + 'j' + dua(x.tidur % 60)), barisDukung('Air putih (ml)', x => x.air === null ? null : angka(x.air)),
+          barisDukung('Tidur', x => x.tidur === null ? null : Math.floor(x.tidur / 60) + 'j' + dua(x.tidur % 60)), A.dukung.some(x => x.tidurLain) && barisDukung('Tidur lain', x => x.tidurLain && Math.floor(x.tidurLain / 60) + 'j' + dua(x.tidurLain % 60)), barisDukung('Air putih (ml)', x => x.air === null ? null : angka(x.air)),
           barisDukung('Makan', x => x.makan && x.makan + 'x'), A.dukung.some(x => x.minuman) && barisDukung('Minuman', x => x.minuman && x.minuman + 'x'), barisDukung('Sholat', x => x.sholat === null ? null : x.sholat + '/5'),
           PAKAI_KEUANGAN && barisDukung('Arus kas', x => x.kas === null ? null : kasPendek(x.kas)), barisDukung('Jadwal terpenuhi', x => x.blokN ? x.blokOk + '/' + x.blokN : x.blokLewati ? '×' : null)))),
         h('p', { class: 'kecil' }, '– berarti belum diisi, bukan nol.' + (A.dukung.some(x => !x.blokN && x.blokLewati) ? ' × berarti semua jadwal hari itu ditandai tidak dikerjakan.' : '')),
@@ -2747,7 +2815,7 @@ function teksAnalisa(A) {
   L.push('', 'AD-HOC: ' + A.adhoc.length + ' item'); A.pemicu.forEach(([p, n]) => L.push('- Pemicu "' + p + '": ' + n + 'x')); if (A.tanpaPemicu) L.push('- Tanpa pemicu: ' + A.tanpaPemicu);
   L.push('', 'BIAYA GESER'); A.korban.forEach(k => L.push('- ' + k.nama + ': digeser ' + k.geser + 'x, terlewat ' + k.lowong + 'x')); A.catatanKorban.forEach(k => L.push('- ' + tglPendek(k.iso) + ', ' + k.nama + ': ' + k.teks));
   L.push('', 'MODUL PENDUKUNG (kosong = belum diisi)');
-  A.dukung.forEach(x => L.push('- ' + tglPendek(x.iso) + ': tidur ' + (x.tidur === null ? 'kosong' : fmtLama(x.tidur)) + ', air putih ' + (x.air === null ? 'kosong' : x.air + ' ml') + ', makan ' + (x.makan ? x.makan + 'x' : 'kosong') + (x.minuman ? ', minuman ' + x.minuman + 'x' : '') + ', sholat ' + (x.sholat === null ? 'kosong' : x.sholat + '/5') + (PAKAI_KEUANGAN ? ', arus kas ' + (x.kas === null ? 'kosong' : rupiah(x.kas)) : '') + ', jadwal ' + x.blokOk + '/' + x.blokN + (x.blokLewati ? ' (' + x.blokLewati + ' tidak dikerjakan)' : '') + ', ad-hoc ' + x.adhoc));
+  A.dukung.forEach(x => L.push('- ' + tglPendek(x.iso) + ': tidur ' + (x.tidur === null ? 'kosong' : fmtLama(x.tidur)) + (x.tidurLain ? ', tidur lain ' + fmtSingkat(x.tidurLain) : '') + ', air putih ' + (x.air === null ? 'kosong' : x.air + ' ml') + ', makan ' + (x.makan ? x.makan + 'x' : 'kosong') + (x.minuman ? ', minuman ' + x.minuman + 'x' : '') + ', sholat ' + (x.sholat === null ? 'kosong' : x.sholat + '/5') + (PAKAI_KEUANGAN ? ', arus kas ' + (x.kas === null ? 'kosong' : rupiah(x.kas)) : '') + ', jadwal ' + x.blokOk + '/' + x.blokN + (x.blokLewati ? ' (' + x.blokLewati + ' tidak dikerjakan)' : '') + ', ad-hoc ' + x.adhoc));
   A.banding.forEach(b => L.push('- ' + kalimatBanding(b)));
   if (A.fakta.length) { L.push('', 'FAKTA VS KESAN'); A.fakta.forEach(f => L.push('- ' + tglPendek(f.iso) + ': ' + f.teks)); }
   L.push('', 'Catatan: ' + BATAS_ANALISA);
@@ -2765,7 +2833,7 @@ function kumpulkanCari(d) {
   d.activity_logs.forEach(x => t('aktivitas', 'aktivitas', x.log_date, x.start_time, x.name, gabung(rentangJam(x), x.duration_minutes && x.duration_minutes + ' mnt', golongan(x), NAMA[x.schedule_fit]), x, [x.name, x.category, x.note, x.physical_note, x.adhoc_trigger, x.shift_tradeoff]));
   d.food_logs.forEach(x => t('makanan', 'makanan', x.log_date, x.time_label, x.name, gabung(x.time_label, x.category), x, [x.name, x.category]));
   d.water_logs.forEach(x => t('air', 'makanan', x.log_date, x.time_label, angka(x.amount_ml) + ' ml', gabung(x.time_label, 'Air putih'), x, ['air putih air minum', x.amount_ml + ' ml']));
-  d.sleep_logs.forEach(x => t('tidur', 'tidur', x.log_date, '', x.start_time + ' s.d. ' + x.end_time, gabung(fmtLama(lamaTidur(x.start_time, x.end_time)), x.note), x, ['tidur', x.note, x.start_time, x.end_time]));
+  d.sleep_logs.forEach(x => t('tidur', 'tidur', x.log_date, x.lain ? x.start_time : '', x.start_time + ' s.d. ' + x.end_time, gabung(x.lain ? 'Tidur lain' : 'Tidur semalam', fmtSingkat(lamaBaris(x)), x.note), x, ['tidur', x.lain ? 'lain' : 'semalam malam', x.note, x.start_time, x.end_time]));
   d.prayer_logs.forEach(x => { const s = SHOLAT.filter(n => x.prayers && x.prayers[n] && x.prayers[n].done); t('ibadah', 'ibadah', x.log_date, '', s.length + '/5 sholat', gabung(s.join(', '), x.note), x, ['sholat ibadah', s.join(' '), x.note]); });
   d.journal_logs.forEach(x => { const s = JURNAL.map(([k]) => x[k]).concat(x.cerita).filter(adaIsi); t('jurnal', 'jurnal', x.log_date, '', s[0] || 'Jurnal', adaJurnal(x) ? (adaIsi(x.cerita) ? 'Jurnal dan cerita harian' : 'Refleksi harian') : 'Cerita harian', x, s); });
   if (PAKAI_KEUANGAN) d.finance_logs.forEach(x => t('keuangan', 'keuangan', x.log_date, x.time_label, x.note, gabung(x.tx_type, rupiah(x.amount)), x, [x.note, x.tx_type, String(x.amount)]));
@@ -3010,7 +3078,7 @@ async function pindahkanLama(R) {
       if (t === 'tasks') r.forEach((y, i) => { idTugas[baru[i]._tgl + '|' + baru[i]._lama] = y.id; });
     }
     for (const t of ['sleep_logs', 'prayer_logs', 'journal_logs']) {
-      const sudah = new Set((await ambilSemua(t, null, null, true)).map(x => x.log_date));
+      const sudah = new Set(tidurMalam(await ambilSemua(t, null, null, true)).map(x => x.log_date));
       await sisip(t, R[t].filter(x => !sudah.has(x.log_date)));   // catatan yang sudah ada di akun menang
     }
   } catch (e) {
@@ -3066,7 +3134,7 @@ async function muatContoh() {
   await sisip('finance_logs', [{ log_date: tgl, time_label: '07.45', tx_type: 'Keluar', amount: 25000, note: 'Kopi & sarapan' }]);
   // satu catatan per tanggal: contoh hanya masuk bila tanggal itu masih kosong
   const harian = { sleep_logs: { start_time: '22.30', end_time: '05.00' }, prayer_logs: { prayers: { subuh: { done: true, time: '04.42' } } }, journal_logs: { syukur: 'Pagi yang tenang sebelum rapat.' } };
-  for (const [t, isi] of Object.entries(harian)) if (!S.hari[t].length) await sisip(t, [Object.assign({ log_date: tgl }, isi)]);
+  for (const [t, isi] of Object.entries(harian)) if (!tidurMalam(S.hari[t]).length) await sisip(t, [Object.assign({ log_date: tgl }, isi)]);
   await segarkanSemua();
   kabari('Contoh dimuat untuk ' + tglPanjang(tgl) + '.');
 }
