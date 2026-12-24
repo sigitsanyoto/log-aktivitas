@@ -156,6 +156,19 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .menu-butir { display: flex; align-items: center; width: 100%; min-height: 44px; padding: var(--sm); border-radius: var(--r); font: 400 14px/20px var(--teks); color: var(--on-surface); text-align: left; text-decoration: none; }
 .menu-butir:hover { background: var(--low); }
 
+/* Daftar menu di Profil & pengaturan */
+.daftar-menu { background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-lg); overflow: hidden; }
+.daftar-menu > * + * { border-top: 1px solid var(--high); }
+.baris-menu { display: flex; align-items: center; gap: var(--md); width: 100%; min-height: 56px; padding: var(--sm) var(--lg); font: 400 16px/24px var(--teks); color: var(--on-surface); text-align: left; text-decoration: none; }
+.baris-menu:hover { background: var(--low); }
+.baris-menu:focus-visible { outline-offset: -2px; }
+.baris-menu > .ik { color: var(--primary); }
+.baris-menu > .ik:last-child { width: 18px; height: 18px; margin-left: -4px; color: var(--outline); }
+.baris-menu > span:first-of-type { flex: 1; min-width: 0; }
+.baris-menu .kecil { flex: none; }
+.baris-menu.keluar { justify-content: center; font-weight: 600; color: var(--error); }
+.kembali { display: inline-flex; align-items: center; align-self: flex-start; gap: 2px; min-height: 44px; margin: -8px 0 -4px -6px; padding-right: var(--md); font: 600 14px/20px var(--teks); color: var(--primary); text-decoration: none; }
+
 /* Ringkasan & analisa */
 .metrik { background: var(--low); border: 1px solid transparent; border-radius: var(--r-md); padding: var(--md); display: flex; flex-direction: column; gap: var(--xs); text-align: left; text-decoration: none; color: inherit; min-width: 0; }
 .metrik:hover { border-color: var(--primary); }
@@ -241,6 +254,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 <symbol id="i-payments" viewBox="0 -960 960 960"><path d="M540-420q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM220-280q-24.75 0-42.37-17.63Q160-315.25 160-340v-400q0-24.75 17.63-42.38Q195.25-800 220-800h640q24.75 0 42.38 17.62Q920-764.75 920-740v400q0 24.75-17.62 42.37Q884.75-280 860-280H220Zm100-60h440q0-42 29-71t71-29v-200q-42 0-71-29t-29-71H320q0 42-29 71t-71 29v200q42 0 71 29t29 71Zm480 180H100q-24.75 0-42.37-17.63Q40-195.25 40-220v-460h60v460h700v60ZM220-340v-400 400Z"/></symbol>
 <symbol id="i-person" viewBox="0 -960 960 960"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Zm60-60h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></symbol>
 <symbol id="i-restaurant" viewBox="0 -960 960 960"><path d="M285-80v-368q-52-11-88.5-52.5T160-600v-280h60v280h65v-280h60v280h65v-280h60v280q0 58-36.5 99.5T345-448v368h-60Zm415 0v-320H585v-305q0-79 48-127t127-48v800h-60Z"/></symbol>
+<symbol id="i-group" viewBox="0 -960 960 960"><path fill="none" stroke="currentColor" stroke-width="60" d="M360-790a120 120 0 1 1 0 240a120 120 0 1 1 0-240ZM70-190v-64c0-90 140-146 290-146s290 56 290 146v64ZM590-784a120 120 0 0 1 0 228M700-396c110 20 190 72 190 142v64H760"/></symbol>
 <symbol id="i-schedule" viewBox="0 -960 960 960"><path d="m627-287 45-45-159-160v-201h-60v225l174 181ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Zm0-400Zm0 340q140 0 240-100t100-240q0-140-100-240T480-820q-140 0-240 100T140-480q0 140 100 240t240 100Z"/></symbol>
 <symbol id="i-sunny" viewBox="0 -960 960 960"><path d="M450-770v-150h60v150h-60Zm256 106-42-42 106-107 42 43-106 106Zm64 214v-60h150v60H770ZM450-40v-150h60v150h-60ZM253-665 148-770l42-42 106 106-43 41Zm518 517L664-254l41-41 108 104-42 43ZM40-450v-60h150v60H40Zm151 302-43-42 105-105 22 20 22 21-106 106Zm119-162q-70-70-70-170t70-170q70-70 170-70t170 70q70 70 70 170t-70 170q-70 70-170 70t-170-70Zm297.5-42.5Q660-405 660-480t-52.5-127.5Q555-660 480-660t-127.5 52.5Q300-555 300-480t52.5 127.5Q405-300 480-300t127.5-52.5ZM480-480Z"/></symbol>
 <symbol id="i-sync" viewBox="0 -960 960 960"><path d="M167-160v-60h130l-15-12q-64-51-93-111t-29-134q0-106 62.5-190.5T387-784v62q-75 29-121 96.5T220-477q0 63 23.5 109.5T307-287l30 21v-124h60v230H167Zm407-15v-63q76-29 121-96.5T740-483q0-48-23.5-97.5T655-668l-29-26v124h-60v-230h230v60H665l15 14q60 56 90 120t30 123q0 106-62 191T574-175Z"/></symbol>
@@ -378,7 +392,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
               <button id="tugas-filter-active" type="button" class="tombol ringkas" style="min-height:44px">Belum selesai</button>
               <button id="tugas-filter-all" type="button" class="tombol ringkas" style="min-height:44px">Semua</button>
             </div>
-            <a href="#/pengaturan" class="menu-butir">Atur jadwal</a>
+            <a href="#/pengaturan/jadwal" class="menu-butir">Atur jadwal</a>
             <button id="jadwal-libur" type="button" class="menu-butir" hidden>Libur hari ini</button>
           </div>
         </div>
@@ -635,8 +649,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <button type="button" class="tombol ringkas" role="tab" data-tab="cari">Cari</button>
     </div>
     <section class="kartu" data-panel="rekap">
-      <div class="antar"><h2 class="judul">Rekap aktivitas</h2>
-        <button id="summary-copy-btn" type="button" class="tombol ringkas"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-content_copy"/></svg>Salin</button></div>
+      <h2 class="judul">Rekap aktivitas</h2>
       <div class="tiga">
         <button type="button" class="tombol ringkas" data-rentang="hari">Hari ini</button>
         <button type="button" class="tombol ringkas" data-rentang="minggu">7 hari</button>
@@ -647,6 +660,10 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <label class="tumpuk-xs"><span class="label">Sampai</span><input id="rekap-sampai" class="isian" type="date"></label>
       </div>
       <p id="range-caption" class="kecil" data-dinamis></p>
+      <div class="dua" style="gap:8px">
+        <button id="summary-copy-btn" type="button" class="tombol ringkas" style="min-height:44px;padding-inline:6px">Salin ringkasan</button>
+        <button id="lengkap-copy-btn" type="button" class="tombol ringkas aktif" style="min-height:44px;padding-inline:6px"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-content_copy"/></svg>Salin lengkap</button>
+      </div>
       <div id="rekap-isi" class="tumpuk-sm" data-dinamis></div>
     </section>
     <section class="tumpuk-lg" data-panel="analisa" hidden>
@@ -677,21 +694,39 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 
   <!-- PENGATURAN -->
   <main data-modul="pengaturan" class="tumpuk-lg" hidden>
-    <form id="profile-form" class="kartu" novalidate>
-      <div class="antar"><h2 class="judul">Profil saya</h2><span id="active-role-badge" class="lencana" data-dinamis></span></div>
-      <p id="app-status-msg" class="kecil" data-dinamis></p>
+    <!-- Daftar menu; tiap baris membuka bagiannya sendiri di #/pengaturan/<bagian> -->
+    <section data-bagian="" class="tumpuk-lg">
+      <div class="tumpuk-xs tengah"><h2 id="menu-nama" class="judul-besar" style="overflow-wrap:anywhere" data-dinamis></h2><p id="menu-peran" class="kecil" data-dinamis></p></div>
+      <div class="daftar-menu">
+      <a class="baris-menu" href="#/pengaturan/jadwal"><svg class="ik" aria-hidden="true"><use href="#i-event_repeat"/></svg><span>Jadwal ideal</span><span id="menu-jadwal" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
+      <a class="baris-menu" href="#/pengaturan/profil"><svg class="ik" aria-hidden="true"><use href="#i-person"/></svg><span>Profil &amp; target air</span><span id="menu-air" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
+      </div>
+      <div class="daftar-menu">
+      <a id="menu-user" class="baris-menu" href="#/pengaturan/user"><svg class="ik" aria-hidden="true"><use href="#i-group"/></svg><span>Manajemen user</span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
+      <a class="baris-menu" href="#/pengaturan/arsip"><svg class="ik" aria-hidden="true"><use href="#i-download"/></svg><span>Arsip data</span><span id="menu-arsip" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
+      <a class="baris-menu" href="#/pengaturan/contoh"><svg class="ik" aria-hidden="true"><use href="#i-edit_note"/></svg><span>Data contoh</span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
+      </div>
+      <div class="daftar-menu"><button id="logout-btn" type="button" class="baris-menu keluar">Keluar dari akun ini</button></div>
+    </section>
+
+    <div id="bagian-kepala" class="tumpuk-xs" hidden>
+      <a id="bagian-kembali" class="kembali" href="#/pengaturan"><svg class="ik" aria-hidden="true"><use href="#i-chevron_left"/></svg>Kembali</a>
+      <div class="antar" style="min-height:40px"><h2 id="bagian-judul" class="judul-besar"></h2>
+        <button id="fixed-tambah" type="button" class="tombol-ikon" aria-label="Tambah jadwal rutin" aria-expanded="false" aria-controls="fixed-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button>
+        <span id="user-count-badge" class="lencana mono" style="align-self:center" data-dinamis></span></div>
+    </div>
+
+    <form id="profile-form" class="kartu" data-bagian="profil" novalidate>
       <label class="tumpuk-xs"><span class="label">Nama tampilan</span><input id="prof-name" class="isian" type="text" maxlength="80"></label>
       <label class="tumpuk-xs"><span class="label">Email</span><input id="prof-email" class="isian" type="email" autocapitalize="off"></label>
       <label class="tumpuk-xs"><span class="label">Target air putih (ml)</span><input id="prof-water" class="isian angka" type="number" inputmode="numeric" min="500" max="10000" step="100"></label>
       <div class="baris"><button class="tombol utama" type="submit">Simpan profil</button></div>
-      <button id="logout-btn" type="button" class="tombol"><svg class="ik" aria-hidden="true"><use href="#i-logout"/></svg>Keluar dari akun ini</button>
     </form>
 
-    <section class="kartu">
-      <div class="tumpuk-xs"><h2 class="judul">Jadwal ideal</h2><p id="fixed-summary-label" class="kecil" data-dinamis></p></div>
-      <div id="fixed-list" class="tumpuk-sm" data-dinamis></div>
-      <form id="fixed-form" class="tumpuk garis-atas" novalidate>
-        <h3 id="fixed-judul-form" class="judul-baris">Tambah jadwal rutin</h3>
+    <section data-bagian="jadwal" class="tumpuk">
+      <p id="fixed-summary-label" class="kecil" data-dinamis></p>
+      <form id="fixed-form" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" novalidate hidden>
+        <h3 id="fixed-judul-form" class="judul">Tambah jadwal rutin</h3>
         <label class="tumpuk-xs"><span class="label">Nama kegiatan</span><input id="fixed-title" class="isian" type="text" maxlength="120" placeholder="mis. Mengaji"></label>
         <div class="dua">
           <label class="tumpuk-xs"><span class="label">Jam</span><span class="jam" data-jam="fixed-time"></span></label>
@@ -701,12 +736,12 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <fieldset class="tumpuk-xs"><legend class="label" style="margin-bottom:4px">Prioritas</legend><div class="keping-grup rata" data-keping="prioritas" data-nama="fixed-prioritas"></div></fieldset>
         <fieldset class="tumpuk-xs"><legend class="label" style="margin-bottom:4px">Hari aktif</legend><div id="fixed-days-group" class="hari-grup"></div></fieldset>
         <div class="baris"><button class="tombol utama" type="submit"><span id="fixed-submit-label">Simpan jadwal rutin</span></button>
-          <button id="fixed-cancel" class="tombol" type="button" hidden>Batal</button></div>
+          <button id="fixed-cancel" class="tombol" type="button">Batal</button></div>
       </form>
+      <div id="fixed-list" class="tumpuk-sm" data-dinamis></div>
     </section>
 
-    <section id="admin-section" class="kartu" hidden>
-      <div class="antar"><h2 class="judul">Manajemen user</h2><span id="user-count-badge" class="lencana mono" data-dinamis></span></div>
+    <section id="admin-section" data-bagian="user" class="kartu">
       <div id="admin-user-list" class="tumpuk-sm" data-dinamis></div>
       <form id="admin-user-form" class="tumpuk garis-atas" novalidate hidden>
         <h3 id="usr-judul" class="judul-baris" data-dinamis></h3>
@@ -720,8 +755,9 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <p class="kecil">Menambah atau menghapus akun dilakukan di Supabase Dashboard &gt; Authentication &gt; Users, karena butuh kunci rahasia yang tidak boleh ada di aplikasi. Admin hanya mengatur nama, peran, dan status; isi log anggota tetap tidak terlihat.</p>
     </section>
 
-    <section class="kartu">
-      <h2 class="judul">Arsip akun (JSON)</h2>
+    <section data-bagian="arsip" class="tumpuk-lg">
+    <div class="kartu">
+      <h3 class="judul">Arsip akun (JSON)</h3>
       <p class="kecil">Untuk cadangan dan pemulihan akun ini saja. Arsip akun lain ditolak.</p>
       <div class="dua">
         <button id="backup-export-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-download"/></svg>Unduh</button>
@@ -732,16 +768,16 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <label id="lama-profil-wrap" class="tumpuk-xs" hidden><span class="label">Data lama milik siapa yang dipindahkan?</span><select id="lama-profil" class="isian" data-dinamis></select></label>
       <button id="backup-import-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-upload"/></svg>Pulihkan ke akun ini</button>
       <p id="backup-msg" class="pesan" role="status" data-dinamis hidden></p>
-    </section>
+    </div>
 
-    <section id="lama-perangkat" class="kartu" hidden>
-      <h2 class="judul">Data lama di perangkat ini</h2>
+    <div id="lama-perangkat" class="kartu" hidden>
+      <h3 class="judul">Data lama di perangkat ini</h3>
       <p id="lama-perangkat-teks" class="kecil" data-dinamis></p>
       <button id="lama-perangkat-btn" type="button" class="tombol">Pindahkan ke akun ini</button>
+    </div>
     </section>
 
-    <section class="kartu">
-      <h2 class="judul">Data contoh</h2>
+    <section data-bagian="contoh" class="kartu">
       <p class="kecil">Contoh diberi tanda, dan tidak pernah ikut rekap, pencarian, analisa, maupun arsip.</p>
       <div class="dua">
         <button id="contoh-muat" type="button" class="tombol">Muat Contoh</button>
@@ -1267,7 +1303,7 @@ async function salin(teks) {
    ============================================================ */
 const stateKosong = () => ({
   uid: null, profil: null, tanggal: null, blok: [], hari: null, galatHari: '',
-  rentang: {}, modul: 'tugas', tab: 'rekap', modeRekap: 'hari', saring: 'semua', cariTampil: 20,
+  rentang: {}, modul: 'tugas', bagian: '', kembali: '#/pengaturan', tab: 'rekap', modeRekap: 'hari', saring: 'semua', cariTampil: 20,
   edit: {}, admin: null, ubahCerita: false, detail: null, lihatLepas: false
 });
 let S = stateKosong();
@@ -1557,8 +1593,14 @@ function wajibTermuat() {
    4. KERANGKA: modul, tanggal, komponen isian
    ============================================================ */
 function modulDariHash() {
-  const m = location.hash.replace(/^#\/?/, '');
+  const m = location.hash.replace(/^#\/?/, '').split('/')[0];
   return NAMA_MODUL[m] ? m : 'beranda';
+}
+/* Profil & pengaturan: daftar menu, lalu satu bagian per halaman, mis. #/pengaturan/jadwal */
+const BAGIAN = { jadwal: 'Jadwal ideal', profil: 'Profil & target air', user: 'Manajemen user', arsip: 'Arsip data', contoh: 'Data contoh' };
+function bagianDariHash() {
+  const [m, b] = location.hash.replace(/^#\/?/, '').split('/');
+  return m === 'pengaturan' && Object.keys(BAGIAN).includes(b) ? b : '';
 }
 function gambar() {
   if (!S.uid || !S.profil) return;
@@ -1578,7 +1620,7 @@ function gambar() {
 /* Bagian yang bergantung pada "hari ini": ikut diperbarui saat aplikasi dibuka lagi setelah lewat tengah malam */
 function gambarKepala() {
   const m = S.modul, kini = S.tanggal === hariIni(), hari = HARI[hariKe(S.tanggal)];
-  $('nama-modul').hidden = m === 'tugas' || m === 'beranda';   // halaman ini sudah punya judul sendiri
+  $('nama-modul').hidden = m === 'tugas' || m === 'beranda' || (m === 'pengaturan' && !!S.bagian);   // halaman ini sudah punya judul sendiri
   if (m === 'beranda') gambarSapaan();
   $('nama-modul').textContent = NAMA_MODUL[m] + (m === 'pengaturan' ? '' : ' · ' + hari);
   $('tugas-judul').textContent = kini ? 'Rencana kegiatan hari ini' : 'Rencana kegiatan';
@@ -1624,7 +1666,11 @@ function pasangKerangka() {
 
   document.addEventListener('visibilitychange', segarkanKepala);
   setInterval(() => { if (S.modul === 'beranda') segarkanKepala(); }, 60000);   // sapaan ikut berganti walau layar dibiarkan terbuka
-  window.addEventListener('hashchange', () => { tutupMenuJadwal(); if (layarKini !== 'app') return; S.modul = modulDariHash(); S.modul === 'beranda' && S.tanggal !== hariIni() ? muatHari(hariIni()) : gambar(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', () => { tutupMenuJadwal(); if (layarKini !== 'app') return;
+    const asal = S.modul;
+    S.modul = modulDariHash(); S.bagian = bagianDariHash();
+    if (S.bagian) S.kembali = asal === 'pengaturan' ? '#/pengaturan' : '#/' + asal;   // dari "Atur jadwal", Kembali berarti ke halaman tadi
+    S.modul === 'beranda' && S.tanggal !== hariIni() ? muatHari(hariIni()) : gambar(); window.scrollTo(0, 0); });
   $('date-prev-btn').onclick = () => gantiTanggal(geser(S.tanggal, -1));
   $('date-next-btn').onclick = () => gantiTanggal(geser(S.tanggal, 1));
   $('date-today-btn').onclick = () => muatHari(hariIni());
@@ -1732,7 +1778,7 @@ function gambarTugas() {
   isiUlang(elJ, tampil.map(x => x.butir()),
     !tampil.length && semua.length > 0 && kosongkan(lepas.length ? 'Tidak ada lagi rencana yang belum selesai.' : 'Semua rencana tanggal ini sudah selesai.'),
     !semua.length && jadwal.length > 0 && kosongkan('Semua jadwal dilepas dari tanggal ini.'),
-    !jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan' }, 'Susun jadwal ideal'), '.'));
+    !jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan/jadwal' }, 'Susun jadwal ideal'), '.'));
 
   // sekali ketuk melepas semua yang belum dicentang; bisa dikembalikan dari baris "dilepas" di bawah daftar
   const libur = $('jadwal-libur');
@@ -1982,7 +2028,7 @@ function gambarAktivitas() {
   isiUlang(wadah,
     bagian('Rencana', semua.map(rencana),
       !semua.length && K.jadwal.length > 0 && kosongkan('Semua jadwal dilepas dari tanggal ini.'),
-      !K.jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan' }, 'Susun jadwal ideal'), '.')),
+      !K.jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan/jadwal' }, 'Susun jadwal ideal'), '.')),
     K.lepas.length > 0 && bagian('Tanpa rencana', [h('p', { class: 'kecil' }, 'Aktivitas yang tidak terhubung ke rencana mana pun.'), h('div', { class: 'daftar-detail' }, K.lepas.map(detail))]));
   if (D) {
     const slot = wadah.querySelector('[data-slot]');
@@ -2469,6 +2515,20 @@ const PERINTAH_CERITA = [
   '- Sesudah cerita, tulis "Untuk direnungkan:" lalu dua atau tiga pertanyaan pendek yang lahir dari catatan hari itu.',
   '- Teks biasa saja, tanpa judul, tebal, atau daftar bertanda, karena akan saya tempel ke aplikasi.'
 ].join('\n');
+/* Dipakai bersama oleh bahan cerita dan "Salin lengkap" di Rekap */
+const rinciDetail = a => gabungKoma((rentangJam(a) ? rentangJam(a) + ' ' : '') + a.name, a.duration_minutes && a.duration_minutes + ' menit', adaIsi(a.adhoc_trigger) && 'pemicu: ' + a.adhoc_trigger,
+  adaIsi(a.physical_note) && 'kondisi fisik: ' + a.physical_note, adaIsi(a.shift_tradeoff) && 'yang dikorbankan: ' + a.shift_tradeoff, adaIsi(a.note) && 'catatan: ' + a.note);
+function kabarJadwal(x) {
+  const jam = x.tugas && x.tugas.schedule_fit === 'geser_slot' && x.tugas.time_label;
+  return ({ sesuai: 'terlaksana', geser: 'dikerjakan di jam lain' + (jam ? ', digeser ke ' + jam : ''), lowong: 'tidak ditandai selesai', lewati: 'tidak dikerjakan', berjalan: (jam ? 'digeser ke ' + jam + ', ' : '') + 'belum ditandai selesai' })[x.status]
+    + (['lowong', 'lewati'].includes(x.status) && jam ? ', sempat digeser ke ' + jam : '') + (x.tugas && adaIsi(x.tugas.shift_tradeoff) ? '; yang dikorbankan: ' + x.tugas.shift_tradeoff : '');
+}
+const kabarAdhoc = x => gabungKoma((x.jam ? x.jam + ' ' : '') + x.nama + ': ' + (x.tuntas ? 'selesai' : 'belum ditandai selesai'), adaIsi(x.pemicu) && 'pemicu: ' + x.pemicu, adaIsi(x.korban) && 'yang dikorbankan: ' + x.korban);
+/* Baris detail yang menjorok di bawah rencananya */
+const detailMenjorok = K => { const semua = K.jadwal.concat(K.adhoc); return kunci => { const x = semua.find(y => y.kunci === kunci); return x ? x.entri.map(a => '\n    - ' + rinciDetail(a)).join('') : ''; }; };
+const NAMA_JURNAL = { syukur: 'Disyukuri', tantangan: 'Tantangan', rencana: 'Rencana besok', bebas: 'Catatan bebas', fakta_vs_kesan: 'Fakta vs kesan' };
+const isiJurnal = j => JURNAL.filter(([k]) => adaIsi(j[k])).map(([k]) => NAMA_JURNAL[k] + ': ' + j[k].trim().replace(/\s*\n\s*/g, ' '));
+
 function bahanCerita() {
   const iso = S.tanggal, H = Object.fromEntries(TABEL_HARIAN.map(t => [t, nyata(S.hari[t])]));
   if (!TABEL_HARIAN.some(t => H[t].length)) return null;
@@ -2483,23 +2543,18 @@ function bahanCerita() {
   const p = H.prayer_logs[0];
   bagian('SHOLAT', p ? SHOLAT.map(n => { const v = p.prayers && p.prayers[n]; return kapital(n) + ': ' + (!v || typeof v.done !== 'boolean' ? KOSONG : v.done ? 'dikerjakan' + (v.time ? ' pukul ' + v.time : ', jamnya tidak dicatat') : 'terlewat'); }).concat(adaIsi(p.note) ? 'catatan: ' + p.note : []) : []);
 
-  const jam = x => x.tugas && x.tugas.schedule_fit === 'geser_slot' && x.tugas.time_label;
-  const rinci = a => gabungKoma((rentangJam(a) ? rentangJam(a) + ' ' : '') + a.name, a.duration_minutes && a.duration_minutes + ' menit', adaIsi(a.adhoc_trigger) && 'pemicu: ' + a.adhoc_trigger,
-    adaIsi(a.physical_note) && 'kondisi fisik: ' + a.physical_note, adaIsi(a.shift_tradeoff) && 'yang dikorbankan: ' + a.shift_tradeoff, adaIsi(a.note) && 'catatan: ' + a.note);
-  const K = kelompokDetail(iso, H.tasks, H.activity_logs, false), detail = kunci => { const x = K.jadwal.concat(K.adhoc).find(y => y.kunci === kunci); return x ? x.entri.map(a => '\n    - ' + rinci(a)).join('') : ''; };
-  if (U.blok.length) bagian('JADWAL HARI ITU', U.blok.slice().sort(urutJam(x => x.blok.time_label)).map(x => x.blok.time_label + ' ' + x.nama + ': '
-    + ({ sesuai: 'terlaksana', geser: 'dikerjakan di jam lain' + (jam(x) ? ', digeser ke ' + jam(x) : ''), lowong: 'tidak ditandai selesai', lewati: 'tidak dikerjakan', berjalan: (jam(x) ? 'digeser ke ' + jam(x) + ', ' : '') + 'belum ditandai selesai' })[x.status]
-    + (['lowong', 'lewati'].includes(x.status) && jam(x) ? ', sempat digeser ke ' + jam(x) : '') + (x.tugas && adaIsi(x.tugas.shift_tradeoff) ? '; yang dikorbankan: ' + x.tugas.shift_tradeoff : '') + detail('b' + x.blok.id)));
-  if (U.adhocTugas.length) bagian('KEGIATAN DI LUAR JADWAL', U.adhocTugas.slice().sort(urutJam(x => x.jam)).map(x => gabungKoma((x.jam ? x.jam + ' ' : '') + x.nama + ': ' + (x.tuntas ? 'selesai' : 'belum ditandai selesai'), adaIsi(x.pemicu) && 'pemicu: ' + x.pemicu, adaIsi(x.korban) && 'yang dikorbankan: ' + x.korban) + detail('t' + x.id)));
-  if (K.lepas.length) bagian('AKTIVITAS LAIN', K.lepas.map(rinci));
+  const K = kelompokDetail(iso, H.tasks, H.activity_logs, false), detail = detailMenjorok(K);
+  if (U.blok.length) bagian('JADWAL HARI ITU', U.blok.slice().sort(urutJam(x => x.blok.time_label)).map(x => x.blok.time_label + ' ' + x.nama + ': ' + kabarJadwal(x) + detail('b' + x.blok.id)));
+  if (U.adhocTugas.length) bagian('KEGIATAN DI LUAR JADWAL', U.adhocTugas.slice().sort(urutJam(x => x.jam)).map(x => kabarAdhoc(x) + detail('t' + x.id)));
+  if (K.lepas.length) bagian('AKTIVITAS LAIN', K.lepas.map(rinciDetail));
 
   bagian('MAKAN DAN MINUM', H.food_logs.slice().sort(urutJam(x => x.time_label)).map(x => (x.time_label ? x.time_label + ' ' : '') + x.category + ': ' + x.name));
   bagian('AIR PUTIH', H.water_logs.length ? [angka(jumlah(H.water_logs, x => x.amount_ml)) + ' ml dari target ' + angka(S.profil.water_target) + ' ml'] : []);
   const uangHari = H.finance_logs.slice().sort(urutJam(x => x.time_label)), total = j => jumlah(uangHari.filter(x => x.tx_type === j), x => x.amount);
   if (PAKAI_KEUANGAN) bagian('KEUANGAN', uangHari.map(x => (x.time_label ? x.time_label + ' ' : '') + x.tx_type.toLowerCase() + ' ' + rupiah(x.amount) + ': ' + x.note).concat(uangHari.length > 1 ? 'jumlah masuk ' + rupiah(total('Masuk')) + ', keluar ' + rupiah(total('Keluar')) : []));
 
-  const j = H.journal_logs[0], NAMA_JURNAL = { syukur: 'Disyukuri', tantangan: 'Tantangan', rencana: 'Rencana besok', bebas: 'Catatan bebas', fakta_vs_kesan: 'Fakta vs kesan' };
-  if (adaJurnal(j)) bagian('JURNAL YANG SUDAH SAYA TULIS', JURNAL.filter(([k]) => adaIsi(j[k])).map(([k]) => NAMA_JURNAL[k] + ': ' + j[k].trim().replace(/\s*\n\s*/g, ' ')));
+  const j = H.journal_logs[0];
+  if (adaJurnal(j)) bagian('JURNAL YANG SUDAH SAYA TULIS', isiJurnal(j));
   return PERINTAH_CERITA + '\n\n' + L.join('\n');
 }
 const gabungKoma = (...b) => b.filter(Boolean).join(', ');
@@ -2636,6 +2691,49 @@ function hitungRekap(dari, sampai, d) {
     sudah, lewat, wirid, sholatKosong: n * 5 - sudah - lewat, jurnal: d.journal_logs.filter(adaJurnal).length, cerita: d.journal_logs.filter(x => adaIsi(x.cerita)).length,
     masukRp, keluarRp, transaksi: d.finance_logs.length };
 }
+/* ---- Salin lengkap: semua catatan per hari pada rentang itu, sebagai teks untuk ditempel di Claude ---- */
+function catatanHari(iso, H) {
+  const U = hariUtuh(iso, H), K = kelompokDetail(iso, H.tasks, H.activity_logs, false), detail = detailMenjorok(K), KOSONG = 'belum dicatat', L = [];
+  const daftar = (judul, baris) => { if (baris.length) L.push('', judul + ':', ...baris.map(b => '- ' + b)); };
+  const s = tidurMalam(H.sleep_logs)[0], sl = tidurLain(H.sleep_logs);
+  const tidur = x => x.start_time + '–' + x.end_time + ' (' + fmtSingkat(lamaBaris(x)) + ')' + (adaIsi(x.note) ? ', catatan: ' + x.note : '');
+  L.push(judulHari(iso) + (iso === hariIni() ? ' (hari belum selesai, disalin pukul ' + jamKini() + ')' : ''));
+  L.push('Tidur semalam: ' + (s ? tidur(s) : KOSONG));
+  if (sl.length) L.push('Tidur lain: ' + sl.map(tidur).join('; '));
+  daftar('Jadwal', U.blok.slice().sort(urutJam(x => x.blok.time_label)).map(x => x.blok.time_label + ' ' + x.nama + ': ' + kabarJadwal(x) + detail('b' + x.blok.id)));
+  daftar('Ad-hoc', U.adhocTugas.slice().sort(urutJam(x => x.jam)).map(x => kabarAdhoc(x) + detail('t' + x.id)));
+  daftar('Aktivitas tanpa rencana', K.lepas.map(rinciDetail));
+  const p = H.prayer_logs[0], j = H.journal_logs[0];
+  L.push('', 'Makan: ' + (H.food_logs.slice().sort(urutJam(x => x.time_label)).map(x => gabungKoma((x.time_label ? x.time_label + ' ' : '') + x.category, x.name)).join('; ') || KOSONG));
+  L.push('Air putih: ' + (H.water_logs.length ? angka(jumlah(H.water_logs, x => x.amount_ml)) + ' dari ' + angka(S.profil.water_target) + ' ml' : KOSONG));
+  L.push('Sholat: ' + (p ? SHOLAT.map(n => {
+    const v = p.prayers && p.prayers[n];
+    return kapital(n) + ' ' + (!v || typeof v.done !== 'boolean' ? KOSONG : v.done ? (v.time || 'dikerjakan') + (v.wirid === true ? ' (wirid)' : '') : 'terlewat');
+  }).join(', ') + (adaIsi(p.note) ? '; catatan: ' + p.note : '') : KOSONG));
+  if (PAKAI_KEUANGAN && H.finance_logs.length) L.push('Keuangan: ' + H.finance_logs.slice().sort(urutJam(x => x.time_label)).map(x => (x.time_label ? x.time_label + ' ' : '') + x.tx_type.toLowerCase() + ' ' + rupiah(x.amount) + ', ' + x.note).join('; '));
+  if (adaJurnal(j)) daftar('Jurnal', isiJurnal(j)); else L.push('Jurnal: ' + KOSONG);
+  return L.join('\n');
+}
+const judulHari = iso => { const [y, m, d] = pecah(iso); return (HARI[hariKe(iso)] + ', ' + d + ' ' + BULAN_PENUH[m - 1] + ' ' + y).toUpperCase(); };
+function catatanLengkap(dari, sampai, d) {
+  const perHari = {}, hari = deretTanggal(dari, sampai), bagian = [];
+  TABEL_HARIAN.forEach(t => d[t].forEach(x => {
+    const iso = x[KOLOM_TANGGAL[t]];
+    if (!perHari[iso]) perHari[iso] = Object.fromEntries(TABEL_HARIAN.map(n => [n, []]));
+    perHari[iso][t].push(x);
+  }));
+  const terisi = iso => !!perHari[iso] && TABEL_HARIAN.some(t => (PAKAI_KEUANGAN || t !== 'finance_logs') && perHari[iso][t].length);
+  for (let i = 0; i < hari.length; i++) {
+    if (terisi(hari[i])) { bagian.push(catatanHari(hari[i], perHari[hari[i]])); continue; }
+    let z = i; while (z + 1 < hari.length && !terisi(hari[z + 1])) z++;   // hari kosong berurutan diringkas menjadi satu baris
+    bagian.push(judulHari(hari[i]) + (z > i ? ' S.D. ' + judulHari(hari[z]) : '') + '\nBelum ada catatan.');
+    i = z;
+  }
+  const n = hari.filter(terisi).length;
+  if (!n) return null;
+  return { n, teks: ['CATATAN HARIAN ' + tglPanjang(dari) + (dari === sampai ? '' : ' s.d. ' + tglPanjang(sampai) + ' (' + n + ' dari ' + hari.length + ' hari ada catatannya)'),
+    'Yang "belum dicatat" bukan berarti tidak dilakukan. Baris yang menjorok adalah detail dari kegiatan di atasnya.'].join('\n') + '\n\n' + bagian.join('\n\n\n') };
+}
 const BELUM = 'Belum diisi';
 function barisRekap(r) {
   const perHari = r.n > 1;
@@ -2651,9 +2749,10 @@ function barisRekap(r) {
 async function gambarRekap() {
   $$('[data-rentang]').forEach(b => b.classList.toggle('aktif', b.dataset.rentang === S.modeRekap));
   $('rekap-rentang').hidden = S.modeRekap !== 'bebas';
+  S.rekapKini = null; S.rekapData = null;   // selama rentang baru belum termuat, yang lama tidak boleh ikut tersalin
   await denganData('rekap-isi', rentangRekap, d => {
     const r = hitungRekap(...rentangRekap(), d);
-    S.rekapKini = r;
+    S.rekapKini = r; S.rekapData = d;
     $('range-caption').textContent = r.n === 1 ? 'Seluruh modul untuk ' + tglPanjang(r.dari) + '.' : 'Seluruh modul, ' + tglPanjang(r.dari) + ' s.d. ' + tglPanjang(r.sampai) + ' (' + r.n + ' hari).';
     const saldo = r.masukRp - r.keluarRp;
     return [h('div', { class: 'dua', style: 'gap:8px;align-items:stretch' }, barisRekap(r).map(([ke, label, nilai, sub], i, semua) =>
@@ -2881,6 +2980,14 @@ function pasangRingkasan() {
   let timer = null;
   $('search-query').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(ulang, 250); });
   ['search-dari', 'search-sampai', 'search-module', 'search-status', 'search-konteks', 'search-prioritas', 'search-fit'].forEach(i => $(i).addEventListener('change', ulang));
+  // tanpa menunggu server: Safari hanya mengizinkan menyalin langsung saat tombol diketuk
+  $('lengkap-copy-btn').onclick = () => aksi($('lengkap-copy-btn'), async () => {
+    const r = S.rekapKini; if (!r) throw new Galat('Rekap belum termuat.');
+    const hasil = catatanLengkap(r.dari, r.sampai, S.rekapData);
+    if (!hasil) throw new Galat('Belum ada catatan pada rentang ini.');
+    await salin(hasil.teks);
+    kabari('Catatan ' + hasil.n + ' hari tersalin. Tinggal ditempel di Claude.');
+  });
   $('summary-copy-btn').onclick = () => aksi($('summary-copy-btn'), async () => {
     const r = S.rekapKini; if (!r) throw new Galat('Rekap belum termuat.');
     await salin([$('range-caption').textContent].concat(barisRekap(r).map(([, l, n, s]) => '- ' + l + ': ' + n + ' (' + s + ')'),
@@ -2894,15 +3001,25 @@ function pasangRingkasan() {
 const labelHari = hari => { const u = hari.slice().sort((a, b) => (a || 7) - (b || 7)).join(','); return u === '1,2,3,4,5' ? 'Sen–Jum' : u === '1,2,3,4,5,6,0' ? 'Setiap hari' : u.split(',').map(d => HARI_PENDEK[d]).join(', '); };
 function gambarPengaturan() {
   const p = S.profil;
+  if (S.bagian === 'user' && p.role !== 'Admin') S.bagian = '';
+  const bagian = S.bagian;
+  $$('[data-bagian]').forEach(el => { el.hidden = el.dataset.bagian !== bagian; });
+  $('bagian-kepala').hidden = !bagian;
+  $('bagian-judul').textContent = BAGIAN[bagian] || '';
+  $('bagian-kembali').setAttribute('href', S.kembali);
+  $('fixed-tambah').hidden = bagian !== 'jadwal';
+  $('user-count-badge').hidden = bagian !== 'user' || !S.admin;
   if (perluIsiProfil()) { $('prof-name').value = p.name; $('prof-email').value = p.email; $('prof-water').value = p.water_target; }
-  $('app-status-msg').textContent = 'Masuk sebagai ' + p.name;
-  $('active-role-badge').textContent = p.role;
-  $('active-role-badge').className = 'lencana' + (p.role === 'Admin' ? ' admin' : '');
+  $('menu-nama').textContent = p.name;
+  $('menu-peran').textContent = p.role;
+  $('menu-jadwal').textContent = S.blok.filter(b => !b.is_demo && b.active).length + ' aktif';
+  $('menu-air').textContent = angka(p.water_target) + ' ml';
+  $('menu-user').hidden = p.role !== 'Admin';
   gambarBlok();
-  $('admin-section').hidden = p.role !== 'Admin';
-  if (p.role === 'Admin') gambarAdmin();
+  if (bagian === 'user') gambarAdmin();
   const lama = dataLamaPerangkat();
   $('lama-perangkat').hidden = !lama;
+  $('menu-arsip').textContent = lama ? 'Ada data lama' : '';
   if (lama) $('lama-perangkat-teks').textContent = 'Browser ini masih menyimpan ' + lama.jumlah + ' catatan dari versi lama (sebelum wajib login). Pindahkan hanya bila itu memang milikmu. Setelah berhasil, salinan di perangkat ini dihapus.';
 }
 function perluIsiProfil() { const t = S.uid + S.profil.updated_at; if (terisiUntuk.profil === t) return false; terisiUntuk.profil = t; return true; }
@@ -2916,7 +3033,7 @@ function gambarBlok() {
       h('span', { class: 'judul-baris' + (b.active ? '' : ' coret') }, b.title),
       h('span', { class: 'kecil' }, h('span', { class: 'mono' }, b.time_label), ' • ' + gabung(labelHari(b.days), golongan(b), !b.context_scope && 'Konteks belum diisi', NAMA[b.priority_tier] || 'Prioritas belum diisi')), lencanaContoh(b))),
       h('div', { class: 'aksi' }, !b.is_demo && tombolIkon('Edit jadwal ' + b.title, 'edit', () => bukaBlok(b)), tombolHapus('Hapus jadwal ' + b.title, () => hapusBlok(b))));
-  }) : kosongkan('Belum ada jadwal rutin. Tambahkan yang pertama di bawah.'));
+  }) : kosongkan('Belum ada jadwal rutin. Ketuk + untuk menambahkan yang pertama.'));
 }
 async function simpanBlok(id, isi) {
   await simpanBaris('fixed_tasks', id, isi);
@@ -2937,15 +3054,29 @@ function bukaBlok(b) {
   $('fixed-title').value = b.title; $('fixed-time').value = b.time_label; aturKategori('fixed-category', b.category);
   aturKeping('fixed-konteks', b.context_scope); aturKeping('fixed-prioritas', b.priority_tier);
   $$('input[name="fixed-hari"]').forEach(e => { e.checked = b.days.includes(Number(e.value)); });
-  $('fixed-judul-form').textContent = 'Ubah jadwal rutin'; $('fixed-submit-label').textContent = 'Simpan perubahan'; $('fixed-cancel').hidden = false;
-  $('fixed-form').scrollIntoView({ block: 'center' });
+  $('fixed-judul-form').textContent = 'Ubah jadwal rutin'; $('fixed-submit-label').textContent = 'Simpan perubahan';
+  tampilkanFormBlok();
 }
+/* Sama seperti form di Rencana Kegiatan: tersembunyi sampai + atau pensil diketuk, lalu kembali ke posisi semula */
+let gulirB = 0;
+function tampilkanFormBlok() {
+  if ($('fixed-form').hidden) gulirB = window.scrollY;
+  $('fixed-form').hidden = false;
+  $('fixed-tambah').setAttribute('aria-expanded', 'true');
+  $('fixed-form').scrollIntoView({ block: 'start' });
+}
+function bukaTambahBlok() {
+  if (S.edit.blok) resetBlok();   // yang sedang ditulis untuk jadwal baru tidak dihapus
+  tampilkanFormBlok(); $('fixed-title').focus({ preventScroll: true });
+}
+function tutupFormBlok() { resetBlok(); window.scrollTo(0, gulirB); }
 function resetBlok() {
   delete S.edit.blok;
   $('fixed-title').value = ''; $('fixed-time').value = ''; aturKategori('fixed-category', 'Produktif');
   aturKeping('fixed-konteks', null); aturKeping('fixed-prioritas', null);
   $$('input[name="fixed-hari"]').forEach(e => { e.checked = ['1', '2', '3', '4', '5'].includes(e.value); });
-  $('fixed-judul-form').textContent = 'Tambah jadwal rutin'; $('fixed-submit-label').textContent = 'Simpan jadwal rutin'; $('fixed-cancel').hidden = true;
+  $('fixed-judul-form').textContent = 'Tambah jadwal rutin'; $('fixed-submit-label').textContent = 'Simpan jadwal rutin';
+  $('fixed-form').hidden = true; $('fixed-tambah').setAttribute('aria-expanded', 'false');
 }
 
 /* ---- Admin: lewat RPC terpisah, bukan akses langsung ke tabel ---- */
@@ -2956,7 +3087,7 @@ async function gambarAdmin() {
     try { S.admin = await panggil(() => sb.rpc('admin_daftar_profil')); }
     catch (e) { if (ep === epok && !(e instanceof Batal)) isiUlang($('admin-user-list'), kosongkan(e.message)); return; }
   }
-  $('user-count-badge').textContent = String(S.admin.length);
+  $('user-count-badge').textContent = String(S.admin.length); $('user-count-badge').hidden = S.bagian !== 'user';
   isiUlang($('admin-user-list'), S.admin.map(u => h('div', { class: 'butir' }, h('div', { class: 'isi-butir' },
     h('span', { class: 'baris', style: 'flex-wrap:wrap;gap:6px' }, h('span', { class: 'judul-baris' }, u.name), h('span', { class: 'lencana' + (u.role === 'Admin' ? ' admin' : '') }, u.role), u.id === S.uid && h('span', { class: 'lencana' }, 'Kamu')),
     h('span', { class: 'kecil' }, gabung(u.email || '-', u.status))),
@@ -3159,7 +3290,8 @@ function pasangPengaturan() {
     gambar(); kabari('Profil tersimpan.');
   });
   $('logout-btn').onclick = () => keluar('Kamu sudah keluar.');
-  $('fixed-cancel').onclick = resetBlok;
+  $('fixed-tambah').onclick = bukaTambahBlok;
+  $('fixed-cancel').onclick = tutupFormBlok;
   saatKirim($('fixed-form'), async () => {
     const title = $('fixed-title').value.trim(), time_label = rapikanJam($('fixed-time').value), hari = $$('input[name="fixed-hari"]:checked').map(e => Number(e.value));
     const konteks = nilaiKeping('fixed-konteks'), prioritas = nilaiKeping('fixed-prioritas');
@@ -3170,7 +3302,7 @@ function pasangPengaturan() {
     if (!hari.length) throw new Galat('Pilih minimal satu hari aktif.');
     const id = S.edit.blok ? S.edit.blok.id : null;
     await simpanBlok(id, { title, time_label, category: $('fixed-category').value, context_scope: konteks, priority_tier: prioritas, priority: PRIORITAS_LAMA[prioritas], days: hari });
-    resetBlok(); gambar(); kabari('Jadwal rutin tersimpan.');
+    gambar(); tutupFormBlok(); kabari('Jadwal rutin tersimpan.');
   });
   $('usr-cancel').onclick = () => { $('admin-user-form').hidden = true; };
   saatKirim($('admin-user-form'), async () => {
