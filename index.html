@@ -29,7 +29,7 @@ window.KONFIGURASI = {
   color-scheme: light;
   --primary: #151F44; --on-primary: #FFFFFF; --primary-container: #2B355B;
   --tertiary: #705C24; --tertiary-container: #C2A969; --on-tertiary-container: #4F3D06;
-  --success: #166534; --error: #BA1A1A; --error-container: #FFDAD6; --on-error-container: #93000A;
+  --adhoc: #1D4ED8; --success: #166534; --error: #BA1A1A; --error-container: #FFDAD6; --on-error-container: #93000A;
   --surface: #FBF8FC; --lowest: #FFFFFF; --low: #F5F3F6; --container: #F0EDF1; --high: #EAE7EB;
   --on-surface: #1B1B1E; --on-surface-variant: #45464E; --outline: #76767F; --outline-variant: #C6C5CF;
   --xs: 4px; --sm: 8px; --md: 12px; --lg: 16px; --xl: 24px;
@@ -75,7 +75,7 @@ a { color: var(--primary); }
 .label { font: 600 12px/16px var(--teks); letter-spacing: .6px; text-transform: uppercase; color: var(--on-surface-variant); }
 .mono { font: 500 14px/20px var(--angka); font-variant-numeric: tabular-nums; }
 .mono-besar { font: 700 20px/26px var(--angka); font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
-.biru { color: var(--primary); } .hijau { color: var(--success); } .merah { color: var(--error); }
+.biru { color: var(--primary); } .judul-adhoc { color: var(--adhoc); } .hijau { color: var(--success); } .merah { color: var(--error); }
 .tengah { text-align: center; }
 .coret { text-decoration: line-through; color: var(--on-surface-variant); }
 
@@ -214,6 +214,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-add" viewBox="0 -960 960 960"><path d="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z"/></symbol>
 <symbol id="i-bar_chart" viewBox="0 -960 960 960"><path d="M660-160v-280h140v280H660Zm-250 0v-640h140v640H410Zm-250 0v-440h140v440H160Z"/></symbol>
 <symbol id="i-bedtime" viewBox="0 -960 960 960"><path d="M484-80q-84 0-157.5-32t-128-86.5Q144-253 112-326.5T80-484q0-146 93-257.5T410-880q-18 98 11 192.63 29 94.64 100 165.74 71 71.1 165.5 100.14Q781-392.45 880-410.47q-26 144.2-138 237.34Q630-80 484-80Zm0-60q100 0 182-57t132-145q-90-8-173-41.5T478.5-480Q415-543 382-625.5T341-797q-88 48-144.5 130.5T140-484q0 143.33 100.33 243.67Q340.67-140 484-140Zm-6-340Z"/></symbol>
 <symbol id="i-check_box" viewBox="0 -960 960 960"><path d="m419-321 289-289-43-43-246 246-119-119-43 43 162 162ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Z"/></symbol>
@@ -354,9 +355,11 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <section class="tumpuk-sm">
       <h2 class="judul"><span id="tugas-judul"></span> <span id="tugas-hari" class="kecil" style="font-family:var(--teks);font-weight:400;letter-spacing:0"></span></h2>
       <div class="antar" style="padding-left:4px">
-        <h3 id="jadwal-count" class="label">Jadwal ideal</h3>
+        <h3 id="jadwal-count" class="label">Rencana</h3>
+        <div class="baris" style="gap:4px;flex:none">
+        <button id="tugas-ke-form" type="button" class="tombol-ikon" aria-label="Tambah kegiatan ad-hoc" aria-expanded="false" aria-controls="tugas-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button>
         <div id="jadwal-menu-wadah" class="wadah-menu">
-          <button id="jadwal-menu-btn" type="button" class="tombol-ikon" aria-label="Pilihan jadwal ideal" aria-expanded="false" aria-controls="jadwal-menu"><svg class="ik" aria-hidden="true"><use href="#i-more_horiz"/></svg></button>
+          <button id="jadwal-menu-btn" type="button" class="tombol-ikon" aria-label="Pilihan rencana" aria-expanded="false" aria-controls="jadwal-menu"><svg class="ik" aria-hidden="true"><use href="#i-more_horiz"/></svg></button>
           <div id="jadwal-menu" class="menu" hidden>
             <div class="dua" role="group" aria-label="Tampilkan kegiatan" style="gap:4px;padding-bottom:4px">
               <button id="tugas-filter-active" type="button" class="tombol ringkas" style="min-height:44px">Belum selesai</button>
@@ -366,19 +369,15 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
             <button id="jadwal-libur" type="button" class="menu-butir" hidden>Libur hari ini</button>
           </div>
         </div>
+        </div>
       </div>
       <p id="tugas-saring-info" class="kecil" style="padding:0 4px" hidden>Hanya yang belum selesai yang ditampilkan.</p>
       <div id="jadwal-list" class="tumpuk-sm" data-dinamis></div>
       <div id="jadwal-lepas" class="tumpuk-sm" data-dinamis></div>
-      <div class="antar" style="padding:8px 4px 0">
-        <h3 id="tugas-count" class="label">Kegiatan ad-hoc</h3>
-        <button id="tugas-ke-form" type="button" class="tombol ringkas" aria-expanded="false" aria-controls="tugas-form">Tambah</button>
-      </div>
-      <div id="tugas-list" class="tumpuk-sm" data-dinamis></div>
     </section>
 
     <form id="tugas-form" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" novalidate hidden>
-      <h2 id="tugas-judul-form" class="judul">Tambah kegiatan</h2>
+      <h2 id="tugas-judul-form" class="judul">Tambah kegiatan ad-hoc</h2>
       <p id="tugas-jadwal-info" class="kecil petunjuk" data-dinamis hidden></p>
       <div class="tumpuk" data-untuk="adhoc">
         <label class="tumpuk-xs"><span class="label">Nama kegiatan</span>
@@ -1654,12 +1653,12 @@ function gambarTugas() {
     $(id).classList.toggle('aktif', S.saring === nilai); $(id).setAttribute('aria-pressed', String(S.saring === nilai));
   });
   $('tugas-saring-info').hidden = S.saring !== 'belum';
-  const elJ = $('jadwal-list'), elT = $('tugas-list');
+  const elJ = $('jadwal-list');
   if (!S.hari) {
     const t = S.galatHari ? 'Belum termuat.' : 'Memuat…';
-    isiUlang(elJ, kosongkan(t)); isiUlang(elT, kosongkan(t));
+    isiUlang(elJ, kosongkan(t));
     $('jadwal-libur').hidden = true; isiUlang($('jadwal-lepas'), []);
-    $('jadwal-count').textContent = 'Jadwal ideal'; $('tugas-count').textContent = 'Kegiatan ad-hoc';
+    $('jadwal-count').textContent = 'Rencana';
     return;
   }
   const { tasks, activity_logs: entri } = S.hari;
@@ -1668,13 +1667,20 @@ function gambarTugas() {
   const beres = x => !!(x.tugas && x.tugas.done);
   const nyata = jadwal.filter(x => !x.blok.is_demo);
   const lepas = nyata.filter(x => dilewati(x.tugas)), tersisa = jadwal.filter(x => !lepas.includes(x));
-  const total = nyata.length - lepas.length, bisaLibur = nyata.filter(x => !beres(x) && !lepas.includes(x));
-  $('jadwal-count').textContent = 'Jadwal ideal' + (total || !lepas.length ? ' · ' + nyata.filter(beres).length + '/' + total + ' selesai' : '');
-  const tampilJ = S.saring === 'belum' ? tersisa.filter(x => !beres(x)) : tersisa;
-  isiUlang(elJ, tampilJ.length ? tampilJ.map(butirBlok)
-    : tersisa.length ? kosongkan(lepas.length ? 'Tidak ada lagi jadwal yang belum selesai.' : 'Semua jadwal hari ini sudah selesai.')
-    : jadwal.length ? kosongkan('Semua jadwal dilepas dari tanggal ini.')
-    : h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan' }, 'Susun jadwal ideal'), '.'));
+  const bisaLibur = nyata.filter(x => !beres(x) && !lepas.includes(x));
+  const adhoc = tasks.filter(bukanBlok), nyataT = adhoc.filter(t => !t.is_demo);
+  const total = nyata.length - lepas.length + nyataT.length, tuntas = nyata.filter(beres).length + nyataT.filter(t => t.done).length;
+  $('jadwal-count').textContent = 'Rencana' + (total || !lepas.length ? ' · ' + tuntas + '/' + total + ' selesai' : '');
+  // jadwal dan ad-hoc satu daftar, urut jam hari itu: yang digeser di jam barunya, yang belum punya jam paling bawah
+  const jamHariIni = x => x.tugas && x.tugas.schedule_fit === 'geser_slot' ? x.tugas.time_label : x.blok.time_label;
+  const semua = tersisa.map(x => ({ jam: jamHariIni(x), selesai: beres(x), butir: () => butirBlok(x) }))
+    .concat(adhoc.map(t => ({ jam: t.time_label, selesai: t.done, butir: () => butirTugas(t) })))
+    .sort(urutJam(x => x.jam));
+  const tampil = S.saring === 'belum' ? semua.filter(x => !x.selesai) : semua;
+  isiUlang(elJ, tampil.map(x => x.butir()),
+    !tampil.length && semua.length > 0 && kosongkan(lepas.length ? 'Tidak ada lagi rencana yang belum selesai.' : 'Semua rencana tanggal ini sudah selesai.'),
+    !semua.length && jadwal.length > 0 && kosongkan('Semua jadwal dilepas dari tanggal ini.'),
+    !jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan' }, 'Susun jadwal ideal'), '.'));
 
   // sekali ketuk melepas semua yang belum dicentang; bisa dikembalikan dari baris "dilepas" di bawah daftar
   const libur = $('jadwal-libur');
@@ -1734,15 +1740,6 @@ function gambarTugas() {
         !b.is_demo && t && tombolIkon('Edit catatan jadwal ' + b.title, 'edit', () => bukaTugas(t))));
   }
 
-  const tugasAdhoc = tasks.filter(bukanBlok);
-  const nyataT = tugasAdhoc.filter(t => !t.is_demo);
-  $('tugas-count').textContent = 'Kegiatan ad-hoc · ' + nyataT.filter(t => t.done).length + '/' + nyataT.length + ' selesai';
-  const mendesak = t => !t.done && t.priority_tier === 'wajib_sekarang' ? 0 : t.done ? 2 : 1;
-  const tampilT = (S.saring === 'belum' ? tugasAdhoc.filter(t => !t.done) : tugasAdhoc)
-    .sort((a, b) => mendesak(a) - mendesak(b) || urutJam(t => t.time_label)(a, b));
-  isiUlang(elT, tampilT.map(butirTugas),
-    !tampilT.length && kosongkan(tugasAdhoc.length ? 'Semua kegiatan ad-hoc sudah selesai.' : 'Tidak ada kegiatan ad-hoc untuk tanggal ini.'));
-
   function butirTugas(t) {
     const mnt = menitTugas(t.id);
     const cb = h('input', { type: 'checkbox', checked: t.done, onchange: () => aksi(cb, async () => {
@@ -1750,8 +1747,8 @@ function gambarTugas() {
     }) });
     return h('div', { class: 'butir' + (t.is_demo ? ' contoh' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
-        h('span', { class: 'judul-baris' + (t.done ? ' coret' : '') }, t.title),
-        h('span', { class: 'kecil' }, gabung(t.time_label, golongan(t), NAMA[t.priority_tier] || ('Prioritas ' + t.priority), t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + mnt + ' mnt')),
+        h('span', { class: 'judul-baris ' + (t.done ? 'coret' : 'judul-adhoc') }, t.title),
+        h('span', { class: 'kecil' }, adaIsi(t.time_label) && [h('span', { class: 'mono' }, t.time_label), ' • '], gabung('Ad-hoc', golongan(t), NAMA[t.priority_tier] || ('Prioritas ' + t.priority), t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + mnt + ' mnt')),
         h('span', { class: 'baris', style: 'flex-wrap:wrap;gap:4px' },
           !t.done && t.priority_tier === 'wajib_sekarang' && badgeDuluan(),
           !t.schedule_fit && h('span', { class: 'lencana' }, 'Belum dikategorikan'), lencanaContoh(t)),
@@ -1795,7 +1792,7 @@ async function hapusRencana(t) {
   gambar();
 }
 
-/* Form ini tersembunyi sampai "Tambah", pensil, atau ikon geser diketuk, dan tertutup lagi setelah disimpan atau dibatalkan.
+/* Form ini tersembunyi sampai tombol "+", pensil, atau ikon geser diketuk, dan tertutup lagi setelah disimpan atau dibatalkan.
    Isinya untuk kegiatan ad-hoc. Bila dibuka dari ikon di daftar jadwal, formT.blok berisi jadwalnya,
    dan sesuai atau bergeser dibaca dari jamnya. */
 let formT = null;
@@ -1814,7 +1811,7 @@ function segarkanTugas() {
   $('tugas-bentrok').hidden = !tabrak.length;
   $('tugas-bentrok').textContent = tabrak.length ? 'Bentrok dengan ' + tabrak.map(x => x.time_label + ' ' + x.title).join(', ') + '.' : '';
   $('tugas-korban-wrap').hidden = !(fit === 'geser_slot' || tabrak.length || adaIsi($('tugas-korban').value));
-  $('tugas-judul-form').textContent = !t ? 'Tambah kegiatan' : formT.geser ? 'Geser jadwal' : 'Ubah kegiatan';
+  $('tugas-judul-form').textContent = !t ? 'Tambah kegiatan ad-hoc' : formT.geser ? 'Geser jadwal' : 'Ubah kegiatan';
   $('tugas-submit-label').textContent = !t ? 'Tambah kegiatan untuk tanggal ini' : 'Simpan perubahan';
 }
 function bukaTugas(t, geserJam) {
