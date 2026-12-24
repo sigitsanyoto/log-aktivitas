@@ -357,10 +357,14 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
       </div>
       <div class="antar" style="padding:0 4px">
-        <h3 id="jadwal-count" class="label">Jadwal ideal</h3>
-        <a href="#/pengaturan" class="kecil">Atur jadwal</a>
+        <div class="tumpuk-xs">
+          <h3 id="jadwal-count" class="label">Jadwal ideal</h3>
+          <a href="#/pengaturan" class="kecil" style="align-self:flex-start">Atur jadwal</a>
+        </div>
+        <button id="jadwal-libur" type="button" class="tombol ringkas" style="flex:none" hidden>Libur hari ini</button>
       </div>
       <div id="jadwal-list" class="tumpuk-sm" data-dinamis></div>
+      <div id="jadwal-lepas" class="tumpuk-sm" data-dinamis></div>
       <div class="antar" style="padding:8px 4px 0">
         <h3 id="tugas-count" class="label">Kegiatan ad-hoc</h3>
         <button id="tugas-ke-form" type="button" class="tombol ringkas">Tambah</button>
@@ -516,6 +520,8 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <span class="isi-butir"><span class="judul-baris">Wirid setelah sholat</span><span class="kecil">Semua sholat fardhu</span></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
         <button type="button" class="bacaan" data-pdf="tahlil.pdf"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg>
           <span class="isi-butir"><span class="judul-baris">Tahlil dan doa</span><span class="kecil">Setelah Maghrib</span></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
+        <button type="button" class="bacaan" data-pdf="doa.pdf"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg>
+          <span class="isi-butir"><span class="judul-baris">Doa</span><span class="kecil">Setelah wirid dan tahlil</span></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
       </div>
     </section>
   </main>
@@ -1225,7 +1231,7 @@ async function salin(teks) {
 const stateKosong = () => ({
   uid: null, profil: null, tanggal: null, blok: [], hari: null, galatHari: '',
   rentang: {}, modul: 'tugas', tab: 'rekap', modeRekap: 'hari', saring: 'semua', cariTampil: 20,
-  edit: {}, admin: null, ubahCerita: false, detail: null
+  edit: {}, admin: null, ubahCerita: false, detail: null, lihatLepas: false
 });
 let S = stateKosong();
 let epok = 0;            // naik setiap akun berganti; hasil dari epok lama dibuang
@@ -1480,7 +1486,7 @@ async function muatHari(iso) {
   const ep = epok;
   const ganti = S.tanggal !== iso;
   S.tanggal = iso; S.hari = null; S.galatHari = '';
-  if (ganti) resetSemuaForm();
+  if (ganti) { S.lihatLepas = false; resetSemuaForm(); }
   gambar();
   try {
     const isi = await Promise.all(TABEL_HARIAN.map(t => ambilSemua(t, iso, iso, true)));
@@ -1618,7 +1624,8 @@ function barisJadwal(iso, tugas, entri, denganContoh) {
 }
 /* Tugas/entri yang bukan bagian dari blok jadwal mana pun */
 const bukanBlok = x => !x.fixed_task_id;
-/* Jadwal yang sengaja ditandai "Tidak dikerjakan": bukan selesai, bukan pula belum. Keluar dari hitungan, tetapi jumlahnya tetap disebut. */
+/* Jadwal yang dilepas dari satu tanggal (tersimpan sebagai "Tidak dikerjakan"): bukan selesai, bukan pula belum.
+   Keluar dari hitungan dan dari daftar tanggal itu, tetapi jumlahnya tetap disebut. Jadwal ideal tidak berubah. */
 const dilewati = t => !!(t && t.tidak_dikerjakan && !t.done);
 
 function gambarTugas() {
@@ -1629,6 +1636,7 @@ function gambarTugas() {
   if (!S.hari) {
     const t = S.galatHari ? 'Belum termuat.' : 'Memuat…';
     isiUlang(elJ, kosongkan(t)); isiUlang(elT, kosongkan(t));
+    $('jadwal-libur').hidden = true; isiUlang($('jadwal-lepas'), []);
     $('jadwal-count').textContent = 'Jadwal ideal'; $('tugas-count').textContent = 'Kegiatan ad-hoc';
     return;
   }
@@ -1637,42 +1645,71 @@ function gambarTugas() {
   const jadwal = barisJadwal(S.tanggal, tasks, entri, true);
   const beres = x => !!(x.tugas && x.tugas.done);
   const nyata = jadwal.filter(x => !x.blok.is_demo);
-  const lewat = nyata.filter(x => dilewati(x.tugas)).length;
-  $('jadwal-count').textContent = 'Jadwal ideal (' + nyata.filter(beres).length + '/' + (nyata.length - lewat) + ' selesai' + (lewat ? ', ' + lewat + ' tidak dikerjakan' : '') + ')';
-  const tampilJ = S.saring === 'belum' ? jadwal.filter(x => !beres(x) && !dilewati(x.tugas)) : jadwal;
+  const lepas = nyata.filter(x => dilewati(x.tugas)), tersisa = jadwal.filter(x => !lepas.includes(x));
+  const total = nyata.length - lepas.length, bisaLibur = nyata.filter(x => !beres(x) && !lepas.includes(x));
+  $('jadwal-count').textContent = 'Jadwal ideal' + (total || !lepas.length ? ' (' + nyata.filter(beres).length + '/' + total + ' selesai)' : '');
+  const tampilJ = S.saring === 'belum' ? tersisa.filter(x => !beres(x)) : tersisa;
   isiUlang(elJ, tampilJ.length ? tampilJ.map(butirBlok)
-    : jadwal.length ? kosongkan(lewat ? 'Tidak ada lagi jadwal yang belum selesai.' : 'Semua jadwal hari ini sudah selesai.')
+    : tersisa.length ? kosongkan(lepas.length ? 'Tidak ada lagi jadwal yang belum selesai.' : 'Semua jadwal hari ini sudah selesai.')
+    : jadwal.length ? kosongkan('Semua jadwal dilepas dari tanggal ini.')
     : h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan' }, 'Susun jadwal ideal'), '.'));
+
+  // sekali ketuk melepas semua yang belum dicentang; bisa dikembalikan dari baris "dilepas" di bawah daftar
+  const libur = $('jadwal-libur');
+  libur.hidden = !bisaLibur.length;
+  libur.textContent = S.tanggal === hariIni() ? 'Libur hari ini' : 'Libur tanggal ini';
+  libur.onclick = () => aksi([libur, ...$$('input, button', elJ)], async () => {
+    try { await tandaiBanyak(bisaLibur, true); } finally { gambar(); }
+    kabari(bisaLibur.length + ' jadwal dilepas. Ketuk Tampilkan untuk mengembalikan.');
+  });
+  gambarLepas();
+
+  function gambarLepas() {
+    const wadah = $('jadwal-lepas'), buka = S.lihatLepas;
+    if (!lepas.length) { S.lihatLepas = false; isiUlang(wadah, []); return; }
+    const kembalikan = (daftar, label, nama) => h('button', { type: 'button', class: 'tombol ringkas', style: 'flex:none', 'aria-label': nama,
+      onclick: () => aksi($$('button', wadah), async () => {
+        try { await tandaiBanyak(daftar, false); } finally { gambar(); }
+        kabari(daftar.length > 1 ? daftar.length + ' jadwal dikembalikan.' : 'Jadwal dikembalikan.');
+      }) }, label);
+    isiUlang(wadah,
+      h('div', { class: 'antar', style: 'padding:0 4px' },
+        h('span', { class: 'kecil' }, lepas.length + ' jadwal dilepas'),
+        h('button', { type: 'button', class: 'tombol ringkas', 'aria-expanded': String(buka), onclick: () => { S.lihatLepas = !buka; gambar(); } }, buka ? 'Sembunyikan' : 'Tampilkan')),
+      buka && lepas.map(x => h('div', { class: 'kotak antar' },
+        h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, x.blok.title), h('span', { class: 'kecil' }, x.blok.time_label)),
+        kembalikan([x], 'Kembalikan', 'Kembalikan ' + x.blok.title))),
+      buka && lepas.length > 1 && kembalikan(lepas, 'Kembalikan semua', 'Kembalikan semua jadwal'));
+  }
 
   function butirBlok(x) {
     const { blok: b, tugas: t } = x;
-    const selesai = beres(x), tidak = dilewati(t), tier = (t && t.priority_tier) || b.priority_tier, digeser = t && t.schedule_fit === 'geser_slot';
+    const selesai = beres(x), tier = (t && t.priority_tier) || b.priority_tier, digeser = t && t.schedule_fit === 'geser_slot';
     const mnt = jumlah(x.entri, a => a.duration_minutes);
     const cb = h('input', { type: 'checkbox', checked: selesai, onchange: () => aksi(cb, async () => {
       try { await centangBlok(b, t, cb.checked); } finally { gambar(); }
     }) });
-    const tombolTidak = () => {
-      const el = tombolIkon('Tidak dikerjakan: ' + b.title, 'event_busy', () => aksi([el, cb], async () => {
-        try { await tandaiTidak(b, t, !tidak); } finally { gambar(); }
-        kabari(tidak ? 'Tanda "Tidak dikerjakan" dibatalkan.' : 'Ditandai tidak dikerjakan. Ketuk ikonnya lagi untuk membatalkan.');
+    const tombolLepas = () => {
+      const el = tombolIkon('Lepas dari tanggal ini: ' + b.title, 'event_busy', () => aksi([el, cb, $('jadwal-libur')], async () => {
+        try { await tandaiBanyak([x], true); } finally { gambar(); }
+        kabari('Jadwal dilepas. Ketuk Tampilkan untuk mengembalikan.');
       }));
-      el.title = 'Tidak dikerjakan'; el.setAttribute('aria-pressed', String(tidak));
-      return namaSaatDitekan(el, 'Tidak dikerjakan');
+      el.title = 'Lepas dari tanggal ini';
+      return namaSaatDitekan(el, 'Lepas dari tanggal ini');
     };
     return h('div', { class: 'butir' + (b.is_demo ? ' contoh' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
         h('span', { class: 'judul-baris' + (selesai ? ' coret' : '') }, b.title),
         h('span', { class: 'kecil' }, h('span', { class: 'mono' }, b.time_label), ' • ' + gabung(golongan({ category: (t && t.category) || b.category, context_scope: (t && t.context_scope) || b.context_scope }), NAMA[tier], t && t.parent_goal, mnt > 0 && 'Log ' + mnt + ' mnt')),
         h('span', { class: 'baris', style: 'flex-wrap:wrap;gap:4px' },
-          tidak && h('span', { class: 'lencana' }, 'Tidak dikerjakan'),
-          !selesai && !tidak && tier === 'wajib_sekarang' && badgeDuluan(),
+          !selesai && tier === 'wajib_sekarang' && badgeDuluan(),
           digeser && h('span', { class: 'lencana' }, t.time_label ? 'Digeser ke ' + t.time_label : 'Digeser, jam belum ditentukan'),
           x.luarHari && h('span', { class: 'lencana' }, 'Dari hari lain'),
           lencanaContoh(b)),
         t && adaIsi(t.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + t.shift_tradeoff))),
       h('div', { class: 'aksi' },
-        !b.is_demo && !selesai && !tidak && !digeser && tombolIkon('Geser jadwal ' + b.title, 'event_repeat', () => bukaTugas(t || rancangan(b), true)),
-        !b.is_demo && !selesai && tombolTidak(),
+        !b.is_demo && !selesai && !digeser && tombolIkon('Geser jadwal ' + b.title, 'event_repeat', () => bukaTugas(t || rancangan(b), true)),
+        !b.is_demo && !selesai && tombolLepas(),
         !b.is_demo && t && tombolIkon('Edit catatan jadwal ' + b.title, 'edit', () => bukaTugas(t)),
         !b.is_demo && t && tombolHapus('Hapus catatan hari ini untuk ' + b.title, () => hapusRencana(t))));
   }
@@ -1717,10 +1754,19 @@ async function centangBlok(blok, tugas, selesai) {
   if (tugas) return simpanBaris('tasks', tugas.id, Object.assign({ done: selesai }, tugas.tidak_dikerjakan ? { tidak_dikerjakan: false } : null));
   return simpanBaris('tasks', null, Object.assign(kolomDariBlok(blok), { task_date: S.tanggal, schedule_fit: 'sesuai_jadwal', done: selesai }));
 }
-async function tandaiTidak(blok, tugas, tidak) {
+/* Melepas atau mengembalikan jadwal di tanggal yang sedang dibuka: satu permintaan untuk yang sudah punya catatan, satu untuk yang belum */
+async function tandaiBanyak(daftar, tidak) {
   wajibTermuat();
-  if (tugas) return simpanBaris('tasks', tugas.id, tidak ? { done: false, tidak_dikerjakan: true } : { tidak_dikerjakan: false });
-  return simpanBaris('tasks', null, Object.assign(kolomDariBlok(blok), { task_date: S.tanggal, schedule_fit: 'sesuai_jadwal', done: false, tidak_dikerjakan: tidak }));
+  const ada = daftar.filter(x => x.tugas).map(x => x.tugas.id);
+  const baru = daftar.filter(x => tidak && !x.tugas).map(x => Object.assign(kolomDariBlok(x.blok), { user_id: S.uid, task_date: S.tanggal, schedule_fit: 'sesuai_jadwal', done: false, tidak_dikerjakan: true }));
+  if (ada.length) {
+    const baris = await panggil(() => sb.from('tasks').update(tidak ? { done: false, tidak_dikerjakan: true } : { tidak_dikerjakan: false }).in('id', ada).eq('user_id', S.uid).select());
+    baris.forEach(b => pasang('tasks', b));
+    if (baris.length < ada.length) throw new Galat('Sebagian catatan sudah tidak ada. Muat ulang data.');
+  }
+  if (baru.length) (await panggil(() => sb.from('tasks').insert(baru).select())).forEach(b => pasang('tasks', b));
+  // form yang sedang mengubah jadwal yang baru dilepas ditutup
+  if (tidak && S.edit.tugas && daftar.some(x => String(x.blok.id) === String(S.edit.tugas.fixed_task_id))) resetTugas();
 }
 async function hapusRencana(t) {
   await hapusBaris('tasks', t.id);
@@ -1742,7 +1788,8 @@ function segarkanTugas() {
   $('tugas-jadwal-info').hidden = !b;
   $('tugas-jadwal-info').textContent = b ? b.title + ', biasanya jam ' + formT.jamBiasa + '. ' + (formT.geser ? 'Isi jam barunya. Boleh kosong bila belum tahu.' : 'Kalau jamnya diubah, tercatat sebagai digeser.') : '';
   $('tugas-time-label').textContent = formT.geser ? 'Digeser ke jam' : b ? 'Jam' : 'Jam (opsional)';
-  const tabrak = S.tanggal && fit !== 'sesuai_jadwal' ? blokTertabrak(S.tanggal, jamKetik($('tugas-time').value), b && b.id) : [];
+  const tabrak = S.tanggal && fit !== 'sesuai_jadwal' ? blokTertabrak(S.tanggal, jamKetik($('tugas-time').value), b && b.id)
+    .filter(x => !S.hari || !S.hari.tasks.some(y => String(y.fixed_task_id) === String(x.id) && dilewati(y))) : [];
   $('tugas-bentrok').hidden = !tabrak.length;
   $('tugas-bentrok').textContent = tabrak.length ? 'Bentrok dengan ' + tabrak.map(x => x.time_label + ' ' + x.title).join(', ') + '.' : '';
   $('tugas-korban-wrap').hidden = !(fit === 'geser_slot' || tabrak.length || adaIsi($('tugas-korban').value));
@@ -1837,9 +1884,12 @@ function gambarAktivitas() {
   const wadah = $('act-list');
   if (!S.hari) { isiUlang(wadah, kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); return; }
   const K = kelompokDetail(S.tanggal, S.hari.tasks, S.hari.activity_logs, true), D = S.detail;
+  // jadwal yang dilepas tidak ditampilkan, kecuali sudah punya detail
+  const jadwal = K.jadwal.filter(g => !dilewati(g.tugas) || g.entri.length);
   const bagian = (judul, isi) => h('section', { class: 'kartu' }, h('h3', { class: 'label' }, judul), isi);
   isiUlang(wadah,
-    bagian('Jadwal ideal', K.jadwal.length ? K.jadwal.map(rencana)
+    bagian('Jadwal ideal', jadwal.length ? jadwal.map(rencana)
+      : K.jadwal.length ? kosongkan('Semua jadwal dilepas dari tanggal ini.')
       : h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan' }, 'Susun jadwal ideal'), '.')),
     bagian('Detail aktivitas ad-hoc', K.adhoc.length ? K.adhoc.map(rencana) : kosongkan('Tidak ada kegiatan ad-hoc untuk tanggal ini.')),
     K.lepas.length > 0 && bagian('Tanpa rencana', [h('p', { class: 'kecil' }, 'Aktivitas yang tidak terhubung ke rencana mana pun.'), h('div', { class: 'daftar-detail' }, K.lepas.map(detail))]));
