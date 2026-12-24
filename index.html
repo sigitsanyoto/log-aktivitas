@@ -575,6 +575,8 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <span class="isi-butir"><span class="judul-baris">Doa</span><span class="kecil">Setelah wirid dan tahlil</span></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
         <button type="button" class="bacaan" data-pdf="ratib.pdf"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg>
           <span class="isi-butir"><span class="judul-baris">Ratib al-Haddad</span><span class="kecil">Arab, latin, dan arti</span></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
+        <button type="button" class="bacaan" data-pdf="dzikrul-ghafilin.pdf"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg>
+          <span class="isi-butir"><span class="judul-baris">Dzikrul Ghafilin</span><span class="kecil">Arab, latin, dan arti</span></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
       </div>
     </section>
   </main>
@@ -2508,6 +2510,9 @@ async function muatPdf(berkas, judul) {
       const p = daftar.find(y => y.el === x.target);
       p.dekat = x.isIntersecting;
       p.dekat ? gambarHalaman(kini, dok, p, ukur) : lepasHalaman(p);
+      // gambar mentah halaman panjang dilepas setelah semua potongannya jauh dari layar
+      if (potong > 1 && !p.dekat && p.pernah && !daftar.some(y => y.no === p.no && y.dekat)) dok.getPage(p.no).then(hal => { if (!daftar.some(y => y.no === p.no && y.dekat)) hal.cleanup(); }).catch(() => {});
+      if (p.dekat) p.pernah = true;
     }), { root: wadah, rootMargin: '75% 0px' });
     isiUlang(wadah, daftar.map(p => p.el));
     daftar.forEach(p => kini.pengamat.observe(p.el));
