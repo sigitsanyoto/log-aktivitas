@@ -372,12 +372,12 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <div id="jadwal-lepas" class="tumpuk-sm" data-dinamis></div>
       <div class="antar" style="padding:8px 4px 0">
         <h3 id="tugas-count" class="label">Kegiatan ad-hoc</h3>
-        <button id="tugas-ke-form" type="button" class="tombol ringkas">Tambah</button>
+        <button id="tugas-ke-form" type="button" class="tombol ringkas" aria-expanded="false" aria-controls="tugas-form">Tambah</button>
       </div>
       <div id="tugas-list" class="tumpuk-sm" data-dinamis></div>
     </section>
 
-    <form id="tugas-form" class="kartu" novalidate>
+    <form id="tugas-form" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" novalidate hidden>
       <h2 id="tugas-judul-form" class="judul">Tambah kegiatan</h2>
       <p id="tugas-jadwal-info" class="kecil petunjuk" data-dinamis hidden></p>
       <div class="tumpuk" data-untuk="adhoc">
@@ -407,7 +407,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       </div>
       <div class="baris">
         <button class="tombol utama" type="submit"><span id="tugas-submit-label">Tambah kegiatan untuk tanggal ini</span></button>
-        <button id="tugas-cancel" class="tombol" type="button" hidden>Batal</button>
+        <button id="tugas-cancel" class="tombol" type="button">Batal</button>
       </div>
     </form>
   </main>
@@ -1731,8 +1731,7 @@ function gambarTugas() {
       h('div', { class: 'aksi' },
         !b.is_demo && !selesai && !digeser && tombolIkon('Geser jadwal ' + b.title, 'event_repeat', () => bukaTugas(t || rancangan(b), true)),
         !b.is_demo && !selesai && tombolLepas(),
-        !b.is_demo && t && tombolIkon('Edit catatan jadwal ' + b.title, 'edit', () => bukaTugas(t)),
-        !b.is_demo && t && tombolHapus('Hapus catatan hari ini untuk ' + b.title, () => hapusRencana(t))));
+        !b.is_demo && t && tombolIkon('Edit catatan jadwal ' + b.title, 'edit', () => bukaTugas(t))));
   }
 
   const tugasAdhoc = tasks.filter(bukanBlok);
@@ -1796,7 +1795,8 @@ async function hapusRencana(t) {
   gambar();
 }
 
-/* Form ini untuk kegiatan ad-hoc. Bila dibuka dari ikon di daftar jadwal, formT.blok berisi jadwalnya,
+/* Form ini tersembunyi sampai "Tambah", pensil, atau ikon geser diketuk, dan tertutup lagi setelah disimpan atau dibatalkan.
+   Isinya untuk kegiatan ad-hoc. Bila dibuka dari ikon di daftar jadwal, formT.blok berisi jadwalnya,
    dan sesuai atau bergeser dibaca dari jamnya. */
 let formT = null;
 function fitTugas() {
@@ -1807,7 +1807,7 @@ function segarkanTugas() {
   const b = formT.blok, t = S.edit.tugas, fit = fitTugas();
   $$('[data-untuk="adhoc"]', $('tugas-form')).forEach(e => { e.hidden = !!b; });
   $('tugas-jadwal-info').hidden = !b;
-  $('tugas-jadwal-info').textContent = b ? b.title + ', biasanya jam ' + formT.jamBiasa + '. ' + (formT.geser ? 'Isi jam barunya. Boleh kosong bila belum tahu.' : 'Kalau jamnya diubah, tercatat sebagai digeser.') : '';
+  $('tugas-jadwal-info').textContent = b ? b.title + ', biasanya jam ' + formT.jamBiasa + '. ' + (formT.geser ? 'Isi jam barunya. Boleh kosong bila belum tahu.' : t && t.schedule_fit === 'geser_slot' ? 'Isi ' + formT.jamBiasa + ' untuk membatalkan geseran.' : 'Kalau jamnya diubah, tercatat sebagai digeser.') : '';
   $('tugas-time-label').textContent = formT.geser ? 'Digeser ke jam' : b ? 'Jam' : 'Jam (opsional)';
   const tabrak = S.tanggal && fit !== 'sesuai_jadwal' ? blokTertabrak(S.tanggal, jamKetik($('tugas-time').value), b && b.id)
     .filter(x => !S.hari || !S.hari.tasks.some(y => String(y.fixed_task_id) === String(x.id) && dilewati(y))) : [];
@@ -1816,7 +1816,6 @@ function segarkanTugas() {
   $('tugas-korban-wrap').hidden = !(fit === 'geser_slot' || tabrak.length || adaIsi($('tugas-korban').value));
   $('tugas-judul-form').textContent = !t ? 'Tambah kegiatan' : formT.geser ? 'Geser jadwal' : 'Ubah kegiatan';
   $('tugas-submit-label').textContent = !t ? 'Tambah kegiatan untuk tanggal ini' : 'Simpan perubahan';
-  $('tugas-cancel').hidden = !t;
 }
 function bukaTugas(t, geserJam) {
   const b = cariBlok(t.fixed_task_id);
@@ -1827,16 +1826,30 @@ function bukaTugas(t, geserJam) {
   $('tugas-time').value = geserJam ? '' : t.time_label || ''; $('tugas-parent').value = t.parent_goal || '';
   aturKeping('tugas-konteks', t.context_scope); aturKeping('tugas-prioritas', t.priority_tier); aturKategori('tugas-category', t.category, !!b);
   segarkanTugas();
+  tampilkanFormTugas();
+}
+/* Posisi layar sebelum form dibuka diingat, supaya setelah ditutup kembali ke baris yang tadi diketuk */
+let gulirT = 0;
+function tampilkanFormTugas() {
+  if ($('tugas-form').hidden) gulirT = window.scrollY;
+  $('tugas-form').hidden = false;
+  $('tugas-ke-form').setAttribute('aria-expanded', 'true');
   $('tugas-form').scrollIntoView({ block: 'start' });
 }
+function tutupFormTugas() { resetTugas(); window.scrollTo(0, gulirT); }
 function resetTugas() {
   delete S.edit.tugas;
   formT = { blok: null, geser: false, jamBiasa: null };
   ['tugas-title', 'tugas-pemicu', 'tugas-korban', 'tugas-time', 'tugas-parent'].forEach(i => { $(i).value = ''; });
   aturKeping('tugas-konteks', null); aturKeping('tugas-prioritas', null); aturKategori('tugas-category', 'Produktif');
+  $('tugas-form').hidden = true;
+  $('tugas-ke-form').setAttribute('aria-expanded', 'false');
   segarkanTugas();
 }
-function bukaTambahKegiatan() { resetTugas(); $('tugas-form').scrollIntoView({ block: 'start' }); $('tugas-title').focus({ preventScroll: true }); }
+function bukaTambahKegiatan() {
+  if (S.edit.tugas) resetTugas();   // yang sedang ditulis untuk kegiatan baru tidak dihapus
+  tampilkanFormTugas(); $('tugas-title').focus({ preventScroll: true });
+}
 /* Detail di Aktivitas mengikuti rencananya: yang tadinya sama, ikut berubah */
 async function samakanDetail(lama, baru) {
   if (!lama) return;
@@ -1860,7 +1873,7 @@ function pasangTugas() {
   };
   document.addEventListener('pointerdown', e => { if (!$('jadwal-menu-wadah').contains(e.target)) tutupMenuJadwal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('jadwal-menu').hidden) { tutupMenuJadwal(); $('jadwal-menu-btn').focus(); } });
-  $('tugas-cancel').onclick = resetTugas;
+  $('tugas-cancel').onclick = tutupFormTugas;
   $('tugas-ke-form').onclick = bukaTambahKegiatan;
   saatKirim($('tugas-form'), async () => {
     wajibTermuat();
@@ -1884,7 +1897,7 @@ function pasangTugas() {
     // menggeser jadwal berarti tetap akan dikerjakan
     if (geserJam && S.hari.tasks.some(t => t.id === id && t.tidak_dikerjakan)) isi.tidak_dikerjakan = false;
     await samakanDetail(lama && Object.assign({}, lama), await simpanBaris('tasks', id, isi));
-    resetTugas(); gambar();
+    resetTugas(); gambar(); if (S.modul === 'tugas') window.scrollTo(0, gulirT);
     kabari(!lama ? 'Kegiatan tersimpan.' : geserJam ? 'Jadwal digeser.' : 'Perubahan tersimpan.');
   });
 }
