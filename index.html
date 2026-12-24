@@ -1643,6 +1643,8 @@ function barisJadwal(iso, tugas, entri, denganContoh) {
 }
 /* Tugas/entri yang bukan bagian dari blok jadwal mana pun */
 const bukanBlok = x => !x.fixed_task_id;
+/* Jam yang berlaku hari itu: jadwal yang digeser memakai jam barunya, ad-hoc memakai jamnya sendiri */
+const jamHariIni = x => !x.blok || (x.tugas && x.tugas.schedule_fit === 'geser_slot') ? x.tugas.time_label : x.blok.time_label;
 /* Jadwal yang dilepas dari satu tanggal (tersimpan sebagai "Tidak dikerjakan"): bukan selesai, bukan pula belum.
    Keluar dari hitungan dan dari daftar tanggal itu, tetapi jumlahnya tetap disebut. Jadwal ideal tidak berubah. */
 const dilewati = t => !!(t && t.tidak_dikerjakan && !t.done);
@@ -1672,7 +1674,6 @@ function gambarTugas() {
   const total = nyata.length - lepas.length + nyataT.length, tuntas = nyata.filter(beres).length + nyataT.filter(t => t.done).length;
   $('jadwal-count').textContent = 'Rencana' + (total || !lepas.length ? ' · ' + tuntas + '/' + total + ' selesai' : '');
   // jadwal dan ad-hoc satu daftar, urut jam hari itu: yang digeser di jam barunya, yang belum punya jam paling bawah
-  const jamHariIni = x => x.tugas && x.tugas.schedule_fit === 'geser_slot' ? x.tugas.time_label : x.blok.time_label;
   const semua = tersisa.map(x => ({ jam: jamHariIni(x), selesai: beres(x), butir: () => butirBlok(x) }))
     .concat(adhoc.map(t => ({ jam: t.time_label, selesai: t.done, butir: () => butirTugas(t) })))
     .sort(urutJam(x => x.jam));
@@ -1924,12 +1925,13 @@ function gambarAktivitas() {
   const K = kelompokDetail(S.tanggal, S.hari.tasks, S.hari.activity_logs, true), D = S.detail;
   // jadwal yang dilepas tidak ditampilkan, kecuali sudah punya detail
   const jadwal = K.jadwal.filter(g => !dilewati(g.tugas) || g.entri.length);
-  const bagian = (judul, isi) => h('section', { class: 'kartu' }, h('h3', { class: 'label' }, judul), isi);
+  // jadwal dan ad-hoc satu daftar, urutannya sama dengan Rencana Kegiatan
+  const semua = jadwal.concat(K.adhoc).sort(urutJam(jamHariIni));
+  const bagian = (judul, ...isi) => h('section', { class: 'kartu' }, h('h3', { class: 'label' }, judul), isi);
   isiUlang(wadah,
-    bagian('Jadwal ideal', jadwal.length ? jadwal.map(rencana)
-      : K.jadwal.length ? kosongkan('Semua jadwal dilepas dari tanggal ini.')
-      : h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan' }, 'Susun jadwal ideal'), '.')),
-    bagian('Detail aktivitas ad-hoc', K.adhoc.length ? K.adhoc.map(rencana) : kosongkan('Tidak ada kegiatan ad-hoc untuk tanggal ini.')),
+    bagian('Rencana', semua.map(rencana),
+      !semua.length && K.jadwal.length > 0 && kosongkan('Semua jadwal dilepas dari tanggal ini.'),
+      !K.jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan' }, 'Susun jadwal ideal'), '.')),
     K.lepas.length > 0 && bagian('Tanpa rencana', [h('p', { class: 'kecil' }, 'Aktivitas yang tidak terhubung ke rencana mana pun.'), h('div', { class: 'daftar-detail' }, K.lepas.map(detail))]));
   if (D) {
     const slot = wadah.querySelector('[data-slot]');
@@ -1940,8 +1942,8 @@ function gambarAktivitas() {
     const selesai = !!(g.tugas && g.tugas.done), sumber = g.tugas || g.blok;
     return h('div', { class: 'rencana' + (g.contoh ? ' contoh' : '') },
       h('div', { class: 'antar', style: 'align-items:flex-start' },
-        h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, g.nama),
-          h('span', { class: 'kecil' }, gabung(jamRencana(g), golongan(sumber), selesai ? 'selesai' : dilewati(g.tugas) && 'tidak dikerjakan')), lencanaContoh(g.contoh && { is_demo: true })),
+        h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' + (g.blok ? '' : ' judul-adhoc') }, g.nama),
+          h('span', { class: 'kecil' }, gabung(jamRencana(g), !g.blok && 'Ad-hoc', golongan(sumber), selesai ? 'selesai' : dilewati(g.tugas) && 'tidak dikerjakan')), lencanaContoh(g.contoh && { is_demo: true })),
         !g.contoh && h('button', { type: 'button', class: 'tombol ringkas', style: 'flex:none', 'aria-label': 'Tambah detail untuk ' + g.nama, onclick: () => bukaDetail(g.kunci, null) }, '+ Detail')),
       g.entri.length > 0 && h('div', { class: 'daftar-detail' }, g.entri.map(detail)),
       D && D.kunci === g.kunci && !D.entri && h('div', { 'data-slot': '' }));
