@@ -68,6 +68,7 @@ a { color: var(--primary); }
 
 /* Huruf */
 .judul-app { font: 700 clamp(24px, 7.2vw, 28px)/1.21 var(--judul); letter-spacing: -.3px; text-wrap: balance; }
+.judul-app a { color: inherit; text-decoration: none; }
 .judul { font: 700 20px/26px var(--judul); letter-spacing: -.1px; font-variant-numeric: lining-nums; }
 .judul-besar { font: 700 24px/30px var(--judul); letter-spacing: -.2px; color: var(--primary); font-variant-numeric: lining-nums tabular-nums; }
 .judul-baris { font: 600 16px/24px var(--teks); overflow-wrap: anywhere; }
@@ -208,6 +209,12 @@ button { touch-action: manipulation; }   /* ketukan cepat tidak memperbesar laya
 .pratinjau { margin: var(--sm) 0 0; padding: var(--md); max-height: 320px; overflow: auto; background: var(--low); border-radius: var(--r-md); font: 400 12px/18px var(--teks); white-space: pre-wrap; overflow-wrap: anywhere; }
 summary { cursor: pointer; min-height: 32px; display: list-item; }
 
+/* Layar pembuka: sapaan di tengah ruang kosong di bawah menu */
+[data-layar="app"] { min-height: 100vh; min-height: 100dvh; }
+.beranda { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sm); text-align: center; }
+.sapaan { font: 700 clamp(26px, 8vw, 32px)/1.25 var(--judul); letter-spacing: -.3px; color: var(--primary); text-wrap: balance; overflow-wrap: anywhere; max-width: 100%; }
+.sapaan-tanggal { font-size: 16px; line-height: 24px; color: var(--on-surface-variant); }
+
 .gerbang { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding-bottom: var(--xl); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -315,7 +322,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <header class="tumpuk">
     <div class="tumpuk-xs">
      <div class="antar">
-      <h1 class="judul-app">Log Aktivitas</h1>
+      <h1 class="judul-app"><a href="#/beranda" data-ke="beranda">Log Aktivitas</a></h1>
       <div class="baris" style="gap:4px;flex:none">
         <a class="tombol-ikon" href="#/ringkasan" data-ke="ringkasan" aria-label="Ringkasan dan pencarian"><svg class="ik" aria-hidden="true"><use href="#i-bar_chart"/></svg></a>
         <button id="app-sync-btn" class="tombol-ikon" type="button" aria-label="Muat ulang data"><svg class="ik" aria-hidden="true"><use href="#i-sync"/></svg></button>
@@ -349,6 +356,12 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <p id="nama-modul" class="label tengah"></p>
   </nav>
   <div id="galat-hari" class="pesan galat antar" role="alert" hidden><span></span><button type="button" class="tombol ringkas">Coba lagi</button></div>
+
+  <!-- BERANDA: layar pembuka -->
+  <main data-modul="beranda" class="beranda" hidden>
+    <h2 id="sapaan" class="sapaan" data-dinamis></h2>
+    <p id="sapaan-tanggal" class="sapaan-tanggal"></p>
+  </main>
 
   <!-- TUGAS -->
   <main data-modul="tugas" class="tumpuk-lg" hidden>
@@ -1032,6 +1045,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
    1. TETAPAN & ALAT BANTU
    ============================================================ */
 const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const BULAN_PENUH = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 const HARI_PENDEK = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 const PILIHAN = {
@@ -1053,6 +1067,7 @@ const TABEL_HARIAN = Object.keys(KOLOM_TANGGAL);
 /* doa_items & doa_logs: riwayat bacaan doa lama. Tidak ditampilkan lagi, tetapi tetap ikut arsip dan pemulihan. */
 const TABEL_DATA = ['fixed_tasks', 'doa_items', 'doa_logs'].concat(TABEL_HARIAN);
 const NAMA_MODUL = {
+  beranda: 'Beranda',
   tugas: 'Rencana Kegiatan', aktivitas: 'Aktivitas', makanan: 'Makanan & air putih', tidur: 'Tidur', ibadah: 'Ibadah',
   jurnal: 'Jurnal reflektif', keuangan: 'Keuangan', ringkasan: 'Ringkasan & pencarian', pengaturan: 'Profil & pengaturan'
 };
@@ -1372,7 +1387,9 @@ async function masuk(user) {
     S.profil = profil;
     S.blok = await ambilBlok();
     if (ep !== epok) return;
-    S.modul = modulDariHash();
+    // Selalu mulai dari layar pembuka, juga bila ikon di layar utama menyimpan alamat halaman lain
+    S.modul = 'beranda';
+    history.replaceState(null, '', location.pathname + location.search + '#/beranda');
     layar('app');
     await muatHari(hariIni());
   } catch (e) {
@@ -1522,7 +1539,7 @@ function wajibTermuat() {
    ============================================================ */
 function modulDariHash() {
   const m = location.hash.replace(/^#\/?/, '');
-  return NAMA_MODUL[m] ? m : 'tugas';
+  return NAMA_MODUL[m] ? m : 'beranda';
 }
 function gambar() {
   if (!S.uid || !S.profil) return;
@@ -1535,19 +1552,33 @@ function gambar() {
   gambarKepala();
   $('galat-hari').hidden = !S.galatHari;
   $('galat-hari').firstElementChild.textContent = S.galatHari;
-  ({ tugas: gambarTugas, aktivitas: gambarAktivitas, makanan: gambarMakanan, tidur: gambarTidur, ibadah: gambarIbadah,
+  ({ beranda: () => {}, tugas: gambarTugas, aktivitas: gambarAktivitas, makanan: gambarMakanan, tidur: gambarTidur, ibadah: gambarIbadah,
      jurnal: gambarJurnal, keuangan: gambarKeuangan, ringkasan: gambarRingkasan, pengaturan: gambarPengaturan })[m]();
 }
 
 /* Bagian yang bergantung pada "hari ini": ikut diperbarui saat aplikasi dibuka lagi setelah lewat tengah malam */
 function gambarKepala() {
   const m = S.modul, kini = S.tanggal === hariIni(), hari = HARI[hariKe(S.tanggal)];
-  $('nama-modul').hidden = m === 'tugas';   // halaman ini sudah punya judul sendiri
+  $('nama-modul').hidden = m === 'tugas' || m === 'beranda';   // halaman ini sudah punya judul sendiri
+  if (m === 'beranda') gambarSapaan();
   $('nama-modul').textContent = NAMA_MODUL[m] + (m === 'pengaturan' ? '' : ' · ' + hari);
   $('tugas-judul').textContent = kini ? 'Rencana kegiatan hari ini' : 'Rencana kegiatan';
   $('tugas-hari').textContent = '· ' + hari;
   $('jadwal-libur').textContent = kini ? 'Libur hari ini' : 'Libur tanggal ini';
   $('date-today-btn').hidden = kini;
+}
+/* Sapaan selalu untuk hari ini, menurut jam perangkat */
+function gambarSapaan() {
+  const jamIni = new Date().getHours(), iso = hariIni(), nama = String(S.profil.name || '').trim();
+  const waktu = jamIni < 4 ? 'malam' : jamIni < 11 ? 'pagi' : jamIni < 15 ? 'siang' : jamIni < 18 ? 'sore' : 'malam';
+  $('sapaan').textContent = 'Selamat ' + waktu + (nama ? ', ' + nama : '');
+  $('sapaan-tanggal').textContent = HARI[hariKe(iso)] + ', ' + pecah(iso)[2] + ' ' + BULAN_PENUH[pecah(iso)[1] - 1];
+}
+/* Di layar pembuka tanggalnya selalu hari ini; mengganti tanggal dari sana membuka agenda tanggal itu */
+function gantiTanggal(iso) { S.modul === 'beranda' ? bukaTanggal(iso, 'tugas') : muatHari(iso); }
+function segarkanKepala() {
+  if (document.hidden || layarKini !== 'app' || !S.profil || !S.tanggal) return;
+  S.modul === 'beranda' && S.tanggal !== hariIni() ? muatHari(hariIni()) : gambarKepala();
 }
 function tutupMenuJadwal() {
   $('jadwal-menu').hidden = true;
@@ -1572,12 +1603,13 @@ function pasangKerangka() {
   document.querySelector('[data-ke="keuangan"]').hidden = !PAKAI_KEUANGAN;
   $('ibadah-baris').append(...SHOLAT.map(barisSholat));
 
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && layarKini === 'app' && S.profil && S.tanggal) gambarKepala(); });
-  window.addEventListener('hashchange', () => { tutupMenuJadwal(); if (layarKini !== 'app') return; S.modul = modulDariHash(); gambar(); window.scrollTo(0, 0); });
-  $('date-prev-btn').onclick = () => muatHari(geser(S.tanggal, -1));
-  $('date-next-btn').onclick = () => muatHari(geser(S.tanggal, 1));
+  document.addEventListener('visibilitychange', segarkanKepala);
+  setInterval(() => { if (S.modul === 'beranda') segarkanKepala(); }, 60000);   // sapaan ikut berganti walau layar dibiarkan terbuka
+  window.addEventListener('hashchange', () => { tutupMenuJadwal(); if (layarKini !== 'app') return; S.modul = modulDariHash(); S.modul === 'beranda' && S.tanggal !== hariIni() ? muatHari(hariIni()) : gambar(); window.scrollTo(0, 0); });
+  $('date-prev-btn').onclick = () => gantiTanggal(geser(S.tanggal, -1));
+  $('date-next-btn').onclick = () => gantiTanggal(geser(S.tanggal, 1));
   $('date-today-btn').onclick = () => muatHari(hariIni());
-  $('date-pilih').addEventListener('change', e => { if (e.target.value) muatHari(e.target.value); });
+  $('date-pilih').addEventListener('change', e => { if (e.target.value) gantiTanggal(e.target.value); });
   $('galat-hari').querySelector('button').onclick = () => muatHari(S.tanggal);
   $('app-sync-btn').onclick = () => aksi($('app-sync-btn'), async () => {
     const [profil, blok] = await Promise.all([
