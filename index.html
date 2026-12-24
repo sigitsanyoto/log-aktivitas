@@ -585,6 +585,26 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 
   <!-- JURNAL -->
   <main data-modul="jurnal" class="tumpuk-lg" hidden>
+    <section id="jurnal-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
+      <div class="antar"><h2 class="judul">Jurnal reflektif</h2><span id="jurnal-status-badge" class="lencana">Belum diisi</span></div>
+      <div id="jurnal-baca" class="cerita" data-dinamis hidden></div>
+      <button id="jurnal-ubah" type="button" class="tautan" hidden>Ubah jurnal</button>
+      <form id="jurnal-form" class="tumpuk" novalidate>
+        <label class="tumpuk-xs"><span class="label">Apa yang kamu syukuri hari ini?</span>
+          <textarea id="jurnal-syukur" class="isian" rows="2" maxlength="4000" placeholder="Tulis hal-hal kecil maupun besar..."></textarea></label>
+        <label class="tumpuk-xs"><span class="label">Apa tantangan/kesulitan hari ini?</span>
+          <textarea id="jurnal-tantangan" class="isian" rows="2" maxlength="4000" placeholder="Catat kendala yang muncul hari ini..."></textarea></label>
+        <label class="tumpuk-xs"><span class="label">Rencana/fokus untuk besok?</span>
+          <textarea id="jurnal-rencana" class="isian" rows="2" maxlength="4000" placeholder="Satu prioritas utama untuk besok..."></textarea></label>
+        <label class="tumpuk-xs"><span class="label">Catatan bebas lainnya (opsional)</span>
+          <textarea id="jurnal-bebas" class="isian" rows="3" maxlength="8000" placeholder="Apa pun yang ingin ditulis..."></textarea></label>
+        <label class="tumpuk-xs"><span class="label">Fakta vs kesan (opsional)</span>
+          <input id="jurnal-fakta" class="isian" type="text" maxlength="500" placeholder="mis. Fakta: rapat molor 40 mnt. Kesan: hari kacau"></label>
+        <div class="baris"><button class="tombol utama" type="submit"><span id="jurnal-submit-label">Simpan jurnal hari ini</span></button><button id="jurnal-batal" type="button" class="tombol" hidden>Batal</button></div>
+        <button id="jurnal-delete" type="button" class="tautan bahaya" hidden>Hapus jurnal tanggal ini</button>
+      </form>
+      <p id="jurnal-contoh" class="kecil petunjuk" data-dinamis hidden></p>
+    </section>
     <section class="kartu">
       <div class="antar"><h2 class="judul">Cerita hari ini</h2><span id="cerita-badge" class="lencana">Belum ada</span></div>
       <div id="cerita-baca" class="cerita" data-dinamis hidden></div>
@@ -604,22 +624,6 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <button id="cerita-delete" type="button" class="tautan bahaya" hidden>Hapus cerita tanggal ini</button>
       </form>
     </section>
-    <form id="jurnal-form" class="kartu" novalidate>
-      <div class="antar"><h2 class="judul">Jurnal reflektif</h2><span id="jurnal-status-badge" class="lencana">Belum diisi</span></div>
-      <label class="tumpuk-xs"><span class="label">Apa yang kamu syukuri hari ini?</span>
-        <textarea id="jurnal-syukur" class="isian" rows="2" maxlength="4000" placeholder="Tulis hal-hal kecil maupun besar..."></textarea></label>
-      <label class="tumpuk-xs"><span class="label">Apa tantangan/kesulitan hari ini?</span>
-        <textarea id="jurnal-tantangan" class="isian" rows="2" maxlength="4000" placeholder="Catat kendala yang muncul hari ini..."></textarea></label>
-      <label class="tumpuk-xs"><span class="label">Rencana/fokus untuk besok?</span>
-        <textarea id="jurnal-rencana" class="isian" rows="2" maxlength="4000" placeholder="Satu prioritas utama untuk besok..."></textarea></label>
-      <label class="tumpuk-xs"><span class="label">Catatan bebas lainnya (opsional)</span>
-        <textarea id="jurnal-bebas" class="isian" rows="3" maxlength="8000" placeholder="Apa pun yang ingin ditulis..."></textarea></label>
-      <label class="tumpuk-xs"><span class="label">Fakta vs kesan (opsional)</span>
-        <input id="jurnal-fakta" class="isian" type="text" maxlength="500" placeholder="mis. Fakta: rapat molor 40 mnt. Kesan: hari kacau"></label>
-      <div class="baris"><button class="tombol utama" type="submit"><span id="jurnal-submit-label">Simpan jurnal hari ini</span></button></div>
-      <button id="jurnal-delete" type="button" class="tautan bahaya" hidden>Hapus jurnal tanggal ini</button>
-      <p id="jurnal-contoh" class="kecil petunjuk" data-dinamis hidden></p>
-    </form>
   </main>
 
   <!-- KEUANGAN -->
@@ -752,6 +756,20 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     </section>
 
     <section id="admin-section" data-bagian="user" class="kartu">
+      <button id="baru-buka" type="button" class="tombol aktif" aria-expanded="false" aria-controls="tambah-user-form"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-add"/></svg>Tambah user</button>
+      <form id="tambah-user-form" class="tumpuk" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" autocomplete="off" novalidate hidden>
+        <h3 class="judul-baris">Tambah user</h3>
+        <label class="tumpuk-xs"><span class="label">Nama user</span><input id="baru-nama" class="isian" type="text" maxlength="80" autocomplete="off"></label>
+        <label class="tumpuk-xs"><span class="label">Email</span><input id="baru-email" class="isian" type="email" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+        <label class="tumpuk-xs"><span class="label">Kata sandi awal (minimal 8 karakter)</span><input id="baru-sandi" class="isian" type="text" maxlength="72" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label>
+        <label class="tumpuk-xs"><span class="label">Hak akses</span><select id="baru-peran" class="isian"><option>Anggota</option><option>Admin</option></select></label>
+        <div class="baris"><button class="tombol utama" type="submit">Simpan user</button><button id="baru-batal" class="tombol" type="button">Batal</button></div>
+      </form>
+      <div id="baru-jadi" class="tumpuk-sm" hidden>
+        <p id="baru-jadi-teks" data-dinamis style="overflow-wrap:anywhere"></p>
+        <div class="baris"><button id="baru-salin" type="button" class="tombol utama"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-content_copy"/></svg>Salin data masuk</button><button id="baru-tutup" type="button" class="tombol">Tutup</button></div>
+        <p class="kecil">Salinannya berisi alamat aplikasi, email, dan kata sandi. Kata sandi tidak bisa dilihat lagi setelah ini ditutup.</p>
+      </div>
       <div id="admin-user-list" class="tumpuk-sm" data-dinamis></div>
       <form id="admin-user-form" class="tumpuk garis-atas" novalidate hidden>
         <h3 id="usr-judul" class="judul-baris" data-dinamis></h3>
@@ -762,7 +780,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <div class="baris"><button class="tombol utama" type="submit">Simpan perubahan user</button><button id="usr-cancel" class="tombol" type="button">Batal</button></div>
       </form>
-      <p class="kecil">Menambah atau menghapus akun dilakukan di Supabase Dashboard &gt; Authentication &gt; Users, karena butuh kunci rahasia yang tidak boleh ada di aplikasi. Admin hanya mengatur nama, peran, dan status; isi log anggota tetap tidak terlihat.</p>
+      <p class="kecil">User baru mulai dengan catatan kosong. Admin hanya mengatur nama, peran, dan status; isi log anggota tetap tidak terlihat. Untuk menghentikan user, ubah statusnya menjadi Nonaktif. Menghapus akun dilakukan di Supabase Dashboard &gt; Authentication &gt; Users.</p>
     </section>
 
     <section data-bagian="arsip" class="tumpuk-lg">
@@ -1293,7 +1311,7 @@ async function salin(teks) {
 const stateKosong = () => ({
   uid: null, profil: null, tanggal: null, blok: [], hari: null, galatHari: '',
   rentang: {}, modul: 'tugas', bagian: '', kembali: '#/pengaturan', tab: 'rekap', modeRekap: 'hari', saring: 'semua', cariTampil: 20,
-  edit: {}, admin: null, ubahCerita: false, detail: null, lihatLepas: false,
+  edit: {}, admin: null, userBaru: null, ubahJurnal: false, ubahCerita: false, detail: null, lihatLepas: false,
   ikutHari: null, cariManual: false, rentangManual: false
 });
 let S = stateKosong();
@@ -1466,6 +1484,17 @@ function sesiHabis() {
 
 const galatJaringan = e => /fetch|network|load failed|timeout/i.test((e && e.message) || '') || (e && e.name === 'AuthRetryableFetchError');
 const PESAN_GALAT = [
+  [/tambah_user:tidak_terhubung/, 'Fungsi "tambah-user" tidak menjawab. Kalau internet lancar, periksa apakah fungsi itu sudah dipasang di Supabase dengan nama yang persis sama.'],
+  [/tambah_user:ditolak_gerbang/, 'Supabase menolak sebelum fungsinya berjalan. Matikan "Verify JWT with legacy secret" di pengaturan fungsi tambah-user.'],
+  [/tambah_user:sesi_tidak_sah/, 'Sesi tidak dikenali. Keluar, masuk lagi, lalu coba lagi.'],
+  [/tambah_user:nama_tidak_sah/, 'Nama tidak boleh kosong.'],
+  [/tambah_user:email_tidak_sah/, 'Alamat email itu tidak diterima. Periksa penulisannya.'],
+  [/tambah_user:email_sudah_ada/, 'Email itu sudah dipakai akun lain.'],
+  [/tambah_user:sandi_tidak_sah/, 'Kata sandi harus 8 sampai 72 karakter.'],
+  [/tambah_user:sandi_lemah/, 'Kata sandi terlalu lemah. Pakai yang lebih panjang dan campur huruf serta angka.'],
+  [/tambah_user:profil_gagal/, 'User belum ditambahkan: profilnya gagal disiapkan, jadi akunnya dibatalkan. Coba lagi.'],
+  [/tambah_user:akun_setengah_jadi/, 'Akun terlanjur dibuat tetapi profilnya gagal disiapkan. Hapus akun itu di Supabase > Authentication > Users, lalu coba lagi.'],
+  [/tambah_user:(?!khusus_admin)/, 'User gagal ditambahkan. Periksa daftar user, lalu coba lagi.'],
   [/'lain' column|column .*\blain\b.* does not exist/, 'Tidur lain belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_tidur_lain.sql di Supabase.'],
   [/sleep_logs_satu_malam|sleep_logs_user_id_log_date_key/, 'Tidur semalam untuk tanggal ini sudah tercatat. Muat ulang data lalu coba lagi.'],
   [/tidak_dikerjakan/, 'Tanda "Tidak dikerjakan" belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_tidak_dikerjakan.sql di Supabase.'],
@@ -1665,7 +1694,8 @@ function segarkanKepala() {
 const ISIAN = [   // [kunci, form, nama, halaman]. Empat yang pertama diisi ulang setiap data tanggal dimuat.
   ['jurnal', 'jurnal-form', 'Jurnal', 'jurnal'], ['cerita', 'cerita-form', 'Cerita hari ini', 'jurnal'], ['ibadah', 'ibadah-form', 'Sholat 5 waktu', 'ibadah'], ['tidur', 'sleep-form', 'Tidur semalam', 'tidur'],
   ['lain', 'lain-form', 'Tidur lain', 'tidur'], ['water', 'water-form', 'Air putih', 'makanan'], ['food', 'food-form', 'Makanan/minuman', 'makanan'], ['fin', 'fin-form', 'Keuangan', 'keuangan'],
-  ['tugas', 'tugas-form', 'Rencana Kegiatan', 'tugas'], ['act', 'act-form', 'Detail aktivitas', 'aktivitas'], ['blok', 'fixed-form', 'Jadwal ideal', 'pengaturan/jadwal']];
+  ['tugas', 'tugas-form', 'Rencana Kegiatan', 'tugas'], ['act', 'act-form', 'Detail aktivitas', 'aktivitas'], ['blok', 'fixed-form', 'Jadwal ideal', 'pengaturan/jadwal'],
+  ['userBaru', 'tambah-user-form', 'Tambah user', 'pengaturan/user']];
 const ISIAN_HARIAN = ISIAN.slice(0, 4);
 const potret = {};
 const isiForm = id => $$('input, select, textarea, button[aria-pressed]', $(id)).map(e =>
@@ -2762,22 +2792,28 @@ const JURNAL_KOSONG = { syukur: '', tantangan: '', rencana: '', bebas: '', fakta
 const adaJurnal = x => !!x && JURNAL.some(([k]) => adaIsi(x[k]));   // baris bisa ada hanya karena ceritanya
 function gambarJurnal() {
   const { baris: x, contoh } = catatanHarian('journal_logs'), ada = adaJurnal(x);
-  if (perluIsi('jurnal', x)) { JURNAL.forEach(([k, id]) => { $(id).value = (x && x[k]) || ''; }); potretIsian('jurnal'); }
+  if (perluIsi('jurnal', x)) { JURNAL.forEach(([k, id]) => { $(id).value = (x && x[k]) || ''; }); S.ubahJurnal = false; potretIsian('jurnal'); }
+  const tulis = !ada || S.ubahJurnal;   // yang sudah disimpan terlipat menjadi tampilan baca
   $('jurnal-submit-label').textContent = ada ? 'Perbarui jurnal hari ini' : 'Simpan jurnal hari ini';
   $('jurnal-status-badge').textContent = !S.hari ? '…' : ada ? 'Tersimpan' : 'Belum diisi';
-  $('jurnal-delete').hidden = !ada;
+  $('jurnal-baca').hidden = tulis; $('jurnal-ubah').hidden = tulis; $('jurnal-form').hidden = !tulis;
+  $('jurnal-batal').hidden = $('jurnal-delete').hidden = !(tulis && ada);
+  isiUlang($('jurnal-baca'), tulis ? [] : JURNAL.filter(([k]) => adaIsi(x[k])).map(([k]) =>
+    h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, NAMA_JURNAL[k]), ...x[k].split(/\n+/).filter(adaIsi).map(t => h('p', {}, t)))));
   $('jurnal-contoh').hidden = !contoh;
   $('jurnal-contoh').textContent = contoh ? 'Contoh: ' + contoh.syukur + ' Simpan jurnal asli untuk menggantinya.' : '';
   gambarCerita();
 }
 function pasangJurnal() {
+  $('jurnal-ubah').onclick = () => { S.ubahJurnal = true; gambarJurnal(); $('jurnal-kartu').scrollIntoView({ block: 'start' }); };
+  $('jurnal-batal').onclick = () => { tandaiIsi('jurnal', null); gambarJurnal(); $('jurnal-kartu').scrollIntoView({ block: 'nearest' }); };   // isi yang tersimpan dipasang lagi
   saatKirim($('jurnal-form'), async () => {
     wajibTermuat();
     const isi = Object.fromEntries(JURNAL.map(([k, id]) => [k, $(id).value.trim()]));
     if (!Object.values(isi).some(Boolean)) throw new Galat('Jurnal masih kosong. Isi minimal satu kotak.');
     isi.fakta_vs_kesan = isi.fakta_vs_kesan || null;
     tandaiIsi('cerita', await simpanHarian('journal_logs', isi));   // tempelan cerita yang belum disimpan tidak ikut hilang
-    gambar(); kabari('Jurnal tersimpan.');
+    gambar(); $('jurnal-kartu').scrollIntoView({ block: 'nearest' }); kabari('Jurnal tersimpan.');
   });
   tautanHapus($('jurnal-delete'), async () => {
     const x = catatanHarian('journal_logs').baris;
@@ -2922,7 +2958,7 @@ function resetSemuaForm() {
   Object.keys(terisiUntuk).forEach(k => { delete terisiUntuk[k]; });
   lupakanIsian();
   $('admin-user-form').hidden = true;
-  resetBlok(); S.ubahCerita = false;
+  resetBlok(); resetUserBaru(); S.ubahJurnal = S.ubahCerita = false;
 }
 
 /* ============================================================
@@ -3396,6 +3432,27 @@ async function gambarAdmin() {
     })))));
 }
 
+/* ---- Tambah user: akun dibuat oleh Edge Function "tambah-user", karena kunci rahasianya tidak boleh ada di aplikasi ---- */
+async function kirimUserBaru(isi) {
+  const { data, error } = await sb.functions.invoke('tambah-user', { body: isi });
+  if (!error && data && data.ok) return { data };
+  const status = error && error.context && error.context.status;
+  const kode = !error ? (data && data.galat) || 'gangguan' : status === 401 ? 'ditolak_gerbang' : !status || status === 404 ? 'tidak_terhubung' : 'gangguan';
+  return { error: { message: 'tambah_user:' + kode } };
+}
+function gambarUserBaru() {
+  const u = S.userBaru, buka = !$('tambah-user-form').hidden;
+  $('baru-jadi').hidden = !u;
+  $('baru-jadi-teks').textContent = u ? 'Akun ' + u.nama + ' (' + u.email + ') sudah bisa dipakai.' : '';
+  $('baru-buka').hidden = buka || !!u;
+  $('baru-buka').setAttribute('aria-expanded', String(buka));
+}
+function resetUserBaru() {
+  S.userBaru = null;
+  $('tambah-user-form').reset(); $('tambah-user-form').hidden = true;
+  potretIsian('userBaru'); gambarUserBaru();
+}
+
 /* ---- Arsip JSON akun ---- */
 async function susunArsip() {
   const data = {};
@@ -3605,6 +3662,21 @@ function pasangPengaturan() {
     const id = S.edit.blok ? S.edit.blok.id : null;
     const utuh = await simpanBlok(id, { title, time_label, category: $('fixed-category').value, context_scope: konteks, priority_tier: prioritas, priority: PRIORITAS_LAMA[prioritas], days: hari });
     gambar(); tutupFormBlok(); utuh ? kabari('Jadwal rutin tersimpan.') : kabari(KABAR_RIWAYAT, 'galat');
+  });
+  $('baru-buka').onclick = () => { $('admin-user-form').hidden = true; $('tambah-user-form').hidden = false; gambarUserBaru(); $('baru-nama').focus(); };
+  $('baru-batal').onclick = $('baru-tutup').onclick = resetUserBaru;
+  $('baru-salin').onclick = () => aksi($('baru-salin'), () => salin('Log Aktivitas\nAlamat: ' + alamatAplikasi() + '\nEmail: ' + S.userBaru.email + '\nKata sandi: ' + S.userBaru.sandi));
+  saatKirim($('tambah-user-form'), async () => {
+    const nama = $('baru-nama').value.trim(), email = $('baru-email').value.trim().toLowerCase(), sandi = $('baru-sandi').value.trim(), peran = $('baru-peran').value;
+    if (!nama) throw new Galat('Nama tidak boleh kosong.');
+    if (!/^\S+@\S+\.\S+$/.test(email)) throw new Galat('Isi alamat email yang benar.');
+    if (sandi.length < 8) throw new Galat('Kata sandi minimal 8 karakter.');
+    try { await panggil(() => kirimUserBaru({ nama, email, sandi, peran })); }
+    catch (e) { if (!(e instanceof Batal)) { S.admin = null; gambar(); } throw e; }   // jawaban bisa hilang di jalan padahal akunnya jadi: daftarnya dimuat ulang
+    resetUserBaru();
+    S.userBaru = { nama, email, sandi }; S.admin = null;
+    gambarUserBaru(); gambar(); $('baru-jadi').scrollIntoView({ block: 'nearest' });
+    kabari('User ditambahkan.');
   });
   $('usr-cancel').onclick = () => { $('admin-user-form').hidden = true; };
   saatKirim($('admin-user-form'), async () => {
