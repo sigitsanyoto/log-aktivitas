@@ -258,25 +258,28 @@ a.tombol { text-decoration: none; }
 .galeri-kotak button:focus-visible { outline-offset: -3px; }
 .galeri-kotak img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .galeri-tgl { position: absolute; z-index: 1; left: 6px; top: 6px; min-width: 24px; padding: 2px 6px; border-radius: var(--r-sm); background: rgba(27, 27, 30, .62); color: #fff; font: 600 12px/18px var(--teks); text-align: center; }
-#momen { background: #111114; color: #fff; }
-#momen-kepala { flex: none; padding: max(10px, env(safe-area-inset-top)) var(--lg) var(--sm); display: flex; flex-direction: column; gap: var(--sm); }
-#momen-garis { display: flex; gap: 4px; }
-#momen-garis i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .3); }
-#momen-garis i.lewat { background: #fff; }
-#momen .tombol { background: none; border-color: rgba(255, 255, 255, .5); color: #fff; }
-#momen-panggung { position: relative; flex: 1; min-height: 0; }
-#momen-isi { position: absolute; inset: 0; overflow-y: auto; display: flex; }
-#momen-isi > * { margin: auto; }
-#momen-isi img { max-width: 100%; max-height: 100%; display: block; }
-#momen-isi .pdf-pesan button { position: relative; z-index: 2; }
-#momen-mundur, #momen-maju { position: absolute; z-index: 1; top: 0; bottom: 0; }
-#momen-mundur { left: 0; width: 30%; }
-#momen-maju { right: 0; width: 70%; }
-#momen:has(#momen-isi .pdf-pesan button) #momen-mundur, #momen:has(#momen-isi .pdf-pesan button) #momen-maju { top: auto; height: 25%; }
-#momen.penutup #momen-mundur, #momen.penutup #momen-maju { display: none; }
-#momen-kaki { flex: none; padding: var(--md) var(--lg) max(var(--lg), env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 2px; max-height: 30%; overflow-y: auto; }
-#momen .kecil, #momen .label { color: rgba(255, 255, 255, .78); }
-.momen-jurnal { width: 100%; max-width: 560px; padding: var(--xl) var(--lg); display: flex; flex-direction: column; gap: var(--lg); font-size: 16px; line-height: 26px; overflow-wrap: anywhere; }
+#momen { background: var(--lowest); color: var(--on-surface); }
+#momen-kepala { flex: none; padding: max(var(--sm), env(safe-area-inset-top)) var(--lg) var(--sm); border-bottom: 1px solid var(--outline-variant); }
+#momen-kepala .tombol-ikon:disabled { cursor: default; opacity: .35; }
+#momen-isi { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.momen-hari { max-width: 560px; margin: 0 auto; padding: var(--lg) var(--lg) max(var(--xl), env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 36px; }
+.momen-hari > section { display: flex; flex-direction: column; gap: var(--xl); }
+.momen-hari > section > h3 { padding-bottom: var(--sm); border-bottom: 1px solid var(--outline-variant); margin-bottom: calc(var(--sm) - var(--xl) + 6px); }
+.momen-butir, .momen-anak { display: flex; flex-direction: column; gap: 10px; }
+.momen-anak { gap: var(--lg); padding-left: var(--md); border-left: 2px solid var(--outline-variant); }
+.momen-teks { display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.momen-teks h4 { margin: 0; }
+.momen-teks p { white-space: pre-line; }
+.momen-foto { display: grid; gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--r); overflow: hidden; }
+.momen-foto.satu { grid-template-columns: minmax(0, 1fr); }
+.momen-foto.dokumen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.momen-foto button { position: relative; aspect-ratio: 1; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: var(--sm); background: var(--container); color: var(--on-surface-variant); }
+.momen-foto.dokumen button { aspect-ratio: 3 / 4; }
+.momen-foto button.lebar { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.momen-foto button:focus-visible { outline-offset: -3px; }
+.momen-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.momen-jurnal { display: flex; flex-direction: column; gap: var(--md); font-size: 16px; line-height: 26px; overflow-wrap: anywhere; }
+#momen-kaki { display: flex; flex-direction: column; align-items: stretch; text-align: center; }
 .angka-besar { font: 700 36px/44px var(--angka); letter-spacing: 2px; }
 
 /* Bacaan (PDF) & cerita */
@@ -1081,11 +1084,12 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <div id="galeri-isi" tabindex="-1" data-dinamis></div>
 </dialog>
 <dialog id="momen" aria-labelledby="momen-tanggal">
-  <div id="momen-kepala"><div id="momen-garis" aria-hidden="true"></div>
-    <div class="antar"><h2 id="momen-tanggal" class="judul-baris"></h2><div class="baris" style="flex:none"><button id="momen-bagikan" type="button" class="tombol ringkas" style="min-height:44px" hidden>Bagikan</button><button id="momen-tutup" type="button" class="tombol ringkas" style="min-height:44px">Tutup</button></div></div></div>
-  <div id="momen-panggung"><div id="momen-isi" tabindex="-1" data-dinamis></div>
-    <button id="momen-mundur" type="button" aria-label="Foto sebelumnya"></button><button id="momen-maju" type="button" aria-label="Foto berikutnya"></button></div>
-  <div id="momen-kaki" role="status"><span id="momen-judul" class="judul-baris" data-dinamis></span><span id="momen-info" class="kecil" data-dinamis></span></div>
+  <div id="momen-kepala" class="antar">
+    <div class="baris"><button id="momen-lalu" type="button" class="tombol-ikon" aria-label="Hari sebelumnya yang punya foto"><svg class="ik" aria-hidden="true"><use href="#i-chevron_left"/></svg></button>
+      <button id="momen-depan" type="button" class="tombol-ikon" aria-label="Hari berikutnya yang punya foto"><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
+      <h2 id="momen-tanggal" class="judul-baris" role="status"></h2></div>
+    <button id="momen-tutup" type="button" class="tombol aktif">Tutup</button></div>
+  <div id="momen-isi" tabindex="-1" data-dinamis></div>
 </dialog>
 
 <!-- Foto dibuka penuh -->
@@ -2794,7 +2798,6 @@ function pasangTugas() {
    ============================================================ */
 const MAKS_FOTO = 10;
 const UKURAN_FOTO = [2560, 1e6], UKURAN_KECIL = [0, 60e3, 360];   // [sisi terpanjang, ukuran berkas, paling sedikit sisi terpendek]
-const FORM_GALERI = ['act', 'food', 'or', 'jurnal'];              // hanya foto dari sini yang masuk Galeri, jadi hanya ini yang dibuatkan gambar kecil
 const NAMA_FORM = { foto: 'Foto', tugas: 'Rencana', act: 'Aktivitas', food: 'Makan', or: 'Olahraga', cek: 'Cek kesehatan', jurnal: 'Jurnal', fin: 'Keuangan' };
 /* Keadaan isian foto per form: isi = [{ ref, job, asli, url }], awal = kode foto yang tersimpan di catatannya, sibuk = jumlah yang sedang disiapkan */
 const FOTO = {};
@@ -3192,7 +3195,7 @@ async function pilihFoto(k, daftar) {
   F.sibuk = daftar.length; gambarIsianFoto(k);
   for (const { b, kamera } of daftar) {
     try {
-      const isi = await kecilkan(b, UKURAN_FOTO), kecil = FORM_GALERI.includes(k) ? await kecilkan(isi, UKURAN_KECIL) : null;
+      const isi = await kecilkan(b, UKURAN_FOTO), kecil = await kecilkan(isi, UKURAN_KECIL);
       if (!sah()) return;
       const job = { ref: crypto.randomUUID(), uid, isi, kecil, nama: tanggal + ' ' + jamKini() + ' ' + NAMA_FORM[k], bulan: tanggal.slice(0, 7), draf: true, dibuat: Date.now(), status: 'antre', coba: 0 };
       F.isi.push({ ref: job.ref, job, asli: kamera ? b : null, url: URL.createObjectURL(kecil || isi) });
@@ -3601,10 +3604,12 @@ async function selesaikanGoogle(g) {
 
 /* ============================================================
    6d. GALERI FOTO: kotak-kotak per bulan, dan cerita per hari
-       Hanya momen: detail Aktivitas, makan, olahraga, dan "Foto hari ini". Struk, undangan, memo, dan hasil lab tidak ikut.
+       Satu hari = satu halaman yang digulir: judul dan detail catatannya, lalu fotonya, urut per menu.
+       Hanya catatan yang punya foto. Jurnal ikut sebagai penutup walau tanpa foto.
    ============================================================ */
-let galeri = null;   // { bulan, hari: Map(iso -> { momen, jurnal }), url: [] }
-let cerita1 = null;  // { iso, lembar, no, url }
+let galeri = null;   // { bulan, data: Map(bulan -> janji Map(iso -> hari)), url: [] }
+let cerita1 = null;  // { iso, foto: [], pengamat }
+const TABEL_GALERI = ['tasks', 'activity_logs', 'food_logs', 'olahraga_logs', 'cek_kesehatan', 'finance_logs', 'foto_catatan', 'journal_logs'];
 function pasangGaleri() {
   $('galeri-buka').onclick = () => bukaGaleri(S.tanggal.slice(0, 7));
   $('galeri-tutup').onclick = () => $('galeri').close();
@@ -3612,103 +3617,213 @@ function pasangGaleri() {
   $('galeri-depan').onclick = () => gantiBulan(1);
   dialogMundur('galeri', 'galeri', lepasGaleri);
   $('momen-tutup').onclick = () => $('momen').close();
-  dialogMundur('momen', 'momen', () => { if (cerita1) cerita1.lembar.forEach(l => { if (l.url) URL.revokeObjectURL(l.url); }); cerita1 = null; $('momen-isi').replaceChildren(); });
-  $('momen-mundur').onclick = () => keMomen(-1);
-  $('momen-maju').onclick = () => keMomen(1);
-  $('momen-isi').onclick = e => { if ($('momen').classList.contains('penutup')) keMomen(e.clientX < innerWidth * .3 ? -1 : 1); };
-  $('momen').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') keMomen(-1); if (e.key === 'ArrowRight') keMomen(1); });
+  dialogMundur('momen', 'momen', () => {
+    const iso = cerita1 && cerita1.iso;
+    lepasCerita(); $('momen-isi').replaceChildren();
+    if (iso && galeri && galeri.bulan !== iso.slice(0, 7)) tampilBulan(iso.slice(0, 7));   // kotak-kotaknya mengikuti hari terakhir yang dibuka
+  });
+  $('momen-lalu').onclick = () => keHari(-1);
+  $('momen-depan').onclick = () => keHari(1);
+  $('momen').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') keHari(-1); if (e.key === 'ArrowRight') keHari(1); });
 }
 function lepasGaleri() { if (galeri) galeri.url.forEach(u => URL.revokeObjectURL(u)); galeri = null; $('galeri-isi').replaceChildren(); }
 function geserBulan(bulan, n) { const [y, m] = bulan.split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + n, 1)); return d.toISOString().slice(0, 7); }
-function gantiBulan(n) { if (galeri) bukaGaleri(geserBulan(galeri.bulan, n)); }
-async function bukaGaleri(bulan) {
+function gantiBulan(n) { if (galeri) tampilBulan(geserBulan(galeri.bulan, n)); }
+function bukaGaleri(bulan) {
   lepasGaleri();
-  const kini = galeri = { bulan, hari: new Map(), url: [] }, [y, m] = bulan.split('-').map(Number);
+  galeri = { bulan, data: new Map(), url: [] };
+  bukaDialog('galeri', 'galeri');
+  tampilBulan(bulan);
+}
+/* Semua hari yang punya foto dalam satu bulan. Diingat selama galeri terbuka. */
+function muatBulan(g, bulan) {
+  if (!g.data.has(bulan)) {
+    const janji = susunBulan(bulan);
+    janji.catch(() => g.data.delete(bulan));
+    g.data.set(bulan, janji);
+  }
+  return g.data.get(bulan);
+}
+async function susunBulan(bulan) {
+  const dari = bulan + '-01', sampai = geser(geserBulan(bulan, 1) + '-01', -1);
+  const isi = await Promise.all(TABEL_GALERI.map(t => (TABEL_SEHAT.includes(t) || t === 'foto_catatan' ? ambilSehat(t, dari, sampai) : ambilSemua(t, dari, sampai, false))));
+  const per = new Map();
+  TABEL_GALERI.forEach((t, i) => isi[i].forEach(x => {
+    const iso = x[KOLOM_TANGGAL[t]];
+    if (!per.has(iso)) per.set(iso, Object.fromEntries(TABEL_GALERI.map(n => [n, []])));
+    per.get(iso)[t].push(x);
+  }));
+  const hari = new Map();
+  Array.from(per.keys()).sort().forEach(iso => { const d = susunHari(iso, per.get(iso)); if (d.foto.length) hari.set(iso, d); });
+  await muatLetak(Array.from(hari.values()).flatMap(d => d.foto.map(f => f.ref)));
+  return hari;
+}
+/* Bagian: [nama, [{ judul, info, teks, refs, momen, anak }]]. momen = foto kejadian, tampil besar; selain itu dokumen, tampil kecil. */
+function susunHari(iso, d) {
+  const urut = (daftar, jam) => daftar.slice().sort((a, b) => urutJam(jam)(a, b) || a.id - b.id);
+  const berfoto = (daftar, jam) => urut(daftar.filter(x => fotoDari(x).length), jam);
+  const jam = x => x.time_label;
+  const detail = a => ({ jam: a.start_time, judul: a.name, info: gabung(rentangJam(a), a.duration_minutes && fmtSingkat(a.duration_minutes), a.physical_note && 'Fisik: ' + a.physical_note), teks: a.note, refs: fotoDari(a), momen: true });
+  const K = kelompokDetail(iso, d.tasks, d.activity_logs, false);
+  const rencana = K.jadwal.concat(K.adhoc).map(g => {
+    const refs = g.tugas ? fotoDari(g.tugas) : [], anak = g.entri.filter(a => fotoDari(a).length).map(detail);
+    if (!refs.length && !anak.length) return null;
+    const induk = { jam: jamHariIni(g), judul: g.nama, info: gabung(jamRencana(g), g.tugas && g.tugas.adhoc_trigger && 'Pemicu: ' + g.tugas.adhoc_trigger), refs, momen: false, anak };
+    // detail yang namanya sama dengan rencananya tidak perlu dua judul
+    if (!refs.length && anak.length === 1 && anak[0].judul.trim().toLowerCase() === g.nama.trim().toLowerCase()) return Object.assign({}, anak[0], { jam: induk.jam, judul: g.nama, info: anak[0].info || induk.info });
+    return induk;
+  }).filter(Boolean);
+  const jurnal = d.journal_logs.find(x => adaJurnal(x) || fotoDari(x).length);
+  const bagian = [
+    ['Kegiatan', rencana.concat(K.lepas.filter(a => fotoDari(a).length).map(detail)).sort(urutJam(x => x.jam))],
+    ['Makan dan minum', berfoto(d.food_logs, jam).map(x => ({ judul: x.name, info: gabung(x.time_label, x.category), refs: fotoDari(x), momen: true }))],
+    ['Kesehatan', berfoto(d.olahraga_logs, jam).map(x => ({ judul: judulOlahraga(x), info: kapital(gabung(x.time_label, x.durasi_detik && fmtDurasi(x.durasi_detik), hitunganOlahraga(x), rincianOlahraga(x))), teks: x.note, refs: fotoDari(x), momen: true }))
+      .concat(berfoto(d.cek_kesehatan, jam).map(x => ({ judul: 'Cek kesehatan', info: gabung(x.time_label, teksCek(x)), teks: x.note, refs: fotoDari(x), momen: false })))],
+    ['Keuangan', berfoto(d.finance_logs, jam).map(x => ({ judul: adaIsi(x.note) ? x.note : kategoriUang(x), info: gabung(x.time_label, x.tx_type, adaIsi(x.note) && kategoriUang(x), rupiah(x.amount)), refs: fotoDari(x), momen: false }))],
+    ['Foto lain', berfoto(d.foto_catatan, () => '').map(x => ({ judul: x.judul, info: '', refs: fotoDari(x), momen: false }))],
+    ['Jurnal', jurnal ? [{ judul: '', info: '', refs: fotoDari(jurnal), momen: true, jurnal }] : []]
+  ].filter(([, isi]) => isi.length);
+  const foto = bagian.flatMap(([nama, isi]) => isi.flatMap(x => [x].concat(x.anak || [])).flatMap(x => x.refs.map(ref => ({ ref, nilai: nama === 'Jurnal' ? 2 : x.momen ? 1 : 0 }))));
+  return { bagian, foto, sampul: [2, 1, 0].map(n => foto.find(f => f.nilai === n)).find(Boolean) };   // sampul: foto hari ini, lalu momen, lalu dokumen
+}
+async function tampilBulan(bulan) {
+  const kini = galeri, [y, m] = bulan.split('-').map(Number), sah = () => galeri === kini && kini.bulan === bulan;
+  kini.bulan = bulan;
+  kini.url.splice(0).forEach(u => URL.revokeObjectURL(u));
   $('galeri-bulan').textContent = BULAN_PENUH[m - 1] + ' ' + y;
   $('galeri-depan').disabled = bulan >= hariIni().slice(0, 7);
   $('galeri-jumlah').textContent = '';
   isiUlang($('galeri-isi'), h('p', { class: 'pdf-pesan', role: 'status' }, 'Memuat…'));
-  bukaDialog('galeri', 'galeri');
   try {
-    const dari = bulan + '-01', sampai = geser(geserBulan(bulan, 1) + '-01', -1);
-    const [act, food, or, jurnal] = await Promise.all([...['activity_logs', 'food_logs'].map(t => ambilSemua(t, dari, sampai, false)), ambilSehat('olahraga_logs', dari, sampai), ambilSemua('journal_logs', dari, sampai, false)]);
-    if (galeri !== kini) return;
-    const semua = [];
-    const masuk = (x, jam, judul, info) => fotoDari(x).forEach((ref, i, d) => semua.push({ iso: x.log_date, ref, jam: jam || '', judul, info, ke: d.length > 1 ? (i + 1) + ' dari ' + d.length : '' }));
-    act.forEach(x => masuk(x, x.start_time, x.name, gabung(x.end_time && rentangJam(x), x.duration_minutes && fmtSingkat(x.duration_minutes), x.note)));
-    food.forEach(x => masuk(x, x.time_label, x.name, x.category));
-    or.forEach(x => masuk(x, x.time_label, judulOlahraga(x), kapital(gabung(x.durasi_detik && fmtDurasi(x.durasi_detik), hitunganOlahraga(x), x.note))));
-    semua.sort((a, b) => a.iso.localeCompare(b.iso) || urutJam(z => z.jam)(a, b));
-    const hari = iso => { if (!kini.hari.has(iso)) kini.hari.set(iso, { momen: [], jurnal: null, sampul: null }); return kini.hari.get(iso); };
-    semua.forEach(x => hari(x.iso).momen.push(x));
-    const n0 = semua.length;
-    jurnal.forEach(x => masuk(x, '', 'Foto hari ini', ''));
-    semua.slice(n0).forEach(x => { const d = hari(x.iso); d.momen.push(x); d.sampul = d.sampul || x; });
-    jurnal.forEach(x => { if (kini.hari.has(x.log_date) && adaJurnal(x)) kini.hari.get(x.log_date).jurnal = x; });
-    await muatLetak(semua.map(x => x.ref));
-    if (galeri !== kini) return;
-    $('galeri-jumlah').textContent = semua.length ? semua.length + ' foto, ' + kini.hari.size + ' hari' : '';
-    const urut = Array.from(kini.hari.keys()).sort();
-    isiUlang($('galeri-isi'), urut.length ? h('div', { class: 'galeri-kotak' }, urut.map(iso => kotak(iso, kini.hari.get(iso))))
-      : h('div', { class: 'pdf-pesan' }, h('p', {}, 'Belum ada foto di bulan ini.'), h('p', { class: 'kecil' }, 'Foto dari Aktivitas, Makan, Olahraga, dan Jurnal akan terkumpul di sini.')));
+    const hari = await muatBulan(kini, bulan);
+    if (!sah()) return;
+    $('galeri-jumlah').textContent = hari.size ? jumlah(Array.from(hari.values()), d => d.foto.length) + ' foto, ' + hari.size + ' hari' : '';
+    isiUlang($('galeri-isi'), hari.size ? h('div', { class: 'galeri-kotak' }, Array.from(hari, ([iso, d]) => kotak(iso, d)))
+      : h('div', { class: 'pdf-pesan' }, h('p', {}, 'Belum ada foto di bulan ini.'), h('p', { class: 'kecil' }, 'Semua foto yang ditambahkan ke catatan akan terkumpul di sini.')));
   } catch (e) {
-    if (galeri !== kini || e instanceof Batal) return;
-    isiUlang($('galeri-isi'), pesanFoto(e, () => bukaGaleri(bulan)));
+    if (!sah() || e instanceof Batal) return;
+    isiUlang($('galeri-isi'), pesanFoto(e, () => { if (sah()) tampilBulan(bulan); }));
   }
   function kotak(iso, d) {
-    const b = h('button', { type: 'button', 'aria-label': 'Buka cerita ' + tglPanjang(iso) + ', ' + d.momen.length + ' foto', onclick: () => bukaMomen(iso) }, h('span', { class: 'galeri-tgl' }, String(pecah(iso)[2])));
-    ambilFoto((d.sampul || d.momen[0]).ref, true).then(isi => {
-      if (galeri !== kini) return;
+    const b = h('button', { type: 'button', 'aria-label': 'Buka cerita ' + tglPanjang(iso) + ', ' + d.foto.length + ' foto', onclick: () => bukaHari(iso, d) }, h('span', { class: 'galeri-tgl' }, String(pecah(iso)[2])));
+    ambilFoto(d.sampul.ref, true).then(isi => {
+      if (!sah()) return;
       const u = URL.createObjectURL(isi); kini.url.push(u);
       b.prepend(h('img', { src: u, alt: '' }));
-    }).catch(e => { if (galeri === kini && !(e instanceof Batal)) b.prepend(ikon('image', 'ik')); });
+    }).catch(e => { if (sah() && !(e instanceof Batal)) b.prepend(ikon('image', 'ik')); });
     return b;
   }
 }
 
 /* ---- Cerita satu hari ---- */
-function bukaMomen(iso) {
-  const d = galeri.hari.get(iso);
-  cerita1 = { iso, no: -1, lembar: d.momen.map(x => ({ x, url: '', isi: null })).concat(d.jurnal ? [{ jurnal: d.jurnal }] : []) };
-  $('momen-tanggal').textContent = HARI[hariKe(iso)] + ', ' + tglPanjang(iso);
-  isiUlang($('momen-garis'), cerita1.lembar.map(() => h('i')));
-  bukaDialog('momen', 'momen');
-  tampilMomen(0);
-}
-function keMomen(n) {
+const namaHari = iso => { const [y, m, t] = pecah(iso); return HARI[hariKe(iso)] + ', ' + t + ' ' + BULAN_PENUH[m - 1] + (y === pecah(hariIni())[0] ? '' : ' ' + y); };
+function lepasCerita() {
   if (!cerita1) return;
-  const no = cerita1.no + n;
-  if (no >= cerita1.lembar.length) return $('momen').close();
-  tampilMomen(Math.max(0, no));
+  cerita1.pengamat.disconnect();
+  cerita1.foto.forEach(f => { f.dekat = false; lepasUrl(f, 'kecil'); lepasUrl(f, 'besar'); });
+  cerita1 = null;
 }
-async function tampilMomen(no) {
-  const kini = cerita1, l = kini.lembar[no], wadah = $('momen-isi');
-  kini.no = no;
-  Array.from($('momen-garis').children).forEach((g, i) => { g.className = i <= no ? 'lewat' : ''; });
-  $('momen-bagikan').hidden = true;
-  $('momen').classList.toggle('penutup', !!l.jurnal);
-  $('momen-judul').textContent = l.jurnal ? 'Jurnal hari ini' : l.x.judul;
-  $('momen-info').textContent = l.jurnal ? '' : gabung((l.x.info || '').startsWith(l.x.jam) ? '' : l.x.jam, l.x.info, l.x.ke);
-  $('momen-info').hidden = !$('momen-info').textContent;
-  if (l.jurnal) {
-    isiUlang(wadah, h('div', { class: 'momen-jurnal' }, JURNAL.filter(([k]) => adaIsi(l.jurnal[k])).map(([k]) =>
-      h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, NAMA_JURNAL[k]), l.jurnal[k].split(/\n+/).filter(adaIsi).map(t => h('p', {}, t))))));
-    wadah.scrollTop = 0;
-    return;
+function lepasUrl(f, k) { if (f.url[k]) URL.revokeObjectURL(f.url[k]); f.url[k] = ''; }
+function bukaHari(iso, d) {
+  lepasCerita();
+  // foto dimuat saat hampir terlihat, dan yang besar dilepas lagi setelah jauh, supaya HP tidak kehabisan memori
+  const pengamat = new IntersectionObserver(daftar => daftar.forEach(x => { const f = x.target.foto; f.dekat = x.isIntersecting; if (f.dekat) muatPetak(f); else { lepasUrl(f, 'besar'); pasangPetak(f); } }), { root: $('momen-isi'), rootMargin: '900px 0px' });
+  const kini = cerita1 = { iso, d, foto: [], pengamat, tuju: {} };
+  $('momen-tanggal').textContent = namaHari(iso);
+  isiUlang($('momen-isi'), h('div', { class: 'momen-hari' }, h('div', { id: 'momen-galat', hidden: true }), d.bagian.map(([nama, isi]) =>
+    h('section', {}, h('h3', { class: 'label' }, nama), isi.map(butir))), h('div', { id: 'momen-kaki' })));
+  $('momen-lalu').disabled = $('momen-depan').disabled = true;
+  bukaDialog('momen', 'momen');
+  $('momen-isi').scrollTop = 0;
+  kini.foto.forEach(f => pengamat.observe(f.el));
+  cariTetangga(kini);
+
+  function butir(x) {
+    return h('article', { class: 'momen-butir' },
+      x.judul && h('div', { class: 'momen-teks' }, h('h4', { class: 'judul-baris' }, x.judul), x.info && h('p', { class: 'kecil' }, x.info), adaIsi(x.teks) && h('p', {}, x.teks)),
+      x.refs.length > 0 && h('div', { class: 'momen-foto ' + (x.momen ? 'besar' : 'dokumen') + (x.refs.length === 1 ? ' satu' : '') }, x.refs.map((ref, i) => petak(x, ref, i))),
+      x.anak && x.anak.length > 0 && h('div', { class: 'momen-anak' }, x.anak.map(butir)),
+      x.jurnal && adaJurnal(x.jurnal) && h('div', { class: 'momen-jurnal' }, JURNAL.filter(([k]) => adaIsi(x.jurnal[k])).map(([k]) =>
+        h('div', { class: 'tumpuk-xs' }, h('span', { class: 'kecil' }, NAMA_JURNAL[k]), x.jurnal[k].split(/\n+/).filter(adaIsi).map(t => h('p', {}, t))))));
   }
-  if (!l.isi) isiUlang(wadah, h('p', { class: 'pdf-pesan', role: 'status' }, 'Memuat…'));
+  function petak(x, ref, i) {
+    const n = x.refs.length, judul = x.judul || 'Foto hari ini';
+    // hanya foto yang selebar layar yang memakai berkas besar
+    const f = { ref, lebar: x.momen && i === 0 && n % 2 === 1, satu: x.momen && n === 1, dekat: false, url: { kecil: '', besar: '' }, galat: null };
+    f.el = h('button', { type: 'button', class: f.lebar ? 'lebar' : '', 'aria-label': 'Buka foto ' + judul + (n > 1 ? ', ' + (i + 1) + ' dari ' + n : ''), onclick: () => { if (f.galat && f.galat.kode !== 'hilang') { f.galat = null; pasangPetak(f); muatPetak(f); } else if (!f.galat) lihatFoto({ refs: x.refs, judul, mulai: i }); } });
+    f.el.foto = f;
+    kini.foto.push(f);
+    return f.el;
+  }
+}
+/* Gambar kecil dulu supaya halamannya langsung terisi, lalu diganti foto besarnya */
+async function muatPetak(f) {
+  const kini = cerita1, sah = () => cerita1 === kini && f.dekat;
+  for (const k of f.lebar ? ['kecil', 'besar'] : ['kecil']) {
+    if (f.url[k] || f.galat) continue;
+    try {
+      const isi = await ambilFoto(f.ref, k === 'kecil');
+      if (!sah()) return;
+      if (!f.url[k]) f.url[k] = URL.createObjectURL(isi);
+      pasangPetak(f);
+    } catch (e) {
+      if (!sah() || e instanceof Batal) return;
+      if (k === 'besar' && f.url.kecil) return;   // gambar kecilnya sudah tampil
+      f.galat = e; pasangPetak(f);
+      const g = $('momen-galat');
+      if (e.kode !== 'hilang' && g.hidden) { g.hidden = false; isiUlang(g, pesanFoto(e, () => { if (cerita1 === kini) bukaHari(kini.iso, kini.d); })); }
+    }
+  }
+}
+function pasangPetak(f) {
+  const u = f.url.besar || f.url.kecil;
+  if (f.galat) return isiUlang(f.el, ikon('image', 'ik'), h('span', { class: 'kecil' }, f.galat.kode === 'hilang' ? 'Sudah tidak ada di Google Drive' : 'Ketuk untuk coba lagi'));
+  if (!u) return isiUlang(f.el);
+  let g1 = f.el.querySelector('img');
+  if (!g1) {
+    g1 = h('img', { alt: '' });
+    if (f.satu) g1.onload = () => { f.el.style.aspectRatio = Math.min(1.8, Math.max(.75, g1.naturalWidth / g1.naturalHeight)); };
+    isiUlang(f.el, g1);
+  }
+  if (g1.src !== u) g1.src = u;
+}
+/* Hari berfoto terdekat sebelum dan sesudahnya. Hari tanpa foto dilompati, juga kalau jaraknya berbulan-bulan. */
+async function cariTetangga(kini) {
+  const g = galeri, sah = () => cerita1 === kini && galeri === g;
+  await Promise.all([-1, 1].map(async arah => {
+    try {
+      const hari = await muatBulan(g, kini.iso.slice(0, 7)), urut = Array.from(hari.keys());
+      const iso = urut[urut.indexOf(kini.iso) + arah] || await hariBerfoto(kini.iso.slice(0, 7), arah);
+      if (sah()) kini.tuju[arah] = iso;
+    } catch (e) { if (!(e instanceof Galat || e instanceof Batal)) console.error(e); }
+  }));
+  if (!sah()) return;
+  $('momen-lalu').disabled = !kini.tuju[-1]; $('momen-depan').disabled = !kini.tuju[1];
+  isiUlang($('momen-kaki'), kini.tuju[-1] ? h('button', { type: 'button', class: 'tombol', onclick: () => keHari(-1) }, 'Hari sebelumnya: ' + namaHari(kini.tuju[-1])) : h('p', { class: 'kecil' }, 'Ini hari pertama yang punya foto.'));
+}
+async function hariBerfoto(bulan, arah) {   // di luar bulan itu
+  const batas = arah < 0 ? bulan + '-01' : geserBulan(bulan, 1) + '-01';
+  const ada = await Promise.all(TABEL_GALERI.map(async t => {
+    const kolom = KOLOM_TANGGAL[t];
+    const baca = () => { const q = sb.from(t).select(kolom).eq('user_id', S.uid).eq('is_demo', false).or('foto.not.is.null,foto_daftar.not.is.null'); return (arah < 0 ? q.lt(kolom, batas) : q.gte(kolom, batas)).order(kolom, { ascending: arah > 0 }).limit(1); };
+    const x = (await panggil(baca))[0];
+    return x && x[kolom];
+  }));
+  const urut = ada.filter(Boolean).sort();
+  return arah < 0 ? urut.pop() : urut[0];
+}
+async function keHari(arah) {
+  const kini = cerita1, iso = kini && kini.tuju[arah], g = galeri;
+  if (!iso || $('foto-lihat').open) return;
+  $('momen-lalu').disabled = $('momen-depan').disabled = true;
   try {
-    l.isi = l.isi || await ambilFoto(l.x.ref);
-    if (cerita1 !== kini || kini.no !== no) return;
-    l.url = l.url || URL.createObjectURL(l.isi);
-    isiUlang(wadah, h('img', { src: l.url, alt: l.x.judul }));
-    $('momen-bagikan').hidden = false; $('momen-bagikan').onclick = () => bagikanFoto(l.isi);
+    const d = (await muatBulan(g, iso.slice(0, 7))).get(iso);
+    if (cerita1 === kini && galeri === g && d) bukaHari(iso, d);
   } catch (e) {
-    if (cerita1 !== kini || kini.no !== no || e instanceof Batal) return;
-    isiUlang(wadah, pesanFoto(e, () => tampilMomen(no)));
+    if (cerita1 !== kini || e instanceof Batal) return;
+    kabari(e instanceof Galat ? e.message : 'Hari itu gagal dibuka. Coba lagi.', 'galat');
+    $('momen-lalu').disabled = !kini.tuju[-1]; $('momen-depan').disabled = !kini.tuju[1];
   }
-  const lanjut = kini.lembar[no + 1];   // foto berikutnya disiapkan duluan, supaya ketukannya terasa langsung
-  if (lanjut && lanjut.x) ambilFoto(lanjut.x.ref).catch(() => {});
 }
 
 /* ============================================================
