@@ -11,7 +11,7 @@ h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.15rem;margin-top:1.8em}
 </head>
 <body>
 <h1>Kebijakan Privasi dan Ketentuan Log Aktivitas</h1>
-<p>Berlaku sejak 25 Desember 2026.</p>
+<p>Berlaku sejak 26 Desember 2026.</p>
 <p>Log Aktivitas adalah aplikasi pribadi untuk mencatat kegiatan harian: rencana, aktivitas, makan, kesehatan, tidur, ibadah, keuangan, dan jurnal. Akun hanya dibuat oleh Admin.</p>
 
 <h2>Data yang disimpan</h2>
@@ -19,21 +19,21 @@ h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.15rem;margin-top:1.8em}
 <p>Foto yang ditambahkan sebelum aplikasi memakai Google Drive tetap disimpan di Supabase. Foto yang belum selesai dikirim disimpan sementara di perangkat Anda.</p>
 
 <h2>Google Drive</h2>
-<p>Kalau Anda memilih menghubungkan Google Drive, foto yang Anda tambahkan disimpan di Google Drive Anda sendiri.</p>
+<p>Kalau Anda memilih menghubungkan Google Drive, foto yang Anda tambahkan disimpan di Google Drive Anda sendiri. Seminggu sekali, saat aplikasi dibuka, salinan semua catatan Anda (tanpa foto) juga disimpan di sana sebagai cadangan.</p>
 <ul>
 <li>Aplikasi hanya meminta izin untuk berkas yang dibuatnya sendiri (drive.file). Berkas lain di Google Drive Anda tidak bisa dibuka.</li>
-<li>Izin ini hanya dipakai untuk menyimpan, menampilkan, memberi nama, dan menghapus foto catatan Anda. Foto yang dihapus dipindahkan ke Sampah Google Drive.</li>
+<li>Izin ini hanya dipakai untuk menyimpan, menampilkan, memberi nama, dan menghapus foto catatan Anda, serta untuk menyimpan, membaca, dan menghapus berkas cadangan. Lima cadangan terakhir disimpan. Foto yang dihapus dan cadangan yang lebih lama dipindahkan ke Sampah Google Drive.</li>
 <li>Izin dari Google disimpan terenkripsi di Supabase, supaya Anda tidak perlu masuk berulang kali. Alamat email akun Google yang terhubung dan kode letak fotonya juga disimpan di sana.</li>
-<li>Karena mengelola server, Admin secara teknis masih mungkin membuka foto dari aplikasi ini, walaupun aplikasi tidak menyediakan tombol untuk itu.</li>
+<li>Karena mengelola server, Admin secara teknis masih mungkin membuka foto dan cadangan dari aplikasi ini, walaupun aplikasi tidak menyediakan tombol untuk itu.</li>
 <li>Data dari Google tidak dijual, tidak dipakai untuk iklan, dan tidak diberikan kepada pihak lain.</li>
 </ul>
 <p>Penggunaan informasi yang diterima dari Google API mengikuti <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, termasuk ketentuan Limited Use.</p>
 
 <h2>Mencabut izin dan menghapus data</h2>
-<p>Izin bisa diputuskan lewat Profil &gt; Google Drive di aplikasi. Izin yang tersimpan di Supabase lalu dihapus. Izin juga bisa dicabut di <a href="https://myaccount.google.com/connections">akun Google Anda</a>, tetapi setelah itu foto lama mungkin tidak bisa dibuka lagi dari aplikasi, walaupun Anda menghubungkannya kembali. Dengan kedua cara itu, foto tetap ada di Google Drive Anda dan bisa Anda hapus sendiri. Untuk menghapus akun dan catatan, hubungi Admin yang memberi Anda akun.</p>
+<p>Izin bisa diputuskan lewat Profil &gt; Google Drive di aplikasi. Izin yang tersimpan di Supabase lalu dihapus. Izin juga bisa dicabut di <a href="https://myaccount.google.com/connections">akun Google Anda</a>, tetapi setelah itu foto lama mungkin tidak bisa dibuka lagi dari aplikasi, walaupun Anda menghubungkannya kembali. Dengan kedua cara itu, cadangan otomatis berhenti, sedangkan foto dan cadangan yang sudah tersimpan tetap ada di Google Drive Anda dan bisa Anda hapus sendiri. Untuk menghapus akun dan catatan, hubungi Admin yang memberi Anda akun.</p>
 
 <h2>Ketentuan pemakaian</h2>
-<p>Aplikasi ini disediakan apa adanya untuk pencatatan pribadi, tanpa jaminan selalu tersedia. Simpan cadangan catatan Anda secara berkala. Jaga kerahasiaan kata sandi Anda.</p>
+<p>Aplikasi ini disediakan apa adanya untuk pencatatan pribadi, tanpa jaminan selalu tersedia. Cadangan otomatis hanya berjalan kalau Google Drive terhubung. Kalau tidak, simpan cadangan catatan Anda secara berkala lewat Arsip data. Jaga kerahasiaan kata sandi Anda.</p>
 
 <h2>Pertanyaan</h2>
 <p>Hubungi Admin yang memberi Anda akun.</p>
