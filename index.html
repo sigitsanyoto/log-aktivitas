@@ -140,14 +140,21 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .hari-grup { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--xs); }
 .hari-grup .keping span { padding: 6px 0; }
 
-/* Pilihan berikon: lingkaran 44, ikon 22, nama 13. Ukurannya sama di Tidur, Aktivitas, dan Jurnal. Ketuk lagi untuk mengosongkan. */
-.ikon-grup { display: grid; grid-template-columns: repeat(var(--kolom, 4), minmax(0, 1fr)); gap: var(--md) var(--xs); padding-top: var(--xs); }
+/* Pilihan berikon: lingkaran 44, ikon 22, nama 13. Ukurannya sama di semua halaman. Ketuk lagi untuk mengosongkan. */
+.ikon-grup { display: grid; grid-template-columns: repeat(var(--kolom, 4), minmax(min-content, 1fr)); gap: var(--md) var(--xs); padding-top: var(--xs); }
 .ikon-pilih { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; font: 400 13px/17px var(--teks); color: var(--on-surface-variant); text-align: center; border-radius: var(--r); }
 .ikon-pilih > span:first-child { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--outline-variant); border-radius: 50%; background: var(--lowest); color: var(--on-surface); }
 .ikon-pilih .ik { width: 22px; height: 22px; }
 .ikon-pilih[aria-pressed="true"] { color: var(--primary); }
 .ikon-pilih[aria-pressed="true"] > span:first-child { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+@media (max-width: 359px) { .ikon-grup { column-gap: 2px; margin-inline: -10px; } .ikon-pilih { font-size: 11.5px; } }
 .ikon-nama { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Kartu "Yang dirasakan" di Analisa */
+.sel-ikon { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 44px; margin: 0 auto; }
+.arti-ikon { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.pemicu-emosi { display: flex; align-items: flex-start; gap: var(--sm); }
+.pemicu-emosi .ik { flex: none; margin-top: 2px; }
 
 /* Lencana */
 .lencana { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--r-sm); background: var(--container); font: 400 13px/17px var(--teks); color: var(--on-surface-variant); white-space: nowrap; flex: none; align-self: flex-start; }
@@ -204,7 +211,7 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .catatan { display: flex; flex-direction: column; overflow-wrap: anywhere; }
 .catatan p { white-space: pre-line; }
 .catatan .tautan { align-self: flex-start; padding-left: 0; font-size: 13px; }
-.petunjuk-jurnal { color: var(--on-surface-variant); }
+.petunjuk-jurnal { font-size: 13px; line-height: 20px; color: var(--on-surface-variant); }
 .petunjuk { border-left: 3px solid var(--tertiary-container); padding: 2px 0 2px var(--md); }
 .daftar-titik { display: flex; flex-direction: column; gap: 6px; }
 
@@ -697,6 +704,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <label class="tumpuk-xs"><span class="label">Makanan/minuman yang dikonsumsi</span>
           <input id="food-name" class="isian" type="text" maxlength="300" placeholder="mis. Nasi uduk, telur dadar, teh tawar"></label>
+        <div class="tumpuk-xs"><span class="label">Bagaimana rasanya? (opsional)</span><div data-ikon-pilih="food" style="--kolom:5"></div></div>
         <div data-foto="food"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="food-submit-label">Catat makanan/minuman</span></button>
           <button id="food-cancel" class="tombol" type="button" hidden>Batal</button></div>
@@ -735,9 +743,10 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <label class="tumpuk-xs"><span class="label">Kalori</span><input id="or-kalori" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="kkal"></label>
         </div>
         <div class="dua">
-          <label class="tumpuk-xs"><span class="label">Rasanya</span><select id="or-rasa" class="isian"><option value="">–</option><option value="ringan">Ringan</option><option value="sedang">Sedang</option><option value="berat">Berat</option></select></label>
+          <label class="tumpuk-xs"><span class="label">Beratnya</span><select id="or-rasa" class="isian"><option value="">–</option><option value="ringan">Ringan</option><option value="sedang">Sedang</option><option value="berat">Berat</option></select></label>
           <label id="or-langkah-wrap" class="tumpuk-xs"><span class="label">Langkah</span><input id="or-langkah" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="mis. 5.946"></label>
         </div>
+        <div class="tumpuk-xs"><span class="label">Bagaimana rasanya di badan? (opsional)</span><div data-ikon-pilih="or" style="--kolom:5"></div></div>
         <label class="tumpuk-xs"><span class="label">Catatan</span><input id="or-note" class="isian" type="text" maxlength="500" placeholder="mis. keliling kompleks, lutut agak nyeri"></label>
         <div data-foto="or"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="or-submit-label">Simpan olahraga</span></button>
@@ -772,6 +781,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <label class="tumpuk-xs"><span class="label">Tinggi badan</span><input id="cek-tinggi" class="isian" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="cm"></label>
         </div>
         <p class="kecil">Tinggi cukup diisi sekali. Berikutnya terisi sendiri dan dipakai untuk menghitung IMT.</p>
+        <div class="tumpuk-xs"><span class="label">Bagaimana badanmu hari itu? (opsional)</span><div data-ikon-pilih="cek" style="--kolom:5"></div></div>
         <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span><input id="cek-note" class="isian" type="text" maxlength="500" placeholder="mis. cek di puskesmas"></label>
         <div data-foto="cek"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="cek-submit-label">Simpan hasil cek</span></button>
@@ -850,7 +860,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <button id="jurnal-tambah" type="button" class="tautan" style="margin:-4px 0">Tambah cuaca dan kebaikan</button>
         <div id="jurnal-lagi" class="tumpuk" hidden>
           <div class="tumpuk-xs"><span class="label">Cuaca (boleh lebih dari satu)</span><div data-ikon-pilih="cuaca" data-banyak></div></div>
-          <div class="tumpuk-xs"><span class="label">Kebaikan hari ini (boleh lebih dari satu)</span><div data-ikon-pilih="kebaikan" data-banyak style="--kolom:2"></div></div>
+          <div class="tumpuk-xs"><span class="label">Kebaikan hari ini (boleh lebih dari satu)</span><div data-ikon-pilih="kebaikan" data-banyak></div></div>
         </div>
         <p id="jurnal-petunjuk" class="petunjuk-jurnal"></p>
         <div id="jurnal-kotak" class="tumbuh"><textarea id="jurnal-isi" class="isian" maxlength="40000" aria-labelledby="jurnal-judul" aria-describedby="jurnal-petunjuk" placeholder="Hari ini..."></textarea></div>
@@ -1857,8 +1867,9 @@ const PILIHAN_IKON = {
   emosi: [['senang', 'Senang', 'sunny'], ['tenang', 'Tenang', 'eco'], ['biasa', 'Biasa', 'cloud'], ['lelah', 'Lelah', 'battery_low'], ['cemas', 'Cemas', 'airwave'], ['kesal', 'Kesal', 'fire']],
   suasana: [['sangat_baik', 'Sangat baik', 'wajah5'], ['baik', 'Baik', 'wajah4'], ['biasa', 'Biasa', 'wajah3'], ['buruk', 'Buruk', 'wajah2'], ['sangat_buruk', 'Sangat buruk', 'wajah1']],
   cuaca: [['cerah', 'Cerah', 'sunny'], ['berawan', 'Berawan', 'partly_cloudy_day'], ['hujan', 'Hujan', 'rainy'], ['panas', 'Panas', 'thermometer']],
-  kebaikan: [['membantu', 'Membantu', 'handshake'], ['mendengarkan', 'Mendengarkan', 'hearing'], ['berbagi', 'Berbagi', 'volunteer_activism'], ['memaafkan', 'Memaafkan', 'favorite']]
+  kebaikan: [['membantu', 'Membantu', 'handshake'], ['mendengarkan', 'Mendengar', 'hearing'], ['berbagi', 'Berbagi', 'volunteer_activism'], ['memaafkan', 'Memaafkan', 'favorite']]
 };
+['food', 'or', 'cek'].forEach(k => { PILIHAN_IKON[k] = PILIHAN_IKON.suasana; });   // wajah yang sama di Makan, Olahraga, dan Cek kesehatan; disimpan di kolom "wajah"
 const pilihanIkon = (jenis, k) => PILIHAN_IKON[jenis].find(p => p[0] === k);
 const namaIkon = (jenis, k) => { const p = pilihanIkon(jenis, k); return p ? p[1] : ''; };
 /* Beberapa nilai menjadi "Cerah, Panas", dalam urutan pilihannya */
@@ -1870,7 +1881,7 @@ const aturIkon = (jenis, nilai) => $$('button', wadahIkon(jenis)).forEach(b => b
 function pasangIkon() {
   $$('[data-ikon-pilih]').forEach(w => {
     const jenis = w.dataset.ikonPilih, banyak = 'banyak' in w.dataset;
-    w.className = 'ikon-grup'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', { kualitas: 'Kualitas tidur', emosi: 'Emosi', suasana: 'Suasana hati', cuaca: 'Cuaca', kebaikan: 'Kebaikan hari ini' }[jenis]);
+    w.className = 'ikon-grup'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', { kualitas: 'Kualitas tidur', emosi: 'Emosi', suasana: 'Suasana hati', cuaca: 'Cuaca', kebaikan: 'Kebaikan hari ini', food: 'Bagaimana rasanya', or: 'Rasanya di badan', cek: 'Keadaan badan' }[jenis]);
     w.append(...PILIHAN_IKON[jenis].map(([k, nama, gb]) => h('button', { type: 'button', class: 'ikon-pilih', 'data-nilai': k, 'aria-pressed': 'false', onclick: () => {
       const lama = nilaiIkon(jenis), ada = lama.includes(k);
       aturIkon(jenis, ada ? lama.filter(x => x !== k) : banyak ? lama.concat(k) : k);
@@ -1887,6 +1898,11 @@ function kolomIkon(baris, ...jenis) {
   });
   return isi;
 }
+
+const kolomWajah = (baris, k) => { const v = nilaiIkon(k)[0]; return v || (baris && 'wajah' in baris) ? { wajah: v || null } : {}; };
+/* "Rasanya baik" untuk makanan, "Badan terasa baik" untuk olahraga dan cek kesehatan */
+const teksWajah = (x, awal) => x.wajah ? awal + ' ' + namaIkon('suasana', x.wajah).toLowerCase() : '';
+const rasaMakan = x => teksWajah(x, 'Rasanya'), rasaBadan = x => teksWajah(x, 'Badan terasa');
 
 /* ---- tanggal: selalu 'YYYY-MM-DD' menurut jam perangkat ---- */
 const dua = n => String(n).padStart(2, '0');
@@ -2240,6 +2256,7 @@ const PESAN_GALAT = [
   [/tambah_user:akun_setengah_jadi/, 'Akun terlanjur dibuat tetapi profilnya gagal disiapkan. Hapus akun itu di Supabase > Authentication > Users, lalu coba lagi.'],
   [/tambah_user:(?!khusus_admin)/, 'User gagal ditambahkan. Periksa daftar user, lalu coba lagi.'],
   [/'(kualitas|emosi|suasana|cuaca|kebaikan)' column|column .*\b(kualitas|emosi|suasana|cuaca|kebaikan)\b.* does not exist/, 'Pilihan berikon belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_suasana.sql di Supabase.'],
+  [/'wajah' column|column .*\bwajah\b.* does not exist/, 'Pilihan wajah belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_wajah.sql di Supabase.'],
   [/'lain' column|column .*\blain\b.* does not exist/, 'Tidur lain belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_tidur_lain.sql di Supabase.'],
   [/sleep_logs_satu_malam|sleep_logs_user_id_log_date_key/, 'Tidur semalam untuk tanggal ini sudah tercatat. Muat ulang data lalu coba lagi.'],
   [/tidak_dikerjakan/, 'Tanda "Tidak dikerjakan" belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_tidak_dikerjakan.sql di Supabase.'],
@@ -3797,15 +3814,15 @@ function susunHari(iso, d) {
   const jurnal = d.journal_logs.find(x => adaJurnal(x) || (x.kebaikan || []).length || fotoDari(x).length);
   const olahraga = urut(d.olahraga_logs, jam).map(x => {
     const b = { jam: x.time_label, teks: x.note, refs: fotoDari(x) }, lama = x.durasi_detik && durasiTertulis(x.durasi_detik);
-    return Object.assign(b, polos(b) ? { ringkas: true, judul: gabung(judulOlahraga(x), lama) } : { judul: judulOlahraga(x), info: kapital(gabung(lama, hitunganOlahraga(x), rincianOlahraga(x))) });
+    return Object.assign(b, polos(b) ? { ringkas: !x.wajah, judul: gabung(judulOlahraga(x), lama), info: rasaBadan(x) } : { judul: judulOlahraga(x), info: kapital(gabung(lama, hitunganOlahraga(x), rincianOlahraga(x), rasaBadan(x))) });
   });
   const cek = urut(d.cek_kesehatan, jam).map(x => {
     const b = { jam: x.time_label, teks: x.note, refs: fotoDari(x) };
-    return Object.assign(b, polos(b) ? { ringkas: true, judul: gabung(teksCek(x)) } : { judul: 'Cek kesehatan', info: gabung(teksCek(x)) });
+    return Object.assign(b, polos(b) ? { ringkas: !x.wajah, judul: gabung(teksCek(x)), info: rasaBadan(x) } : { judul: 'Cek kesehatan', info: gabung(teksCek(x), rasaBadan(x)) });
   });
   const bagian = [
     ['Kegiatan', rencana.concat(K.lepas.map(a => detail(a, false))).sort(urutJam(x => x.jam))],
-    ['Makan dan minum', urut(d.food_logs, jam).map(x => ({ jam: x.time_label, judul: x.name, refs: fotoDari(x), ringkas: !fotoDari(x).length }))],
+    ['Makan dan minum', urut(d.food_logs, jam).map(x => ({ jam: x.time_label, judul: x.name, info: rasaMakan(x), refs: fotoDari(x), ringkas: !fotoDari(x).length && !x.wajah }))],
     ['Kesehatan', olahraga.concat(cek)],
     ['Keuangan', urut(d.finance_logs, jam).map(x => ({ jam: x.time_label, judul: adaIsi(x.note) ? satuBaris(x.note) : kategoriUang(x), kanan: (x.tx_type === 'Masuk' ? '+' : '') + rupiah(x.amount), refs: fotoDari(x), ringkas: !fotoDari(x).length }))],
     ['Foto lain', urut(d.foto_catatan, () => '').map(x => ({ judul: x.judul, refs: fotoDari(x) }))],
@@ -4286,12 +4303,12 @@ function pasangMakanan() {
       return { time_label: S.edit.water ? rapikanJam($('water-time').value) : jamAtauKini('water-time'), amount_ml: n };
     } });
   makan = pasangDaftarSederhana({ kunci: 'food', tabel: 'food_logs', foto: true, tambah: 'Catat makanan/minuman',
-    kosongkan: () => { $('food-time').value = ''; $('food-cat').value = ''; $('food-name').value = ''; },
-    isi: x => { $('food-time').value = x.time_label || ''; $('food-cat').value = x.category; $('food-name').value = x.name; },
+    kosongkan: () => { $('food-time').value = ''; $('food-cat').value = ''; $('food-name').value = ''; aturIkon('food', null); },
+    isi: x => { $('food-time').value = x.time_label || ''; $('food-cat').value = x.category; $('food-name').value = x.name; aturIkon('food', x.wajah); },
     baca: () => {
       if (!$('food-cat').value) throw new Galat('Pilih kategorinya.');
       if (!adaIsi($('food-name').value)) throw new Galat('Tulis apa yang dimakan atau diminum.');
-      return { time_label: S.edit.food ? rapikanJam($('food-time').value) : jamAtauKini('food-time'), category: $('food-cat').value, name: $('food-name').value.trim() };
+      return { time_label: S.edit.food ? rapikanJam($('food-time').value) : jamAtauKini('food-time'), category: $('food-cat').value, name: $('food-name').value.trim(), ...kolomWajah(S.edit.food, 'food') };
     } });
   $$('[data-air]').forEach(b => { b.onclick = () => { $('water-amount').value = b.dataset.air; }; });
 }
@@ -4305,7 +4322,7 @@ function gambarMakanan() {
   $('water-total').textContent = nyata(w).length ? angka(total) + ' ml' : 'Belum diisi';
   $('water-progress').style.width = Math.min(100, Math.round(total / target * 100)) + '%';
   isiUlang($('water-list'), w.length ? w.map(x => air.butir(x, angka(x.amount_ml) + ' ml', x.time_label || 'tanpa jam')) : kosongkan('Belum ada catatan air putih untuk tanggal ini.'));
-  isiUlang($('food-list'), f.length ? f.map(x => makan.butir(x, x.name, gabung(x.time_label || 'tanpa jam', x.category))) : kosongkan('Belum ada catatan makanan/minuman untuk tanggal ini.'));
+  isiUlang($('food-list'), f.length ? f.map(x => makan.butir(x, x.name, gabung(x.time_label || 'tanpa jam', x.category, rasaMakan(x)))) : kosongkan('Belum ada catatan makanan/minuman untuk tanggal ini.'));
 }
 
 /* Satu catatan per tanggal. Baris contoh ditampilkan terpisah, tidak pernah mengisi form. */
@@ -4422,7 +4439,7 @@ function hitunganOlahraga(x) {
     kaki && x.langkah && km && 'panjang langkah ' + Math.round(km * 1e5 / x.langkah) + ' cm'].filter(Boolean);
 }
 const judulOlahraga = x => JENIS_OLAHRAGA[x.jenis] + (x.jarak_km ? ' ' + desimal(x.jarak_km, 2) + ' km' : '');
-const rincianOlahraga = x => [x.denyut && 'denyut ' + x.denyut + ' bpm', x.langkah && angka(x.langkah) + ' langkah', x.kalori && angka(x.kalori) + ' kkal', x.rasa && 'rasanya ' + x.rasa].filter(Boolean);
+const rincianOlahraga = x => [x.denyut && 'denyut ' + x.denyut + ' bpm', x.langkah && angka(x.langkah) + ' langkah', x.kalori && angka(x.kalori) + ' kkal', x.rasa && 'beratnya ' + x.rasa].filter(Boolean);
 const totalOlahraga = d => ({ kali: d.length, menit: Math.round(jumlah(d, x => x.durasi_detik) / 60), km: bulatkan(jumlah(d, x => x.jarak_km), 2) });
 const imt = x => x.berat_kg && x.tinggi_cm ? bulatkan(x.berat_kg / (x.tinggi_cm / 100) ** 2, 1) : null;
 /* [kunci, nama, satuan, desimal, nilai]; gula dibandingkan dengan gula yang waktu ceknya sama */
@@ -4497,7 +4514,7 @@ function segarkanOlahraga() {
 }
 /* Kedua form memakai pola yang sama: tersembunyi, dibuka lewat "+" atau pensil */
 function formSehat(k, labelBaru, isi) {
-  const tutup = () => { delete S.edit[k]; $(k + '-form').reset(); if (FOTO[k]) aturFoto(k); $(k + '-form').hidden = true; $(k + '-tambah').setAttribute('aria-expanded', 'false'); potretIsian(k); };
+  const tutup = () => { delete S.edit[k]; $(k + '-form').reset(); aturIkon(k, null); if (FOTO[k]) aturFoto(k); $(k + '-form').hidden = true; $(k + '-tambah').setAttribute('aria-expanded', 'false'); potretIsian(k); };
   const buka = async x => {
     if (isianTertunda().some(y => y[0] === k) && !await bolehLanjut([ISIAN.find(y => y[0] === k)])) return;
     tutup();
@@ -4505,7 +4522,7 @@ function formSehat(k, labelBaru, isi) {
     $(k + '-tgl').value = x ? x.log_date : S.tanggal > hariIni() ? hariIni() : S.tanggal;
     $(k + '-tgl').max = hariIni();
     $(k + '-time').value = (x && x.time_label) || ''; $(k + '-note').value = (x && x.note) || '';
-    isi(x);
+    isi(x); aturIkon(k, x && x.wajah);
     if (FOTO[k]) aturFoto(k, fotoDari(x));
     potretIsian(k);
     $(k + '-submit-label').textContent = x ? 'Simpan perubahan' : labelBaru;
@@ -4534,7 +4551,7 @@ function pasangKesehatan() {
     const jenis = $('or-jenis').value, lama = S.edit.or;
     const isi = { jenis, log_date: bacaTanggal('or-tgl'), time_label: rapikanJam($('or-time').value), durasi_detik: bacaDurasi(),
       jarak_km: berjarak(jenis) ? bacaAngka('or-jarak', 'Jarak', 0.01, 1000, 2) : null, denyut: bacaAngka('or-denyut', 'Denyut jantung', 30, 250, 0),
-      langkah: berlangkah(jenis) ? bacaAngka('or-langkah', 'Langkah', 1, 200000, 0) : null, kalori: bacaAngka('or-kalori', 'Kalori', 1, 20000, 0), rasa: $('or-rasa').value || null, note: $('or-note').value.trim() };
+      langkah: berlangkah(jenis) ? bacaAngka('or-langkah', 'Langkah', 1, 200000, 0) : null, kalori: bacaAngka('or-kalori', 'Kalori', 1, 20000, 0), rasa: $('or-rasa').value || null, note: $('or-note').value.trim(), ...kolomWajah(lama, 'or') };
     if (isi.durasi_detik > 86400) throw new Galat('Durasi paling lama 24 jam.');
     if (jenis === 'lari' && !(isi.durasi_detik && isi.jarak_km)) throw new Galat('Untuk lari, isi durasi dan jaraknya.');
     await simpanDenganFoto('or', lama, kolom => simpanSehat('olahraga_logs', lama, Object.assign(isi, kolom)));
@@ -4553,7 +4570,7 @@ function pasangKesehatan() {
     const lama = S.edit.cek;
     const isi = { log_date: bacaTanggal('cek-tgl'), time_label: rapikanJam($('cek-time').value), gula: bacaAngka('cek-gula', 'Gula darah', 10, 1500, 0), gula_jenis: $('cek-gulajenis').value || null,
       kolesterol: bacaAngka('cek-kol', 'Kolesterol', 20, 1500, 0), asam_urat: bacaAngka('cek-urat', 'Asam urat', 0.5, 50, 1), sistolik: bacaAngka('cek-sis', 'Tekanan darah atas', 40, 350, 0), diastolik: bacaAngka('cek-dia', 'Tekanan darah bawah', 20, 250, 0),
-      berat_kg: bacaAngka('cek-berat', 'Berat badan', 1, 500, 1), tinggi_cm: bacaAngka('cek-tinggi', 'Tinggi badan', 40, 260, 1), note: $('cek-note').value.trim() };
+      berat_kg: bacaAngka('cek-berat', 'Berat badan', 1, 500, 1), tinggi_cm: bacaAngka('cek-tinggi', 'Tinggi badan', 40, 260, 1), note: $('cek-note').value.trim(), ...kolomWajah(lama, 'cek') };
     if (isi.gula && !isi.gula_jenis) throw new Galat('Pilih waktu cek gulanya: puasa, 2 jam sesudah makan, atau sewaktu.');
     if (!isi.gula) isi.gula_jenis = null;
     if (!isi.sistolik !== !isi.diastolik) throw new Galat('Isi kedua angka tekanan darah, atas dan bawah.');
@@ -4584,8 +4601,8 @@ function gambarKesehatan() {
       semua.length > n && h('button', { type: 'button', class: 'tombol', onclick: () => { S.banyak[k] = n + 20; gambarKesehatan(); } }, 'Tampilkan lagi (' + (semua.length - n) + ')')] : kosongkan(kosong));
   };
   daftar('or', 'olahraga_logs', 'Belum ada olahraga yang dicatat. Ketuk + untuk menambah.', judulOlahraga,
-    x => [gabung(tglPanjang(x.log_date), x.time_label, x.durasi_detik && durasiTertulis(x.durasi_detik)), kapital(gabung(hitunganOlahraga(x))), kapital(gabung(rincianOlahraga(x))), x.note], x => formOr.buka(x));
-  daftar('cek', 'cek_kesehatan', 'Belum ada hasil cek. Ketuk + untuk menambah.', x => tglPanjang(x.log_date), x => [x.time_label && 'Pukul ' + x.time_label].concat(teksCek(x), x.note), x => formCek.buka(x));
+    x => [gabung(tglPanjang(x.log_date), x.time_label, x.durasi_detik && durasiTertulis(x.durasi_detik)), kapital(gabung(hitunganOlahraga(x))), kapital(gabung(rincianOlahraga(x))), rasaBadan(x), x.note], x => formOr.buka(x));
+  daftar('cek', 'cek_kesehatan', 'Belum ada hasil cek. Ketuk + untuk menambah.', x => tglPanjang(x.log_date), x => [x.time_label && 'Pukul ' + x.time_label].concat(teksCek(x), rasaBadan(x), x.note), x => formCek.buka(x));
 
   const akhir = UKURAN.map(([, nama, satuan, d, ambil]) => {
     const [a, b] = D.cek_kesehatan.filter(ambil);
@@ -5150,10 +5167,10 @@ function bahanCerita() {
   if (U.adhocTugas.length) bagian('KEGIATAN DI LUAR JADWAL', U.adhocTugas.slice().sort(urutJam(x => x.jam)).map(x => kabarAdhoc(x) + detail('t' + x.id)));
   if (K.lepas.length) bagian('AKTIVITAS LAIN', K.lepas.map(rinciDetail));
 
-  bagian('MAKAN DAN MINUM', H.food_logs.slice().sort(urutJam(x => x.time_label)).map(x => (x.time_label ? x.time_label + ' ' : '') + x.category + ': ' + x.name));
+  bagian('MAKAN DAN MINUM', H.food_logs.slice().sort(urutJam(x => x.time_label)).map(x => (x.time_label ? x.time_label + ' ' : '') + x.category + ': ' + gabungKoma(x.name, rasaMakan(x).toLowerCase())));
   bagian('AIR PUTIH', H.water_logs.length ? [angka(jumlah(H.water_logs, x => x.amount_ml)) + ' ml dari target ' + angka(S.profil.water_target) + ' ml'] : []);
   const berjam = x => x.time_label ? x.time_label + ' ' : '', total = j => jumlah(H.finance_logs.filter(x => x.tx_type === j), x => x.amount);
-  if (H.olahraga_logs.length) bagian('OLAHRAGA', H.olahraga_logs.slice().sort(urutJam(x => x.time_label)).map(x => berjam(x) + gabungKoma(judulOlahraga(x), x.durasi_detik && fmtDurasi(x.durasi_detik), ...hitunganOlahraga(x), ...rincianOlahraga(x), adaIsi(x.note) && 'catatan: ' + x.note)));
+  if (H.olahraga_logs.length) bagian('OLAHRAGA', H.olahraga_logs.slice().sort(urutJam(x => x.time_label)).map(x => berjam(x) + gabungKoma(judulOlahraga(x), x.durasi_detik && fmtDurasi(x.durasi_detik), ...hitunganOlahraga(x), ...rincianOlahraga(x), rasaBadan(x).toLowerCase(), adaIsi(x.note) && 'catatan: ' + x.note)));
   if (H.finance_logs.length) bagian('KEUANGAN', H.finance_logs.slice().sort(urutJam(x => x.time_label)).map(x => berjam(x) + teksUang(x)).concat(H.finance_logs.length > 1 ? 'jumlah masuk ' + rupiah(total('Masuk')) + ', keluar ' + rupiah(total('Keluar')) : []));
 
   const j = H.journal_logs[0];
@@ -5411,6 +5428,7 @@ const CARA_BACA = [
   '- Dalam kurung: kategori, konteks, prioritas. Baris yang menjorok adalah detail tanpa jam dari kegiatan di atasnya.',
   '- "Tidak ditandai selesai" berarti harinya sudah lewat tanpa dicentang. "Tidak dikerjakan" berarti sengaja dilepas dari hari itu, jadi tidak dihitung sebagai gagal.',
   '- "Suasana hati" adalah penilaian saya untuk satu hari penuh. "Emosi" adalah yang terasa pada satu kegiatan.',
+  '- "Rasanya" pada makanan dan "badan terasa" pada olahraga dan cek kesehatan memakai skala yang sama: sangat baik, baik, biasa, buruk, sangat buruk. "Beratnya" pada olahraga adalah ringan, sedang, atau berat.',
   '- Hari tanpa [olahraga] atau [keuangan] berarti tidak ada yang dicatat hari itu.',
   '- Jam tidur malam tersimpan di tanggal berikutnya, jadi untuk hari terakhir belum tampak.'
 ].join('\n');
@@ -5467,13 +5485,13 @@ function catatanHari(iso, H, tidurNanti) {
   K.lepas.forEach(a => taruh(a.start_time, (berjam(a) ? rentangJam(a) + ' ' : '') + '[detail tanpa rencana] ' + isiDetail(a)));
   if (!H.activity_logs.length) kosong.push('detail aktivitas');
 
-  H.food_logs.forEach(x => taruh(x.time_label, (x.time_label ? x.time_label + ' ' : '') + (minuman(x) ? '[minuman] ' : '[makan] ' + x.category + ': ') + x.name));
+  H.food_logs.forEach(x => taruh(x.time_label, (x.time_label ? x.time_label + ' ' : '') + (minuman(x) ? '[minuman] ' : '[makan] ' + x.category + ': ') + gabungKoma(x.name, rasaMakan(x).toLowerCase())));
   if (!H.food_logs.some(x => !minuman(x))) kosong.push('makan');
   H.water_logs.forEach(x => taruh(x.time_label, (x.time_label ? x.time_label + ' ' : '') + '[air putih] ' + angka(x.amount_ml) + ' ml'));
   if (!H.water_logs.length) kosong.push('air putih');
   const berCatatan = x => adaIsi(x.note) && 'catatan: ' + satuBaris(x.note), awalJam = x => x.time_label ? x.time_label + ' ' : '';
-  H.olahraga_logs.forEach(x => taruh(x.time_label, awalJam(x) + '[olahraga] ' + judulOlahraga(x) + ': ' + (gabungKoma(x.durasi_detik && fmtDurasi(x.durasi_detik), ...hitunganOlahraga(x), ...rincianOlahraga(x), berCatatan(x)) || 'tanpa rincian')));
-  H.cek_kesehatan.forEach(x => taruh(x.time_label, awalJam(x) + '[cek kesehatan] ' + gabungKoma(...teksCek(x), berCatatan(x))));
+  H.olahraga_logs.forEach(x => taruh(x.time_label, awalJam(x) + '[olahraga] ' + judulOlahraga(x) + ': ' + (gabungKoma(x.durasi_detik && fmtDurasi(x.durasi_detik), ...hitunganOlahraga(x), ...rincianOlahraga(x), rasaBadan(x).toLowerCase(), berCatatan(x)) || 'tanpa rincian')));
+  H.cek_kesehatan.forEach(x => taruh(x.time_label, awalJam(x) + '[cek kesehatan] ' + gabungKoma(...teksCek(x), rasaBadan(x).toLowerCase(), berCatatan(x))));
   H.finance_logs.forEach(x => taruh(x.time_label, awalJam(x) + '[keuangan] ' + teksUang(x)));
   if (tidurNanti) { const larut = menit(tidurNanti.start_time) < 720; taruh(tidurNanti.start_time, tidurNanti.start_time + ' [tidur malam]' + (larut ? ' (lewat tengah malam)' : ''), null, larut); }
 
@@ -5489,13 +5507,40 @@ function catatanHari(iso, H, tidurNanti) {
 }
 const judulHari = iso => { const [y, m, d] = pecah(iso); return (HARI[hariKe(iso)] + ', ' + d + ' ' + BULAN_PENUH[m - 1] + ' ' + y).toUpperCase(); };
 
-/* Emosi yang dicatat di detail aktivitas: [{ emosi, n, nama: [kegiatan] }], yang tersering dulu */
-function emosiAktivitas(entri) {
+/* Emosi menurut judul rencananya: [{ emosi, n, nama: ['Studio musik (3 kali)'] }], yang tersering dulu. Detail tanpa rencana memakai namanya sendiri. */
+function emosiAgenda(tanggal, d) {
+  const semua = tanggal.flatMap(iso => {
+    const K = kelompokDetail(iso, d.tasks.filter(t => t.task_date === iso), d.activity_logs.filter(a => a.log_date === iso), false);
+    return K.jadwal.concat(K.adhoc).flatMap(g => g.entri.map(a => [a.emosi, g.nama])).concat(K.lepas.map(a => [a.emosi, a.adhoc_label || a.name]));
+  });
   return PILIHAN_IKON.emosi.map(([k]) => {
-    const e = entri.filter(a => a.emosi === k), m = new Map();
-    e.forEach(a => { const n = a.name.trim(), i = n.toLowerCase(), x = m.get(i) || { n, kali: 0 }; x.kali++; m.set(i, x); });
-    return { emosi: k, n: e.length, nama: Array.from(m.values()).sort((a, b) => b.kali - a.kali).map(x => x.n + (x.kali > 1 ? ' ' + x.kali + 'x' : '')) };
+    const e = semua.filter(x => x[0] === k), m = new Map();
+    e.forEach(([, nama]) => { const n = nama.trim(), i = n.toLowerCase(), x = m.get(i) || { n, kali: 0 }; x.kali++; m.set(i, x); });
+    return { emosi: k, n: e.length, nama: Array.from(m.values()).sort((a, b) => b.kali - a.kali).map(x => x.n + ' (' + x.kali + ' kali)') };
   }).filter(x => x.n).sort((a, b) => b.n - a.n);
+}
+/* Yang paling sering muncul; kalau seri, semuanya */
+function tersering(jenis, daftar) {
+  const n = k => daftar.filter(x => x === k).length, maks = Math.max(0, ...PILIHAN_IKON[jenis].map(p => n(p[0])));
+  return maks ? PILIHAN_IKON[jenis].map(p => p[0]).filter(k => n(k) === maks) : [];
+}
+/* Rata-rata wajah, dibulatkan ke wajah terdekat */
+function rataWajah(daftar) {
+  const urutan = PILIHAN_IKON.suasana.map(p => p[0]).reverse(), v = daftar.filter(x => x.wajah).map(x => urutan.indexOf(x.wajah));
+  return v.length ? [urutan[Math.round(jumlah(v, x => x) / v.length)]] : [];
+}
+/* Baris kartu "Yang dirasakan": [nama, jenis ikon, nilai satu hari] */
+const BARIS_RASA = [['Suasana hati', 'suasana', x => x.suasana], ['Cuaca', 'cuaca', x => x.cuaca], ['Kualitas tidur', 'kualitas', x => x.kualitas], ['Emosi tersering', 'emosi', x => x.emosi],
+  ['Rasa makanan', 'suasana', x => x.makan], ['Badan saat olahraga', 'suasana', x => x.olahraga], ['Badan saat cek', 'suasana', x => x.cek]];
+function hitungRasa(tanggal, d) {
+  const hari = tanggal.map(iso => {
+    const di = t => d[t].filter(y => y.log_date === iso), s = tidurMalam(di('sleep_logs'))[0] || {}, j = di('journal_logs')[0] || {};
+    const berurut = (jenis, v) => PILIHAN_IKON[jenis].map(p => p[0]).filter(k => [].concat(v || []).includes(k));
+    return { iso, suasana: berurut('suasana', j.suasana), cuaca: berurut('cuaca', j.cuaca), kualitas: berurut('kualitas', s.kualitas), emosi: tersering('emosi', di('activity_logs').map(a => a.emosi)),
+      makan: rataWajah(di('food_logs')), olahraga: rataWajah(di('olahraga_logs')), cek: rataWajah(di('cek_kesehatan')), kebaikan: berurut('kebaikan', j.kebaikan) };
+  });
+  const baris = BARIS_RASA.filter(b => hari.some(x => b[2](x).length)), kebaikan = PILIHAN_IKON.kebaikan.map(p => [p[1], hari.filter(x => x.kebaikan.includes(p[0])).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  return { ada: baris.length > 0 || kebaikan.length > 0, hari, baris, kebaikan: kebaikan.map(([n, k]) => n + ' (' + k + ' kali)'), pemicu: emosiAgenda(tanggal, d) };
 }
 /* Angka seluruh rentang. Hanya hari yang ada catatannya: hari kosong bukan berarti jadwalnya gagal. */
 function ringkasanAngka(terisi, perHari, d) {
@@ -5545,8 +5590,12 @@ function ringkasanAngka(terisi, perHari, d) {
   L.push('- Keuangan: ' + (kas.length ? 'masuk ' + rupiah(masukRp) + ', keluar ' + rupiah(keluarRp) + ', selisih ' + rupiah(masukRp - keluarRp) + (banyak ? ', pada ' + new Set(kas.map(x => x.log_date)).size + ' hari' : '') : 'belum dicatat'));
   [['Keluar', keluarRp], ['Masuk', masukRp]].forEach(([j, total]) => { if (total) L.push('    - ' + j.toLowerCase() + ' menurut kategori: ' + perKategori(kas, j).map(([k, n]) => k + ' ' + rupiah(n) + ' (' + persen(n, total) + ')').join(', ')); });
   if (suasana.length) L.push('- Suasana hati: ' + kali('suasana', suasana, ' hari'));
-  const rasa = emosiAktivitas(a);
-  if (rasa.length) L.push('- Emosi di detail aktivitas:', ...rasa.map(x => '    - ' + namaIkon('emosi', x.emosi) + ' ' + x.n + 'x: ' + x.nama.join(', ')));
+  [['Rasa makanan dan minuman', d.food_logs], ['Badan saat olahraga', d.olahraga_logs], ['Badan saat cek kesehatan', d.cek_kesehatan]].forEach(([nama, v]) => {
+    const w = v.filter(x => x.wajah).map(x => x.wajah);
+    if (w.length) L.push('- ' + nama + ': ' + kali('suasana', w, 'x'));
+  });
+  const rasa = emosiAgenda(terisi, d);
+  if (rasa.length) L.push('- Emosi di detail aktivitas, menurut kegiatannya:', ...rasa.map(x => '    - ' + namaIkon('emosi', x.emosi) + ' ' + x.n + 'x: ' + x.nama.join(', ')));
   if (cuaca.length) L.push('- Cuaca: ' + kali('cuaca', cuaca, ' hari'));
   if (kebaikan.length) L.push('- Kebaikan: ' + kali('kebaikan', kebaikan, ' hari'));
   if (banyak) L.push('- Jurnal: diisi ' + d.journal_logs.filter(adaJurnal).length + ' hari');
@@ -5581,7 +5630,7 @@ function catatanLengkap(dari, sampai, d) {
     i = z;
   }
   const judul = 'CATATAN HARIAN ' + tglPanjang(dari) + (dari === sampai ? '' : ' s.d. ' + tglPanjang(sampai) + ' (' + n + ' dari ' + hari.length + ' hari ada catatannya)');
-  return { n, teks: [perintahAnalisa(n, d.cek_kesehatan.length > 0, d.finance_logs.length > 0, d.journal_logs.some(x => x.suasana) || d.activity_logs.some(x => x.emosi)), judul, CARA_BACA, ringkasanAngka(terisi, perHari, d), 'KRONOLOGIS PER HARI', bagian.join('\n\n')].join('\n\n') };
+  return { n, teks: [perintahAnalisa(n, d.cek_kesehatan.length > 0, d.finance_logs.length > 0, d.journal_logs.some(x => x.suasana) || d.activity_logs.some(x => x.emosi) || [d.food_logs, d.olahraga_logs, d.cek_kesehatan].some(v => v.some(x => x.wajah))), judul, CARA_BACA, ringkasanAngka(terisi, perHari, d), 'KRONOLOGIS PER HARI', bagian.join('\n\n')].join('\n\n') };
 }
 const BELUM = 'Belum diisi';
 function barisRekap(r) {
@@ -5692,7 +5741,7 @@ function hitungAnalisa(tanggal, d) {
   }).filter(Boolean);
   const fakta = d.journal_logs.filter(x => adaIsi(x.fakta_vs_kesan)).sort((a, b) => a.log_date < b.log_date ? -1 : 1).map(x => ({ iso: x.log_date, teks: x.fakta_vs_kesan }));
   return { tanggal, hari, rencana, wajib, sisa, wajibLewati: blok.filter(x => !dihitung(x) && x.tier === 'wajib_sekarang').length, berjalan: wajib.filter(x => !x.tuntas && x.iso >= kini).length, konteks, slot, adhoc, pemicu,
-    tanpaPemicu: adhoc.length - jumlah(Array.from(hitungPemicu.values()), x => x), korban, catatanKorban, dukung, banding, fakta, rasa: emosiAktivitas(d.activity_logs) };
+    tanpaPemicu: adhoc.length - jumlah(Array.from(hitungPemicu.values()), x => x), korban, catatanKorban, dukung, banding, fakta, rasa: hitungRasa(tanggal, d) };
 }
 const TANDA = { sesuai: ['✓', 'sesuai jadwal'], geser: ['↷', 'dikerjakan di jam lain'], lowong: ['–', 'tidak terpenuhi'], berjalan: ['·', 'masih berjalan'], lewati: ['×', 'tidak dikerjakan'], libur: ['', 'tidak dijadwalkan'] };
 const kasPendek = n => { const a = Math.abs(n), t = a >= 1e6 ? (a / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + 'jt' : a >= 1e3 ? Math.round(a / 1e3) + 'rb' : String(a); return (n < 0 ? '-' : '') + t; };
@@ -5716,6 +5765,20 @@ async function gambarAnalisa() {
     const kepala = () => h('tr', {}, h('th', { scope: 'col' }, ''), tanggal.map(t => h('th', { scope: 'col' }, HARI_PENDEK[hariKe(t)], h('br'), pecah(t)[2])));
     const kartu = (judul, ...isi) => h('section', { class: 'kartu' }, h('h2', { class: 'judul' }, judul), isi);
     const angkaKecil = (label, n) => h('div', { class: 'tumpuk-xs' }, h('span', { class: 'angka-utama' }, String(n)), h('span', { class: 'kecil' }, label));
+    const rapat = t => t.replace(/ \((\d+) kali\)$/, '\u00a0($1\u00a0kali)');   // "(3 kali)" tidak terpotong ke baris berikutnya
+    const kartuRasa = R => kartu('Yang dirasakan',
+      h('div', { class: 'gulir' }, h('table', { class: 'tabel' }, h('thead', {}, kepala()), h('tbody', {},
+        R.baris.map(([nama, jenis, f]) => h('tr', {}, h('td', {}, nama), R.hari.map(x => h('td', {}, f(x).length ? h('span', { class: 'sel-ikon' }, f(x).map(k => gambarIkon(jenis, k))) : '–')))),
+        R.kebaikan.length > 0 && h('tr', {}, h('td', {}, 'Kebaikan'), R.hari.map(x => h('td', {}, x.kebaikan.length || '–')))))),
+      // arti ikon yang muncul di tabel; arti ikon emosi ada di daftar pemicunya
+      [['Wajah', 'suasana'], ['Cuaca', 'cuaca'], ['Tidur', 'kualitas']].map(([nama, jenis]) => {
+        const ada = PILIHAN_IKON[jenis].filter(p => R.baris.some(b => b[1] === jenis && R.hari.some(x => b[2](x).includes(p[0]))));
+        return ada.length > 0 && h('p', { class: 'kecil arti-ikon' }, h('span', {}, nama + ':'), ada.map(p => h('span', { class: 'ikon-nama' }, ikon(p[2]), p[1])));
+      }),
+      h('p', { class: 'kecil' }, '– berarti belum diisi.'),
+      R.pemicu.length > 0 && h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Pemicu emosi'), h('ul', { class: 'tumpuk-sm' }, R.pemicu.map(x => h('li', { class: 'pemicu-emosi' }, ikon(pilihanIkon('emosi', x.emosi)[2]),
+        h('span', {}, namaIkon('emosi', x.emosi) + ': ' + x.nama.slice(0, 6).map(rapat).join(', ') + (x.nama.length > 6 ? ', dan ' + (x.nama.length - 6) + ' kegiatan lain' : '')))))),
+      R.kebaikan.length > 0 && h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Kebaikan selama 5 hari ini'), h('p', {}, R.kebaikan.map(rapat).join(', '))));
     const barisDukung = (label, f) => h('tr', {}, h('td', {}, label), A.dukung.map(x => h('td', {}, f(x) ?? '–')));
     return [
       h('div', { class: 'antar' }, h('p', { class: 'kecil' }, tglPendek(tanggal[0]) + ' s.d. ' + tglPanjang(akhir) + '. Jumlah apa adanya, tanpa skor gabungan.'),
@@ -5748,17 +5811,14 @@ async function gambarAnalisa() {
 
       kartu('Kaitan dengan modul lain',
         h('div', { class: 'gulir' }, h('table', { class: 'tabel' }, h('thead', {}, kepala()), h('tbody', {},
-          barisDukung('Tidur', x => lamaTabel(x.tidur)), A.dukung.some(x => x.kualitas) && barisDukung('Kualitas tidur', x => gambarIkon('kualitas', x.kualitas)), A.dukung.some(x => x.suasana) && barisDukung('Suasana hati', x => gambarIkon('suasana', x.suasana)), A.dukung.some(x => x.tidurLain) && barisDukung('Tidur lain', x => lamaTabel(x.tidurLain)), barisDukung('Air putih (ml)', x => x.air === null ? null : angka(x.air)),
+          barisDukung('Tidur', x => lamaTabel(x.tidur)), A.dukung.some(x => x.tidurLain) && barisDukung('Tidur lain', x => lamaTabel(x.tidurLain)), barisDukung('Air putih (ml)', x => x.air === null ? null : angka(x.air)),
           barisDukung('Makan', x => x.makan && x.makan + 'x'), A.dukung.some(x => x.minuman) && barisDukung('Minuman', x => x.minuman && x.minuman + 'x'), barisDukung('Sholat', x => x.sholat === null ? null : x.sholat + '/5'),
           barisDukung('Olahraga', x => x.olahragaMenit ? lamaTabel(x.olahragaMenit) : x.olahraga), barisDukung('Masuk − keluar', x => x.kas === null ? null : kasPendek(x.kas)), barisDukung('Jadwal terpenuhi', x => x.blokN ? x.blokOk + '/' + x.blokN : x.blokLewati ? '×' : null)))),
-        ['kualitas', 'suasana'].map(j => { const ada = PILIHAN_IKON[j].filter(p => A.dukung.some(x => x[j] === p[0])); return ada.length > 0 && h('p', { class: 'kecil', style: 'display:flex;flex-wrap:wrap;gap:2px 12px' }, h('span', {}, j === 'suasana' ? 'Suasana hati:' : 'Kualitas tidur:'), ada.map(p => h('span', { class: 'ikon-nama' }, ikon(p[2]), p[1]))); }),
         h('p', { class: 'kecil' }, '– berarti belum diisi, bukan nol.' + (A.dukung.some(x => !x.blokN && x.blokLewati) ? ' × berarti semua jadwal hari itu ditandai tidak dikerjakan.' : '')),
         A.banding.length ? h('ul', { class: 'daftar-titik' }, A.banding.map(b => h('li', {}, kalimatBanding(b)))) : h('p', {}, 'Belum cukup variasi data untuk dibandingkan. Butuh minimal dua hari terisi dengan keadaan berbeda, di luar hari ini.'),
         h('p', { class: 'petunjuk kecil' }, BATAS_ANALISA)),
 
-      A.rasa.length > 0 && kartu('Emosi di aktivitas',
-        h('ul', { class: 'tumpuk-sm' }, A.rasa.map(x => h('li', {}, h('div', { class: 'antar' }, h('span', { class: 'ikon-nama' }, ikon(pilihanIkon('emosi', x.emosi)[2]), namaIkon('emosi', x.emosi)), h('span', { class: 'nilai' }, x.n + 'x')),
-          h('p', { class: 'kecil', style: 'padding-left:24px' }, x.nama.slice(0, 4).join(', ') + (x.nama.length > 4 ? ', dan ' + (x.nama.length - 4) + ' lainnya' : '')))))),
+      A.rasa.ada && kartuRasa(A.rasa),
 
       A.fakta.length > 0 && kartu('Fakta vs kesan dari jurnal',   // hanya ada di jurnal lama
         h('ul', { class: 'daftar-titik' }, A.fakta.map(f => h('li', {}, h('span', { class: 'kecil' }, tglPendek(f.iso) + ': '), f.teks))))
@@ -5775,9 +5835,16 @@ function teksAnalisa(A) {
   L.push('', 'AD-HOC: ' + A.adhoc.length + ' item'); A.pemicu.forEach(([p, n]) => L.push('- Pemicu "' + p + '": ' + n + 'x')); if (A.tanpaPemicu) L.push('- Tanpa pemicu: ' + A.tanpaPemicu);
   L.push('', 'BIAYA GESER'); A.korban.forEach(k => L.push('- ' + k.nama + ': digeser ' + k.geser + 'x, terlewat ' + k.lowong + 'x')); A.catatanKorban.forEach(k => L.push('- ' + tglPendek(k.iso) + ', ' + k.nama + ': ' + k.teks));
   L.push('', 'MODUL PENDUKUNG (kosong = belum diisi)');
-  A.dukung.forEach(x => L.push('- ' + tglPendek(x.iso) + ': tidur ' + (x.tidur === null ? 'kosong' : fmtLama(x.tidur)) + (x.kualitas ? ', kualitas tidur ' + namaIkon('kualitas', x.kualitas).toLowerCase() : '') + (x.suasana ? ', suasana hati ' + namaIkon('suasana', x.suasana).toLowerCase() : '') + (x.tidurLain ? ', tidur lain ' + fmtSingkat(x.tidurLain) : '') + ', air putih ' + (x.air === null ? 'kosong' : x.air + ' ml') + ', makan ' + (x.makan ? x.makan + 'x' : 'kosong') + (x.minuman ? ', minuman ' + x.minuman + 'x' : '') + ', sholat ' + (x.sholat === null ? 'kosong' : x.sholat + '/5') + ', olahraga ' + (x.olahraga || 'kosong') + ', uang masuk dikurangi keluar ' + (x.kas === null ? 'kosong' : rupiah(x.kas)) + ', jadwal ' + x.blokOk + '/' + x.blokN + (x.blokLewati ? ' (' + x.blokLewati + ' tidak dikerjakan)' : '') + ', ad-hoc ' + x.adhoc));
+  A.dukung.forEach(x => L.push('- ' + tglPendek(x.iso) + ': tidur ' + (x.tidur === null ? 'kosong' : fmtLama(x.tidur)) + (x.tidurLain ? ', tidur lain ' + fmtSingkat(x.tidurLain) : '') + ', air putih ' + (x.air === null ? 'kosong' : x.air + ' ml') + ', makan ' + (x.makan ? x.makan + 'x' : 'kosong') + (x.minuman ? ', minuman ' + x.minuman + 'x' : '') + ', sholat ' + (x.sholat === null ? 'kosong' : x.sholat + '/5') + ', olahraga ' + (x.olahraga || 'kosong') + ', uang masuk dikurangi keluar ' + (x.kas === null ? 'kosong' : rupiah(x.kas)) + ', jadwal ' + x.blokOk + '/' + x.blokN + (x.blokLewati ? ' (' + x.blokLewati + ' tidak dikerjakan)' : '') + ', ad-hoc ' + x.adhoc));
   A.banding.forEach(b => L.push('- ' + kalimatBanding(b)));
-  if (A.rasa.length) { L.push('', 'EMOSI DI AKTIVITAS'); A.rasa.forEach(x => L.push('- ' + namaIkon('emosi', x.emosi) + ' ' + x.n + 'x: ' + x.nama.join(', '))); }
+  const R = A.rasa;
+  if (R.ada) {
+    L.push('', 'YANG DIRASAKAN (yang tidak disebut = belum diisi; makanan, olahraga, dan cek kesehatan dirata-rata per hari)');
+    R.hari.forEach(x => L.push('- ' + tglPendek(x.iso) + ': ' + (R.baris.filter(b => b[2](x).length).map(([nama, jenis, f]) => nama.toLowerCase() + ' ' + namaBanyak(jenis, f(x)).toLowerCase())
+      .concat(x.kebaikan.length ? 'kebaikan ' + namaBanyak('kebaikan', x.kebaikan).toLowerCase() : []).join('; ') || 'belum diisi')));
+    if (R.pemicu.length) L.push('Pemicu emosi:', ...R.pemicu.map(x => '- ' + namaIkon('emosi', x.emosi) + ': ' + x.nama.join(', ')));
+    if (R.kebaikan.length) L.push('Kebaikan selama 5 hari: ' + R.kebaikan.join(', '));
+  }
   if (A.fakta.length) { L.push('', 'FAKTA VS KESAN'); A.fakta.forEach(f => L.push('- ' + tglPendek(f.iso) + ': ' + f.teks)); }
   L.push('', 'Catatan: ' + BATAS_ANALISA);
   return L.join('\n');
@@ -5795,14 +5862,14 @@ function kumpulkanCari(d) {
   const r = [], t = (modul, ke, iso, jam, judul, sub, x, teks) => r.push({ modul, ke, iso, jam: jam || '', judul, sub, x, teks: teks.filter(Boolean).join(' ').replace(/\u00a0/g, ' ').toLowerCase() });
   d.tasks.forEach(x => t('tugas', 'tugas', x.task_date, x.time_label, x.title, gabung(NAMA_STATUS[statusTugas(x)], golongan(x), NAMA[x.priority_tier], NAMA[x.schedule_fit]), x, [x.title, x.category, x.adhoc_trigger, x.parent_goal, x.shift_tradeoff, dilewati(x) && 'tidak dikerjakan']));
   d.activity_logs.forEach(x => t('aktivitas', 'aktivitas', x.log_date, x.start_time, x.name, gabung(rentangJam(x), x.duration_minutes && lamaTertulis(x.duration_minutes), namaIkon('emosi', x.emosi), golongan(x), NAMA[x.schedule_fit]), x, [x.name, x.category, namaIkon('emosi', x.emosi), x.note, x.physical_note, x.adhoc_trigger, x.shift_tradeoff]));
-  d.food_logs.forEach(x => t('makanan', 'makanan', x.log_date, x.time_label, x.name, gabung(x.time_label, x.category), x, [x.name, x.category]));
+  d.food_logs.forEach(x => t('makanan', 'makanan', x.log_date, x.time_label, x.name, gabung(x.time_label, x.category, rasaMakan(x)), x, [x.name, x.category, rasaMakan(x)]));
   d.water_logs.forEach(x => t('air', 'makanan', x.log_date, x.time_label, angka(x.amount_ml) + ' ml', gabung(x.time_label, 'Air putih'), x, ['air putih air minum', x.amount_ml + ' ml', angka(x.amount_ml) + ' ml']));
   d.sleep_logs.forEach(x => t('tidur', 'tidur', x.log_date, x.lain ? x.start_time : '', x.start_time + ' s.d. ' + x.end_time, gabung(x.lain ? 'Tidur lain' : 'Tidur semalam', lamaTertulis(lamaBaris(x)), namaIkon('kualitas', x.kualitas), x.note), x, ['tidur', namaIkon('kualitas', x.kualitas), x.lain ? 'lain' : 'semalam malam', x.note, x.start_time, x.end_time]));
   d.prayer_logs.forEach(x => { const s = SHOLAT.filter(n => x.prayers && x.prayers[n] && x.prayers[n].done); t('ibadah', 'ibadah', x.log_date, '', s.length + '/5 sholat', gabung(s.join(', '), x.note), x, ['sholat ibadah', s.join(' '), x.note]); });
   d.journal_logs.forEach(x => { const cerita = pakaiCerita() && adaIsi(x.cerita) ? x.cerita : '', s = JURNAL.map(k => x[k]).concat(cerita).filter(adaIsi).concat(barisSuasana(x).map(b => b[0] + ': ' + b[1])); if (s.length) t('jurnal', 'jurnal', x.log_date, '', s[0] || 'Jurnal', adaJurnal(x) || !cerita ? (cerita ? 'Jurnal dan cerita harian' : 'Refleksi harian') : 'Cerita harian', x, s); });
   d.finance_logs.forEach(x => t('keuangan', 'keuangan', x.log_date, x.time_label, adaIsi(x.note) ? x.note : kategoriUang(x), gabung(x.time_label, x.tx_type, adaIsi(x.note) && kategoriUang(x), rupiah(x.amount)), x, ['keuangan uang', x.note, x.tx_type, kategoriUang(x), String(x.amount), rupiah(x.amount)]));
-  d.olahraga_logs.forEach(x => { const r = [x.durasi_detik && durasiTertulis(x.durasi_detik)].concat(rincianOlahraga(x), x.note); t('or', 'kesehatan', x.log_date, x.time_label, judulOlahraga(x), gabung(x.time_label, r), x, ['olahraga', judulOlahraga(x), x.durasi_detik && fmtDurasi(x.durasi_detik)].concat(r)); });
-  d.cek_kesehatan.forEach(x => { const r = teksCek(x); t('cek', 'kesehatan', x.log_date, x.time_label, r.join(', '), gabung(x.time_label, x.note), x, ['cek kesehatan tensi', x.note].concat(r)); });
+  d.olahraga_logs.forEach(x => { const r = [x.durasi_detik && durasiTertulis(x.durasi_detik)].concat(rincianOlahraga(x), rasaBadan(x), x.note); t('or', 'kesehatan', x.log_date, x.time_label, judulOlahraga(x), gabung(x.time_label, r), x, ['olahraga', judulOlahraga(x), x.durasi_detik && fmtDurasi(x.durasi_detik)].concat(r)); });
+  d.cek_kesehatan.forEach(x => { const r = teksCek(x); t('cek', 'kesehatan', x.log_date, x.time_label, r.join(', '), gabung(x.time_label, rasaBadan(x), x.note), x, ['cek kesehatan tensi', rasaBadan(x), x.note].concat(r)); });
   d.foto_catatan.forEach(x => t('foto', 'tugas', x.log_date, '', x.judul, '', x, ['foto', x.judul]));
   return r.sort((a, b) => a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : (b.jam < a.jam ? -1 : 1));
 }
