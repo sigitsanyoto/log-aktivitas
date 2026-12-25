@@ -714,17 +714,6 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- KEUANGAN -->
   <main data-modul="keuangan" class="tumpuk-lg" hidden>
     <section class="kartu">
-      <div class="antar"><h2 id="fin-bulan" class="judul"></h2>
-        <button id="batas-buka" type="button" class="tombol ringkas" aria-expanded="false" aria-controls="batas-form" hidden></button></div>
-      <div id="fin-bulan-isi" class="tumpuk" data-dinamis></div>
-      <form id="batas-form" class="tumpuk garis-atas" novalidate hidden>
-        <label class="tumpuk-xs"><span class="label">Batas pengeluaran per bulan (Rp)</span>
-          <input id="batas-jumlah" class="isian angka" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 5.000.000"></label>
-        <p class="kecil">Berlaku untuk setiap bulan. Kosongkan kalau tidak ingin memakai batas.</p>
-        <div class="baris"><button class="tombol utama" type="submit">Simpan batas</button><button id="batas-batal" class="tombol" type="button">Batal</button></div>
-      </form>
-    </section>
-    <section class="kartu">
       <form id="fin-form" class="tumpuk" novalidate>
         <label class="tumpuk-xs"><span class="label">Jumlah (Rp)</span>
           <input id="fin-amount" class="isian angka" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 25.000"></label>
@@ -739,13 +728,24 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <button id="fin-cancel" class="tombol" type="button" hidden>Batal</button></div>
       </form>
     </section>
-    <section id="fin-pos" class="kartu" hidden>
-      <h2 class="judul">Pengeluaran per kategori</h2>
-      <div id="fin-pos-isi" class="tumpuk" data-dinamis></div>
-    </section>
     <section class="tumpuk-sm">
       <div class="antar" style="padding:0 4px"><h3 id="fin-count" class="label">Transaksi</h3><span id="fin-hari" class="kecil" data-dinamis></span></div>
       <div id="fin-list" class="tumpuk-sm" data-dinamis></div>
+    </section>
+    <section class="kartu">
+      <div class="antar"><h2 id="fin-bulan" class="judul"></h2>
+        <button id="batas-buka" type="button" class="tombol ringkas" aria-expanded="false" aria-controls="batas-form" hidden></button></div>
+      <div id="fin-bulan-isi" class="tumpuk" data-dinamis></div>
+      <form id="batas-form" class="tumpuk garis-atas" novalidate hidden>
+        <label class="tumpuk-xs"><span class="label">Batas pengeluaran per bulan (Rp)</span>
+          <input id="batas-jumlah" class="isian angka" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 5.000.000"></label>
+        <p class="kecil">Berlaku untuk setiap bulan. Kosongkan kalau tidak ingin memakai batas.</p>
+        <div class="baris"><button class="tombol utama" type="submit">Simpan batas</button><button id="batas-batal" class="tombol" type="button">Batal</button></div>
+      </form>
+    </section>
+    <section id="fin-pos" class="kartu" hidden>
+      <h2 class="judul">Pengeluaran per kategori</h2>
+      <div id="fin-pos-isi" class="tumpuk" data-dinamis></div>
     </section>
   </main>
 
