@@ -272,7 +272,6 @@ a.tombol { text-decoration: none; }
 .momen-daftar h3, .momen-daftar h4, .momen-daftar h5 { margin: 0; }
 .momen-hari { padding: var(--lg) 0 var(--xl); display: flex; flex-direction: column; gap: 20px; }
 .momen-hari + .momen-hari { border-top: 1px solid var(--outline); }
-.momen-kosong { font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
 .momen-kosong.momen-hari { padding: 14px 0; border-top-color: var(--outline-variant); }
 .momen-bagian > .label { font-weight: 400; }
 .momen-bagian { display: flex; flex-direction: column; gap: var(--md); padding-top: 14px; border-top: 1px solid var(--outline-variant); }
@@ -282,13 +281,15 @@ a.tombol { text-decoration: none; }
 .tanpa-jam .momen-baris { grid-template-columns: minmax(0, 1fr) auto; }
 .tanpa-jam .momen-jam { display: none; }
 .momen-jam { font-variant-numeric: tabular-nums; }
-.momen-baris h5 { font: 400 16px/24px var(--teks); overflow-wrap: anywhere; }   /* semua judul sama; pembedanya hanya tulisan di kanan */
-.momen-selesai { color: var(--success); }
-.momen-kanan { font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.momen-jam, .momen-kanan, .momen-isi { color: #5F6068; }
-.momen-isi { display: flex; flex-direction: column; gap: 14px; padding: 0 0 6px 48px; font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }   /* sejajar dengan judulnya */
+.momen-baris h5 { font: 400 15px/22px var(--teks); overflow-wrap: anywhere; }   /* semua judul sama; pembedanya hanya tanda di kanan */
+.momen-kanan { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.momen-kanan[role] { min-width: 13px; text-align: center; }
+/* Hanya dua ukuran huruf: 15 untuk judul, 13 abu-abu untuk semua yang lain */
+.momen-bagian > .label, .momen-jam, .momen-kanan, .momen-isi, .momen-isi .kecil, .momen-kosong, .momen-ujung { font-size: 13px; line-height: 20px; color: #5F6068; }
+.momen-kanan.momen-selesai { color: var(--success); }
+.momen-isi { display: flex; flex-direction: column; gap: 14px; padding: 0 0 6px 48px; overflow-wrap: anywhere; }   /* sejajar dengan judulnya */
 .tanpa-jam .momen-isi { padding-left: 0; }
-.momen-rincian { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.momen-rincian { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .momen-rincian p { white-space: pre-line; }
 .momen-isi .tautan { align-self: flex-start; min-width: 0; margin: -6px 0; padding: 10px var(--lg) 10px 0; font: 400 13px/20px var(--teks); text-decoration: none; }
 .momen-jurnal { display: flex; flex-direction: column; gap: 4px; }
@@ -3812,15 +3813,16 @@ function pasangHari(g, iso, bagian) {
   el.querySelectorAll('.momen-jurnal').forEach(ringkasJurnal);
 
   function butir(x) {
-    const kanan = x.kanan === 'selesai' ? h('span', { class: 'momen-selesai', role: 'img', 'aria-label': 'selesai' }, '✓') : x.kanan && h('span', { class: 'momen-kanan' }, x.kanan);
-    const isi = [!x.ringkas && rincian(x), x.anak && x.anak.map(a => rincian(Object.assign({}, a, { info: gabung(a.judul, a.info) }))), x.jurnal && adaJurnal(x.jurnal) && jurnal(x.jurnal)].flat().filter(Boolean);
+    const tanda = { selesai: '✓', 'tidak dikerjakan': '–' }[x.kanan];
+    const kanan = tanda ? h('span', { class: 'momen-kanan' + (x.kanan === 'selesai' ? ' momen-selesai' : ''), role: 'img', 'aria-label': x.kanan }, tanda) : x.kanan && h('span', { class: 'momen-kanan' }, x.kanan);
+    const isi = [!x.ringkas && rincian(x), x.anak && x.anak.map(a => rincian(a, a.judul)), x.jurnal && adaJurnal(x.jurnal) && jurnal(x.jurnal)].flat().filter(Boolean);
     return h('article', { class: 'momen-butir' },
       x.judul && h('div', { class: 'momen-baris' }, h('span', { class: 'kecil momen-jam' }, x.jam || ''), h('h5', {}, x.judul), kanan),
       isi.length > 0 && h('div', { class: 'momen-isi' }, isi));
   }
-  /* Keterangan, catatan, lalu foto: kecil dan abu-abu di bawah judul agendanya */
-  function rincian(x) {
-    const teks = [x.info && h('p', {}, x.info), adaIsi(x.teks) && catatanRingkas(x.teks, x)].filter(Boolean);
+  /* Nama detail, jam dan durasinya, catatan, lalu foto: kecil dan abu-abu di bawah judul agendanya */
+  function rincian(x, nama) {
+    const teks = [nama && h('p', {}, nama), x.info && h('p', {}, x.info), adaIsi(x.teks) && catatanRingkas(x.teks, x)].filter(Boolean);
     return (teks.length > 0 || x.refs.length > 0) && h('div', { class: 'momen-rincian' }, teks, x.refs.length > 0 && foto(x));
   }
   /* Dua baris dulu; lengkapnya setelah "Selengkapnya" diketuk */
