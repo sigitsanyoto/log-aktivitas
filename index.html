@@ -22,7 +22,7 @@ window.KONFIGURASI = {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&family=Poppins:wght@400;600&family=Spline+Sans+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&family=Poppins:wght@400;600&display=swap">
 <style>
 /* Token dari log_aktivitas_design_system.md */
 :root {
@@ -36,12 +36,11 @@ window.KONFIGURASI = {
   --r-sm: 6px; --r: 10px; --r-md: 12px; --r-lg: 16px;
   --judul: "Playfair", Georgia, "Times New Roman", serif;
   --teks: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --angka: "Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--surface); color: var(--on-surface); font: 400 14px/21px var(--teks); }
+body { margin: 0; background: var(--surface); color: var(--on-surface); font: 400 15px/23px var(--teks); }
 h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; padding: 0; border: 0; }
 ul { list-style: none; }
 legend { padding: 0; }
@@ -66,19 +65,19 @@ a { color: var(--primary); }
 .tiga { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sm); }
 .garis-atas { border-top: 1px solid var(--outline-variant); padding-top: var(--md); }
 
-/* Huruf */
-.judul-app { font: 700 clamp(24px, 7.2vw, 28px)/1.21 var(--judul); letter-spacing: -.3px; text-wrap: balance; }
-.judul-app a { color: inherit; text-decoration: none; }
-.judul { font: 700 20px/26px var(--judul); letter-spacing: -.1px; font-variant-numeric: lining-nums; }
-.judul-besar { font: 700 24px/30px var(--judul); letter-spacing: -.2px; color: var(--primary); font-variant-numeric: lining-nums tabular-nums; }
-.judul-baris { font: 600 16px/24px var(--teks); overflow-wrap: anywhere; }
-.kecil { font-size: 12px; line-height: 18px; color: var(--on-surface-variant); overflow-wrap: anywhere; }
-.label { font: 600 12px/16px var(--teks); letter-spacing: .6px; text-transform: uppercase; color: var(--on-surface-variant); }
-.mono { font: 500 14px/20px var(--angka); font-variant-numeric: tabular-nums; }
-.mono-besar { font: 700 20px/26px var(--angka); font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
+/* Huruf: hanya ini ukurannya. 26 dan 18 = judul (Playfair, tebal); 15 = isi dan judul baris; 13 = jam, label, keterangan.
+   Yang tebal hanya judul dan tombol utama. Pengecualian: isian 16 (di bawah itu iPhone memperbesar layar), tulisan menu 12. */
+.judul-app, .judul-besar { font: 700 26px/32px var(--judul); letter-spacing: -.3px; font-variant-numeric: lining-nums; text-wrap: balance; }
+.judul-app a { display: block; margin: -4px 0; padding: 4px 0; color: inherit; text-decoration: none; }
+.judul-besar { color: var(--primary); }
+.judul { font: 700 18px/25px var(--judul); letter-spacing: -.1px; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+.judul-baris { font: 400 15px/22px var(--teks); overflow-wrap: anywhere; }
+.kecil, .label { font: 400 13px/20px var(--teks); color: var(--on-surface-variant); overflow-wrap: anywhere; }
+.nilai { white-space: nowrap; }                                                          /* angka di ujung baris: tidak terpotong */
+.angka-utama { font: 400 18px/25px var(--teks); color: var(--primary); }                 /* angka yang menjadi inti sebuah kotak */
 .biru { color: var(--primary); } .judul-adhoc { color: var(--adhoc); } .hijau { color: var(--success); } .merah { color: var(--error); }
 .tengah { text-align: center; }
-.coret { text-decoration: line-through; color: var(--on-surface-variant); } .coret.judul-adhoc { color: var(--adhoc); }
+.redup { color: var(--on-surface-variant); }
 
 /* Kartu & kontrol */
 .kartu { background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-lg); padding: var(--lg); display: flex; flex-direction: column; gap: var(--md); min-width: 0; }
@@ -86,14 +85,13 @@ a { color: var(--primary); }
 .butir { background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-md); padding: var(--md); display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sm); }
 .butir.contoh { border-style: dashed; }
 .isi-butir { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.kosong { text-align: center; padding: var(--lg); font-size: 12px; line-height: 18px; color: var(--on-surface-variant); background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-md); }
+.kosong { text-align: center; padding: var(--lg); font-size: 13px; line-height: 20px; color: var(--on-surface-variant); background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-md); }
 .isian { width: 100%; min-width: 0; min-height: 44px; padding: var(--sm) var(--md); background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-md); font-size: 16px; line-height: 24px; appearance: none; -webkit-appearance: none; }
 textarea.isian { display: block; resize: vertical; }
 select.isian { padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2345464E' stroke-width='1.6'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 18px; text-overflow: ellipsis; }
 .isian::placeholder { color: var(--outline); }
 .isian:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
 .isian:disabled { background: var(--low); color: var(--on-surface-variant); opacity: 1; }
-.isian.angka { font-family: var(--angka); font-variant-numeric: tabular-nums; }
 .jam { position: relative; display: block; }
 .jam .isian { padding-left: 44px; }
 .jam-kini { position: absolute; left: 0; top: 0; width: 42px; height: 44px; display: grid; place-items: center; color: var(--on-surface-variant); border-radius: var(--r-md); }
@@ -105,14 +103,15 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .centang { display: flex; gap: var(--md); align-items: flex-start; cursor: pointer; flex: 1; min-width: 0; }
 .centang-kecil { display: flex; gap: var(--sm); align-items: center; padding: var(--sm) var(--md); background: var(--low); border-radius: var(--r-md); cursor: pointer; }
 
-.tombol { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: var(--sm) var(--lg); border-radius: var(--r-md); background: var(--lowest); border: 1px solid var(--outline-variant); font: 600 14px/20px var(--teks); transition: background-color 120ms ease-out, border-color 120ms ease-out; text-decoration: none; color: var(--on-surface); }
+.tombol { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: var(--sm) var(--lg); border-radius: var(--r-md); background: var(--lowest); border: 1px solid var(--outline-variant); font: 400 15px/20px var(--teks); transition: background-color 120ms ease-out, border-color 120ms ease-out; text-decoration: none; color: var(--on-surface); }
 .tombol:hover { background: var(--low); }
-.tombol.utama { flex: 1; min-height: 48px; background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.tombol.utama { flex: 1; min-height: 48px; font-weight: 600; background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .tombol.utama:hover { background: var(--primary-container); }
-.tombol.ringkas { white-space: nowrap; min-height: 36px; padding: var(--xs) var(--md); border-radius: var(--r); font-size: 12px; line-height: 16px; }
+.tombol.ringkas { white-space: nowrap; min-height: 36px; padding: var(--xs) var(--md); border-radius: var(--r); font-size: 13px; line-height: 17px; }
 .sisi-sholat { width: 92px; }
 @media (max-width: 389px) { .sisi-sholat.sisi-sholat { width: 76px; padding-inline: 4px; } }
-@media (max-width: 359px) { .sisi-sholat.sisi-sholat { width: 62px; } }
+@media (max-width: 359px) { .sisi-sholat.sisi-sholat { width: 64px; padding-inline: 2px; }
+  #bilah-tanggal .tombol { font-size: 13px; } .foto-ambil, .pilih-bacaan.pilih-bacaan { padding-inline: 6px; } .kompas.kompas { margin-top: 8px; padding-top: 14px; } }
 .tombol.aktif { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .tombol-ikon { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: var(--r); background: var(--lowest); border: 1px solid var(--outline-variant); color: var(--on-surface); text-decoration: none; }
 .tombol-ikon:hover { background: var(--low); }
@@ -120,11 +119,11 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .aksi { display: flex; flex: none; gap: 2px; margin: -4px -4px -4px 0; }
 .aksi button { min-width: 36px; height: 36px; display: inline-grid; place-items: center; border-radius: var(--r); color: var(--on-surface-variant); }
 .aksi button:hover { background: var(--low); color: var(--primary); }
-.aksi button.yakin { padding: 0 10px; background: var(--error-container); color: var(--on-error-container); font: 600 12px/16px var(--teks); }
+.aksi button.yakin { padding: 0 10px; background: var(--error-container); color: var(--on-error-container); font: 400 13px/17px var(--teks); }
 .aksi button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
 [data-nama] { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.nama-ikon { position: fixed; z-index: 60; padding: 6px 10px; border-radius: var(--r); background: var(--on-surface); color: var(--lowest); font: 600 12px/16px var(--teks); white-space: nowrap; pointer-events: none; }
-.tautan { align-self: center; padding: var(--sm); font: 600 14px/20px var(--teks); color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+.nama-ikon { position: fixed; z-index: 60; padding: 6px 10px; border-radius: var(--r); background: var(--on-surface); color: var(--lowest); font: 400 13px/17px var(--teks); white-space: nowrap; pointer-events: none; }
+.tautan { align-self: center; padding: var(--sm); font: 400 15px/20px var(--teks); color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
 .tautan.bahaya { color: var(--error); }
 
 /* Keping pilihan (radio) */
@@ -134,7 +133,7 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .keping { position: relative; display: block; cursor: pointer; }
 .keping-grup.rata .keping span { height: 100%; }
 .keping input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.keping span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 38px; padding: 6px 12px; border-radius: var(--r); border: 1px solid var(--outline-variant); background: var(--lowest); font: 600 12px/16px var(--teks); }
+.keping span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 38px; padding: 6px 12px; border-radius: var(--r); border: 1px solid var(--outline-variant); background: var(--lowest); font: 400 13px/17px var(--teks); }
 .keping input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .keping input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
 .keping input:disabled + span { opacity: .55; }
@@ -142,35 +141,35 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .hari-grup .keping span { padding: 6px 0; }
 
 /* Lencana */
-.lencana { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--r-sm); background: var(--container); font: 600 11px/16px var(--teks); color: var(--on-surface-variant); white-space: nowrap; flex: none; align-self: flex-start; }
+.lencana { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--r-sm); background: var(--container); font: 400 13px/17px var(--teks); color: var(--on-surface-variant); white-space: nowrap; flex: none; align-self: flex-start; }
 .lencana.duluan { background: var(--tertiary-container); color: var(--on-tertiary-container); }
 .lencana.contoh { border: 1px dashed var(--outline); background: none; }
 .lencana.admin { background: var(--primary); color: var(--on-primary); }
 
 /* Navigasi */
 .navigasi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--xs); padding: var(--xs); background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-lg); }
-.navigasi a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; border-radius: var(--r); color: var(--on-surface); font: 600 12px/15px var(--teks); text-decoration: none; }
+.navigasi a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; border-radius: var(--r); color: var(--on-surface); font: 400 12px/15px var(--teks); text-decoration: none; }
 .navigasi a:hover { background: var(--low); }
 .navigasi a[aria-current="page"] { background: var(--primary); color: var(--on-primary); }
 
 /* Menu di balik tombol tiga titik */
 .wadah-menu { position: relative; flex: none; }
 .menu { position: absolute; z-index: 20; right: 0; top: calc(100% + 4px); width: 248px; padding: var(--sm); display: flex; flex-direction: column; background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-md); box-shadow: 0 8px 24px rgba(21, 31, 68, .16); }
-.menu-butir { display: flex; align-items: center; width: 100%; min-height: 44px; padding: var(--sm); border-radius: var(--r); font: 400 14px/20px var(--teks); color: var(--on-surface); text-align: left; text-decoration: none; }
+.menu-butir { display: flex; align-items: center; width: 100%; min-height: 44px; padding: var(--sm); border-radius: var(--r); font: 400 15px/20px var(--teks); color: var(--on-surface); text-align: left; text-decoration: none; }
 .menu-butir:hover { background: var(--low); }
 
 /* Daftar menu di Profil & pengaturan */
 .daftar-menu { background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-lg); overflow: hidden; }
 .daftar-menu > * + * { border-top: 1px solid var(--high); }
-.baris-menu { display: flex; align-items: center; gap: var(--md); width: 100%; min-height: 56px; padding: var(--sm) var(--lg); font: 400 16px/24px var(--teks); color: var(--on-surface); text-align: left; text-decoration: none; }
+.baris-menu { display: flex; align-items: center; gap: var(--md); width: 100%; min-height: 56px; padding: var(--sm) var(--lg); font: 400 15px/24px var(--teks); color: var(--on-surface); text-align: left; text-decoration: none; }
 .baris-menu:hover { background: var(--low); }
 .baris-menu:focus-visible { outline-offset: -2px; }
 .baris-menu > .ik { color: var(--primary); }
 .baris-menu > .ik:last-child { width: 18px; height: 18px; margin-left: -4px; color: var(--outline); }
 .baris-menu > span:first-of-type { flex: 1; min-width: 0; }
 .baris-menu .kecil { flex: none; }
-.baris-menu.keluar { justify-content: center; font-weight: 600; color: var(--error); }
-.kembali { display: inline-flex; align-items: center; align-self: flex-start; gap: 2px; min-height: 44px; margin: -8px 0 -4px -6px; padding-right: var(--md); font: 600 14px/20px var(--teks); color: var(--primary); text-decoration: none; }
+.baris-menu.keluar { justify-content: center; color: var(--error); }
+.kembali { display: inline-flex; align-items: center; align-self: flex-start; gap: 2px; min-height: 44px; margin: -8px 0 -4px -6px; padding-right: var(--md); font: 400 15px/20px var(--teks); color: var(--primary); text-decoration: none; }
 
 /* Ringkasan & analisa */
 .metrik { background: var(--low); border: 1px solid transparent; border-radius: var(--r-md); padding: var(--md); display: flex; flex-direction: column; gap: var(--xs); text-align: left; text-decoration: none; color: inherit; min-width: 0; }
@@ -178,13 +177,12 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .batang { height: 8px; border-radius: 99px; background: var(--high); overflow: hidden; }
 .batang > div { height: 100%; background: var(--primary); border-radius: 99px; transition: width 120ms ease-out; }
 .gulir { overflow-x: auto; margin: 0 calc(-1 * var(--lg)); padding: 0 var(--lg); }
-.tabel { border-collapse: collapse; width: 100%; font-size: 12px; line-height: 18px; }
+.tabel { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 18px; }
 .tabel th, .tabel td { padding: 6px 4px; border-bottom: 1px solid var(--high); text-align: center; vertical-align: middle; white-space: nowrap; }
-.tabel th { font-weight: 600; color: var(--on-surface-variant); }
+.tabel th { font-weight: 400; color: var(--on-surface-variant); }
 .tabel th:first-child, .tabel td:first-child { text-align: left; padding-left: 0; }
 .tabel td:first-child { white-space: normal; min-width: 104px; }
-.tabel .mono { font-size: 12px; line-height: 18px; }
-.sel { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); font: 700 13px/1 var(--angka); background: var(--container); color: var(--on-surface-variant); }
+.sel { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); font: 400 13px/1 var(--teks); background: var(--container); color: var(--on-surface-variant); }
 .sel.sesuai { background: var(--primary); color: var(--on-primary); }
 .sel.geser { background: var(--tertiary-container); color: var(--on-tertiary-container); }
 .sel.lowong { background: var(--lowest); border: 1px solid var(--outline); }
@@ -202,10 +200,10 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .daftar-titik { display: flex; flex-direction: column; gap: 6px; }
 
 /* Pesan */
-.pesan { padding: var(--md); border-radius: var(--r-md); background: var(--low); font-size: 13px; line-height: 19px; }
+.pesan { padding: var(--md); border-radius: var(--r-md); background: var(--low); font-size: 13px; line-height: 20px; }
 .pesan.galat { background: var(--error-container); color: var(--on-error-container); }
 .pesan.baik { color: var(--success); }
-.kabar { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(416px, calc(100vw - 32px)); padding: var(--md) var(--lg); border-radius: var(--r-md); background: #303033; color: #F3F0F4; font-size: 13px; line-height: 19px; z-index: 10; }
+.kabar { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(416px, calc(100vw - 32px)); padding: var(--md) var(--lg); border-radius: var(--r-md); background: #303033; color: #F3F0F4; font-size: 13px; line-height: 20px; z-index: 10; }
 .kabar.galat { background: var(--on-error-container); color: #FFFFFF; }
 
 /* Aktivitas: detail di bawah rencana */
@@ -221,7 +219,7 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .foto-baris { flex: 0 0 100%; display: flex; }
 .butir > .foto-baris { margin: -4px 0 -8px; }
 .centang + .aksi + .foto-baris { padding-left: 34px; }
-.lihat-foto { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--sm) 0 0; font: 600 12px/16px var(--teks); color: var(--primary); }
+.lihat-foto { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--sm) 0 0; font: 400 13px/17px var(--teks); color: var(--primary); }
 .foto-mini { flex: none; width: 72px; height: 72px; padding: 0; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--outline-variant); border-radius: var(--r); background: var(--container); color: var(--outline); }
 .foto-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .foto-jurnal button { display: block; max-width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -242,9 +240,9 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 #foto-nomor button:disabled { cursor: default; opacity: .35; }
 .foto-deret { display: flex; flex-wrap: wrap; gap: 12px; }
 .foto-petak { position: relative; width: 72px; display: flex; flex-direction: column; gap: 2px; }
-.foto-petak .kecil { font-size: 11px; line-height: 14px; text-align: center; }
+.foto-petak .kecil { line-height: 16px; text-align: center; }
 .foto-lepas { position: absolute; top: -10px; right: -10px; width: 36px; height: 36px; display: grid; place-items: center; }
-.foto-lepas span { width: 22px; height: 22px; border-radius: 50%; background: var(--on-surface); color: #fff; font: 600 16px/21px var(--teks); text-align: center; }
+.foto-lepas span { width: 22px; height: 22px; border-radius: 50%; background: var(--on-surface); color: #fff; font: 400 15px/21px var(--teks); text-align: center; }
 .foto-hubung { display: flex; flex-direction: column; gap: var(--sm); padding: var(--md); border: 1px dashed var(--outline); border-radius: var(--r); }
 .foto-jurnal.banyak { display: flex; gap: var(--sm); overflow-x: auto; scrollbar-width: none; }
 .foto-jurnal.banyak > div { flex: none; min-width: 120px; }
@@ -273,7 +271,6 @@ a.tombol { text-decoration: none; }
 .momen-hari { padding: var(--lg) 0 var(--xl); display: flex; flex-direction: column; gap: 20px; }
 .momen-hari + .momen-hari { border-top: 1px solid var(--outline); }
 .momen-kosong.momen-hari { padding: 14px 0; border-top-color: var(--outline-variant); }
-.momen-bagian > .label { font-weight: 400; }
 .momen-bagian { display: flex; flex-direction: column; gap: var(--md); padding-top: 14px; border-top: 1px solid var(--outline-variant); }
 .momen-ujung { padding: var(--lg) var(--lg) max(var(--xl), env(safe-area-inset-bottom)); text-align: center; }
 .momen-butir { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -304,10 +301,10 @@ a.tombol { text-decoration: none; }
 .momen-foto.geser { margin-top: 0; overflow: auto hidden; border-radius: var(--r); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .momen-foto.geser::-webkit-scrollbar { display: none; }
 .momen-foto.geser button { scroll-snap-align: start; }
-.momen-sisa { position: absolute; top: var(--sm); right: var(--sm); padding: 2px var(--sm); border-radius: 12px; background: rgba(27, 27, 30, .7); color: #fff; font: 600 12px/18px var(--teks); font-variant-numeric: tabular-nums; pointer-events: none; }
+.momen-sisa { position: absolute; top: var(--sm); right: var(--sm); padding: 2px var(--sm); border-radius: 12px; background: rgba(27, 27, 30, .7); color: #fff; font: 400 13px/18px var(--teks); font-variant-numeric: tabular-nums; pointer-events: none; }
 .dua-baris { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .dua-baris[hidden] { display: none; }
-.angka-besar { font: 700 36px/44px var(--angka); letter-spacing: 2px; }
+.angka-besar { font: 400 26px/32px var(--teks); letter-spacing: 3px; }
 
 /* Bacaan (PDF) & cerita */
 .bacaan { display: flex; width: 100%; text-align: left; min-height: 56px; align-items: center; gap: var(--md); padding: var(--sm) 0; }
@@ -328,16 +325,16 @@ a.tombol { text-decoration: none; }
 .pdf-pesan { padding: var(--xl) var(--lg); display: flex; flex-direction: column; align-items: center; gap: var(--md); text-align: center; }
 button { touch-action: manipulation; }   /* ketukan cepat tidak memperbesar layar */
 .cerita { display: flex; flex-direction: column; gap: var(--md); font-size: 15px; line-height: 25px; overflow-wrap: anywhere; }
-.pratinjau { margin: var(--sm) 0 0; padding: var(--md); max-height: 320px; overflow: auto; background: var(--low); border-radius: var(--r-md); font: 400 12px/18px var(--teks); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pratinjau { margin: var(--sm) 0 0; padding: var(--md); max-height: 320px; overflow: auto; background: var(--low); border-radius: var(--r-md); font: 400 13px/20px var(--teks); white-space: pre-wrap; overflow-wrap: anywhere; }
 summary { cursor: pointer; min-height: 32px; display: list-item; }
 
 /* Layar pembuka: sapaan di tengah ruang kosong di bawah menu */
 [data-layar="app"] { min-height: 100vh; min-height: 100dvh; }
 .beranda { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sm); text-align: center; }
-.sapaan { font: 700 clamp(26px, 8vw, 32px)/1.25 var(--judul); letter-spacing: -.3px; color: var(--primary); text-wrap: balance; overflow-wrap: anywhere; max-width: 100%; }
-.sapaan-tanggal { font-size: 16px; line-height: 24px; color: var(--on-surface-variant); }
+.sapaan { overflow-wrap: anywhere; max-width: 100%; }
+.sapaan-tanggal { color: var(--on-surface-variant); }
 .kompas { max-width: 340px; margin-top: var(--xl); padding: var(--xl) var(--sm) 0; border-top: 1px solid var(--outline-variant); display: flex; flex-direction: column; gap: var(--sm); font-size: 13px; line-height: 21px; color: var(--on-surface-variant); text-wrap: pretty; }
-.kompas-inti { font: 700 18px/25px var(--judul); color: var(--on-surface); text-wrap: balance; }
+.kompas-inti { font: 700 18px/25px var(--judul); letter-spacing: -.1px; color: var(--on-surface); text-wrap: balance; }
 
 .gerbang { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding-bottom: var(--xl); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -409,9 +406,9 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <form id="supa-form" class="kartu" novalidate>
     <h2 class="judul">Koneksi Supabase</h2>
     <label class="tumpuk-xs"><span class="label">Project URL</span>
-      <input id="supa-url" class="isian angka" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://xxxx.supabase.co"></label>
+      <input id="supa-url" class="isian" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://xxxx.supabase.co"></label>
     <label class="tumpuk-xs"><span class="label">Publishable key / anon key</span>
-      <input id="supa-key" class="isian angka" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="sb_publishable_..."></label>
+      <input id="supa-key" class="isian" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="sb_publishable_..."></label>
     <p class="kecil">Agar tidak perlu mengisi ini di tiap perangkat, tulis kedua nilainya di bagian KONFIGURASI pada berkas index.html.</p>
     <p id="supa-pesan" class="pesan galat" role="alert" hidden></p>
     <button class="tombol utama" type="submit">Simpan koneksi</button>
@@ -443,7 +440,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <p>Hubungi Admin. Admin akan membuatkan kata sandi baru dan mengirimkannya kepadamu.</p>
     <p class="kecil">Setelah masuk, ganti dengan kata sandi pilihanmu lewat Profil &gt; Ubah kata sandi.</p>
     <button id="lupa-kembali" type="button" class="tombol utama">Kembali ke halaman masuk</button>
-    <button id="lupa-buka-email" type="button" class="tautan" style="font-size:12px" aria-expanded="false" aria-controls="lupa-lewat-email">Kirim tautan lewat email</button>
+    <button id="lupa-buka-email" type="button" class="tautan" style="font-size:13px" aria-expanded="false" aria-controls="lupa-lewat-email">Kirim tautan lewat email</button>
     <div id="lupa-lewat-email" class="tumpuk garis-atas" hidden>
       <p class="kecil">Terutama untuk Admin. Tautan untuk membuat kata sandi baru dikirim ke email akunmu.</p>
       <p id="lupa-pesan" class="pesan" role="status" hidden></p>
@@ -485,9 +482,9 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     </div>
     <div id="bilah-tanggal" class="baris">
       <button id="date-prev-btn" class="tombol-ikon" type="button" aria-label="Tanggal sebelumnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_left"/></svg></button>
-      <label class="tombol" style="flex:1;min-height:40px;position:relative;padding:0 8px">
+      <label class="tombol" style="flex:1;min-height:40px;position:relative;padding:0 4px">
         <span class="sr">Pilih tanggal</span>
-        <span id="date-label" class="mono"></span>
+        <span id="date-label" class="nilai"></span>
         <input id="date-pilih" type="date" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer">
       </label>
       <button id="date-next-btn" class="tombol-ikon" type="button" aria-label="Tanggal berikutnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
@@ -507,14 +504,13 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <a href="#/keuangan" data-ke="keuangan"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg>Keuangan</a>
       <a href="#/jurnal" data-ke="jurnal"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg>Jurnal</a>
     </div>
-    <p id="nama-modul" class="label tengah"></p>
   </nav>
   <div id="kirim-foto" class="pesan antar" role="status" hidden></div>
   <div id="galat-hari" class="pesan galat antar" role="alert" hidden><span></span><button type="button" class="tombol ringkas">Coba lagi</button></div>
 
   <!-- BERANDA: layar pembuka -->
   <main data-modul="beranda" class="beranda" hidden>
-    <h2 id="sapaan" class="sapaan" data-dinamis></h2>
+    <h2 id="sapaan" class="judul-besar sapaan" data-dinamis></h2>
     <p id="sapaan-tanggal" class="sapaan-tanggal"></p>
     <div class="kompas">
       <p class="kompas-inti">Rencana itu kompas, bukan borgol.</p>
@@ -525,9 +521,8 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- TUGAS -->
   <main data-modul="tugas" class="tumpuk-lg" hidden>
     <section class="tumpuk-sm">
-      <h2 class="judul"><span id="tugas-judul"></span> <span id="tugas-hari" class="kecil" style="font-family:var(--teks);font-weight:400;letter-spacing:0"></span></h2>
-      <div class="antar" style="padding-left:4px">
-        <h3 id="jadwal-count" class="label">Rencana</h3>
+      <div class="antar">
+        <div style="min-width:0"><h2 id="tugas-judul" class="judul"></h2><p id="jadwal-count" class="kecil"></p></div>
         <div class="baris" style="gap:4px;flex:none">
         <div id="tambah-menu-wadah" class="wadah-menu">
           <button id="tugas-ke-form" type="button" class="tombol-ikon" aria-label="Tambah kegiatan atau foto" aria-expanded="false" aria-controls="tambah-menu"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button>
@@ -549,7 +544,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         </div>
       </div>
-      <p id="tugas-saring-info" class="kecil" style="padding:0 4px" hidden>Hanya yang belum selesai yang ditampilkan.</p>
+      <p id="tugas-saring-info" class="kecil" hidden>Hanya yang belum selesai yang ditampilkan.</p>
       <div id="jadwal-list" class="tumpuk-sm" data-dinamis></div>
       <div id="jadwal-lepas" class="tumpuk-sm" data-dinamis></div>
       <div id="foto-list" class="tumpuk-sm" data-dinamis></div>
@@ -642,19 +637,19 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <section class="kartu">
       <div class="antar"><h2 class="judul">Air putih</h2><span id="water-target-label" class="kecil" data-dinamis></span></div>
       <div class="kotak tumpuk-sm tengah">
-        <p id="water-total" class="judul-besar" data-dinamis></p>
+        <p id="water-total" class="angka-utama" data-dinamis></p>
         <div class="batang"><div id="water-progress" style="width:0%"></div></div>
       </div>
       <form id="water-form" class="tumpuk" novalidate>
         <div class="dua">
           <label class="tumpuk-xs"><span class="label">Jam</span><span class="jam" data-jam="water-time" data-kini></span></label>
           <label class="tumpuk-xs"><span class="label">Jumlah (ml)</span>
-            <input id="water-amount" class="isian angka" type="number" inputmode="numeric" min="1" max="5000" placeholder="mis. 250"></label>
+            <input id="water-amount" class="isian" type="number" inputmode="numeric" min="1" max="5000" placeholder="mis. 250"></label>
         </div>
         <div class="tiga">
-          <button type="button" class="tombol ringkas mono" data-air="200">200 ml</button>
-          <button type="button" class="tombol ringkas mono" data-air="330">330 ml</button>
-          <button type="button" class="tombol ringkas mono" data-air="500">500 ml</button>
+          <button type="button" class="tombol ringkas" data-air="200">200 ml</button>
+          <button type="button" class="tombol ringkas" data-air="330">330 ml</button>
+          <button type="button" class="tombol ringkas" data-air="500">500 ml</button>
         </div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="water-submit-label">Catat minum</span></button>
           <button id="water-cancel" class="tombol" type="button" hidden>Batal</button></div>
@@ -697,20 +692,20 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <fieldset><legend class="label" style="margin-bottom:4px">Durasi</legend>
           <div class="tiga">
-            <label class="tumpuk-xs"><input id="or-j" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="0"><span class="kecil">jam</span></label>
-            <label class="tumpuk-xs"><input id="or-m" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0"><span class="kecil">menit</span></label>
-            <label class="tumpuk-xs"><input id="or-d" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="0"><span class="kecil">detik</span></label>
+            <label class="tumpuk-xs"><input id="or-j" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="0"><span class="kecil">jam</span></label>
+            <label class="tumpuk-xs"><input id="or-m" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0"><span class="kecil">menit</span></label>
+            <label class="tumpuk-xs"><input id="or-d" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="0"><span class="kecil">detik</span></label>
           </div></fieldset>
-        <label id="or-jarak-wrap" class="tumpuk-xs"><span class="label">Jarak (km)</span><input id="or-jarak" class="isian angka" type="text" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="mis. 4,86"></label>
+        <label id="or-jarak-wrap" class="tumpuk-xs"><span class="label">Jarak (km)</span><input id="or-jarak" class="isian" type="text" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="mis. 4,86"></label>
         <p id="or-hitung" class="kecil petunjuk" data-dinamis hidden></p>
         <p id="or-wajib" class="kecil"></p>
         <div class="dua">
-          <label class="tumpuk-xs"><span class="label">Denyut jantung</span><input id="or-denyut" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="rata-rata"></label>
-          <label class="tumpuk-xs"><span class="label">Kalori</span><input id="or-kalori" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="kkal"></label>
+          <label class="tumpuk-xs"><span class="label">Denyut jantung</span><input id="or-denyut" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="rata-rata"></label>
+          <label class="tumpuk-xs"><span class="label">Kalori</span><input id="or-kalori" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="kkal"></label>
         </div>
         <div class="dua">
           <label class="tumpuk-xs"><span class="label">Rasanya</span><select id="or-rasa" class="isian"><option value="">–</option><option value="ringan">Ringan</option><option value="sedang">Sedang</option><option value="berat">Berat</option></select></label>
-          <label id="or-langkah-wrap" class="tumpuk-xs"><span class="label">Langkah</span><input id="or-langkah" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="mis. 5.946"></label>
+          <label id="or-langkah-wrap" class="tumpuk-xs"><span class="label">Langkah</span><input id="or-langkah" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="mis. 5.946"></label>
         </div>
         <label class="tumpuk-xs"><span class="label">Catatan</span><input id="or-note" class="isian" type="text" maxlength="500" placeholder="mis. keliling kompleks, lutut agak nyeri"></label>
         <div data-foto="or"></div>
@@ -729,21 +724,21 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <p class="kecil">Isi yang diperiksa saja.</p>
         <div class="dua">
-          <label class="tumpuk-xs"><span class="label">Gula darah</span><input id="cek-gula" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="mg/dL"></label>
+          <label class="tumpuk-xs"><span class="label">Gula darah</span><input id="cek-gula" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="mg/dL"></label>
           <label class="tumpuk-xs"><span class="label">Waktu cek gula</span><select id="cek-gulajenis" class="isian"><option value="">Pilih...</option><option value="puasa">Puasa</option><option value="sesudah_makan">2 jam sesudah makan</option><option value="sewaktu">Sewaktu</option></select></label>
         </div>
         <div class="dua">
-          <label class="tumpuk-xs"><span class="label">Kolesterol total</span><input id="cek-kol" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="mg/dL"></label>
-          <label class="tumpuk-xs"><span class="label">Asam urat</span><input id="cek-urat" class="isian angka" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="mg/dL"></label>
+          <label class="tumpuk-xs"><span class="label">Kolesterol total</span><input id="cek-kol" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="mg/dL"></label>
+          <label class="tumpuk-xs"><span class="label">Asam urat</span><input id="cek-urat" class="isian" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="mg/dL"></label>
         </div>
         <fieldset><legend class="label" style="margin-bottom:4px">Tekanan darah (mmHg)</legend>
           <div class="dua">
-            <input id="cek-sis" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="atas, 120" aria-label="Tekanan darah atas">
-            <input id="cek-dia" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="bawah, 80" aria-label="Tekanan darah bawah">
+            <input id="cek-sis" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="atas, 120" aria-label="Tekanan darah atas">
+            <input id="cek-dia" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="bawah, 80" aria-label="Tekanan darah bawah">
           </div></fieldset>
         <div class="dua">
-          <label class="tumpuk-xs"><span class="label">Berat badan</span><input id="cek-berat" class="isian angka" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="kg"></label>
-          <label class="tumpuk-xs"><span class="label">Tinggi badan</span><input id="cek-tinggi" class="isian angka" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="cm"></label>
+          <label class="tumpuk-xs"><span class="label">Berat badan</span><input id="cek-berat" class="isian" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="kg"></label>
+          <label class="tumpuk-xs"><span class="label">Tinggi badan</span><input id="cek-tinggi" class="isian" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="cm"></label>
         </div>
         <p class="kecil">Tinggi cukup diisi sekali. Berikutnya terisi sendiri dan dipakai untuk menghitung IMT.</p>
         <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span><input id="cek-note" class="isian" type="text" maxlength="500" placeholder="mis. cek di puskesmas"></label>
@@ -759,7 +754,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- TIDUR -->
   <main data-modul="tidur" class="tumpuk-lg" hidden>
     <form id="sleep-form" class="kartu" novalidate>
-      <div class="antar"><div class="tumpuk-xs"><h2 class="judul">Tidur semalam</h2><p class="kecil">Malam sebelum tanggal ini.</p></div><span id="sleep-duration-pill" class="lencana mono">belum diisi</span></div>
+      <div class="antar" style="align-items:flex-start"><div class="tumpuk-xs"><h2 class="judul">Tidur semalam</h2><p class="kecil">Malam sebelum tanggal ini.</p></div><span id="sleep-duration-pill" class="kecil nilai">belum diisi</span></div>
       <div class="dua">
         <label class="tumpuk-xs"><span class="label">Jam tidur</span><span class="jam" data-jam="sleep-start" data-ikon="bedtime"></span></label>
         <label class="tumpuk-xs"><span class="label">Jam bangun</span><span class="jam" data-jam="sleep-end" data-ikon="sunny"></span></label>
@@ -772,7 +767,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     </form>
     <section class="kartu">
       <div class="antar"><div class="tumpuk-xs"><h2 class="judul">Tidur lain</h2><p class="kecil">Tidur siang atau di waktu lain, pada tanggal ini.</p></div>
-        <div class="baris" style="flex:none"><span id="lain-total" class="lencana mono" hidden></span>
+        <div class="baris" style="flex:none"><span id="lain-total" class="kecil nilai" hidden></span>
           <button id="lain-tambah" type="button" class="tombol-ikon" aria-label="Tambah tidur lain" aria-expanded="false" aria-controls="lain-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button></div></div>
       <form id="lain-form" class="kotak tumpuk" novalidate hidden>
         <div class="dua">
@@ -791,7 +786,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- IBADAH -->
   <main data-modul="ibadah" class="tumpuk-lg" hidden>
     <form id="ibadah-form" class="kartu" novalidate>
-      <div class="antar"><h2 class="judul">Sholat 5 waktu</h2><span id="ibadah-badge" class="lencana mono"></span></div>
+      <div class="antar"><h2 class="judul">Sholat 5 waktu</h2><span id="ibadah-badge" class="kecil nilai"></span></div>
       <div id="ibadah-baris"></div>
       <p class="kecil">Yang tidak ditandai dihitung "belum diisi", bukan "tidak sholat". Wirid ikut bertanda saat sholat dicentang; ketuk untuk melepasnya.</p>
       <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span>
@@ -815,7 +810,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <main data-modul="jurnal" class="tumpuk-lg" hidden>
     <button id="galeri-buka" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-image"/></svg>Momen hari ini</button>
     <section id="jurnal-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
-      <div class="antar"><h2 id="jurnal-judul" class="judul">Jurnal hari ini</h2><span id="jurnal-status-badge" class="lencana">Belum diisi</span></div>
+      <div class="antar"><h2 id="jurnal-judul" class="judul">Jurnal hari ini</h2><span id="jurnal-status-badge" class="kecil nilai">Belum diisi</span></div>
       <div id="jurnal-baca" class="cerita" data-dinamis hidden></div>
       <button id="jurnal-ubah" type="button" class="tautan" hidden>Ubah jurnal</button>
       <form id="jurnal-form" class="tumpuk" novalidate>
@@ -828,7 +823,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <p id="jurnal-contoh" class="kecil petunjuk" data-dinamis hidden></p>
     </section>
     <section id="cerita-kartu" class="kartu" hidden>
-      <div class="antar"><h2 class="judul">Cerita hari ini</h2><span id="cerita-badge" class="lencana">Belum ada</span></div>
+      <div class="antar"><h2 class="judul">Cerita hari ini</h2><span id="cerita-badge" class="kecil nilai">Belum ada</span></div>
       <div id="cerita-baca" class="cerita" data-dinamis hidden></div>
       <button id="cerita-ubah" type="button" class="tautan" hidden>Ubah cerita</button>
       <div class="tumpuk-sm">
@@ -851,9 +846,10 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- KEUANGAN -->
   <main data-modul="keuangan" class="tumpuk-lg" hidden>
     <section class="kartu">
+      <h2 class="judul">Catat transaksi</h2>
       <form id="fin-form" class="tumpuk" novalidate>
         <label class="tumpuk-xs"><span class="label">Jumlah (Rp)</span>
-          <input id="fin-amount" class="isian angka" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 25.000"></label>
+          <input id="fin-amount" class="isian" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 25.000"></label>
         <fieldset><legend class="label" style="margin-bottom:4px">Jenis</legend><div class="keping-grup rata berdua">
           <label class="keping"><input type="radio" name="fin-type" value="Keluar" checked><span>Keluar</span></label>
           <label class="keping"><input type="radio" name="fin-type" value="Masuk"><span>Masuk</span></label></div></fieldset>
@@ -867,7 +863,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       </form>
     </section>
     <section class="tumpuk-sm">
-      <div class="antar" style="padding:0 4px"><h3 id="fin-count" class="label">Transaksi</h3><span id="fin-hari" class="kecil" data-dinamis></span></div>
+      <div class="antar"><h3 id="fin-count" class="label">Transaksi</h3><span id="fin-hari" class="kecil" data-dinamis></span></div>
       <div id="fin-list" class="tumpuk-sm" data-dinamis></div>
     </section>
     <section class="kartu">
@@ -876,7 +872,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <div id="fin-bulan-isi" class="tumpuk" data-dinamis></div>
       <form id="batas-form" class="tumpuk garis-atas" novalidate hidden>
         <label class="tumpuk-xs"><span class="label">Batas pengeluaran per bulan (Rp)</span>
-          <input id="batas-jumlah" class="isian angka" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 5.000.000"></label>
+          <input id="batas-jumlah" class="isian" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 5.000.000"></label>
         <p class="kecil">Berlaku untuk setiap bulan. Kosongkan kalau tidak ingin memakai batas.</p>
         <div class="baris"><button class="tombol utama" type="submit">Simpan batas</button><button id="batas-batal" class="tombol" type="button">Batal</button></div>
       </form>
@@ -943,7 +939,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <main data-modul="pengaturan" class="tumpuk-lg" hidden>
     <!-- Daftar menu; tiap baris membuka bagiannya sendiri di #/pengaturan/<bagian> -->
     <section data-bagian="" class="tumpuk-lg">
-      <div class="tumpuk-xs tengah"><h2 id="menu-nama" class="judul-besar" style="overflow-wrap:anywhere" data-dinamis></h2><p id="menu-peran" class="kecil" data-dinamis></p></div>
+      <div class="tumpuk-xs tengah"><h2 id="menu-nama" class="judul" data-dinamis></h2><p id="menu-peran" class="kecil" data-dinamis></p></div>
       <div class="daftar-menu">
       <a class="baris-menu" href="#/pengaturan/jadwal"><svg class="ik" aria-hidden="true"><use href="#i-event_repeat"/></svg><span>Jadwal ideal</span><span id="menu-jadwal" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
       <a class="baris-menu" href="#/pengaturan/profil"><svg class="ik" aria-hidden="true"><use href="#i-person"/></svg><span>Profil &amp; target air</span><span id="menu-air" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
@@ -960,15 +956,15 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 
     <div id="bagian-kepala" class="tumpuk-xs" hidden>
       <a id="bagian-kembali" class="kembali" href="#/pengaturan"><svg class="ik" aria-hidden="true"><use href="#i-chevron_left"/></svg>Kembali</a>
-      <div class="antar" style="min-height:40px"><h2 id="bagian-judul" class="judul-besar"></h2>
+      <div class="antar" style="min-height:40px"><h2 id="bagian-judul" class="judul"></h2>
         <button id="fixed-tambah" type="button" class="tombol-ikon" aria-label="Tambah jadwal rutin" aria-expanded="false" aria-controls="fixed-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button>
-        <span id="user-count-badge" class="lencana mono" style="align-self:center" data-dinamis></span></div>
+        <span id="user-count-badge" class="kecil nilai" data-dinamis></span></div>
     </div>
 
     <form id="profile-form" class="kartu" data-bagian="profil" novalidate>
       <label class="tumpuk-xs"><span class="label">Nama tampilan</span><input id="prof-name" class="isian" type="text" maxlength="80"></label>
       <label class="tumpuk-xs"><span class="label">Email</span><input id="prof-email" class="isian" type="email" autocapitalize="off"></label>
-      <label class="tumpuk-xs"><span class="label">Target air putih (ml)</span><input id="prof-water" class="isian angka" type="number" inputmode="numeric" min="500" max="10000" step="100"></label>
+      <label class="tumpuk-xs"><span class="label">Target air putih (ml)</span><input id="prof-water" class="isian" type="number" inputmode="numeric" min="500" max="10000" step="100"></label>
       <div class="baris"><button class="tombol utama" type="submit">Simpan profil</button></div>
     </form>
 
@@ -1003,7 +999,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <section id="admin-section" data-bagian="user" class="kartu">
       <button id="baru-buka" type="button" class="tombol aktif" aria-expanded="false" aria-controls="tambah-user-form"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-add"/></svg>Tambah user</button>
       <form id="tambah-user-form" class="tumpuk" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" autocomplete="off" novalidate hidden>
-        <h3 class="judul-baris">Tambah user</h3>
+        <h3 class="judul">Tambah user</h3>
         <label class="tumpuk-xs"><span class="label">Nama user</span><input id="baru-nama" class="isian" type="text" maxlength="80" autocomplete="off"></label>
         <label class="tumpuk-xs"><span class="label">Email</span><input id="baru-email" class="isian" type="email" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
         <label class="tumpuk-xs"><span class="label">Kata sandi awal (minimal 8 karakter)</span><input id="baru-sandi" class="isian" type="text" maxlength="72" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label>
@@ -1011,7 +1007,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <div class="baris"><button class="tombol utama" type="submit">Simpan user</button><button id="baru-batal" class="tombol" type="button">Batal</button></div>
       </form>
       <form id="reset-form" class="tumpuk" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" autocomplete="off" novalidate hidden>
-        <h3 id="reset-judul" class="judul-baris" style="overflow-wrap:anywhere" data-dinamis></h3>
+        <h3 id="reset-judul" class="judul" data-dinamis></h3>
         <label class="tumpuk-xs"><span class="label">Kata sandi baru (minimal 8 karakter)</span><input id="reset-sandi" class="isian" type="text" maxlength="72" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label>
         <p class="kecil">Kata sandi lamanya langsung tidak berlaku, dan user ini perlu masuk lagi di semua perangkatnya. Catatannya tidak berubah.</p>
         <div class="baris"><button class="tombol utama" type="submit">Reset kata sandi</button><button id="reset-batal" class="tombol" type="button">Batal</button></div>
@@ -1023,7 +1019,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       </div>
       <div id="admin-user-list" class="tumpuk-sm" data-dinamis></div>
       <form id="admin-user-form" class="tumpuk garis-atas" novalidate hidden>
-        <h3 id="usr-judul" class="judul-baris" data-dinamis></h3>
+        <h3 id="usr-judul" class="judul" data-dinamis></h3>
         <label class="tumpuk-xs"><span class="label">Nama user</span><input id="usr-name" class="isian" type="text" maxlength="80"></label>
         <div class="dua">
           <label class="tumpuk-xs"><span class="label">Hak akses</span><select id="usr-role" class="isian"><option>Anggota</option><option>Admin</option></select></label>
@@ -1043,7 +1039,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <button id="backup-copy-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-content_copy"/></svg>Salin</button>
       </div>
       <label class="tumpuk-xs garis-atas"><span class="label">Pilih berkas arsip</span><input id="backup-file" type="file" accept=".json,application/json,text/plain" class="isian"></label>
-      <label class="tumpuk-xs"><span class="label">Atau tempel isinya</span><textarea id="backup-json" class="isian angka" rows="3" spellcheck="false" placeholder="Tempel JSON arsip di sini..."></textarea></label>
+      <label class="tumpuk-xs"><span class="label">Atau tempel isinya</span><textarea id="backup-json" class="isian" rows="3" spellcheck="false" placeholder="Tempel JSON arsip di sini..."></textarea></label>
       <label id="lama-profil-wrap" class="tumpuk-xs" hidden><span class="label">Data lama milik siapa yang dipindahkan?</span><select id="lama-profil" class="isian" data-dinamis></select></label>
       <button id="backup-import-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-upload"/></svg>Pulihkan ke akun ini</button>
       <p id="backup-msg" class="pesan" role="status" data-dinamis hidden></p>
@@ -1069,9 +1065,9 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </ul>
       </div>
       <div id="drive-admin" class="kartu" hidden>
-        <h3 class="judul-baris">Untuk pemasangan (Admin)</h3>
+        <h3 class="judul">Untuk pemasangan (Admin)</h3>
         <p class="kecil">Alamat yang harus sama persis di Google Cloud, bagian Authorized redirect URIs:</p>
-        <p id="drive-alamat" class="mono" style="overflow-wrap:anywhere"></p>
+        <p id="drive-alamat" class="kecil" style="overflow-wrap:anywhere"></p>
         <button id="drive-salin" type="button" class="tombol ringkas" style="align-self:flex-start">Salin alamat</button>
       </div>
     </section>
@@ -1088,7 +1084,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 
 <!-- PDF dibuka di dalam aplikasi: dari ikon layar utama iPhone, PDF di luar aplikasi tidak punya jalan kembali -->
 <dialog id="pdf-baca" aria-labelledby="pdf-judul">
-  <div id="pdf-kepala" class="antar"><h2 id="pdf-judul" class="judul-baris"></h2><button id="pdf-tutup" type="button" class="tombol aktif">Tutup</button></div>
+  <div id="pdf-kepala" class="antar"><h2 id="pdf-judul" class="judul"></h2><button id="pdf-tutup" type="button" class="tombol aktif">Tutup</button></div>
   <div id="pdf-isi" tabindex="-1"></div>
 </dialog>
 
@@ -1117,7 +1113,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <h2 id="hub-judul" class="judul">Simpan foto ke Google Drive-mu</h2>
   <div id="hub-isi" class="tumpuk" data-dinamis></div>
   <form id="hub-form" class="tumpuk-sm garis-atas" novalidate hidden>
-    <label class="tumpuk-xs"><span class="kecil">Kalau halaman tadi menampilkan 6 angka, ketik di sini.</span><input id="hub-angka" class="isian angka" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000"></label>
+    <label class="tumpuk-xs"><span class="kecil">Kalau halaman tadi menampilkan 6 angka, ketik di sini.</span><input id="hub-angka" class="isian" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000"></label>
     <button class="tombol" type="submit">Pakai angka ini</button>
   </form>
   <button id="hub-tutup" type="button" class="tautan">Nanti saja</button>
@@ -1844,6 +1840,9 @@ function lamaTidur(mulai, bangun) {
 }
 const fmtLama = m => (m === null || m === undefined) ? '–' : Math.floor(m / 60) + 'j ' + dua(m % 60) + 'm';
 const fmtSingkat = m => m < 60 ? m + 'm' : fmtLama(m);
+/* Durasi di layar; jam dan menitnya tidak terpotong di ujung baris. Di tabel yang sempit dipakai lamaTabel. */
+const lamaTertulis = m => m === null || m === undefined ? '–' : m < 1 ? '0\u00a0menit' : [m >= 60 && angka(Math.floor(m / 60)) + '\u00a0jam', m % 60 && m % 60 + '\u00a0menit'].filter(Boolean).join(' ');
+const lamaTabel = m => m === null || m === undefined ? null : [m >= 60 && Math.floor(m / 60) + 'j', (m % 60 || m < 60) && m % 60 + 'm'].filter(Boolean).join(' ');
 const urutJam = f => (a, b) => (menit(f(a)) ?? 9999) - (menit(f(b)) ?? 9999);
 
 const angka = n => Number(n || 0).toLocaleString('id-ID');
@@ -2316,7 +2315,7 @@ function gambar() {
   $$('[data-modul]').forEach(el => { el.hidden = el.dataset.modul !== m; });
   $$('[data-ke]').forEach(el => { el.dataset.ke === m ? el.setAttribute('aria-current', 'page') : el.removeAttribute('aria-current'); });
   $('bilah-tanggal').hidden = m === 'pengaturan';
-  $('date-label').textContent = tglPanjang(S.tanggal);
+  $('date-label').textContent = (S.tanggal === hariIni() ? HARI : HARI_PENDEK)[hariKe(S.tanggal)] + ', ' + tglPanjang(S.tanggal);
   $('date-pilih').value = S.tanggal;
   gambarKepala();
   $('galat-hari').hidden = !S.galatHari;
@@ -2327,12 +2326,9 @@ function gambar() {
 
 /* Bagian yang bergantung pada "hari ini": ikut diperbarui saat aplikasi dibuka lagi setelah lewat tengah malam */
 function gambarKepala() {
-  const m = S.modul, kini = S.tanggal === hariIni(), hari = HARI[hariKe(S.tanggal)];
-  $('nama-modul').hidden = m === 'tugas' || m === 'beranda' || (m === 'pengaturan' && !!S.bagian);   // halaman ini sudah punya judul sendiri
+  const m = S.modul, kini = S.tanggal === hariIni();
   if (m === 'beranda') gambarSapaan();
-  $('nama-modul').textContent = NAMA_MODUL[m] + (m === 'pengaturan' ? '' : ' · ' + hari);
-  $('tugas-judul').textContent = kini ? 'Rencana kegiatan hari ini' : 'Rencana kegiatan';
-  $('tugas-hari').textContent = '· ' + hari;
+  $('tugas-judul').textContent = kini ? 'Rencana hari ini' : 'Rencana';
   $('jadwal-libur').textContent = kini ? 'Libur hari ini' : 'Libur tanggal ini';
   $('date-today-btn').hidden = kini;
   gambarGantiHari();
@@ -2550,7 +2546,7 @@ function gambarTugas() {
     const t = S.galatHari ? 'Belum termuat.' : 'Memuat…';
     isiUlang(elJ, kosongkan(t));
     $('jadwal-libur').hidden = true; isiUlang($('jadwal-lepas'), []); isiUlang($('foto-list'), []);
-    $('jadwal-count').textContent = 'Rencana';
+    $('jadwal-count').textContent = '…';
     return;
   }
   const { tasks, activity_logs: entri } = S.hari;
@@ -2562,7 +2558,7 @@ function gambarTugas() {
   const bisaLibur = nyata.filter(x => !beres(x) && !lepas.includes(x));
   const adhoc = tasks.filter(bukanBlok), nyataT = adhoc.filter(t => !t.is_demo);
   const total = nyata.length - lepas.length + nyataT.length, tuntas = nyata.filter(beres).length + nyataT.filter(t => t.done).length;
-  $('jadwal-count').textContent = 'Rencana' + (total || !lepas.length ? ' · ' + tuntas + '/' + total + ' selesai' : '');
+  $('jadwal-count').textContent = total ? tuntas + ' dari ' + total + ' selesai' : 'Belum ada rencana';
   // jadwal dan ad-hoc satu daftar, urut jam hari itu: yang digeser di jam barunya, yang belum punya jam paling bawah
   const semua = tersisa.map(x => ({ jam: jamHariIni(x), selesai: beres(x), butir: () => butirBlok(x) }))
     .concat(adhoc.map(t => ({ jam: t.time_label, selesai: t.done, butir: () => butirTugas(t) })))
@@ -2592,7 +2588,7 @@ function gambarTugas() {
         kabari(daftar.length > 1 ? daftar.length + ' jadwal dikembalikan.' : 'Jadwal dikembalikan.');
       }) }, label);
     isiUlang(wadah,
-      h('div', { class: 'antar', style: 'padding:0 4px' },
+      h('div', { class: 'antar' },
         h('span', { class: 'kecil' }, lepas.length + ' jadwal dilepas'),
         h('button', { type: 'button', class: 'tombol ringkas', 'aria-expanded': String(buka), onclick: () => { S.lihatLepas = !buka; gambar(); } }, buka ? 'Sembunyikan' : 'Tampilkan')),
       buka && lepas.map(x => h('div', { class: 'kotak antar' },
@@ -2618,8 +2614,8 @@ function gambarTugas() {
     };
     return h('div', { class: 'butir' + (b.is_demo ? ' contoh' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
-        h('span', { class: 'judul-baris' + (selesai ? ' coret' : '') }, b.title),
-        h('span', { class: 'kecil' }, h('span', { class: 'mono' }, b.time_label), ' • ' + gabung(golongan({ category: (t && t.category) || b.category, context_scope: (t && t.context_scope) || b.context_scope }), NAMA[tier], t && t.parent_goal, mnt > 0 && 'Log ' + mnt + ' mnt')),
+        h('span', { class: 'judul-baris' }, b.title),
+        h('span', { class: 'kecil' }, b.time_label, ' • ' + gabung(golongan({ category: (t && t.category) || b.category, context_scope: (t && t.context_scope) || b.context_scope }), NAMA[tier], t && t.parent_goal, mnt > 0 && 'Log ' + lamaTertulis(mnt))),
         h('span', { class: 'baris', style: 'flex-wrap:wrap;gap:4px' },
           !selesai && tier === 'wajib_sekarang' && badgeDuluan(),
           digeser && h('span', { class: 'lencana' }, t.time_label ? 'Digeser ke ' + t.time_label : 'Digeser, jam belum ditentukan'),
@@ -2639,8 +2635,8 @@ function gambarTugas() {
     }) });
     return h('div', { class: 'butir' + (t.is_demo ? ' contoh' : '') + (fotoDari(t).length ? ' berfoto' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
-        h('span', { class: 'judul-baris judul-adhoc' + (t.done ? ' coret' : '') }, t.title),
-        h('span', { class: 'kecil' }, adaIsi(t.time_label) && [h('span', { class: 'mono' }, t.time_label), ' • '], gabung('Ad-hoc', golongan(t), NAMA[t.priority_tier] || ('Prioritas ' + t.priority), t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + mnt + ' mnt')),
+        h('span', { class: 'judul-baris judul-adhoc' }, t.title),
+        h('span', { class: 'kecil' }, adaIsi(t.time_label) && [t.time_label, ' • '], gabung('Ad-hoc', golongan(t), NAMA[t.priority_tier] || ('Prioritas ' + t.priority), t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + lamaTertulis(mnt))),
         h('span', { class: 'baris', style: 'flex-wrap:wrap;gap:4px' },
           !t.done && t.priority_tier === 'wajib_sekarang' && badgeDuluan(),
           !t.schedule_fit && h('span', { class: 'lencana' }, 'Belum dikategorikan'), lencanaContoh(t)),
@@ -3490,7 +3486,7 @@ async function pindahkanFoto(asal, jadi) {
 }
 function gambarFotoHari() {
   const daftar = S.hari.foto_catatan.slice().sort((a, b) => a.id - b.id);
-  isiUlang($('foto-list'), daftar.length > 0 && [h('h3', { class: 'label', style: 'padding:8px 4px 0' }, 'Foto'), daftar.map(x => h('div', { class: 'butir', id: 'foto-' + x.id },
+  isiUlang($('foto-list'), daftar.length > 0 && [h('h3', { class: 'label', style: 'padding-top:8px' }, 'Foto'), daftar.map(x => h('div', { class: 'butir', id: 'foto-' + x.id },
     h('div', { class: 'isi-butir', style: 'gap:4px' }, h('span', { class: 'judul-baris' }, x.judul), h('div', { class: 'baris', style: 'flex-wrap:wrap' }, tombolFoto(fotoDari(x), x.judul) || [],
       h('button', { type: 'button', class: 'tombol ringkas', 'aria-label': 'Jadikan kegiatan: ' + x.judul, onclick: () => jadikanKegiatan(x) }, 'Jadikan kegiatan'))),
     h('div', { class: 'aksi' }, tombolIkon('Edit foto ' + x.judul, 'edit', () => bukaFormFoto(x)),
@@ -3693,7 +3689,6 @@ async function susunBulan(bulan) {
   try { await muatLetak(isi.flat().flatMap(fotoDari)); } catch (e) { if (e instanceof Batal) throw e; }
   return per;
 }
-const lamaTertulis = m => [m >= 60 && Math.floor(m / 60) + ' jam', m % 60 && m % 60 + ' menit'].filter(Boolean).join(' ').replace(/ /g, '\u00a0');   // jam dan durasi tidak terpotong di ujung baris
 /* Hasilnya [[nama bagian, [butir]]], kosong bila tidak ada catatan.
    Butir: { jam, judul, kanan, ringkas, info, teks, refs, anak, jurnal }; ringkas = cukup satu baris, tanpa detail di bawahnya. */
 function susunHari(iso, d) {
@@ -3713,7 +3708,7 @@ function susunHari(iso, d) {
   });
   const jurnal = d.journal_logs.find(x => adaJurnal(x) || fotoDari(x).length);
   const olahraga = urut(d.olahraga_logs, jam).map(x => {
-    const b = { jam: x.time_label, teks: x.note, refs: fotoDari(x) }, lama = x.durasi_detik && fmtDurasi(x.durasi_detik).replace('mnt', 'menit').replace('dtk', 'detik');
+    const b = { jam: x.time_label, teks: x.note, refs: fotoDari(x) }, lama = x.durasi_detik && durasiTertulis(x.durasi_detik);
     return Object.assign(b, polos(b) ? { ringkas: true, judul: gabung(judulOlahraga(x), lama) } : { judul: judulOlahraga(x), info: kapital(gabung(lama, hitunganOlahraga(x), rincianOlahraga(x))) });
   });
   const cek = urut(d.cek_kesehatan, jam).map(x => {
@@ -3923,7 +3918,7 @@ function gambarAktivitas() {
   const jadwal = K.jadwal.filter(g => !dilewati(g.tugas) || g.entri.length);
   // jadwal dan ad-hoc satu daftar, urutannya sama dengan Rencana Kegiatan
   const semua = jadwal.concat(K.adhoc).sort(urutJam(jamHariIni));
-  const bagian = (judul, ...isi) => h('section', { class: 'kartu' }, h('h3', { class: 'label' }, judul), isi);
+  const bagian = (judul, ...isi) => h('section', { class: 'kartu' }, h('h3', { class: 'judul' }, judul), isi);
   isiUlang(wadah,
     bagian('Rencana', semua.map(rencana),
       !semua.length && K.jadwal.length > 0 && kosongkan('Semua jadwal dilepas dari tanggal ini.'),
@@ -3947,7 +3942,7 @@ function gambarAktivitas() {
   function detail(a) {
     if (D && D.entri && D.entri.id === a.id) return h('div', { 'data-slot': '' });
     return h('div', { class: 'detail' }, h('div', { class: 'isi-butir' }, h('span', {}, a.name),
-      h('span', { class: 'kecil' }, gabung(rentangJam(a), a.duration_minutes && a.duration_minutes + ' mnt', a.physical_note && 'Fisik: ' + a.physical_note, a.adhoc_trigger && 'Pemicu: ' + a.adhoc_trigger)),
+      h('span', { class: 'kecil' }, gabung(rentangJam(a), a.duration_minutes && lamaTertulis(a.duration_minutes), a.physical_note && 'Fisik: ' + a.physical_note, a.adhoc_trigger && 'Pemicu: ' + a.adhoc_trigger)),
       adaIsi(a.note) && catatanRingkas(a.note, a.id, 'kecil'),
       adaIsi(a.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + a.shift_tradeoff), fotoDari(a).length > 0 && h('div', {}, tombolFoto(fotoDari(a), a.name))),
       h('div', { class: 'aksi' }, !a.is_demo && tombolIkon('Edit detail ' + a.name, 'edit', () => bukaDetail(null, a)),
@@ -3960,7 +3955,7 @@ function segarkanAct() {
   if ($('act-lewat-wrap').hidden) $('act-lewat').checked = false;
   const otomatis = a !== null && z !== null ? (z > a ? z - a : $('act-lewat').checked ? z - a + 1440 : null) : null;
   const lama = S.detail && S.detail.entri, durasi = durasiDetail(jamKetik($('act-start').value), jamKetik($('act-end').value), otomatis);
-  $('act-durasi').textContent = gabung(durasi ? 'Durasi ' + durasi + ' mnt' : 'Jam boleh dikosongkan.', lama && lama.physical_note && 'Fisik: ' + lama.physical_note);
+  $('act-durasi').textContent = gabung(durasi ? 'Durasi ' + lamaTertulis(durasi) : 'Jam boleh dikosongkan.', lama && lama.physical_note && 'Fisik: ' + lama.physical_note);
   return otomatis;
 }
 /* Durasi mengikuti jamnya. Durasi yang dulu diketik sendiri dipertahankan selama jamnya tidak diubah, atau jam barunya tidak bisa dihitung. */
@@ -4148,18 +4143,18 @@ function gambarTidur() {
   $('sleep-submit-label').textContent = x ? 'Perbarui data tidur' : 'Simpan data tidur';
   $('sleep-delete').hidden = !x;
   $('sleep-contoh').hidden = !contoh;
-  $('sleep-contoh').textContent = contoh ? 'Contoh: ' + contoh.start_time + ' s.d. ' + contoh.end_time + ' (' + fmtLama(lamaTidur(contoh.start_time, contoh.end_time)) + '). Simpan data asli untuk menggantinya.' : '';
+  $('sleep-contoh').textContent = contoh ? 'Contoh: ' + contoh.start_time + ' s.d. ' + contoh.end_time + ' (' + lamaTertulis(lamaTidur(contoh.start_time, contoh.end_time)) + '). Simpan data asli untuk menggantinya.' : '';
   pilTidur();
   gambarTidurLain();
 }
 function gambarTidurLain() {
   const daftar = S.hari ? tidurLain(S.hari.sleep_logs) : [], total = jumlah(nyata(daftar), lamaBaris);
   $('lain-total').hidden = !total;
-  $('lain-total').textContent = fmtSingkat(total);
+  $('lain-total').textContent = lamaTertulis(total);
   isiUlang($('lain-list'), !S.hari ? kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…') : daftar.length ? daftar.map(x => {
     const jam = x.start_time + ' – ' + x.end_time;
     return h('div', { class: 'butir' + (x.is_demo ? ' contoh' : '') },
-      h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, jam), h('span', { class: 'kecil' }, gabung(fmtSingkat(lamaBaris(x)), x.note)), lencanaContoh(x)),
+      h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, jam), h('span', { class: 'kecil' }, gabung(lamaTertulis(lamaBaris(x)), x.note)), lencanaContoh(x)),
       h('div', { class: 'aksi' }, !x.is_demo && tombolIkon('Edit tidur ' + jam, 'edit', () => bukaTidurLain(x)),
         tombolHapus('Hapus tidur ' + jam, async () => { await hapusBaris('sleep_logs', x.id); if (S.edit.lain && S.edit.lain.id === x.id) resetTidurLain(); gambar(); kabari('Tidur lain dihapus.'); })));
   }) : kosongkan('Belum ada tidur lain untuk tanggal ini.'));
@@ -4182,7 +4177,7 @@ function bacaTidur(awalan) {
   const a = rapikanJam($(awalan + '-start').value), z = rapikanJam($(awalan + '-end').value);
   if (!a || !z) throw new Galat('Isi jam tidur dan jam bangun.');
   const m = lamaTidur(a, z);
-  if (m < 1 || m > 960) throw new Galat('Lama tidur terhitung ' + fmtLama(m) + '. Batasnya 1 menit s.d. 16 jam; periksa jam tidur dan jam bangun.');
+  if (m < 1 || m > 960) throw new Galat('Lama tidur terhitung ' + lamaTertulis(m) + '. Batasnya 1 menit s.d. 16 jam; periksa jam tidur dan jam bangun.');
   return { start_time: a, end_time: z, note: $(awalan + '-note').value.trim() };
 }
 /* Tidak memakai simpanHarian: sejak ada "Tidur lain", satu tanggal boleh punya beberapa baris. Yang tersimpan di server dilihat dulu. */
@@ -4195,7 +4190,7 @@ async function simpanTidurMalam(isi) {
 }
 function pilTidur() {
   const m = lamaTidur($('sleep-start').value, $('sleep-end').value);
-  $('sleep-duration-pill').textContent = m === null ? (S.hari && !catatanHarian('sleep_logs').baris ? 'belum diisi' : '–') : fmtLama(m);
+  $('sleep-duration-pill').textContent = m === null ? (S.hari && !catatanHarian('sleep_logs').baris ? 'belum diisi' : '–') : lamaTertulis(m);
 }
 function pasangTidur() {
   ['sleep-start', 'sleep-end'].forEach(i => ['input', 'change'].forEach(e => $(i).addEventListener(e, pilTidur)));
@@ -4226,6 +4221,7 @@ function fmtDurasi(dtk) {
   const j = Math.floor(dtk / 3600), m = Math.floor(dtk % 3600 / 60), d = dtk % 60;
   return [j && j + ' jam', m && m + ' mnt', d && d + ' dtk'].filter(Boolean).join(' ');
 }
+const durasiTertulis = dtk => fmtDurasi(dtk).replace('mnt', 'menit').replace('dtk', 'detik').replace(/(\d) /g, '$1\u00a0');
 const fmtLaju = dtk => { const s = Math.round(dtk); return Math.floor(s / 60) + "'" + dua(s % 60) + '"'; };
 /* Dihitung dari durasi, jarak, dan langkah; tidak disimpan. Cadence dibulatkan ke bawah, sama seperti di jam. */
 function hitunganOlahraga(x) {
@@ -4385,7 +4381,7 @@ function gambarKesehatan() {
   $('sehat-galat').hidden = !S.galatSehat; $('sehat-galat').firstElementChild.textContent = S.galatSehat;
   const D = S.sehat, T = D && totalOlahraga(D.olahraga_logs.filter(x => x.log_date >= senin && x.log_date <= minggu));
   isiUlang($('or-total'), [['kali', 'kali'], ['menit', 'menit'], ['km', 'km']].map(([k, t]) =>
-    h('div', { class: 'tumpuk-xs' }, h('span', { class: 'mono-besar biru', style: 'text-align:center' }, T ? desimal(T[k], 2) : '…'), h('span', { class: 'kecil' }, t))));
+    h('div', { class: 'tumpuk-xs' }, h('span', { class: 'angka-utama' }, T ? desimal(T[k], 2) : '…'), h('span', { class: 'kecil' }, t))));
   if (!D) { const t = kosongkan(S.galatSehat ? 'Belum termuat.' : 'Memuat…'); isiUlang($('or-list'), t); isiUlang($('cek-list'), t.cloneNode(true)); isiUlang($('cek-akhir')); return; }
 
   const daftar = (k, tabel, kosong, judul, baris, buka) => {
@@ -4398,7 +4394,7 @@ function gambarKesehatan() {
       semua.length > n && h('button', { type: 'button', class: 'tombol', onclick: () => { S.banyak[k] = n + 20; gambarKesehatan(); } }, 'Tampilkan lagi (' + (semua.length - n) + ')')] : kosongkan(kosong));
   };
   daftar('or', 'olahraga_logs', 'Belum ada olahraga yang dicatat. Ketuk + untuk menambah.', judulOlahraga,
-    x => [gabung(tglPanjang(x.log_date), x.time_label, x.durasi_detik && fmtDurasi(x.durasi_detik)), kapital(gabung(hitunganOlahraga(x))), kapital(gabung(rincianOlahraga(x))), x.note], x => formOr.buka(x));
+    x => [gabung(tglPanjang(x.log_date), x.time_label, x.durasi_detik && durasiTertulis(x.durasi_detik)), kapital(gabung(hitunganOlahraga(x))), kapital(gabung(rincianOlahraga(x))), x.note], x => formOr.buka(x));
   daftar('cek', 'cek_kesehatan', 'Belum ada hasil cek. Ketuk + untuk menambah.', x => tglPanjang(x.log_date), x => [x.time_label && 'Pukul ' + x.time_label].concat(teksCek(x), x.note), x => formCek.buka(x));
 
   const akhir = UKURAN.map(([, nama, satuan, d, ambil]) => {
@@ -4407,7 +4403,7 @@ function gambarKesehatan() {
     const v = ambil(a), w = b && ambil(b);
     const beda = b && (Array.isArray(v) ? 'atas ' + perubahan(v[0], w[0], d) + ', bawah ' + perubahan(v[1], w[1], d) : perubahan(v, w, d)) + ' dari ' + tglPanjang(b.log_date);
     return { iso: a.log_date, el: h('div', { class: 'antar', style: 'align-items:flex-start' }, h('div', { class: 'isi-butir' }, h('span', {}, nama), h('span', { class: 'kecil' }, tglPanjang(a.log_date)), beda && h('span', { class: 'kecil' }, kapital(beda))),
-      h('span', { class: 'mono biru', style: 'flex:none' }, nilaiUkur(v, d) + satuan)) };
+      h('span', { class: 'nilai biru', style: 'flex:none' }, nilaiUkur(v, d) + satuan)) };
   }).filter(Boolean);
   $('cek-akhir').hidden = !akhir.length;
   isiUlang($('cek-akhir'), akhir.length > 0 && [h('h3', { class: 'label' }, 'Hasil terakhir'), h('div', { class: 'kotak tumpuk-sm' }, akhir.map(x => x.el))]);
@@ -4425,14 +4421,14 @@ const sholatDraf = {};
 const wiridDraf = {};
 function barisSholat(n) {
   const cb = h('input', { type: 'checkbox', id: 'cb-' + n, onchange: () => { sholatDraf[n] = cb.checked ? true : null; wiridDraf[n] = cb.checked; gambarSholat(); } });
-  const jam = h('input', { id: 'tm-' + n, class: 'isian angka tengah sisi-sholat', type: 'text', inputmode: 'decimal', maxlength: 5, placeholder: 'jam', 'aria-label': 'Jam ' + n, style: 'min-height:40px;padding-block:4px',
+  const jam = h('input', { id: 'tm-' + n, class: 'isian tengah sisi-sholat', type: 'text', inputmode: 'decimal', maxlength: 5, placeholder: 'jam', 'aria-label': 'Jam ' + n, style: 'min-height:40px;padding-block:4px',
     onblur: () => { try { jam.value = rapikanJam(jam.value) || ''; } catch (e) { kabari(e.message, 'galat'); } } });
   const lewat = h('button', { type: 'button', id: 'lw-' + n, class: 'tombol ringkas sisi-sholat', 'aria-pressed': 'false',
     onclick: () => { sholatDraf[n] = sholatDraf[n] === false ? null : false; gambarSholat(); } }, 'Terlewat');
   const wirid = h('button', { type: 'button', id: 'wr-' + n, class: 'tombol ringkas sisi-sholat', 'aria-pressed': 'false', 'aria-label': 'Wirid setelah ' + n,
     onclick: () => { wiridDraf[n] = !wiridDraf[n]; gambarSholat(); } }, 'Wirid');
   return h('div', { class: 'antar', style: 'padding:10px 0;border-bottom:1px solid var(--high)' },
-    h('label', { class: 'centang', style: 'align-items:center' }, cb, h('span', { class: 'label', style: 'font-size:14px;color:var(--on-surface)' }, n)), jam, lewat, wirid);
+    h('label', { class: 'centang', style: 'align-items:center' }, cb, h('span', { class: 'judul-baris' }, kapital(n))), jam, lewat, wirid);
 }
 function gambarSholat() {
   SHOLAT.forEach(n => {
@@ -5085,7 +5081,7 @@ function gambarKeuangan() {
   const semua = S.hari.finance_logs.slice().sort(urutJam(x => x.time_label));
   $('fin-count').textContent = 'Transaksi (' + nyata(semua).length + ')';
   isiUlang($('fin-list'), semua.length ? semua.map(x => uang.butir(x, adaIsi(x.note) ? x.note : kategoriUang(x), gabung(x.time_label, x.tx_type, adaIsi(x.note) && kategoriUang(x)),
-    h('span', { class: 'mono ' + (x.tx_type === 'Masuk' ? 'hijau' : 'merah'), style: 'white-space:nowrap;padding-top:2px' }, (x.tx_type === 'Masuk' ? '+' : '-') + rupiah(x.amount)))) : kosongkan('Belum ada transaksi untuk tanggal ini.'));
+    h('span', { class: 'nilai ' + (x.tx_type === 'Masuk' ? 'hijau' : 'merah') }, (x.tx_type === 'Masuk' ? '+' : '-') + rupiah(x.amount)))) : kosongkan('Belum ada transaksi untuk tanggal ini.'));
 }
 function gambarUangBulan() {
   const bulan = S.tanggal.slice(0, 7), [y, m] = pecah(bulan), kini = bulan === hariIni().slice(0, 7);
@@ -5096,7 +5092,7 @@ function gambarUangBulan() {
   $('fin-bulan').textContent = kini ? 'Bulan ini' : BULAN_PENUH[m - 1] + ' ' + y;
   $('batas-buka').hidden = !U; $('batas-buka').textContent = S.batas ? 'Ubah batas' : 'Atur batas';
   const masukRp = U && totalUang(U.baris, 'Masuk'), keluarRp = U && totalUang(U.baris, 'Keluar'), selisih = masukRp - keluarRp, sisa = S.batas - keluarRp;
-  const baris = (nama, nilai, warna) => h('div', { class: 'antar' }, h('span', {}, nama), h('span', { class: 'mono ' + warna }, nilai));
+  const baris = (nama, nilai, warna) => h('div', { class: 'antar' }, h('span', {}, nama), h('span', { class: 'nilai ' + warna }, nilai));
   isiUlang($('fin-bulan-isi'), galat ? h('div', { class: 'pesan galat antar', role: 'alert' }, h('span', {}, galat), h('button', { type: 'button', class: 'tombol ringkas', onclick: () => { S.galatUang = null; gambarKeuangan(); } }, 'Coba lagi')) : [
     h('div', { class: 'kotak tumpuk-xs' }, baris('Masuk', U ? rupiah(masukRp) : '…', 'hijau'), baris('Keluar', U ? rupiah(keluarRp) : '…', 'merah'), baris('Selisih', U ? rupiah(selisih) : '…', selisih < 0 ? 'merah' : 'biru')),
     U && S.batas && h('div', { class: 'tumpuk-xs' },
@@ -5106,7 +5102,7 @@ function gambarUangBulan() {
   const pos = U ? perKategori(U.baris, 'Keluar') : [];
   $('fin-pos').hidden = !pos.length;
   isiUlang($('fin-pos-isi'), pos.length > 0 && [h('p', { class: 'kecil' }, BULAN_PENUH[m - 1] + ' ' + y + ', dari yang terbesar'), pos.map(([nama, n]) => h('div', { class: 'tumpuk-xs' },
-    h('div', { class: 'antar' }, h('span', { style: 'min-width:0' }, nama), h('span', { class: 'mono', style: 'white-space:nowrap' }, rupiah(n) + ' (' + persen(n, keluarRp) + ')')),
+    h('div', { class: 'antar' }, h('span', { style: 'min-width:0' }, nama), h('span', { class: 'nilai' }, rupiah(n) + ' (' + persen(n, keluarRp) + ')')),
     h('div', { class: 'batang', 'aria-hidden': 'true' }, h('div', { style: 'width:' + n / keluarRp * 100 + '%' }))))]);
 }
 
@@ -5365,10 +5361,10 @@ function barisRekap(r) {
   const perHari = r.n > 1;
   return [
     ['tugas', 'Rencana selesai', r.blokTotal + r.tugasTotal ? (r.blokTuntas + r.tugasTuntas) + '/' + (r.blokTotal + r.tugasTotal) : r.blokLewati ? '–' : BELUM, 'Jadwal ' + r.blokTuntas + '/' + r.blokTotal + ' • Ad-hoc ' + r.tugasTuntas + '/' + r.tugasTotal + (r.blokLewati ? ' • ' + r.blokLewati + ' tidak dikerjakan' : '')],
-    ['aktivitas', 'Durasi aktivitas', r.entri ? angka(r.menit) + ' mnt' : BELUM, r.entri + ' detail' + (r.tanpaDurasi ? ' • ' + r.tanpaDurasi + ' tanpa durasi' : '')],
+    ['aktivitas', 'Durasi aktivitas', r.entri ? lamaTertulis(r.menit) : BELUM, r.entri + ' detail' + (r.tanpaDurasi ? ' • ' + r.tanpaDurasi + ' tanpa durasi' : '')],
     ['makanan', 'Air putih & makan', r.airHari ? angka(r.air) + ' ml' : BELUM, r.makan + 'x makan' + (r.minuman ? ' • ' + r.minuman + 'x minuman' : '') + (perHari ? ' • air putih diisi ' + r.airHari + '/' + r.n + ' hari' : '')],
-    ['kesehatan', 'Olahraga', r.olahraga.kali ? r.olahraga.kali + ' kali' : BELUM, r.olahraga.menit + ' menit' + (r.olahraga.km ? ' • ' + desimal(r.olahraga.km, 2) + ' km' : '')],
-    ['tidur', 'Tidur', r.tidurHari ? fmtLama(r.tidurRata) : BELUM, (perHari ? 'Rata-rata • diisi ' + r.tidurHari + '/' + r.n + ' hari' : 'Malam sebelumnya') + (r.tidurLain ? ' • ' + (perHari ? 'tidur lain total ' + fmtSingkat(r.tidurLain) : '+ ' + fmtSingkat(r.tidurLain) + ' tidur lain') : '')],
+    ['kesehatan', 'Olahraga', r.olahraga.kali ? r.olahraga.kali + ' kali' : BELUM, lamaTertulis(r.olahraga.menit) + (r.olahraga.km ? ' • ' + desimal(r.olahraga.km, 2) + ' km' : '')],
+    ['tidur', 'Tidur', r.tidurHari ? lamaTertulis(r.tidurRata) : BELUM, (perHari ? 'Rata-rata • diisi ' + r.tidurHari + '/' + r.n + ' hari' : 'Malam sebelumnya') + (r.tidurLain ? ' • ' + (perHari ? 'tidur lain total ' + lamaTertulis(r.tidurLain) : '+ ' + lamaTertulis(r.tidurLain) + ' tidur lain') : '')],
     ['ibadah', 'Ibadah sholat', r.sudah + r.lewat ? 'Sholat ' + r.sudah + '/' + r.n * 5 + (r.wirid ? ' • Wirid ' + r.wirid : '') : BELUM, r.lewat + ' terlewat • ' + r.sholatKosong + ' belum diisi'],
     ['jurnal', 'Jurnal', r.jurnal ? (perHari ? r.jurnal + '/' + r.n + ' hari' : 'Tersimpan') : BELUM, 'Refleksi harian' + (r.cerita ? ' • cerita ' + (perHari ? r.cerita + ' hari' : 'tersimpan') : '')]
   ];
@@ -5385,9 +5381,9 @@ async function gambarRekap() {
     $('range-caption').textContent = r.n === 1 ? 'Seluruh modul untuk ' + tglPanjang(r.dari) + '.' : 'Seluruh modul, ' + tglPanjang(r.dari) + ' s.d. ' + tglPanjang(r.sampai) + ' (' + r.n + ' hari).';
     const saldo = r.masukRp - r.keluarRp;
     return [h('div', { class: 'dua', style: 'gap:8px;align-items:stretch' }, barisRekap(r).map(([ke, label, nilai, sub], i, semua) =>
-        h('a', { class: 'metrik', href: '#/' + ke, style: i === semua.length - 1 && semua.length % 2 ? 'grid-column:1/-1' : null }, h('span', { class: 'label' }, label), h('span', { class: 'mono biru' }, nilai), h('span', { class: 'kecil' }, sub)))),
+        h('a', { class: 'metrik', href: '#/' + ke, style: i === semua.length - 1 && semua.length % 2 ? 'grid-column:1/-1' : null }, h('span', { class: 'label' }, label), h('span', { class: 'angka-utama' }, nilai), h('span', { class: 'kecil' }, sub)))),
       h('a', { class: 'metrik', href: '#/keuangan' }, h('span', { class: 'antar' }, h('span', { class: 'label' }, 'Keuangan'),
-        h('span', { class: 'mono ' + (saldo > 0 ? 'hijau' : saldo < 0 ? 'merah' : 'biru') }, r.transaksi ? rupiah(saldo) : BELUM)),
+        h('span', { class: 'angka-utama nilai' + (saldo > 0 ? ' hijau' : saldo < 0 ? ' merah' : '') }, r.transaksi ? rupiah(saldo) : BELUM)),
         h('span', { class: 'kecil' }, teksKas(r)), teksPos(r) && h('span', { class: 'kecil' }, teksPos(r)))];
   });
 }
@@ -5448,7 +5444,7 @@ function hitungAnalisa(tanggal, d) {
     const isiP = p ? SHOLAT.filter(n => p.prayers && p.prayers[n] && typeof p.prayers[n].done === 'boolean') : [];
     return { iso, tidur: s ? lamaBaris(s) : null, tidurLain: jumlah(tidurLain(d.sleep_logs.filter(y => y.log_date === iso)), lamaBaris) || null, air: a.length ? jumlah(a, y => y.amount_ml) : null, makan: m.filter(y => !minuman(y)).length || null, minuman: m.filter(minuman).length || null,
       sholat: isiP.length ? isiP.filter(n => p.prayers[n].done).length : null,
-      olahraga: o.kali ? (o.menit ? o.menit + ' mnt' : o.kali + 'x') : null,
+      olahragaMenit: o.menit, olahraga: o.kali ? (o.menit ? o.menit + ' mnt' : o.kali + 'x') : null,
       kas: f.length ? jumlah(f, y => y.tx_type === 'Masuk' ? y.amount : -y.amount) : null,
       blokOk: x.blok.filter(b => b.tuntas).length, blokN: x.blok.filter(dihitung).length, blokLewati: x.blok.filter(b => !dihitung(b)).length, adhoc: x.adhoc.length };
   });
@@ -5489,8 +5485,8 @@ async function gambarAnalisa() {
     const A = S.analisaKini = hitungAnalisa(tanggal, d);
     const kepala = () => h('tr', {}, h('th', { scope: 'col' }, ''), tanggal.map(t => h('th', { scope: 'col' }, HARI_PENDEK[hariKe(t)], h('br'), pecah(t)[2])));
     const kartu = (judul, ...isi) => h('section', { class: 'kartu' }, h('h2', { class: 'judul' }, judul), isi);
-    const angkaKecil = (label, n) => h('div', { class: 'tumpuk-xs' }, h('span', { class: 'mono-besar biru', style: 'text-align:center' }, String(n)), h('span', { class: 'kecil' }, label));
-    const barisDukung = (label, f) => h('tr', {}, h('td', {}, label), A.dukung.map(x => h('td', { class: 'mono' }, f(x) ?? '–')));
+    const angkaKecil = (label, n) => h('div', { class: 'tumpuk-xs' }, h('span', { class: 'angka-utama' }, String(n)), h('span', { class: 'kecil' }, label));
+    const barisDukung = (label, f) => h('tr', {}, h('td', {}, label), A.dukung.map(x => h('td', {}, f(x) ?? '–')));
     return [
       h('div', { class: 'antar' }, h('p', { class: 'kecil' }, tglPendek(tanggal[0]) + ' s.d. ' + tglPanjang(akhir) + '. Jumlah apa adanya, tanpa skor gabungan.'),
         h('button', { type: 'button', class: 'tombol ringkas', onclick: e => aksi(e.currentTarget, () => salin(teksAnalisa(A))) }, ikon('content_copy'), 'Salin')),
@@ -5499,19 +5495,19 @@ async function gambarAnalisa() {
         h('div', { class: 'kotak tiga tengah' }, angkaKecil('tuntas', A.wajib.filter(x => x.tuntas).length), angkaKecil('tertinggal', A.sisa.length), angkaKecil('masih berjalan', A.berjalan)),
         h('p', {}, 'Ditandai wajib: ' + A.wajib.length + ' dari ' + A.rencana.length + ' item. ' + kalimatRawan(A) + kalimatLewati(A)),
         h('div', { class: 'gulir' }, h('table', { class: 'tabel' }, h('thead', {}, h('tr', {}, ['Konteks', 'Wajib', 'Tertinggal', 'Ad-hoc'].map(t => h('th', { scope: 'col' }, t)))),
-          h('tbody', {}, A.konteks.map(k => h('tr', {}, h('td', {}, k.nama), h('td', { class: 'mono' }, k.wajib), h('td', { class: 'mono' }, k.sisa), h('td', { class: 'mono' }, k.adhoc)))))),
+          h('tbody', {}, A.konteks.map(k => h('tr', {}, h('td', {}, k.nama), h('td', {}, k.wajib), h('td', {}, k.sisa), h('td', {}, k.adhoc)))))),
         A.sisa.length > 0 && h('div', { class: 'daftar-titik' }, h('span', { class: 'label' }, 'Yang tertinggal'), A.sisa.slice(0, 6).map(x =>
-          h('button', { type: 'button', class: 'metrik', onclick: () => bukaTanggal(x.iso, 'tugas') }, h('span', { class: 'judul-baris', style: 'font-size:14px;line-height:20px' }, x.nama), h('span', { class: 'kecil' }, gabung(tglPendek(x.iso), NAMA[x.konteks])))),
+          h('button', { type: 'button', class: 'metrik', onclick: () => bukaTanggal(x.iso, 'tugas') }, h('span', { class: 'judul-baris' }, x.nama), h('span', { class: 'kecil' }, gabung(tglPendek(x.iso), NAMA[x.konteks])))),
           A.sisa.length > 6 && h('p', { class: 'kecil' }, 'dan ' + (A.sisa.length - 6) + ' lainnya'))),
 
       kartu('Keterpenuhan jadwal ideal',
         A.slot.length ? h('div', { class: 'gulir' }, h('table', { class: 'tabel' }, h('thead', {}, kepala()), h('tbody', {}, A.slot.map(s =>
-          h('tr', {}, h('td', {}, h('span', { class: 'mono' }, s.blok.time_label), ' ' + s.blok.title, h('br'), h('span', { class: 'kecil' }, s.terpenuhi + '/' + s.total + (s.lewati ? ' • ' + s.lewati + ' tidak dikerjakan' : '') + (s.serobot ? ' • ' + s.serobot + ' ad-hoc di jam ini' : ''))),
+          h('tr', {}, h('td', {}, s.blok.time_label, ' ' + s.blok.title, h('br'), h('span', { class: 'kecil' }, s.terpenuhi + '/' + s.total + (s.lewati ? ' • ' + s.lewati + ' tidak dikerjakan' : '') + (s.serobot ? ' • ' + s.serobot + ' ad-hoc di jam ini' : ''))),
             s.sel.map((x, i) => { const st = x ? x.status : 'libur'; return h('td', {}, h('span', { class: 'sel ' + st, role: 'img', 'aria-label': tglPendek(tanggal[i]) + ': ' + TANDA[st][1], title: TANDA[st][1] }, TANDA[st][0])); }))),
-          h('tr', {}, h('td', {}, 'Ad-hoc masuk'), A.dukung.map(x => h('td', { class: 'mono' }, x.adhoc)))))) : kosongkan('Belum ada jadwal ideal pada rentang ini.'),
+          h('tr', {}, h('td', {}, 'Ad-hoc masuk'), A.dukung.map(x => h('td', {}, x.adhoc)))))) : kosongkan('Belum ada jadwal ideal pada rentang ini.'),
         A.slot.length > 0 && h('p', { class: 'kecil' }, '✓ sesuai • ↷ di jam lain • – tidak terpenuhi • · masih berjalan • × tidak dikerjakan'),
         h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Pemicu ad-hoc tersering'),
-          A.pemicu.length ? h('ul', { class: 'daftar-titik' }, A.pemicu.map(([p, n]) => h('li', { class: 'antar' }, h('span', {}, p), h('span', { class: 'mono' }, n + 'x')))) : h('p', { class: 'kecil' }, 'Belum ada pemicu yang dicatat.'),
+          A.pemicu.length ? h('ul', { class: 'daftar-titik' }, A.pemicu.map(([p, n]) => h('li', { class: 'antar' }, h('span', {}, p), h('span', { class: 'nilai' }, n + 'x')))) : h('p', { class: 'kecil' }, 'Belum ada pemicu yang dicatat.'),
           A.tanpaPemicu > 0 && h('p', { class: 'kecil' }, A.tanpaPemicu + ' item ad-hoc tanpa pemicu tercatat.'))),
 
       kartu('Biaya geser',
@@ -5522,9 +5518,9 @@ async function gambarAnalisa() {
 
       kartu('Kaitan dengan modul lain',
         h('div', { class: 'gulir' }, h('table', { class: 'tabel' }, h('thead', {}, kepala()), h('tbody', {},
-          barisDukung('Tidur', x => x.tidur === null ? null : Math.floor(x.tidur / 60) + 'j' + dua(x.tidur % 60)), A.dukung.some(x => x.tidurLain) && barisDukung('Tidur lain', x => x.tidurLain && Math.floor(x.tidurLain / 60) + 'j' + dua(x.tidurLain % 60)), barisDukung('Air putih (ml)', x => x.air === null ? null : angka(x.air)),
+          barisDukung('Tidur', x => lamaTabel(x.tidur)), A.dukung.some(x => x.tidurLain) && barisDukung('Tidur lain', x => lamaTabel(x.tidurLain)), barisDukung('Air putih (ml)', x => x.air === null ? null : angka(x.air)),
           barisDukung('Makan', x => x.makan && x.makan + 'x'), A.dukung.some(x => x.minuman) && barisDukung('Minuman', x => x.minuman && x.minuman + 'x'), barisDukung('Sholat', x => x.sholat === null ? null : x.sholat + '/5'),
-          barisDukung('Olahraga', x => x.olahraga), barisDukung('Masuk − keluar', x => x.kas === null ? null : kasPendek(x.kas)), barisDukung('Jadwal terpenuhi', x => x.blokN ? x.blokOk + '/' + x.blokN : x.blokLewati ? '×' : null)))),
+          barisDukung('Olahraga', x => x.olahragaMenit ? lamaTabel(x.olahragaMenit) : x.olahraga), barisDukung('Masuk − keluar', x => x.kas === null ? null : kasPendek(x.kas)), barisDukung('Jadwal terpenuhi', x => x.blokN ? x.blokOk + '/' + x.blokN : x.blokLewati ? '×' : null)))),
         h('p', { class: 'kecil' }, '– berarti belum diisi, bukan nol.' + (A.dukung.some(x => !x.blokN && x.blokLewati) ? ' × berarti semua jadwal hari itu ditandai tidak dikerjakan.' : '')),
         A.banding.length ? h('ul', { class: 'daftar-titik' }, A.banding.map(b => h('li', {}, kalimatBanding(b)))) : h('p', {}, 'Belum cukup variasi data untuk dibandingkan. Butuh minimal dua hari terisi dengan keadaan berbeda, di luar hari ini.'),
         h('p', { class: 'petunjuk kecil' }, BATAS_ANALISA)),
@@ -5560,16 +5556,16 @@ const MODUL_CARI = [['', 'Semua modul'], ['tugas', 'Rencana Kegiatan'], ['aktivi
 const statusTugas = x => x.done ? 'selesai' : dilewati(x) ? 'tidak' : 'belum';
 const NAMA_STATUS = { selesai: 'Selesai', belum: 'Belum selesai', tidak: 'Tidak dikerjakan' };
 function kumpulkanCari(d) {
-  const r = [], t = (modul, ke, iso, jam, judul, sub, x, teks) => r.push({ modul, ke, iso, jam: jam || '', judul, sub, x, teks: teks.filter(Boolean).join(' ').toLowerCase() });
+  const r = [], t = (modul, ke, iso, jam, judul, sub, x, teks) => r.push({ modul, ke, iso, jam: jam || '', judul, sub, x, teks: teks.filter(Boolean).join(' ').replace(/\u00a0/g, ' ').toLowerCase() });
   d.tasks.forEach(x => t('tugas', 'tugas', x.task_date, x.time_label, x.title, gabung(NAMA_STATUS[statusTugas(x)], golongan(x), NAMA[x.priority_tier], NAMA[x.schedule_fit]), x, [x.title, x.category, x.adhoc_trigger, x.parent_goal, x.shift_tradeoff, dilewati(x) && 'tidak dikerjakan']));
-  d.activity_logs.forEach(x => t('aktivitas', 'aktivitas', x.log_date, x.start_time, x.name, gabung(rentangJam(x), x.duration_minutes && x.duration_minutes + ' mnt', golongan(x), NAMA[x.schedule_fit]), x, [x.name, x.category, x.note, x.physical_note, x.adhoc_trigger, x.shift_tradeoff]));
+  d.activity_logs.forEach(x => t('aktivitas', 'aktivitas', x.log_date, x.start_time, x.name, gabung(rentangJam(x), x.duration_minutes && lamaTertulis(x.duration_minutes), golongan(x), NAMA[x.schedule_fit]), x, [x.name, x.category, x.note, x.physical_note, x.adhoc_trigger, x.shift_tradeoff]));
   d.food_logs.forEach(x => t('makanan', 'makanan', x.log_date, x.time_label, x.name, gabung(x.time_label, x.category), x, [x.name, x.category]));
   d.water_logs.forEach(x => t('air', 'makanan', x.log_date, x.time_label, angka(x.amount_ml) + ' ml', gabung(x.time_label, 'Air putih'), x, ['air putih air minum', x.amount_ml + ' ml', angka(x.amount_ml) + ' ml']));
-  d.sleep_logs.forEach(x => t('tidur', 'tidur', x.log_date, x.lain ? x.start_time : '', x.start_time + ' s.d. ' + x.end_time, gabung(x.lain ? 'Tidur lain' : 'Tidur semalam', fmtSingkat(lamaBaris(x)), x.note), x, ['tidur', x.lain ? 'lain' : 'semalam malam', x.note, x.start_time, x.end_time]));
+  d.sleep_logs.forEach(x => t('tidur', 'tidur', x.log_date, x.lain ? x.start_time : '', x.start_time + ' s.d. ' + x.end_time, gabung(x.lain ? 'Tidur lain' : 'Tidur semalam', lamaTertulis(lamaBaris(x)), x.note), x, ['tidur', x.lain ? 'lain' : 'semalam malam', x.note, x.start_time, x.end_time]));
   d.prayer_logs.forEach(x => { const s = SHOLAT.filter(n => x.prayers && x.prayers[n] && x.prayers[n].done); t('ibadah', 'ibadah', x.log_date, '', s.length + '/5 sholat', gabung(s.join(', '), x.note), x, ['sholat ibadah', s.join(' '), x.note]); });
   d.journal_logs.forEach(x => { const cerita = pakaiCerita() && adaIsi(x.cerita) ? x.cerita : '', s = JURNAL.map(k => x[k]).concat(cerita).filter(adaIsi); if (s.length) t('jurnal', 'jurnal', x.log_date, '', s[0] || 'Jurnal', adaJurnal(x) ? (cerita ? 'Jurnal dan cerita harian' : 'Refleksi harian') : 'Cerita harian', x, s); });
   d.finance_logs.forEach(x => t('keuangan', 'keuangan', x.log_date, x.time_label, adaIsi(x.note) ? x.note : kategoriUang(x), gabung(x.time_label, x.tx_type, adaIsi(x.note) && kategoriUang(x), rupiah(x.amount)), x, ['keuangan uang', x.note, x.tx_type, kategoriUang(x), String(x.amount), rupiah(x.amount)]));
-  d.olahraga_logs.forEach(x => { const r = [x.durasi_detik && fmtDurasi(x.durasi_detik)].concat(rincianOlahraga(x), x.note); t('or', 'kesehatan', x.log_date, x.time_label, judulOlahraga(x), gabung(x.time_label, r), x, ['olahraga', judulOlahraga(x)].concat(r)); });
+  d.olahraga_logs.forEach(x => { const r = [x.durasi_detik && durasiTertulis(x.durasi_detik)].concat(rincianOlahraga(x), x.note); t('or', 'kesehatan', x.log_date, x.time_label, judulOlahraga(x), gabung(x.time_label, r), x, ['olahraga', judulOlahraga(x), x.durasi_detik && fmtDurasi(x.durasi_detik)].concat(r)); });
   d.cek_kesehatan.forEach(x => { const r = teksCek(x); t('cek', 'kesehatan', x.log_date, x.time_label, r.join(', '), gabung(x.time_label, x.note), x, ['cek kesehatan tensi', x.note].concat(r)); });
   d.foto_catatan.forEach(x => t('foto', 'tugas', x.log_date, '', x.judul, '', x, ['foto', x.judul]));
   return r.sort((a, b) => a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : (b.jam < a.jam ? -1 : 1));
@@ -5592,7 +5588,7 @@ async function gambarCari() {
     $('search-count').textContent = hasil.length + ' hasil';
     if (!hasil.length) return [kosongkan('Tidak ada catatan yang cocok pada rentang ini.')];
     return [hasil.slice(0, S.cariTampil).map(r => h('button', { type: 'button', class: 'metrik', onclick: () => { S.sorot = r.ke === 'kesehatan' || r.modul === 'foto' ? { k: r.modul, id: r.x.id } : null; bukaTanggal(r.iso, r.ke); } },
-      h('span', { class: 'judul-baris', style: 'font-size:14px;line-height:20px' }, r.judul.length > 120 ? r.judul.slice(0, 120) + '…' : r.judul),
+      h('span', { class: 'judul-baris' }, r.judul.length > 120 ? r.judul.slice(0, 120) + '…' : r.judul),
       h('span', { class: 'kecil' }, gabung(tglPanjang(r.iso), MODUL_CARI.find(m => m[0] === r.modul)[1], r.sub)))),
       hasil.length > S.cariTampil && h('button', { type: 'button', class: 'tombol', onclick: () => { S.cariTampil += 40; gambarCari(); } }, 'Tampilkan lagi (' + (hasil.length - S.cariTampil) + ')')];
   });
@@ -5630,7 +5626,7 @@ function pasangRingkasan() {
   });
   $('summary-copy-btn').onclick = () => aksi($('summary-copy-btn'), async () => {
     const r = S.rekapKini; if (!r) throw new Galat('Rekap belum termuat.');
-    await salin([$('range-caption').textContent].concat(barisRekap(r).map(([, l, n, s]) => '- ' + l + ': ' + n + ' (' + s + ')'),
+    await salin([$('range-caption').textContent].concat(barisRekap(r).map(([, l, n, s]) => ('- ' + l + ': ' + n + ' (' + s + ')').replace(/\u00a0/g, ' ')),
       '- Keuangan: ' + (r.transaksi ? 'selisih ' + rupiah(r.masukRp - r.keluarRp) + ' (' + gabung(teksKas(r), teksPos(r)) + ')' : BELUM)).join('\n'));
   });
 }
@@ -5671,8 +5667,8 @@ function gambarBlok() {
   isiUlang($('fixed-list'), S.blok.length ? S.blok.map(b => {
     const cb = h('input', { type: 'checkbox', checked: b.active, 'aria-label': 'Jadwal aktif', onchange: () => aksi(cb, async () => { try { if (!await simpanBlok(b.id, { active: cb.checked })) kabari(KABAR_RIWAYAT, 'galat'); } finally { gambar(); } }) });
     return h('div', { class: 'butir' + (b.is_demo ? ' contoh' : '') }, h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
-      h('span', { class: 'judul-baris' + (b.active ? '' : ' coret') }, b.title),
-      h('span', { class: 'kecil' }, h('span', { class: 'mono' }, b.time_label), ' • ' + gabung(labelHari(b.days), golongan(b), !b.context_scope && 'Konteks belum diisi', NAMA[b.priority_tier] || 'Prioritas belum diisi')), lencanaContoh(b))),
+      h('span', { class: 'judul-baris' + (b.active ? '' : ' redup') }, b.title),
+      h('span', { class: 'kecil' }, b.time_label, ' • ' + gabung(labelHari(b.days), golongan(b), !b.context_scope && 'Konteks belum diisi', NAMA[b.priority_tier] || 'Prioritas belum diisi')), lencanaContoh(b))),
       h('div', { class: 'aksi' }, !b.is_demo && tombolIkon('Edit jadwal ' + b.title, 'edit', () => bukaBlok(b)), tombolHapus('Hapus jadwal ' + b.title, () => hapusBlok(b))));
   }) : kosongkan('Belum ada jadwal rutin. Ketuk + untuk menambahkan yang pertama.'));
 }
