@@ -148,7 +148,7 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 
 /* Navigasi */
 .navigasi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--xs); padding: var(--xs); background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-lg); }
-.navigasi a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 52px; border-radius: var(--r); color: var(--on-surface-variant); font: 600 11px/14px var(--teks); text-decoration: none; }
+.navigasi a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; border-radius: var(--r); color: var(--on-surface); font: 600 12px/15px var(--teks); text-decoration: none; }
 .navigasi a:hover { background: var(--low); }
 .navigasi a[aria-current="page"] { background: var(--primary); color: var(--on-primary); }
 
@@ -207,6 +207,26 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .detail { display: flex; align-items: flex-start; gap: var(--sm); padding: 6px 0; overflow-wrap: anywhere; }
 .detail + .detail { border-top: 1px solid var(--high); }
 
+/* Foto */
+.butir.berfoto { flex-wrap: wrap; }
+.foto-baris { flex: 0 0 100%; display: flex; }
+.butir > .foto-baris { margin: -4px 0 -8px; }
+.centang + .aksi + .foto-baris { padding-left: 34px; }
+.lihat-foto { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--sm) 0 0; font: 600 12px/16px var(--teks); color: var(--primary); }
+.foto-mini { flex: none; width: 72px; height: 72px; padding: 0; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--outline-variant); border-radius: var(--r); background: var(--container); color: var(--outline); }
+.foto-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-ambil { position: relative; overflow: hidden; cursor: pointer; }
+.foto-ambil input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.foto-ambil:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+#foto-lihat { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--lowest); color: var(--on-surface); }
+#foto-lihat[open] { display: flex; flex-direction: column; }
+#foto-kepala { position: relative; z-index: 1; flex: none; width: 100%; padding: max(var(--sm), env(safe-area-inset-top)) max(var(--lg), env(safe-area-inset-right)) var(--sm) max(var(--lg), env(safe-area-inset-left)); border-bottom: 1px solid var(--outline-variant); background: var(--lowest); transform-origin: 0 0; }
+#foto-lihat-judul { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#foto-isi { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; padding-bottom: env(safe-area-inset-bottom); }
+#foto-isi > * { margin: auto; }
+#foto-isi img { display: block; max-width: 100%; max-height: 100%; cursor: zoom-in; }
+#foto-isi img.besar { max-width: none; max-height: none; width: 250%; flex: none; cursor: zoom-out; }
+
 /* Bacaan (PDF) & cerita */
 .bacaan { display: flex; width: 100%; text-align: left; min-height: 56px; align-items: center; gap: var(--md); padding: var(--sm) 0; }
 .bacaan + .bacaan { border-top: 1px solid var(--high); }
@@ -262,6 +282,8 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 <symbol id="i-mosque" viewBox="0 -960 960 960"><path d="M40-120v-509q-18-11-29-27T0-692.13q0-20.12 20.5-49Q41-770 70-798q29 28 49.5 56.87 20.5 28.88 20.5 49Q140-672 129-656q-11 16-29 27v189h110v-102q0-24 18.5-43t47.5-19q-13-22-19.5-43t-6.5-40.62q0-37.38 17.5-69.88Q285-790 316-810l164-110 164 110q31 20 48.5 52.5t17.5 69.88q0 19.62-6.5 40.62-6.5 21-19.5 43 29 0 47.5 19t18.5 43v102h110v-189q-18-11-29-27t-11-36.13q0-20.12 20.5-49Q861-770 890-798q29 28 49.5 56.87 20.5 28.88 20.5 49Q960-672 949-656q-11 16-29 27.39V-120H530v-160q0-21.25-14.32-35.63Q501.35-330 480.18-330q-21.18 0-35.68 14.37Q430-301.25 430-280v160H40Zm356-482h168q36.21 0 61.11-24.75Q650-651.5 650-687.5q0-22.5-10.5-41.5t-27.29-30.58L480-848l-132.21 88.42Q331-748 320.5-729T310-687.5q0 36 24.89 60.75Q359.79-602 396-602ZM100-180h270v-100q0-45.83 32.12-77.92 32.12-32.08 78-32.08T558-357.92q32 32.09 32 77.92v100h270v-200H690v-162H270v162H100v200Zm380-362Zm0-60Zm0-2Z"/></symbol>
 <symbol id="i-payments" viewBox="0 -960 960 960"><path d="M540-420q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM220-280q-24.75 0-42.37-17.63Q160-315.25 160-340v-400q0-24.75 17.63-42.38Q195.25-800 220-800h640q24.75 0 42.38 17.62Q920-764.75 920-740v400q0 24.75-17.62 42.37Q884.75-280 860-280H220Zm100-60h440q0-42 29-71t71-29v-200q-42 0-71-29t-29-71H320q0 42-29 71t-71 29v200q42 0 71 29t29 71Zm480 180H100q-24.75 0-42.37-17.63Q40-195.25 40-220v-460h60v460h700v60ZM220-340v-400 400Z"/></symbol>
 <symbol id="i-person" viewBox="0 -960 960 960"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Zm60-60h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></symbol>
+<symbol id="i-photo_camera" viewBox="0 -960 960 960"><path fill="none" stroke="currentColor" stroke-width="60" stroke-linejoin="round" d="M130-680h180l60-90h220l60 90h180v490H130ZM480-310a125 125 0 1 1 0-250a125 125 0 0 1 0 250Z"/></symbol>
+<symbol id="i-image" viewBox="0 -960 960 960"><path fill="none" stroke="currentColor" stroke-width="60" stroke-linejoin="round" d="M150-790h660v620H150ZM170-260l170-190 140 140 90-90 220 200M610-640a35 35 0 1 1 0 70a35 35 0 0 1 0-70Z"/></symbol>
 <symbol id="i-restaurant" viewBox="0 -960 960 960"><path d="M285-80v-368q-52-11-88.5-52.5T160-600v-280h60v280h65v-280h60v280h65v-280h60v280q0 58-36.5 99.5T345-448v368h-60Zm415 0v-320H585v-305q0-79 48-127t127-48v800h-60Z"/></symbol>
 <symbol id="i-group" viewBox="0 -960 960 960"><path fill="none" stroke="currentColor" stroke-width="60" d="M360-790a120 120 0 1 1 0 240a120 120 0 1 1 0-240ZM70-190v-64c0-90 140-146 290-146s290 56 290 146v64ZM590-784a120 120 0 0 1 0 228M700-396c110 20 190 72 190 142v64H760"/></symbol>
 <symbol id="i-schedule" viewBox="0 -960 960 960"><path d="m627-287 45-45-159-160v-201h-60v225l174 181ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Zm0-400Zm0 340q140 0 240-100t100-240q0-140-100-240T480-820q-140 0-240 100T140-480q0 140 100 240t240 100Z"/></symbol>
@@ -407,7 +429,13 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <div class="antar" style="padding-left:4px">
         <h3 id="jadwal-count" class="label">Rencana</h3>
         <div class="baris" style="gap:4px;flex:none">
-        <button id="tugas-ke-form" type="button" class="tombol-ikon" aria-label="Tambah kegiatan ad-hoc" aria-expanded="false" aria-controls="tugas-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button>
+        <div id="tambah-menu-wadah" class="wadah-menu">
+          <button id="tugas-ke-form" type="button" class="tombol-ikon" aria-label="Tambah kegiatan atau foto" aria-expanded="false" aria-controls="tambah-menu"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button>
+          <div id="tambah-menu" class="menu" hidden>
+            <button id="tambah-adhoc" type="button" class="menu-butir" style="gap:12px"><svg class="ik" aria-hidden="true"><use href="#i-edit_note"/></svg>Tambah ad-hoc</button>
+            <button id="tambah-foto" type="button" class="menu-butir" style="gap:12px"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg>Simpan foto</button>
+          </div>
+        </div>
         <div id="jadwal-menu-wadah" class="wadah-menu">
           <button id="jadwal-menu-btn" type="button" class="tombol-ikon" aria-label="Pilihan rencana" aria-expanded="false" aria-controls="jadwal-menu"><svg class="ik" aria-hidden="true"><use href="#i-more_horiz"/></svg></button>
           <div id="jadwal-menu" class="menu" hidden>
@@ -424,7 +452,22 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <p id="tugas-saring-info" class="kecil" style="padding:0 4px" hidden>Hanya yang belum selesai yang ditampilkan.</p>
       <div id="jadwal-list" class="tumpuk-sm" data-dinamis></div>
       <div id="jadwal-lepas" class="tumpuk-sm" data-dinamis></div>
+      <div id="foto-list" class="tumpuk-sm" data-dinamis></div>
     </section>
+
+    <form id="foto-form" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" novalidate hidden>
+      <div class="tumpuk-xs">
+        <h2 id="foto-judul-form" class="judul">Simpan foto</h2>
+        <p class="kecil">Untuk catatan tangan atau memo yang cukup disimpan. Nanti bisa dijadikan kegiatan.</p>
+      </div>
+      <div data-foto="foto" data-label="Foto"></div>
+      <label class="tumpuk-xs"><span class="label">Judul</span>
+        <input id="foto-judul" class="isian" type="text" maxlength="200" placeholder="mis. Catatan rapat RT"></label>
+      <div class="baris">
+        <button class="tombol utama" type="submit"><span id="foto-submit-label">Simpan foto</span></button>
+        <button id="foto-cancel" class="tombol" type="button">Batal</button>
+      </div>
+    </form>
 
     <form id="tugas-form" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" novalidate hidden>
       <h2 id="tugas-judul-form" class="judul">Tambah kegiatan ad-hoc</h2>
@@ -434,6 +477,9 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <input id="tugas-title" class="isian" type="text" maxlength="200" placeholder="mis. Telepon bank"></label>
         <label class="tumpuk-xs"><span class="label">Pemicu (opsional)</span>
           <input id="tugas-pemicu" class="isian" type="text" maxlength="200" list="daftar-pemicu" placeholder="mis. diminta atasan, telepon sekolah"></label>
+        <div data-foto="tugas"></div>
+        <label class="tumpuk-xs"><span class="label">Tanggal</span>
+          <input id="tugas-tanggal" class="isian" type="date"></label>
       </div>
       <fieldset class="tumpuk-xs"><legend class="label" style="margin-bottom:4px">Konteks</legend>
         <div class="keping-grup" data-keping="konteks" data-nama="tugas-konteks"></div></fieldset>
@@ -479,6 +525,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <p class="kecil">Jam boleh dikosongkan.</p>
         <label id="act-lewat-wrap" class="centang-kecil" hidden>
           <input id="act-lewat" type="checkbox"><span class="kecil">Selesai lewat tengah malam (hari berikutnya)</span></label>
+        <div data-foto="act"></div>
         <details id="act-lain" class="kecil"><summary>Durasi, kondisi fisik, catatan</summary>
           <div class="tumpuk" style="padding-top:8px">
             <label class="tumpuk-xs"><span class="label">Durasi (mnt)</span>
@@ -531,6 +578,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <label class="tumpuk-xs"><span class="label">Makanan/minuman yang dikonsumsi</span>
           <input id="food-name" class="isian" type="text" maxlength="300" placeholder="mis. Nasi uduk, telur dadar, teh tawar"></label>
+        <div data-foto="food"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="food-submit-label">Catat makanan/minuman</span></button>
           <button id="food-cancel" class="tombol" type="button" hidden>Batal</button></div>
       </form>
@@ -572,6 +620,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <label id="or-langkah-wrap" class="tumpuk-xs"><span class="label">Langkah</span><input id="or-langkah" class="isian angka" type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="mis. 5.946"></label>
         </div>
         <label class="tumpuk-xs"><span class="label">Catatan</span><input id="or-note" class="isian" type="text" maxlength="500" placeholder="mis. keliling kompleks, lutut agak nyeri"></label>
+        <div data-foto="or"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="or-submit-label">Simpan olahraga</span></button>
           <button id="or-cancel" class="tombol" type="button">Batal</button></div>
       </form>
@@ -723,6 +772,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <fieldset><legend class="label" style="margin-bottom:4px">Kategori</legend><div id="fin-kategori" class="keping-grup"></div></fieldset>
         <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span>
           <input id="fin-note" class="isian" type="text" maxlength="300" placeholder="mis. makan siang, bensin"></label>
+        <div data-foto="fin"></div>
         <label class="tumpuk-xs"><span class="label">Jam (opsional)</span><span class="jam" data-jam="fin-time" data-teks="Sekarang"></span></label>
         <div class="baris"><button class="tombol utama" type="submit"><span id="fin-submit-label">Catat transaksi</span></button>
           <button id="fin-cancel" class="tombol" type="button" hidden>Batal</button></div>
@@ -892,13 +942,13 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <div class="baris"><button class="tombol utama" type="submit">Simpan perubahan user</button><button id="usr-cancel" class="tombol" type="button">Batal</button></div>
       </form>
-      <p class="kecil">User baru mulai dengan catatan kosong. Admin hanya mengatur nama, peran, status, dan kata sandi baru (tombol kunci); isi log anggota tetap tidak terlihat. Untuk menghentikan user, ubah statusnya menjadi Nonaktif. Menghapus akun dilakukan di Supabase Dashboard &gt; Authentication &gt; Users.</p>
+      <p class="kecil">User baru mulai dengan catatan kosong. Admin hanya mengatur nama, peran, status, dan kata sandi baru (tombol kunci); isi log anggota tetap tidak terlihat. Untuk menghentikan user, ubah statusnya menjadi Nonaktif. Menghapus akun dilakukan di Supabase Dashboard &gt; Authentication &gt; Users. Kalau ditolak karena akun itu punya foto, hapus dulu foldernya di Storage &gt; foto.</p>
     </section>
 
     <section data-bagian="arsip" class="tumpuk-lg">
     <div class="kartu">
       <h3 class="judul">Arsip akun (JSON)</h3>
-      <p class="kecil">Untuk cadangan dan pemulihan akun ini saja. Arsip akun lain ditolak.</p>
+      <p class="kecil">Untuk cadangan dan pemulihan akun ini saja. Arsip akun lain ditolak. Foto tidak ikut di arsip.</p>
       <div class="dua">
         <button id="backup-export-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-download"/></svg>Unduh</button>
         <button id="backup-copy-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-content_copy"/></svg>Salin</button>
@@ -931,6 +981,14 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 <dialog id="pdf-baca" aria-labelledby="pdf-judul">
   <div id="pdf-kepala" class="antar"><h2 id="pdf-judul" class="judul-baris"></h2><button id="pdf-tutup" type="button" class="tombol aktif">Tutup</button></div>
   <div id="pdf-isi" tabindex="-1"></div>
+</dialog>
+
+<!-- Foto dibuka penuh -->
+<dialog id="foto-lihat" aria-labelledby="foto-lihat-judul">
+  <div id="foto-kepala" class="antar"><h2 id="foto-lihat-judul" class="judul-baris"></h2>
+    <div class="baris" style="flex:none"><button id="foto-bagikan" type="button" class="tombol">Bagikan</button><button id="foto-tutup" type="button" class="tombol aktif">Tutup</button></div></div>
+  <p id="foto-petunjuk" class="kecil" style="padding:8px 16px 0" hidden></p>
+  <div id="foto-isi" tabindex="-1"></div>
 </dialog>
 
 <!-- Ditanyakan sebelum isian yang belum disimpan terbuang -->
@@ -1575,7 +1633,7 @@ const KOLOM_TANGGAL = {
 const TABEL_HARIAN = Object.keys(KOLOM_TANGGAL);
 /* Halaman Kesehatan memuat tabelnya sendiri. Bila migrasi_kesehatan.sql belum dijalankan, bagian lain aplikasi tetap berjalan. */
 const TABEL_SEHAT = ['olahraga_logs', 'cek_kesehatan'];
-TABEL_SEHAT.forEach(t => { KOLOM_TANGGAL[t] = 'log_date'; });
+TABEL_SEHAT.concat('foto_catatan').forEach(t => { KOLOM_TANGGAL[t] = 'log_date'; });   // foto_catatan: "Simpan foto" di Rencana, tidak ikut arsip
 /* doa_items & doa_logs: riwayat bacaan doa lama. Tidak ditampilkan lagi, tetapi tetap ikut arsip dan pemulihan. */
 const TABEL_DATA = ['fixed_tasks', 'doa_items', 'doa_logs'].concat(TABEL_HARIAN);
 const NAMA_MODUL = {
@@ -1666,7 +1724,7 @@ const adaIsi = s => String(s || '').trim() !== '';
 let kabarTimer = null;
 function kabari(teks, jenis) {
   const el = $('kabar');
-  document.body.append(el);
+  ($('foto-lihat').open ? $('foto-lihat') : document.body).append(el);   // di atas foto yang sedang terbuka
   el.textContent = teks;
   el.className = 'kabar' + (jenis === 'galat' ? ' galat' : '');
   el.hidden = false;
@@ -1774,7 +1832,9 @@ let memasangSesi = false; // sedang memasang token dari tautan (khusus script.go
 
 function bersihkanState() {
   if ($('pdf-baca').open) $('pdf-baca').close();
+  if ($('foto-lihat').open) $('foto-lihat').close();
   if ($('tanya').open) $('tanya').close('');
+  simpananFoto.clear();
   epok++;
   S = stateKosong();
   parkirDetail();   // form detail dipindah dulu, supaya tidak ikut terhapus bersama daftarnya
@@ -1911,6 +1971,7 @@ async function masuk(user) {
     history.replaceState(null, '', location.pathname + location.search + '#/beranda');
     layar('app');
     await muatHari(hariIni());
+    setTimeout(() => { if (ep === epok) buangFoto(); }, 5000);
   } catch (e) {
     if (ep !== epok || e instanceof Batal) return;
     if (!(e instanceof Galat)) console.error(e);
@@ -1937,7 +1998,11 @@ function sesiHabis() {
 const galatJaringan = e => /fetch|network|load failed|timeout/i.test((e && e.message) || '') || (e && e.name === 'AuthRetryableFetchError');
 const TANPA_SEHAT = 'Halaman Kesehatan belum bisa dipakai karena basis data belum diperbarui. Jalankan migrasi_kesehatan.sql di Supabase.';
 const TANPA_UANG = 'Keuangan belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_keuangan.sql di Supabase.';
+const TANPA_FOTO = 'Foto belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_foto.sql di Supabase.';
 const PESAN_GALAT = [
+  [/bucket not found|could not find the .*foto|\bfoto\w*"? does not exist/i, TANPA_FOTO],
+  [/object not found/i, 'Foto ini sudah tidak ada di tempat penyimpanan.'],
+  [/exceed\w*.*(size|quota)|quota.*exceed/i, 'Foto gagal disimpan karena tempat penyimpanan di Supabase penuh.'],
   [/could not find the table .*keuangan_batas|"?(public\.)?keuangan_batas"? does not exist|'kategori' column|column .*\bkategori\b.* does not exist/i, TANPA_UANG],
   [/could not find the table .*(olahraga_logs|cek_kesehatan)|"?(public\.)?(olahraga_logs|cek_kesehatan)"? does not exist/i, TANPA_SEHAT],
   [/tambah_user:tidak_terhubung/, 'Fungsi "tambah-user" tidak menjawab. Kalau internet lancar, periksa apakah fungsi itu sudah dipasang di Supabase dengan nama yang persis sama.'],
@@ -2032,8 +2097,8 @@ async function ambilSemua(tabel, dari, sampai, sertakanContoh) {
     if (bagian.length < langkah) return hasil;
   }
 }
-/* Untuk Rekap, salinan, dan arsip: tabel Kesehatan yang belum dibuat dianggap kosong */
-const ambilSehat = (tabel, dari, sampai) => ambilSemua(tabel, dari, sampai, false).catch(e => { if (e.message === TANPA_SEHAT) return []; throw e; });
+/* Untuk Rekap, salinan, dan arsip: tabel Kesehatan atau foto yang belum dibuat dianggap kosong */
+const ambilSehat = (tabel, dari, sampai) => ambilSemua(tabel, dari, sampai, false).catch(e => { if ([TANPA_SEHAT, TANPA_FOTO].includes(e.message)) return []; throw e; });
 const ambilBlok = async () => (await ambilSemua('fixed_tasks', null, null, true)).sort(urutJam(b => b.time_label));
 
 async function simpanBaris(tabel, id, isi) {
@@ -2051,7 +2116,8 @@ async function simpanHarian(tabel, isi) {   // satu catatan per tanggal
   return pasang(tabel, await panggil(() => sb.from(tabel).upsert(lengkap, { onConflict: 'user_id,log_date' }).select().single()));
 }
 async function hapusBaris(tabel, id) {
-  await panggil(() => sb.from(tabel).delete().eq('id', id).eq('user_id', S.uid));
+  const dihapus = await panggil(() => sb.from(tabel).delete().eq('id', id).eq('user_id', S.uid).select());
+  (dihapus || []).forEach(x => { if (x.foto) buangFoto(x.foto); });
   S.rentang = {};
   if (S.hari && S.hari[tabel]) S.hari[tabel] = S.hari[tabel].filter(x => x.id !== id);
 }
@@ -2072,9 +2138,9 @@ async function muatHari(iso) {
   gambar();
   try {
     const olahraga = ambilSehat('olahraga_logs', iso, iso);   // untuk bahan cerita, yang disusun tanpa menunggu server
-    const isi = await Promise.all(TABEL_HARIAN.map(t => ambilSemua(t, iso, iso, true)).concat(olahraga));
+    const isi = await Promise.all(TABEL_HARIAN.map(t => ambilSemua(t, iso, iso, true)).concat(olahraga, ambilSehat('foto_catatan', iso, iso)));
     if (ep !== epok || S.tanggal !== iso) return;
-    S.hari = Object.fromEntries(TABEL_HARIAN.concat('olahraga_logs').map((t, i) => [t, isi[i]]));
+    S.hari = Object.fromEntries(TABEL_HARIAN.concat('olahraga_logs', 'foto_catatan').map((t, i) => [t, isi[i]]));
   } catch (e) {
     if (ep !== epok || S.tanggal !== iso || e instanceof Batal) return;
     if (!(e instanceof Galat)) console.error(e);
@@ -2085,8 +2151,8 @@ async function muatHari(iso) {
 async function muatRentang(dari, sampai) {
   const kunci = dari + '|' + sampai;
   if (!S.rentang[kunci]) {
-    const tabel = TABEL_HARIAN.concat(TABEL_SEHAT);
-    const isi = await Promise.all(tabel.map(t => TABEL_SEHAT.includes(t) ? ambilSehat(t, dari, sampai) : ambilSemua(t, dari, sampai, false)));
+    const tabel = TABEL_HARIAN.concat(TABEL_SEHAT, 'foto_catatan');
+    const isi = await Promise.all(tabel.map(t => !TABEL_HARIAN.includes(t) ? ambilSehat(t, dari, sampai) : ambilSemua(t, dari, sampai, false)));
     S.rentang[kunci] = Object.fromEntries(tabel.map((t, i) => [t, isi[i]]));
   }
   return S.rentang[kunci];
@@ -2158,12 +2224,12 @@ function segarkanKepala() {
 const ISIAN = [   // [kunci, form, nama, halaman]. Empat yang pertama diisi ulang setiap data tanggal dimuat.
   ['jurnal', 'jurnal-form', 'Jurnal', 'jurnal'], ['cerita', 'cerita-form', 'Cerita hari ini', 'jurnal'], ['ibadah', 'ibadah-form', 'Sholat 5 waktu', 'ibadah'], ['tidur', 'sleep-form', 'Tidur semalam', 'tidur'],
   ['lain', 'lain-form', 'Tidur lain', 'tidur'], ['water', 'water-form', 'Air putih', 'makanan'], ['food', 'food-form', 'Makanan/minuman', 'makanan'], ['fin', 'fin-form', 'Keuangan', 'keuangan'], ['batas', 'batas-form', 'Batas pengeluaran', 'keuangan'],
-  ['tugas', 'tugas-form', 'Rencana Kegiatan', 'tugas'], ['act', 'act-form', 'Detail aktivitas', 'aktivitas'], ['blok', 'fixed-form', 'Jadwal ideal', 'pengaturan/jadwal'],
+  ['tugas', 'tugas-form', 'Rencana Kegiatan', 'tugas'], ['foto', 'foto-form', 'Foto', 'tugas'], ['act', 'act-form', 'Detail aktivitas', 'aktivitas'], ['blok', 'fixed-form', 'Jadwal ideal', 'pengaturan/jadwal'],
   ['or', 'or-form', 'Olahraga', 'kesehatan'], ['cek', 'cek-form', 'Cek kesehatan', 'kesehatan'],
   ['userBaru', 'tambah-user-form', 'Tambah user', 'pengaturan/user']];
 const ISIAN_HARIAN = ISIAN.slice(0, 4);
 const potret = {};
-const isiForm = id => $$('input, select, textarea, button[aria-pressed]', $(id)).map(e =>
+const isiForm = id => $$('input:not([type=file]), select, textarea, button[aria-pressed]', $(id)).map(e =>
   e.tagName === 'BUTTON' ? e.getAttribute('aria-pressed') : ['checkbox', 'radio'].includes(e.type) ? e.checked : e.value.trim()).join('\u0001');
 const potretIsian = kunci => { potret[kunci] = isiForm(ISIAN.find(x => x[0] === kunci)[1]); };
 const isianTertunda = daftar => (daftar || ISIAN).filter(([k, id]) => k in potret && potret[k] !== isiForm(id));
@@ -2194,7 +2260,7 @@ function ikutiHari(diam) {
   if (S.tanggal === kini) { S.ikutHari = kini; return false; }
   const beranda = S.modul === 'beranda';
   if (!beranda && !(S.ikutHari === S.tanggal && diam)) return false;
-  if ($('tanya').open || $('pdf-baca').open || isianTertunda().length) return false;
+  if ($('tanya').open || $('pdf-baca').open || $('foto-lihat').open || isianTertunda().length || Object.values(FOTO).some(f => f.sibuk)) return false;
   muatHari(kini);
   if (!beranda) kabari('Hari sudah berganti. Sekarang menampilkan hari ini.');
   return true;
@@ -2205,9 +2271,9 @@ function gambarGantiHari() {
   $('ganti-hari').textContent = (S.ikutHari === S.tanggal ? 'Hari sudah berganti. ' : '') + 'Yang terbuka masih ' + tglPanjang(S.tanggal)
     + (sisa.length ? ', karena ada isian yang belum disimpan: ' + namaIsian(sisa) : '') + '. Ketuk "Hari ini" untuk pindah.';
 }
+const MENU_RENCANA = [['jadwal-menu', 'jadwal-menu-btn'], ['tambah-menu', 'tugas-ke-form']];
 function tutupMenuJadwal() {
-  $('jadwal-menu').hidden = true;
-  $('jadwal-menu-btn').setAttribute('aria-expanded', 'false');
+  MENU_RENCANA.forEach(([m, b]) => { $(m).hidden = true; $(b).setAttribute('aria-expanded', 'false'); });
 }
 
 function pasangKerangka() {
@@ -2347,7 +2413,7 @@ function gambarTugas() {
   if (!S.hari) {
     const t = S.galatHari ? 'Belum termuat.' : 'Memuat…';
     isiUlang(elJ, kosongkan(t));
-    $('jadwal-libur').hidden = true; isiUlang($('jadwal-lepas'), []);
+    $('jadwal-libur').hidden = true; isiUlang($('jadwal-lepas'), []); isiUlang($('foto-list'), []);
     $('jadwal-count').textContent = 'Rencana';
     return;
   }
@@ -2379,6 +2445,7 @@ function gambarTugas() {
     kabari(bisaLibur.length + ' jadwal dilepas. Ketuk Tampilkan untuk mengembalikan.');
   }); };
   gambarLepas();
+  gambarFotoHari();
 
   function gambarLepas() {
     const wadah = $('jadwal-lepas'), buka = S.lihatLepas;
@@ -2434,7 +2501,7 @@ function gambarTugas() {
     const cb = h('input', { type: 'checkbox', checked: t.done, onchange: () => aksi(cb, async () => {
       try { await simpanBaris('tasks', t.id, { done: cb.checked }); } finally { gambar(); }
     }) });
-    return h('div', { class: 'butir' + (t.is_demo ? ' contoh' : '') },
+    return h('div', { class: 'butir' + (t.is_demo ? ' contoh' : '') + (t.foto ? ' berfoto' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
         h('span', { class: 'judul-baris judul-adhoc' + (t.done ? ' coret' : '') }, t.title),
         h('span', { class: 'kecil' }, adaIsi(t.time_label) && [h('span', { class: 'mono' }, t.time_label), ' • '], gabung('Ad-hoc', golongan(t), NAMA[t.priority_tier] || ('Prioritas ' + t.priority), t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + mnt + ' mnt')),
@@ -2444,7 +2511,7 @@ function gambarTugas() {
         adaIsi(t.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + t.shift_tradeoff))),
       h('div', { class: 'aksi' },
         !t.is_demo && tombolIkon('Edit kegiatan ' + t.title, 'edit', () => bukaTugas(t)),
-        tombolHapus('Hapus kegiatan ' + t.title, () => hapusRencana(t))));
+        tombolHapus('Hapus kegiatan ' + t.title, () => hapusRencana(t))), barisFoto(t.foto, t.title));
   }
   isiUlang($('daftar-tugas-besar'), Array.from(new Set(tasks.map(t => (t.parent_goal || '').trim()).filter(Boolean))).map(v => h('option', { value: v })));
   isiUlang($('daftar-pemicu'), Array.from(new Set(tasks.concat(entri).map(t => (t.adhoc_trigger || '').trim()).filter(Boolean))).map(v => h('option', { value: v })));
@@ -2490,18 +2557,18 @@ function fitTugas() {
   return jamKetik($('tugas-time').value) === formT.jamBiasa ? 'sesuai_jadwal' : 'geser_slot';
 }
 function segarkanTugas() {
-  const b = formT.blok, t = S.edit.tugas, fit = fitTugas();
+  const b = formT.blok, t = S.edit.tugas, fit = fitTugas(), tgl = (!b && $('tugas-tanggal').value) || S.tanggal;
   $$('[data-untuk="adhoc"]', $('tugas-form')).forEach(e => { e.hidden = !!b; });
   $('tugas-jadwal-info').hidden = !b;
   $('tugas-jadwal-info').textContent = b ? b.title + ', biasanya jam ' + formT.jamBiasa + '. ' + (formT.geser ? 'Isi jam barunya. Boleh kosong bila belum tahu.' : t && t.schedule_fit === 'geser_slot' ? 'Isi ' + formT.jamBiasa + ' untuk membatalkan geseran.' : 'Kalau jamnya diubah, tercatat sebagai digeser.') : '';
   $('tugas-time-label').textContent = formT.geser ? 'Digeser ke jam' : b ? 'Jam' : 'Jam (opsional)';
-  const tabrak = S.tanggal && fit !== 'sesuai_jadwal' ? blokTertabrak(S.tanggal, jamKetik($('tugas-time').value), b && b.id)
-    .filter(x => !S.hari || !S.hari.tasks.some(y => String(y.fixed_task_id) === String(x.id) && dilewati(y))) : [];
+  const tabrak = S.tanggal && fit !== 'sesuai_jadwal' ? blokTertabrak(tgl, jamKetik($('tugas-time').value), b && b.id)
+    .filter(x => !S.hari || tgl !== S.tanggal || !S.hari.tasks.some(y => String(y.fixed_task_id) === String(x.id) && dilewati(y))) : [];
   $('tugas-bentrok').hidden = !tabrak.length;
   $('tugas-bentrok').textContent = tabrak.length ? 'Bentrok dengan ' + tabrak.map(x => x.time_label + ' ' + x.title).join(', ') + '.' : '';
   $('tugas-korban-wrap').hidden = !(fit === 'geser_slot' || tabrak.length || adaIsi($('tugas-korban').value));
-  $('tugas-judul-form').textContent = !t ? 'Tambah kegiatan ad-hoc' : formT.geser ? 'Geser jadwal' : 'Ubah kegiatan';
-  $('tugas-submit-label').textContent = !t ? 'Tambah kegiatan untuk tanggal ini' : 'Simpan perubahan';
+  $('tugas-judul-form').textContent = formT.dariFoto ? 'Jadikan kegiatan' : !t ? 'Tambah kegiatan ad-hoc' : formT.geser ? 'Geser jadwal' : 'Ubah kegiatan';
+  $('tugas-submit-label').textContent = !t ? 'Tambah kegiatan untuk ' + (tgl === S.tanggal ? 'tanggal ini' : tglPanjang(tgl)) : 'Simpan perubahan';
 }
 function bukaTugas(t, geserJam) {
   const b = cariBlok(t.fixed_task_id);
@@ -2511,6 +2578,7 @@ function bukaTugas(t, geserJam) {
   $('tugas-pemicu').value = t.adhoc_trigger || ''; $('tugas-korban').value = t.shift_tradeoff || '';
   $('tugas-time').value = geserJam ? '' : t.time_label || ''; $('tugas-parent').value = t.parent_goal || '';
   aturKeping('tugas-konteks', t.context_scope); aturKeping('tugas-prioritas', t.priority_tier); aturKategori('tugas-category', t.category, !!b);
+  $('tugas-tanggal').value = t.task_date || S.tanggal; aturFoto('tugas', b ? null : t.foto);
   segarkanTugas();
   potretIsian('tugas');
   tampilkanFormTugas();
@@ -2519,8 +2587,8 @@ function bukaTugas(t, geserJam) {
 let gulirT = 0;
 function tampilkanFormTugas() {
   if ($('tugas-form').hidden) gulirT = window.scrollY;
+  if (!isianTertunda().some(x => x[0] === 'foto')) resetFoto();
   $('tugas-form').hidden = false;
-  $('tugas-ke-form').setAttribute('aria-expanded', 'true');
   $('tugas-form').scrollIntoView({ block: 'start' });
 }
 function tutupFormTugas() { resetTugas(); window.scrollTo(0, gulirT); }
@@ -2529,13 +2597,14 @@ function resetTugas() {
   formT = { blok: null, geser: false, jamBiasa: null };
   ['tugas-title', 'tugas-pemicu', 'tugas-korban', 'tugas-time', 'tugas-parent'].forEach(i => { $(i).value = ''; });
   aturKeping('tugas-konteks', null); aturKeping('tugas-prioritas', null); aturKategori('tugas-category', 'Produktif');
+  $('tugas-tanggal').value = S.tanggal || ''; aturFoto('tugas');
   $('tugas-form').hidden = true;
-  $('tugas-ke-form').setAttribute('aria-expanded', 'false');
   segarkanTugas();
   potretIsian('tugas');
 }
 function bukaTambahKegiatan() {
-  if (S.edit.tugas) resetTugas();   // yang sedang ditulis untuk kegiatan baru tidak dihapus
+  tutupMenuJadwal();
+  if (S.edit.tugas || formT.dariFoto || $('tugas-form').hidden && !isianTertunda().some(x => x[0] === 'tugas')) resetTugas();   // yang sedang ditulis untuk kegiatan baru tidak dihapus
   tampilkanFormTugas(); $('tugas-title').focus({ preventScroll: true });
 }
 /* Detail di Aktivitas mengikuti rencananya: yang tadinya sama, ikut berubah */
@@ -2554,15 +2623,16 @@ function pasangTugas() {
   ['input', 'change'].forEach(e => $('tugas-time').addEventListener(e, segarkanTugas));
   $('tugas-filter-active').onclick = () => { S.saring = 'belum'; tutupMenuJadwal(); gambar(); };
   $('tugas-filter-all').onclick = () => { S.saring = 'semua'; tutupMenuJadwal(); gambar(); };
-  $('jadwal-menu-btn').onclick = () => {
-    const buka = $('jadwal-menu').hidden;
-    $('jadwal-menu').hidden = !buka;
-    $('jadwal-menu-btn').setAttribute('aria-expanded', String(buka));
-  };
-  document.addEventListener('pointerdown', e => { if (!$('jadwal-menu-wadah').contains(e.target)) tutupMenuJadwal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('jadwal-menu').hidden) { tutupMenuJadwal(); $('jadwal-menu-btn').focus(); } });
+  MENU_RENCANA.forEach(([m, b]) => { $(b).onclick = () => {
+    const buka = $(m).hidden;
+    tutupMenuJadwal();
+    $(m).hidden = !buka; $(b).setAttribute('aria-expanded', String(buka));
+  }; });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest || !e.target.closest('.wadah-menu')) tutupMenuJadwal(); });
+  document.addEventListener('keydown', e => { const x = e.key === 'Escape' && MENU_RENCANA.find(([m]) => !$(m).hidden); if (x) { tutupMenuJadwal(); $(x[1]).focus(); } });
   $('tugas-cancel').onclick = tutupFormTugas;
-  $('tugas-ke-form').onclick = bukaTambahKegiatan;
+  $('tambah-adhoc').onclick = bukaTambahKegiatan;
+  $('tugas-tanggal').addEventListener('change', segarkanTugas);
   saatKirim($('tugas-form'), async () => {
     wajibTermuat();
     const lama = S.edit.tugas || null, b = formT.blok, geserJam = formT.geser, fit = fitTugas(), nama = $('tugas-title').value.trim();
@@ -2573,6 +2643,9 @@ function pasangTugas() {
     if (!konteks) throw new Galat('Pilih konteksnya: pribadi, keluarga, atau kerja.');
     if (!prioritas) throw new Galat('Pilih prioritasnya.');
     if (!kategori) throw new Galat('Pilih kategorinya.');
+    const tgl = b ? S.tanggal : $('tugas-tanggal').value, dariFoto = formT.dariFoto;
+    if (!tgl) throw new Galat('Isi tanggalnya.');
+    if (!b && lama && tgl !== lama.task_date && S.hari.activity_logs.some(a => a.task_id === lama.id)) throw new Galat('Kegiatan ini sudah punya detail di Aktivitas, jadi tanggalnya tidak bisa diganti.');
     const isi = { schedule_fit: fit, fixed_task_id: b ? b.id : null, title: b ? b.title : nama, adhoc_label: b ? null : nama, adhoc_trigger: b ? null : $('tugas-pemicu').value.trim() || null,
       context_scope: konteks, priority_tier: prioritas, priority: PRIORITAS_LAMA[prioritas], category: kategori, parent_goal: $('tugas-parent').value.trim(), time_label: jam,
       shift_tradeoff: $('tugas-korban-wrap').hidden ? null : $('tugas-korban').value.trim() || null };
@@ -2580,14 +2653,282 @@ function pasangTugas() {
     if (id === null) {
       // jadwal yang sudah punya catatan hari ini diperbarui, bukan digandakan
       const ada = b && S.hari.tasks.find(t => t.fixed_task_id === b.id);
-      if (ada) id = ada.id; else isi.task_date = S.tanggal;
-    }
+      if (ada) id = ada.id; else isi.task_date = tgl;
+    } else if (!b && tgl !== lama.task_date) isi.task_date = tgl;
     // menggeser jadwal berarti tetap akan dikerjakan
     if (geserJam && S.hari.tasks.some(t => t.id === id && t.tidak_dikerjakan)) isi.tidak_dikerjakan = false;
-    await samakanDetail(lama && Object.assign({}, lama), await simpanBaris('tasks', id, isi));
+    const jadi = await simpanDenganFoto('tugas', lama, kolom => simpanBaris('tasks', id, Object.assign(isi, kolom)));
+    // fotonya berpindah ke kegiatan, jadi tidak ditampilkan dua kali. Bila fotonya dilepas atau diganti di sini, yang lama tetap ada.
+    if (dariFoto && jadi.foto === dariFoto.foto) await hapusBaris('foto_catatan', dariFoto.id).catch(() => {});
+    await samakanDetail(lama && Object.assign({}, lama), jadi);
     resetTugas(); gambar(); if (S.modul === 'tugas') window.scrollTo(0, gulirT);
-    kabari(!lama ? 'Kegiatan tersimpan.' : geserJam ? 'Jadwal digeser.' : 'Perubahan tersimpan.');
+    kabari(tgl !== S.tanggal ? 'Kegiatan tersimpan untuk ' + tglPanjang(tgl) + '.' : !lama ? 'Kegiatan tersimpan.' : geserJam ? 'Jadwal digeser.' : 'Perubahan tersimpan.');
   });
+}
+
+/* ============================================================
+   6b. FOTO: satu foto opsional per catatan
+       Berkasnya di Supabase Storage (bucket "foto", folder per akun); catatannya hanya menyimpan nama berkas di kolom foto.
+   ============================================================ */
+/* [sisi terpanjang, ukuran berkas]. Surat dan struk harus terbaca; makanan cukup lebih kecil. */
+const UKURAN_FOTO = { food: [1400, 200e3] }, UKURAN_SURAT = [2000, 400e3];
+/* Keadaan isian foto per form: lama = nama berkas tersimpan, titip = foto dari "Simpan foto" yang dipindahkan,
+   baru = foto kecil yang belum disimpan, asli = berkas asli dari kamera (hanya sampai catatannya disimpan) */
+const FOTO = {};
+const simpananFoto = new Map();   // hanya di memori, dikosongkan saat akun berganti
+let nomorFoto = 0;
+const diIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const bisaBagi = berkas => { try { return !!navigator.canShare && navigator.canShare({ files: [berkas] }); } catch (e) { return false; } };
+
+function bukaGambar(berkas) {
+  return new Promise((ok, gagal) => {
+    const url = URL.createObjectURL(berkas), g1 = new Image();
+    g1.onload = () => ok({ g1, url });
+    g1.onerror = () => { URL.revokeObjectURL(url); gagal(new Galat('Berkas itu tidak bisa dibuka sebagai foto. Pilih foto lain.')); };
+    g1.src = url;
+  });
+}
+/* Sengaja bukan toBlob: di Chrome hasilnya kadang baru datang setelah belasan detik bila halamannya sedang sibuk */
+function keJpeg(k, mutu) {
+  const teks = k.toDataURL('image/jpeg', mutu);
+  if (!teks.startsWith('data:image/jpeg')) throw new Galat('Foto gagal diperkecil. Coba foto lain.');
+  return new Blob([Uint8Array.from(atob(teks.slice(teks.indexOf(',') + 1)), c => c.charCodeAt(0))], { type: 'image/jpeg' });
+}
+async function kecilkan(berkas, [sisi, batas]) {
+  const { g1, url } = await bukaGambar(berkas), k = document.createElement('canvas');
+  try {
+    const L = g1.naturalWidth, T = g1.naturalHeight, panjang = Math.max(L, T), pendek = Math.min(L, T);
+    if (!pendek) throw new Galat('Berkas itu tidak bisa dibuka sebagai foto. Pilih foto lain.');
+    // tangkapan layar yang sangat panjang tetap dijaga lebarnya, supaya tulisannya terbaca
+    let skala = Math.min(1, Math.max(sisi / panjang, Math.min(900 / pendek, 8000 / panjang)));
+    let hasil = null;
+    for (let i = 0; i < 6; i++, skala *= .8) {
+      k.width = Math.max(1, Math.round(L * skala)); k.height = Math.max(1, Math.round(T * skala));
+      const c = k.getContext('2d');
+      c.fillStyle = '#fff'; c.fillRect(0, 0, k.width, k.height);
+      c.imageSmoothingQuality = 'high'; c.drawImage(g1, 0, 0, k.width, k.height);
+      for (const mutu of [.85, .75, .65, .55]) {
+        hasil = keJpeg(k, mutu);
+        if (hasil.size <= batas) return hasil;
+      }
+    }
+    return hasil;
+  } finally { k.width = k.height = 0; URL.revokeObjectURL(url); }
+}
+
+/* ---- Bagian foto di dalam form ---- */
+function pasangFoto() {
+  $$('[data-foto]').forEach(w => {
+    w.className = 'tumpuk-xs';
+    w.append(h('span', { class: 'label' }, w.dataset.label || 'Foto (opsional)'), h('input', { type: 'hidden' }), h('div', { class: 'tumpuk-sm' }));
+    aturFoto(w.dataset.foto);
+  });
+  $('tambah-foto').onclick = () => bukaFormFoto(null);
+  $('foto-cancel').onclick = () => { resetFoto(); window.scrollTo(0, gulirF); };
+  saatKirim($('foto-form'), async () => {
+    wajibTermuat();
+    const lama = S.edit.foto || null, F = FOTO.foto, judul = $('foto-judul').value.trim();
+    if (!F.baru && !F.lama && !F.sibuk) throw new Galat('Potret atau pilih fotonya dulu.');
+    if (!judul) { $('foto-judul').focus(); throw new Galat('Beri judul supaya mudah dicari.'); }
+    await simpanDenganFoto('foto', lama, kolom => simpanBaris('foto_catatan', lama ? lama.id : null, Object.assign({ judul }, lama ? null : { log_date: S.tanggal }, kolom)));
+    resetFoto(); gambar(); kabari(lama ? 'Perubahan tersimpan.' : 'Foto tersimpan.');
+    if (!lama && S.modul === 'tugas') $('foto-list').scrollIntoView({ block: 'nearest' }); else window.scrollTo(0, gulirF);
+  });
+  $('foto-tutup').onclick = () => $('foto-lihat').close();
+  $('foto-lihat').addEventListener('close', () => {
+    if (fotoKini) { URL.revokeObjectURL(fotoKini.url); fotoKini = null; }
+    $('foto-isi').replaceChildren();
+    if (history.state && history.state.foto) history.back();
+    normalkanPembesaran();
+  });
+  window.addEventListener('popstate', () => { if ($('foto-lihat').open && !(history.state && history.state.foto)) $('foto-lihat').close(); });
+}
+function aturFoto(k, lama, titip) {
+  if (FOTO[k] && FOTO[k].url) URL.revokeObjectURL(FOTO[k].url);
+  FOTO[k] = { lama: lama || null, titip: titip || null, hapus: false, baru: null, asli: null, url: '', sibuk: false };
+  gambarIsianFoto(k);
+}
+function gambarIsianFoto(k) {
+  const F = FOTO[k], w = document.querySelector('[data-foto="' + k + '"]'), isi = w.lastElementChild, ada = F.lama || F.titip;
+  w.querySelector('input[type="hidden"]').value = F.baru ? 'baru ' + F.no : F.hapus ? 'hapus' : '';
+  if (F.sibuk) { isiUlang(isi, h('p', { class: 'kecil', role: 'status' }, 'Menyiapkan foto…')); return; }
+  const lepas = h('button', { type: 'button', class: 'tombol ringkas', onclick: () => {
+    if (F.url) URL.revokeObjectURL(F.url);
+    Object.assign(F, { baru: null, asli: null, url: '', titip: null, hapus: !!F.lama, lama: null });
+    gambarIsianFoto(k);
+  } }, 'Hapus foto');
+  if (F.baru) {
+    isiUlang(isi, h('div', { class: 'baris', style: 'align-items:flex-start;gap:12px' },
+      h('button', { type: 'button', class: 'foto-mini', 'aria-label': 'Lihat foto', onclick: () => lihatFoto({ berkas: F.asli || F.baru, judul: F.asli ? 'Foto asli' : 'Foto', asli: !!F.asli }) }, h('img', { src: F.url, alt: '' })),
+      h('div', { class: 'tumpuk-sm', style: 'flex:1;align-items:flex-start' },
+        F.asli && h('button', { type: 'button', class: 'tombol ringkas aktif', style: 'min-height:44px', onclick: () => { simpanAsli(F.asli); if (diIphone() && !F.petunjuk) { F.petunjuk = true; gambarIsianFoto(k); } } }, 'Simpan foto asli ke HP'),
+        F.petunjuk && h('p', { class: 'kecil' }, 'Di menu itu pilih "Simpan Gambar". Kalau tidak ada, ketuk foto kecilnya lalu tekan lama fotonya.'),
+        h('p', { class: 'kecil' }, 'Foto di aplikasi disimpan dalam ukuran kecil. ' + (F.asli ? 'Simpan yang asli kalau foto ini penting.' : 'Foto aslinya tetap ada di HP.')), lepas)));
+  } else if (ada) {
+    isiUlang(isi, h('div', { class: 'baris', style: 'gap:12px' }, tombolFoto(ada, F.titip ? $('tugas-title').value : 'Foto'), lepas));
+  } else {
+    const ambil = (teks, nama, kamera) => {
+      let ketuk = 0;
+      return h('label', { class: 'tombol foto-ambil' }, ikon(nama), teks, h('input', { type: 'file', accept: 'image/*', capture: kamera && 'environment', 'aria-label': teks + ' foto', onclick: () => { ketuk = Date.now(); },
+        onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) pilihFoto(k, f, kamera || f.lastModified >= ketuk - 1000); } }));
+    };
+    // di komputer pilihan "Potret" hanya membuka berkas, jadi cukup satu tombol
+    isiUlang(isi, h('div', { class: 'dua' }, window.matchMedia('(any-pointer: coarse)').matches && ambil('Potret', 'photo_camera', true), ambil('Dari galeri', 'image', false)));
+  }
+}
+/* dariKamera: tombol "Potret", atau berkas yang baru dibuat setelah tombol galeri diketuk (menu galeri iPhone juga punya "Ambil Foto").
+   Bila ragu dianggap dari kamera, karena foto kamera yang tidak disimpan akan hilang. */
+async function pilihFoto(k, berkas, dariKamera) {
+  const F = FOTO[k], sah = () => FOTO[k] === F;
+  F.sibuk = true; gambarIsianFoto(k);
+  try {
+    const kecil = await kecilkan(berkas, UKURAN_FOTO[k] || UKURAN_SURAT);
+    if (!sah()) return;
+    Object.assign(F, { baru: kecil, asli: dariKamera ? berkas : null, url: URL.createObjectURL(kecil), no: ++nomorFoto });
+  } catch (e) {
+    if (!(e instanceof Galat)) console.error(e);
+    if (sah()) kabari(e instanceof Galat ? e.message : 'Foto gagal disiapkan. Coba lagi.', 'galat');
+  } finally { F.sibuk = false; if (sah()) gambarIsianFoto(k); }
+}
+
+/* ---- Menyimpan foto ke HP dan membagikannya. Menu bagikan harus dipanggil langsung saat tombol diketuk. ---- */
+function unduhBerkas(berkas, nama) {
+  const url = URL.createObjectURL(berkas), a = h('a', { href: url, download: nama });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+const namaBerkas = () => 'foto-' + hariIni() + '-' + jamKini().replace('.', '') + '.jpg';
+const tekanLama = berkas => lihatFoto({ berkas, judul: 'Foto asli', asli: true });
+function simpanAsli(berkas) {
+  if (!diIphone()) { unduhBerkas(berkas, namaBerkas()); kabari('Foto asli diunduh ke HP. Cari di folder Unduhan atau di galeri.'); return; }
+  if (!bisaBagi(berkas)) return tekanLama(berkas);
+  navigator.share({ files: [berkas] }).catch(e => { if (e.name !== 'AbortError') tekanLama(berkas); });
+}
+function bagikanFoto(berkas) {
+  const f = new File([berkas], namaBerkas(), { type: 'image/jpeg' });
+  if (!bisaBagi(f)) { unduhBerkas(f, f.name); kabari('Browser ini tidak punya menu bagikan, jadi fotonya diunduh.'); return; }
+  navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') kabari('Menu bagikan tidak bisa dibuka. Tekan lama fotonya untuk menyimpan.', 'galat'); });
+}
+
+/* ---- Simpan, ambil, dan buang berkas di Supabase ---- */
+async function unggahFoto(berkas) {
+  const acak = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join('');
+  const nama = S.uid + '/' + hariIni() + '-' + acak + '.jpg';
+  await panggil(() => sb.storage.from('foto').upload(nama, berkas, { contentType: 'image/jpeg', cacheControl: '31536000' }));
+  ingatFoto(nama, Promise.resolve(berkas));
+  return nama;
+}
+/* Foto diunggah dulu, lalu catatannya disimpan, baru foto lama dibuang. simpan(kolom) menerima { foto } hanya bila fotonya berubah,
+   jadi catatan tanpa foto tetap bisa disimpan walau migrasi_foto.sql belum dijalankan. */
+async function simpanDenganFoto(k, lama, simpan) {
+  const F = FOTO[k];
+  if (F.sibuk) throw new Galat('Foto masih disiapkan. Tunggu sebentar.');
+  let kolom = null, baru = null, jadi;
+  if (F.baru) { kabari('Mengunggah foto…'); baru = await unggahFoto(F.baru); kolom = { foto: baru }; }
+  else if (F.titip) kolom = { foto: F.titip };
+  else if (F.hapus) kolom = { foto: null };
+  try { jadi = await simpan(kolom); } catch (e) { if (baru) buangFoto(baru); throw e; }
+  if (kolom && lama && lama.foto && lama.foto !== kolom.foto) buangFoto(lama.foto);
+  return jadi;
+}
+/* Server memastikan dulu bahwa foto itu tidak dipakai catatan lain. Tanpa nama: semua foto yang tertinggal lebih dari sehari,
+   misalnya karena internet putus. Gagal di sini tidak mengganggu apa pun; dicoba lagi saat aplikasi dibuka berikutnya. */
+async function buangFoto(nama) {
+  try {
+    const sisa = await panggil(() => sb.rpc('foto_tak_terpakai', nama ? { p_nama: nama } : {}));
+    if (sisa && sisa.length) { await panggil(() => sb.storage.from('foto').remove(sisa)); sisa.forEach(n => simpananFoto.delete(n)); }
+  } catch (e) { /* dicoba lagi lain kali */ }
+}
+function ingatFoto(nama, janji) {
+  simpananFoto.delete(nama); simpananFoto.set(nama, janji);
+  if (simpananFoto.size > 12) simpananFoto.delete(simpananFoto.keys().next().value);
+  return janji;
+}
+function ambilFoto(nama) {
+  if (simpananFoto.has(nama)) return ingatFoto(nama, simpananFoto.get(nama));
+  const janji = panggil(() => sb.storage.from('foto').download(nama));
+  janji.catch(() => { if (simpananFoto.get(nama) === janji) simpananFoto.delete(nama); });
+  return ingatFoto(nama, janji);
+}
+
+/* Di daftar cukup tombol; fotonya baru diunduh saat diketuk */
+const tombolFoto = (nama, judul) => nama && h('button', { type: 'button', class: 'lihat-foto', 'aria-label': 'Lihat foto ' + judul, onclick: () => lihatFoto({ nama, judul }) }, ikon('photo_camera'), 'Lihat foto');
+const barisFoto = (nama, judul) => nama && h('div', { class: 'foto-baris' }, tombolFoto(nama, judul));
+
+/* ---- Foto penuh ---- */
+let fotoKini = null;
+async function lihatFoto({ nama, berkas, judul, asli }) {
+  const kini = fotoKini = { url: '' }, wadah = $('foto-isi');
+  $('foto-lihat-judul').textContent = judul;
+  $('foto-bagikan').hidden = true;
+  $('foto-petunjuk').hidden = !asli;
+  $('foto-petunjuk').textContent = asli ? 'Tekan lama fotonya, lalu pilih "Simpan ke Foto".' : '';
+  if (!$('foto-lihat').open) { $('foto-lihat').showModal(); history.pushState({ foto: true }, ''); }   // usap balik menutup fotonya, bukan aplikasinya
+  tataKepalaPdf();
+  isiUlang(wadah, h('p', { class: 'pdf-pesan', role: 'status' }, 'Memuat…'));
+  try {
+    const isi = berkas || await ambilFoto(nama);
+    if (fotoKini !== kini) return;
+    const g1 = h('img', { alt: judul, src: kini.url = URL.createObjectURL(isi) });
+    g1.onclick = e => {   // ketuk untuk memperbesar di titik yang diketuk, ketuk lagi untuk mengecilkan
+      const r = g1.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (g1.classList.toggle('besar')) { wadah.scrollLeft = x * g1.offsetWidth - wadah.clientWidth / 2; wadah.scrollTop = y * g1.offsetHeight - wadah.clientHeight / 2; }
+    };
+    isiUlang(wadah, g1);
+    $('foto-bagikan').hidden = !!berkas;
+    $('foto-bagikan').onclick = () => bagikanFoto(isi);
+  } catch (e) {
+    if (fotoKini !== kini || e instanceof Batal) return;
+    isiUlang(wadah, h('div', { class: 'pdf-pesan' }, h('p', {}, e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Foto gagal dibuka.'),
+      h('button', { type: 'button', class: 'tombol', onclick: () => lihatFoto({ nama, judul }) }, 'Coba lagi')));
+  }
+}
+
+/* ---- "Simpan foto": foto dan judul saja, tampil di bawah daftar rencana tanggal itu ---- */
+let gulirF = 0;
+function resetFoto() {
+  delete S.edit.foto;
+  $('foto-judul').value = ''; aturFoto('foto');
+  $('foto-form').hidden = true;
+  potretIsian('foto');
+}
+function bukaFormFoto(x) {
+  const tunda = k => isianTertunda().some(y => y[0] === k);
+  tutupMenuJadwal();
+  if ($('foto-form').hidden) gulirF = window.scrollY;
+  if (x || S.edit.foto) {
+    resetFoto();
+    if (x) { S.edit.foto = x; $('foto-judul').value = x.judul; aturFoto('foto', x.foto); potretIsian('foto'); }
+  }
+  if (!tunda('tugas')) resetTugas();
+  $('foto-judul-form').textContent = x ? 'Ubah foto' : 'Simpan foto'; $('foto-submit-label').textContent = x ? 'Simpan perubahan' : 'Simpan foto';
+  $('foto-form').hidden = false;
+  $('foto-form').scrollIntoView({ block: 'start' });
+}
+async function jadikanKegiatan(x) {
+  if (!await bolehLanjut(ISIAN.filter(y => ['tugas', 'foto'].includes(y[0])))) return;
+  resetTugas(); resetFoto();
+  formT.dariFoto = x;
+  $('tugas-title').value = x.judul; aturFoto('tugas', null, x.foto);
+  segarkanTugas(); potretIsian('tugas'); tampilkanFormTugas();
+}
+function gambarFotoHari() {
+  const daftar = S.hari.foto_catatan.slice().sort((a, b) => a.id - b.id);
+  isiUlang($('foto-list'), daftar.length > 0 && [h('h3', { class: 'label', style: 'padding:8px 4px 0' }, 'Foto'), daftar.map(x => h('div', { class: 'butir', id: 'foto-' + x.id },
+    h('div', { class: 'isi-butir', style: 'gap:4px' }, h('span', { class: 'judul-baris' }, x.judul), h('div', { class: 'baris', style: 'flex-wrap:wrap' }, tombolFoto(x.foto, x.judul),
+      h('button', { type: 'button', class: 'tombol ringkas', 'aria-label': 'Jadikan kegiatan: ' + x.judul, onclick: () => jadikanKegiatan(x) }, 'Jadikan kegiatan'))),
+    h('div', { class: 'aksi' }, tombolIkon('Edit foto ' + x.judul, 'edit', () => bukaFormFoto(x)),
+      tombolHapus('Hapus foto ' + x.judul, async () => {
+        await hapusBaris('foto_catatan', x.id);
+        if (S.edit.foto && S.edit.foto.id === x.id) resetFoto();
+        if (formT.dariFoto && formT.dariFoto.id === x.id) resetTugas();
+        gambar(); kabari('Foto dihapus.');
+      }))))]);
+  if (S.sorot && S.sorot.k === 'foto') {   // dibuka dari Cari
+    const el = 'foto-' + S.sorot.id;
+    S.sorot = null;
+    setTimeout(() => { if ($(el)) $(el).scrollIntoView({ block: 'center' }); }, 80);
+  }
 }
 
 /* ============================================================
@@ -2642,7 +2983,7 @@ function gambarAktivitas() {
     if (D && D.entri && D.entri.id === a.id) return h('div', { 'data-slot': '' });
     return h('div', { class: 'detail' }, h('div', { class: 'isi-butir' }, h('span', {}, a.name),
       h('span', { class: 'kecil' }, gabung(rentangJam(a), a.duration_minutes && a.duration_minutes + ' mnt', a.physical_note && 'Fisik: ' + a.physical_note, a.adhoc_trigger && 'Pemicu: ' + a.adhoc_trigger, a.note)),
-      adaIsi(a.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + a.shift_tradeoff)),
+      adaIsi(a.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + a.shift_tradeoff), a.foto && h('div', {}, tombolFoto(a.foto, a.name))),
       h('div', { class: 'aksi' }, !a.is_demo && tombolIkon('Edit detail ' + a.name, 'edit', () => bukaDetail(null, a)),
         tombolHapus('Hapus detail ' + a.name, async () => { await hapusBaris('activity_logs', a.id); if (D && D.entri && D.entri.id === a.id) resetAct(); gambar(); })));
   }
@@ -2659,7 +3000,7 @@ function segarkanAct() {
 }
 function kosongkanDetail() {
   ['act-name', 'act-start', 'act-end', 'act-dur', 'act-phys', 'act-note'].forEach(i => { $(i).value = ''; });
-  $('act-lewat').checked = false; $('act-lain').open = false;
+  $('act-lewat').checked = false; $('act-lain').open = false; aturFoto('act');
   segarkanAct();
   potretIsian('act');
 }
@@ -2673,7 +3014,7 @@ function bukaDetail(kunci, a) {
     else if (!(x !== null && z !== null && a.duration_minutes === z - x)) $('act-dur').value = a.duration_minutes || '';
     $('act-phys').value = a.physical_note || ''; $('act-note').value = a.note || '';
     $('act-lain').open = adaIsi($('act-dur').value) || adaIsi(a.physical_note) || adaIsi(a.note);
-    segarkanAct();
+    segarkanAct(); aturFoto('act', a.foto);
     potretIsian('act');
   }
   $('act-submit-label').textContent = a ? 'Simpan perubahan' : 'Simpan detail';
@@ -2713,13 +3054,13 @@ function pasangAktivitas() {
     if (manual !== null && !(Number.isInteger(manual) && manual >= 1 && manual <= 1440)) throw new Galat('Durasi harus antara 1 dan 1.440 menit.');
     const isi = { name, start_time: mulai, end_time: selesai, duration_minutes: manual || otomatis || null, physical_note: $('act-phys').value.trim(), note: $('act-note').value.trim() };
     if (D.entri) {
-      await simpanBaris('activity_logs', D.entri.id, isi);
+      await simpanDenganFoto('act', D.entri, kolom => simpanBaris('activity_logs', D.entri.id, Object.assign(isi, kolom)));
       resetAct(); gambar(); kabari('Perubahan tersimpan.');
       return;
     }
     const K = kelompokDetail(S.tanggal, S.hari.tasks, S.hari.activity_logs, false), g = K.jadwal.concat(K.adhoc).find(x => x.kunci === D.kunci);
     if (!g) throw new Galat('Rencananya sudah tidak ada. Muat ulang data.');
-    await simpanBaris('activity_logs', null, Object.assign(isi, kolomRencana(g), { log_date: S.tanggal }));
+    await simpanDenganFoto('act', null, kolom => simpanBaris('activity_logs', null, Object.assign(isi, kolomRencana(g), { log_date: S.tanggal }, kolom)));
     kosongkanDetail(); gambar(); kabari('Detail tersimpan. Bisa langsung tambah lagi.');   // form tetap terbuka untuk detail berikutnya
     if (S.detail) $('act-name').focus({ preventScroll: true });
   });
@@ -2736,20 +3077,21 @@ const lamaBaris = x => lamaTidur(x.start_time, x.end_time);
 
 /* Pola yang sama untuk air, makanan, dan keuangan: satu form + daftar */
 function pasangDaftarSederhana(o) {
-  o.reset = () => { delete S.edit[o.kunci]; o.kosongkan(); $(o.kunci + '-submit-label').textContent = o.tambah; $(o.kunci + '-cancel').hidden = true; potretIsian(o.kunci); };
+  o.reset = () => { delete S.edit[o.kunci]; o.kosongkan(); if (o.foto) aturFoto(o.kunci); $(o.kunci + '-submit-label').textContent = o.tambah; $(o.kunci + '-cancel').hidden = true; potretIsian(o.kunci); };
   $(o.kunci + '-cancel').onclick = o.reset;
   saatKirim($(o.kunci + '-form'), async () => {
     wajibTermuat();
-    const isi = o.baca(), id = S.edit[o.kunci] ? S.edit[o.kunci].id : null;
+    const isi = o.baca(), lama = S.edit[o.kunci] || null, id = lama ? lama.id : null;
     if (id === null) isi.log_date = S.tanggal;
-    await simpanBaris(o.tabel, id, isi);
+    const simpan = kolom => simpanBaris(o.tabel, id, Object.assign(isi, kolom));
+    await (o.foto ? simpanDenganFoto(o.kunci, lama, simpan) : simpan(null));
     o.reset(); gambar(); kabari(id === null ? 'Tersimpan.' : 'Perubahan tersimpan.');
   });
-  o.butir = (x, judul, sub, kanan) => h('div', { class: 'butir' + (x.is_demo ? ' contoh' : '') },
+  o.butir = (x, judul, sub, kanan) => h('div', { class: 'butir' + (x.is_demo ? ' contoh' : '') + (x.foto ? ' berfoto' : '') },
     h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, judul), h('span', { class: 'kecil' }, sub), lencanaContoh(x)), kanan,
     h('div', { class: 'aksi' },
-      !x.is_demo && tombolIkon('Edit ' + judul, 'edit', () => { S.edit[o.kunci] = x; o.isi(x); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; $(o.kunci + '-form').scrollIntoView({ block: 'center' }); }),
-      tombolHapus('Hapus ' + judul, async () => { await hapusBaris(o.tabel, x.id); if (S.edit[o.kunci] && S.edit[o.kunci].id === x.id) o.reset(); gambar(); })));
+      !x.is_demo && tombolIkon('Edit ' + judul, 'edit', () => { S.edit[o.kunci] = x; o.isi(x); if (o.foto) aturFoto(o.kunci, x.foto); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; $(o.kunci + '-form').scrollIntoView({ block: 'center' }); }),
+      tombolHapus('Hapus ' + judul, async () => { await hapusBaris(o.tabel, x.id); if (S.edit[o.kunci] && S.edit[o.kunci].id === x.id) o.reset(); gambar(); })), barisFoto(x.foto, judul));
   return o;
 }
 let air, makan, uang;
@@ -2772,7 +3114,7 @@ function pasangMakanan() {
       if (!Number.isInteger(n) || n < 1 || n > 5000) throw new Galat('Jumlah air putih harus antara 1 dan 5.000 ml.');
       return { time_label: S.edit.water ? rapikanJam($('water-time').value) : jamAtauKini('water-time'), amount_ml: n };
     } });
-  makan = pasangDaftarSederhana({ kunci: 'food', tabel: 'food_logs', tambah: 'Catat makanan/minuman',
+  makan = pasangDaftarSederhana({ kunci: 'food', tabel: 'food_logs', foto: true, tambah: 'Catat makanan/minuman',
     kosongkan: () => { $('food-time').value = ''; $('food-cat').value = ''; $('food-name').value = ''; },
     isi: x => { $('food-time').value = x.time_label || ''; $('food-cat').value = x.category; $('food-name').value = x.name; },
     baca: () => {
@@ -2980,7 +3322,7 @@ function segarkanOlahraga() {
 }
 /* Kedua form memakai pola yang sama: tersembunyi, dibuka lewat "+" atau pensil */
 function formSehat(k, labelBaru, isi) {
-  const tutup = () => { delete S.edit[k]; $(k + '-form').reset(); $(k + '-form').hidden = true; $(k + '-tambah').setAttribute('aria-expanded', 'false'); potretIsian(k); };
+  const tutup = () => { delete S.edit[k]; $(k + '-form').reset(); if (FOTO[k]) aturFoto(k); $(k + '-form').hidden = true; $(k + '-tambah').setAttribute('aria-expanded', 'false'); potretIsian(k); };
   const buka = async x => {
     if (isianTertunda().some(y => y[0] === k) && !await bolehLanjut([ISIAN.find(y => y[0] === k)])) return;
     tutup();
@@ -2989,6 +3331,7 @@ function formSehat(k, labelBaru, isi) {
     $(k + '-tgl').max = hariIni();
     $(k + '-time').value = (x && x.time_label) || ''; $(k + '-note').value = (x && x.note) || '';
     isi(x);
+    if (FOTO[k]) aturFoto(k, x && x.foto);
     potretIsian(k);
     $(k + '-submit-label').textContent = x ? 'Simpan perubahan' : labelBaru;
     $(k + '-form').hidden = false; $(k + '-tambah').setAttribute('aria-expanded', 'true');
@@ -3019,7 +3362,7 @@ function pasangKesehatan() {
       langkah: berlangkah(jenis) ? bacaAngka('or-langkah', 'Langkah', 1, 200000, 0) : null, kalori: bacaAngka('or-kalori', 'Kalori', 1, 20000, 0), rasa: $('or-rasa').value || null, note: $('or-note').value.trim() };
     if (isi.durasi_detik > 86400) throw new Galat('Durasi paling lama 24 jam.');
     if (jenis === 'lari' && !(isi.durasi_detik && isi.jarak_km)) throw new Galat('Untuk lari, isi durasi dan jaraknya.');
-    await simpanSehat('olahraga_logs', lama, isi);
+    await simpanDenganFoto('or', lama, kolom => simpanSehat('olahraga_logs', lama, Object.assign(isi, kolom)));
     formOr.tutup(); gambar(); kabari(lama ? 'Perubahan tersimpan.' : 'Olahraga tersimpan.');
   });
 
@@ -3059,10 +3402,10 @@ function gambarKesehatan() {
   const daftar = (k, tabel, kosong, judul, baris, buka) => {
     const semua = D[tabel], dicari = S.sorot && S.sorot.k === k ? semua.findIndex(x => x.id === S.sorot.id) + 1 : 0;
     const n = S.banyak[k] = Math.max(S.banyak[k] || 5, dicari);
-    isiUlang($(k + '-list'), semua.length ? [h('h3', { class: 'label' }, 'Riwayat'), semua.slice(0, n).map(x => h('div', { class: 'butir', id: k + '-' + x.id },
+    isiUlang($(k + '-list'), semua.length ? [h('h3', { class: 'label' }, 'Riwayat'), semua.slice(0, n).map(x => h('div', { class: 'butir' + (x.foto ? ' berfoto' : ''), id: k + '-' + x.id },
       h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, judul(x)), baris(x).filter(Boolean).map(t => h('span', { class: 'kecil' }, t))),
       h('div', { class: 'aksi' }, tombolIkon('Edit ' + judul(x) + ', ' + tglPendek(x.log_date), 'edit', () => buka(x)),
-        tombolHapus('Hapus ' + judul(x) + ', ' + tglPendek(x.log_date), async () => { await hapusSehat(tabel, x); if (S.edit[k] && S.edit[k].id === x.id) (k === 'or' ? formOr : formCek).tutup(); gambar(); kabari('Catatan dihapus.'); })))),
+        tombolHapus('Hapus ' + judul(x) + ', ' + tglPendek(x.log_date), async () => { await hapusSehat(tabel, x); if (S.edit[k] && S.edit[k].id === x.id) (k === 'or' ? formOr : formCek).tutup(); gambar(); kabari('Catatan dihapus.'); })), barisFoto(x.foto, judul(x)))),
       semua.length > n && h('button', { type: 'button', class: 'tombol', onclick: () => { S.banyak[k] = n + 20; gambarKesehatan(); } }, 'Tampilkan lagi (' + (semua.length - n) + ')')] : kosongkan(kosong));
   };
   daftar('or', 'olahraga_logs', 'Belum ada olahraga yang dicatat. Ketuk + untuk menambah.', judulOlahraga,
@@ -3435,10 +3778,17 @@ function lepasPdf() {
   $$('#pdf-isi canvas').forEach(k => { k.width = k.height = 0; });
   $('pdf-isi').replaceChildren();
 }
+/* Mengembalikan pembesaran layar ke semula setelah bacaan atau foto ditutup */
+function normalkanPembesaran() {
+  if (!(window.visualViewport && window.visualViewport.scale > 1.01)) return;
+  const m = document.querySelector('meta[name="viewport"]'), isi = m.content;
+  m.content = isi + ', maximum-scale=1'; setTimeout(() => { m.content = isi; }, 300);
+}
 /* Saat diperbesar dengan dua jari, judul dan tombol Tutup tetap menempel di atas layar */
 function tataKepalaPdf() {
   const v = window.visualViewport;
-  if (v && $('pdf-baca').open) $('pdf-kepala').style.transform = v.scale > 1.01 ? 'translate(' + v.offsetLeft + 'px,' + v.offsetTop + 'px) scale(' + 1 / v.scale + ')' : '';
+  const kepala = $('pdf-baca').open ? 'pdf-kepala' : $('foto-lihat').open ? 'foto-kepala' : '';
+  if (v && kepala) $(kepala).style.transform = v.scale > 1.01 ? 'translate(' + v.offsetLeft + 'px,' + v.offsetTop + 'px) scale(' + 1 / v.scale + ')' : '';
 }
 function pasangBacaan() {
   pasangKartuBacaan();
@@ -3447,10 +3797,7 @@ function pasangBacaan() {
     lepasPdf();
     setTimeout(sambungLagi, 300);
     if (history.state && history.state.pdf) history.back();
-    if (window.visualViewport && window.visualViewport.scale > 1.01) {   // kembalikan pembesaran layar ke semula
-      const m = document.querySelector('meta[name="viewport"]'), isi = m.content;
-      m.content = isi + ', maximum-scale=1'; setTimeout(() => { m.content = isi; }, 300);
-    }
+    normalkanPembesaran();
   });
   window.addEventListener('popstate', () => { if ($('pdf-baca').open && !(history.state && history.state.pdf)) $('pdf-baca').close(); });
   if (window.visualViewport) ['resize', 'scroll'].forEach(e => window.visualViewport.addEventListener(e, tataKepalaPdf));
@@ -3629,7 +3976,7 @@ function tutupBatas() {
 function pasangKeuangan() {
   ['fin-amount', 'batas-jumlah'].forEach(i => $(i).addEventListener('input', formatJumlah));
   $$('input[name="fin-type"]').forEach(e => e.addEventListener('change', () => gambarKategori(null)));
-  uang = pasangDaftarSederhana({ kunci: 'fin', tabel: 'finance_logs', tambah: 'Catat transaksi',
+  uang = pasangDaftarSederhana({ kunci: 'fin', tabel: 'finance_logs', foto: true, tambah: 'Catat transaksi',
     kosongkan: () => { $('fin-time').value = ''; aturKeping('fin-type', 'Keluar'); gambarKategori(null); $('fin-amount').value = ''; $('fin-note').value = ''; },
     isi: x => { $('fin-time').value = x.time_label || ''; aturKeping('fin-type', x.tx_type); gambarKategori(x.kategori); $('fin-amount').value = angka(x.amount); $('fin-note').value = x.note; },
     baca: () => {
@@ -3707,7 +4054,7 @@ function resetSemuaForm() {
   resetTidurLain();
   if (formOr) { formOr.tutup(); formCek.tutup(); }
   if (!formT) return;
-  resetTugas(); resetAct(); [air, makan, uang].forEach(o => o.reset()); tutupBatas();
+  resetTugas(); resetFoto(); resetAct(); [air, makan, uang].forEach(o => o.reset()); tutupBatas();
   Object.keys(terisiUntuk).forEach(k => { delete terisiUntuk[k]; });
   lupakanIsian();
   $('admin-user-form').hidden = true;
@@ -4148,7 +4495,7 @@ async function bukaTanggal(iso, modul) {
 
 /* ---- Pencarian ---- */
 const MODUL_CARI = [['', 'Semua modul'], ['tugas', 'Rencana Kegiatan'], ['aktivitas', 'Aktivitas'], ['makanan', 'Makanan'], ['air', 'Air putih'], ['tidur', 'Tidur'], ['ibadah', 'Ibadah'], ['jurnal', 'Jurnal'],
-  ['keuangan', 'Keuangan'], ['or', 'Olahraga'], ['cek', 'Cek kesehatan']];
+  ['keuangan', 'Keuangan'], ['or', 'Olahraga'], ['cek', 'Cek kesehatan'], ['foto', 'Foto']];
 const statusTugas = x => x.done ? 'selesai' : dilewati(x) ? 'tidak' : 'belum';
 const NAMA_STATUS = { selesai: 'Selesai', belum: 'Belum selesai', tidak: 'Tidak dikerjakan' };
 function kumpulkanCari(d) {
@@ -4163,6 +4510,7 @@ function kumpulkanCari(d) {
   d.finance_logs.forEach(x => t('keuangan', 'keuangan', x.log_date, x.time_label, adaIsi(x.note) ? x.note : kategoriUang(x), gabung(x.time_label, x.tx_type, adaIsi(x.note) && kategoriUang(x), rupiah(x.amount)), x, ['keuangan uang', x.note, x.tx_type, kategoriUang(x), String(x.amount), rupiah(x.amount)]));
   d.olahraga_logs.forEach(x => { const r = [x.durasi_detik && fmtDurasi(x.durasi_detik)].concat(rincianOlahraga(x), x.note); t('or', 'kesehatan', x.log_date, x.time_label, judulOlahraga(x), gabung(x.time_label, r), x, ['olahraga', judulOlahraga(x)].concat(r)); });
   d.cek_kesehatan.forEach(x => { const r = teksCek(x); t('cek', 'kesehatan', x.log_date, x.time_label, r.join(', '), gabung(x.time_label, x.note), x, ['cek kesehatan tensi', x.note].concat(r)); });
+  d.foto_catatan.forEach(x => t('foto', 'tugas', x.log_date, '', x.judul, '', x, ['foto', x.judul]));
   return r.sort((a, b) => a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : (b.jam < a.jam ? -1 : 1));
 }
 async function gambarCari() {
@@ -4182,7 +4530,7 @@ async function gambarCari() {
       && (!f.status || (r.modul === 'tugas' && statusTugas(r.x) === f.status)));
     $('search-count').textContent = hasil.length + ' hasil';
     if (!hasil.length) return [kosongkan('Tidak ada catatan yang cocok pada rentang ini.')];
-    return [hasil.slice(0, S.cariTampil).map(r => h('button', { type: 'button', class: 'metrik', onclick: () => { S.sorot = r.ke === 'kesehatan' ? { k: r.modul, id: r.x.id } : null; bukaTanggal(r.iso, r.ke); } },
+    return [hasil.slice(0, S.cariTampil).map(r => h('button', { type: 'button', class: 'metrik', onclick: () => { S.sorot = r.ke === 'kesehatan' || r.modul === 'foto' ? { k: r.modul, id: r.x.id } : null; bukaTanggal(r.iso, r.ke); } },
       h('span', { class: 'judul-baris', style: 'font-size:14px;line-height:20px' }, r.judul.length > 120 ? r.judul.slice(0, 120) + '…' : r.judul),
       h('span', { class: 'kecil' }, gabung(tglPanjang(r.iso), MODUL_CARI.find(m => m[0] === r.modul)[1], r.sub)))),
       hasil.length > S.cariTampil && h('button', { type: 'button', class: 'tombol', onclick: () => { S.cariTampil += 40; gambarCari(); } }, 'Tampilkan lagi (' + (hasil.length - S.cariTampil) + ')')];
@@ -4384,6 +4732,7 @@ async function susunArsip() {
   const data = {};
   for (const t of TABEL_DATA) data[t] = await ambilSemua(t, null, null, false);
   for (const t of TABEL_SEHAT) data[t] = await ambilSehat(t);
+  Object.values(data).forEach(d => d.forEach(x => { delete x.foto; }));   // fotonya tidak ikut arsip, jadi namanya juga tidak
   return { aplikasi: 'log-aktivitas', versi: 2, user_id: S.uid, email: S.profil.email, diekspor_pada: new Date().toISOString(), data };
 }
 async function pulihkan() {
@@ -4736,6 +5085,7 @@ function pasangGerbang() {
    12. MULAI
    ============================================================ */
 pasangKerangka();
+pasangFoto();
 pasangTugas(); pasangAktivitas(); pasangMakanan(); pasangTidur(); pasangKesehatan(); pasangIbadah(); pasangJurnal(); pasangKeuangan();
 pasangRingkasan(); pasangPengaturan(); pasangGerbang();
 resetSemuaForm();
