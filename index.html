@@ -684,6 +684,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <button id="summary-copy-btn" type="button" class="tombol ringkas" style="min-height:44px;padding-inline:6px">Salin ringkasan</button>
         <button id="lengkap-copy-btn" type="button" class="tombol ringkas aktif" style="min-height:44px;padding-inline:6px"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-content_copy"/></svg>Salin lengkap</button>
       </div>
+      <p class="kecil">Salin lengkap berisi perintah analisa, ringkasan angka, dan kronologis per hari untuk ditempel di Claude. Isi jurnal ikut tersalin.</p>
       <div id="rekap-isi" class="tumpuk-sm" data-dinamis></div>
     </section>
     <section class="tumpuk-lg" data-panel="analisa" hidden>
@@ -1703,7 +1704,7 @@ function gambarSapaan() {
   const jamIni = new Date().getHours(), iso = hariIni(), nama = String(S.profil.name || '').trim();
   const waktu = jamIni < 4 ? 'malam' : jamIni < 11 ? 'pagi' : jamIni < 15 ? 'siang' : jamIni < 18 ? 'sore' : 'malam';
   $('sapaan').textContent = 'Selamat ' + waktu + (nama ? ', ' + nama : '');
-  $('sapaan-tanggal').textContent = HARI[hariKe(iso)] + ', ' + pecah(iso)[2] + ' ' + BULAN_PENUH[pecah(iso)[1] - 1];
+  $('sapaan-tanggal').textContent = HARI[hariKe(iso)] + ', ' + pecah(iso)[2] + ' ' + BULAN_PENUH[pecah(iso)[1] - 1] + ' ' + pecah(iso)[0];
 }
 /* Di layar pembuka tanggalnya selalu hari ini; mengganti tanggal dari sana membuka agenda tanggal itu */
 async function gantiTanggal(iso) {
@@ -2525,7 +2526,9 @@ const BACAAN = {
     ['dzikrul-ghafilin.pdf', 'Dzikrul Ghafilin', 'Arab, latin, dan arti', 9.8]
   ],
   'Al-Quran': [
+    ['al-kahfi.pdf', 'Al-Kahfi', '110 ayat', 3.4],
     ['yasin-fadlilah.pdf', 'Yasin Fadlilah', 'Dengan doa, latin, dan arti', 6],
+    ['ar-rahman.pdf', 'Ar-Rahman', '78 ayat', 1],
     ['al-waqiah.pdf', 'Al-Waqiah', '96 ayat', 1.2],
     ['al-mulk.pdf', 'Al-Mulk', '30 ayat', 0.7]
   ]
@@ -3043,30 +3046,153 @@ function hitungRekap(dari, sampai, d) {
     sudah, lewat, wirid, sholatKosong: n * 5 - sudah - lewat, jurnal: d.journal_logs.filter(adaJurnal).length, cerita: d.journal_logs.filter(x => adaIsi(x.cerita)).length,
     masukRp, keluarRp, transaksi: d.finance_logs.length };
 }
-/* ---- Salin lengkap: semua catatan per hari pada rentang itu, sebagai teks untuk ditempel di Claude ---- */
-function catatanHari(iso, H) {
-  const U = hariUtuh(iso, H), K = kelompokDetail(iso, H.tasks, H.activity_logs, false), detail = detailMenjorok(K), KOSONG = 'belum dicatat', L = [];
-  const daftar = (judul, baris) => { if (baris.length) L.push('', judul + ':', ...baris.map(b => '- ' + b)); };
-  const s = tidurMalam(H.sleep_logs)[0], sl = tidurLain(H.sleep_logs);
-  const tidur = x => x.start_time + '–' + x.end_time + ' (' + fmtSingkat(lamaBaris(x)) + ')' + (adaIsi(x.note) ? ', catatan: ' + x.note : '');
+/* ---- Salin lengkap: perintah analisa, ringkasan angka, lalu kronologis per hari, sebagai teks untuk ditempel di Claude.
+        Cerita tidak ikut, karena isinya mengulang catatan yang sama. ---- */
+const perintahAnalisa = n => [
+  n > 1 ? 'Analisa catatan harian saya di bawah ini. Saya ingin tahu pola yang benar-benar terlihat dan apa yang sebaiknya saya ubah.'
+    : 'Analisa catatan saya untuk satu hari di bawah ini. Saya ingin tahu bagaimana hari itu berjalan dan apa yang sebaiknya saya ubah.',
+  '',
+  'Tulis dengan urutan ini:',
+  '1. Gambaran umum dalam 3 sampai 5 kalimat.',
+  n > 1 ? '2. Pola yang berulang: hari atau jam yang lancar, dan yang sering meleset.' : '2. Alur hari itu: bagian yang lancar, dan bagian yang meleset.',
+  '3. Jadwal yang ' + (n > 1 ? 'sering ' : '') + 'tidak selesai atau bergeser, beserta kemungkinan pemicunya. Lihat apa yang terjadi di sekitar jam itu, termasuk kegiatan ad-hoc.',
+  '4. Kaitan antara jadwal dengan tidur, sholat, makan, dan air putih, bila memang terlihat.',
+  '5. Ke mana waktu terpakai menurut kategori, konteks, dan prioritas, sejauh durasinya dicatat.',
+  '6. Dua atau tiga saran kecil yang bisa langsung dicoba. Sebutkan temuan yang mendasari tiap saran.',
+  '7. Catatan yang masih kurang, bila itu membatasi analisa.',
+  '',
+  'Aturan:',
+  '- Pisahkan fakta dari dugaan. Sebutkan tanggal atau angka sebagai bukti, dan tulis "dugaan" untuk yang belum pasti.',
+  '- Yang "belum dicatat" bukan berarti tidak dilakukan. Jangan ditebak.',
+  '- Dua hal yang terjadi bersamaan belum tentu saling menyebabkan.',
+  '- Pakai angka dari RINGKASAN ANGKA. Jangan menghitung ulang yang sudah ada di sana.'
+].concat(n < 5 ? '- ' + (n > 1 ? 'Baru ' + n + ' hari' : 'Baru satu hari') + ' yang ada catatannya, jadi jangan menyebut sesuatu sebagai kebiasaan.' : [],
+  '- Bahasa Indonesia sehari-hari yang ringkas, tanpa menghakimi.').join('\n');
+const CARA_BACA = [
+  'CARA MEMBACA',
+  '- Jam pada [jadwal] dan [ad-hoc] adalah jam rencana. Jam pada [detail] adalah jam yang dicatat saat mengerjakan.',
+  '- Dalam kurung: kategori, konteks, prioritas. Baris yang menjorok adalah detail tanpa jam dari kegiatan di atasnya.',
+  '- "Tidak ditandai selesai" berarti harinya sudah lewat tanpa dicentang. "Tidak dikerjakan" berarti sengaja dilepas dari hari itu, jadi tidak dihitung sebagai gagal.',
+  '- Jam tidur malam tersimpan di tanggal berikutnya, jadi untuk hari terakhir belum tampak.'
+].join('\n');
+const satuBaris = s => String(s).trim().replace(/\s*\n\s*/g, ' ');
+const ciri = x => { const c = gabungKoma(x.category !== NAMA[x.context_scope] && x.category, NAMA[x.context_scope], NAMA[x.priority_tier]); return c && ' (' + c + ')'; };
+const tidurRinci = x => x.start_time + '–' + x.end_time + ', ' + fmtSingkat(lamaBaris(x)) + (adaIsi(x.note) ? ', catatan: ' + satuBaris(x.note) : '');
+
+/* Satu hari sebagai satu urutan waktu. tidurNanti = catatan "tidur semalam" milik tanggal berikutnya */
+function catatanHari(iso, H, tidurNanti) {
+  const U = hariUtuh(iso, H), K = kelompokDetail(iso, H.tasks, H.activity_logs, false), urutan = [], tanpaJam = [], kosong = [], L = [];
+  const taruh = (jam, teks, anak, lewatMalam) => {
+    const m = menit(jam), isi = teks + (anak || []).map(a => '\n    - ' + a).join('');
+    if (m === null) tanpaJam.push('- ' + isi); else urutan.push({ m: m + (lewatMalam ? 1440 : 0), isi });
+  };
+  const isiDetail = (a, induk) => {   // ciri hanya ditulis bila berbeda dari rencananya
+    const c = ciri(a);
+    return a.name + (induk && ciri(induk) === c ? '' : c) + ': ' + (gabungKoma(a.duration_minutes ? a.duration_minutes + ' menit' : 'durasi belum dicatat', adaIsi(a.adhoc_trigger) && 'pemicu: ' + a.adhoc_trigger,
+      adaIsi(a.physical_note) && 'kondisi fisik: ' + a.physical_note, adaIsi(a.shift_tradeoff) && 'yang dikorbankan: ' + a.shift_tradeoff, adaIsi(a.note) && 'catatan: ' + satuBaris(a.note)));
+  };
+  const berjam = a => menit(a.start_time) !== null;
+  const detail = (entri, induk, nama) => entri.filter(berjam).forEach(a => taruh(a.start_time, rentangJam(a) + ' [detail ' + nama + '] ' + isiDetail(a, induk)));
+  const anak = (entri, induk) => entri.filter(a => !berjam(a)).map(a => isiDetail(a, induk));
+
+  const s = tidurMalam(H.sleep_logs)[0];
+  if (s) taruh(s.end_time, s.end_time + ' [bangun] tidur semalam ' + tidurRinci(s)); else kosong.push('tidur semalam');
+  tidurLain(H.sleep_logs).forEach(x => taruh(x.start_time, x.start_time + ' [tidur lain] ' + tidurRinci(x)));
+
+  const p = H.prayer_logs[0], status = n => (p && p.prayers && p.prayers[n]) || {};
+  SHOLAT.filter(n => status(n).done === true).forEach(n => {
+    const v = status(n), m = menit(v.time);
+    // Isya sebelum pukul 04.00 pasti terjadi sesudah tengah malam, jadi ditaruh di ujung hari
+    const larut = n === 'isya' && m !== null && m < 240;
+    taruh(v.time, (m === null ? '' : v.time + ' ') + '[sholat] ' + kapital(n) + (v.wirid === true ? ', dengan wirid' : '') + (larut ? ' (lewat tengah malam)' : '') + (m === null ? ' (jamnya belum dicatat)' : ''), null, larut);
+  });
+  const lewat = SHOLAT.filter(n => status(n).done === false), belum = SHOLAT.filter(n => typeof status(n).done !== 'boolean');
+  if (lewat.length) tanpaJam.push('- [sholat] terlewat: ' + lewat.map(kapital).join(', '));
+  if (p && adaIsi(p.note)) tanpaJam.push('- [sholat] catatan: ' + satuBaris(p.note));
+  if (belum.length) kosong.push('sholat' + (belum.length < 5 ? ' ' + belum.map(kapital).join(', ') : ''));
+
+  U.blok.forEach(x => {
+    const t = x.tugas, asli = x.blok.time_label, jam = x.digeser ? t.time_label : asli;
+    const induk = { category: (t && t.category) || x.blok.category, context_scope: x.konteks, priority_tier: x.tier };
+    const kabar = { sesuai: 'selesai', geser: 'selesai', lowong: 'tidak ditandai selesai', lewati: 'tidak dikerjakan', berjalan: 'belum ditandai selesai' }[x.status];
+    taruh(jam, (menit(jam) === null ? '' : jam + ' ') + '[jadwal] ' + x.nama + ciri(induk) + ': ' + gabungKoma(kabar, x.digeser && 'digeser dari ' + asli + (menit(jam) === null ? ', jam barunya belum dicatat' : ''),
+      t && adaIsi(t.parent_goal) && 'bagian dari: ' + t.parent_goal, t && adaIsi(t.shift_tradeoff) && 'yang dikorbankan: ' + t.shift_tradeoff), anak(x.entri, induk));
+    detail(x.entri, induk, x.nama);
+  });
+  K.adhoc.forEach(g => {
+    const t = g.tugas;
+    taruh(t.time_label, (menit(t.time_label) === null ? '' : t.time_label + ' ') + '[ad-hoc] ' + t.title + ciri(t) + ': ' + gabungKoma(t.done ? 'selesai' : dilewati(t) ? 'tidak dikerjakan' : iso < hariIni() ? 'tidak ditandai selesai' : 'belum ditandai selesai',
+      adaIsi(t.adhoc_trigger) && 'pemicu: ' + t.adhoc_trigger, adaIsi(t.parent_goal) && 'bagian dari: ' + t.parent_goal, adaIsi(t.shift_tradeoff) && 'yang dikorbankan: ' + t.shift_tradeoff), anak(g.entri, t));
+    detail(g.entri, t, t.title);
+  });
+  K.lepas.forEach(a => taruh(a.start_time, (berjam(a) ? rentangJam(a) + ' ' : '') + '[detail tanpa rencana] ' + isiDetail(a)));
+  if (!H.activity_logs.length) kosong.push('detail aktivitas');
+
+  H.food_logs.forEach(x => taruh(x.time_label, (x.time_label ? x.time_label + ' ' : '') + (minuman(x) ? '[minuman] ' : '[makan] ' + x.category + ': ') + x.name));
+  if (!H.food_logs.some(x => !minuman(x))) kosong.push('makan');
+  H.water_logs.forEach(x => taruh(x.time_label, (x.time_label ? x.time_label + ' ' : '') + '[air putih] ' + angka(x.amount_ml) + ' ml'));
+  if (!H.water_logs.length) kosong.push('air putih');
+  if (PAKAI_KEUANGAN) H.finance_logs.forEach(x => taruh(x.time_label, (x.time_label ? x.time_label + ' ' : '') + '[keuangan] ' + x.tx_type.toLowerCase() + ' ' + rupiah(x.amount) + ': ' + x.note));
+  if (tidurNanti) { const larut = menit(tidurNanti.start_time) < 720; taruh(tidurNanti.start_time, tidurNanti.start_time + ' [tidur malam]' + (larut ? ' (lewat tengah malam)' : ''), null, larut); }
+
+  const j = H.journal_logs[0];
+  if (!adaJurnal(j)) kosong.push('jurnal');
   L.push(judulHari(iso) + (iso === hariIni() ? ' (hari belum selesai, disalin pukul ' + jamKini() + ')' : ''));
-  L.push('Tidur semalam: ' + (s ? tidur(s) : KOSONG));
-  if (sl.length) L.push('Tidur lain: ' + sl.map(tidur).join('; '));
-  daftar('Jadwal', U.blok.slice().sort(urutJam(x => x.blok.time_label)).map(x => x.blok.time_label + ' ' + x.nama + ': ' + kabarJadwal(x) + detail('b' + x.blok.id)));
-  daftar('Ad-hoc', U.adhocTugas.slice().sort(urutJam(x => x.jam)).map(x => kabarAdhoc(x) + detail('t' + x.id)));
-  daftar('Aktivitas tanpa rencana', K.lepas.map(rinciDetail));
-  const p = H.prayer_logs[0], j = H.journal_logs[0];
-  L.push('', 'Makan: ' + (H.food_logs.slice().sort(urutJam(x => x.time_label)).map(x => gabungKoma((x.time_label ? x.time_label + ' ' : '') + x.category, x.name)).join('; ') || KOSONG));
-  L.push('Air putih: ' + (H.water_logs.length ? angka(jumlah(H.water_logs, x => x.amount_ml)) + ' dari ' + angka(S.profil.water_target) + ' ml' : KOSONG));
-  L.push('Sholat: ' + (p ? SHOLAT.map(n => {
-    const v = p.prayers && p.prayers[n];
-    return kapital(n) + ' ' + (!v || typeof v.done !== 'boolean' ? KOSONG : v.done ? (v.time || 'dikerjakan') + (v.wirid === true ? ' (wirid)' : '') : 'terlewat');
-  }).join(', ') + (adaIsi(p.note) ? '; catatan: ' + p.note : '') : KOSONG));
-  if (PAKAI_KEUANGAN && H.finance_logs.length) L.push('Keuangan: ' + H.finance_logs.slice().sort(urutJam(x => x.time_label)).map(x => (x.time_label ? x.time_label + ' ' : '') + x.tx_type.toLowerCase() + ' ' + rupiah(x.amount) + ', ' + x.note).join('; '));
-  if (adaJurnal(j)) daftar('Jurnal', isiJurnal(j)); else L.push('Jurnal: ' + KOSONG);
+  L.push(...urutan.sort((a, b) => a.m - b.m).map(x => x.isi));
+  if (tanpaJam.length) L.push('Tanpa jam:', ...tanpaJam);
+  if (adaJurnal(j)) L.push('Jurnal:', ...isiJurnal(j).map(b => '- ' + b));
+  if (kosong.length) L.push('Belum dicatat: ' + kosong.join('; '));
   return L.join('\n');
 }
 const judulHari = iso => { const [y, m, d] = pecah(iso); return (HARI[hariKe(iso)] + ', ' + d + ' ' + BULAN_PENUH[m - 1] + ' ' + y).toUpperCase(); };
+
+/* Angka seluruh rentang. Hanya hari yang ada catatannya: hari kosong bukan berarti jadwalnya gagal. */
+function ringkasanAngka(terisi, perHari, d) {
+  const L = ['RINGKASAN ANGKA (dari ' + terisi.length + ' hari yang ada catatannya)'], hari = terisi.map(iso => hariUtuh(iso, perHari[iso]));
+  const blok = hari.flatMap(x => x.blok), tugas = hari.flatMap(x => x.adhocTugas), adhoc = hari.flatMap(x => x.adhoc), banyak = terisi.length > 1;
+  const hitung = daftar => { const m = new Map(); daftar.forEach(([k, n]) => m.set(k, (m.get(k) || 0) + n)); return Array.from(m).sort((a, b) => b[1] - a[1]); };
+  const st = (daftar, ...s) => daftar.filter(x => s.includes(x.status)).length;
+  const pecahan = daftar => gabungKoma(daftar.filter(x => x.tuntas).length + ' dari ' + daftar.filter(dihitung).length + ' selesai', daftar.some(x => x.digeser) && daftar.filter(x => x.digeser).length + ' di antaranya digeser',
+    st(daftar, 'lowong') && st(daftar, 'lowong') + ' tidak ditandai selesai', st(daftar, 'berjalan') && st(daftar, 'berjalan') + ' belum ditandai karena harinya belum lewat', st(daftar, 'lewati') && st(daftar, 'lewati') + ' tidak dikerjakan (di luar hitungan)');
+  const rata = (daftar, f) => Math.round(jumlah(daftar, f) / daftar.length);
+  if (blok.length) L.push('- Jadwal: ' + pecahan(blok));
+  if (blok.length && banyak) Array.from(new Set(blok.map(x => x.blok.id))).map(id => blok.filter(x => x.blok.id === id)).sort(urutJam(g => g[0].blok.time_label))
+    .forEach(g => L.push('    - ' + g[0].blok.time_label + ' ' + g[0].nama + ': ' + pecahan(g)));
+  L.push('- Ad-hoc: ' + (tugas.length ? tugas.filter(x => x.tuntas).length + ' dari ' + tugas.length + ' selesai' : 'tidak ada'));
+  const pemicu = hitung(adhoc.filter(x => adaIsi(x.pemicu)).map(x => [x.pemicu.trim().toLowerCase(), 1])), tanpa = adhoc.filter(x => !adaIsi(x.pemicu)).length;
+  if (pemicu.length) L.push('- Pemicu ad-hoc: ' + pemicu.map(([k, n]) => k + ' ' + n + 'x').join('; ') + (tanpa ? '; belum dicatat ' + tanpa + 'x' : ''));
+
+  const a = d.activity_logs, lama = a.filter(x => x.duration_minutes), tanpaDurasi = a.length - lama.length;
+  L.push('- Waktu di detail aktivitas: ' + (a.length ? angka(jumlah(lama, x => x.duration_minutes)) + ' menit dari ' + a.length + ' detail' + (banyak ? ', diisi ' + new Set(a.map(x => x.log_date)).size + ' hari' : '') + (tanpaDurasi ? ', ' + tanpaDurasi + ' detail tanpa durasi' : '') : 'belum dicatat'));
+  if (lama.length) [['kategori', x => x.category], ['konteks', x => NAMA[x.context_scope]], ['prioritas', x => NAMA[x.priority_tier]]]
+    .forEach(([nama, f]) => L.push('    - menurut ' + nama + ': ' + hitung(lama.map(x => [f(x) || 'belum dikategorikan', x.duration_minutes])).map(([k, n]) => k + ' ' + angka(n) + ' menit').join(', ')));
+
+  const s = tidurMalam(d.sleep_logs).filter(x => lamaBaris(x) !== null).sort((x, y) => lamaBaris(x) - lamaBaris(y)), sl = tidurLain(d.sleep_logs), akhir = s[s.length - 1];
+  L.push('- Tidur semalam: ' + (!s.length ? 'belum dicatat' : s.length === 1 ? fmtLama(lamaBaris(s[0])) + (banyak ? ' (diisi 1 hari)' : '') : 'rata-rata ' + fmtLama(rata(s, lamaBaris)) + ', terpendek ' + fmtLama(lamaBaris(s[0])) + ' (' + tglPendek(s[0].log_date) + '), terpanjang ' + fmtLama(lamaBaris(akhir)) + ' (' + tglPendek(akhir.log_date) + '), diisi ' + s.length + ' hari'));
+  if (sl.length) L.push('- Tidur lain: ' + sl.length + ' kali, total ' + fmtSingkat(jumlah(sl, lamaBaris)));
+
+  const sholat = n => { const v = terisi.map(iso => { const p = perHari[iso].prayer_logs[0]; return (p && p.prayers && p.prayers[n]) || {}; }), y = v.filter(x => x.done === true), t = v.filter(x => x.done === false).length, k = v.length - y.length - t, w = y.filter(x => x.wirid === true).length;
+    return kapital(n) + ' ' + gabungKoma(y.length + ' dikerjakan', w && w + ' dengan wirid', t && t + ' terlewat', k && k + ' belum dicatat'); };
+  if (d.prayer_logs.length) L.push('- Sholat:', ...SHOLAT.map(n => '    - ' + sholat(n))); else L.push('- Sholat: belum dicatat');
+
+  const air = hitung(d.water_logs.map(x => [x.log_date, x.amount_ml])), target = S.profil.water_target;
+  L.push('- Air putih: ' + (!air.length ? 'belum dicatat' : banyak ? 'rata-rata ' + angka(rata(air, x => x[1])) + ' ml pada ' + air.length + ' hari yang diisi, mencapai target ' + angka(target) + ' ml di ' + air.filter(x => x[1] >= target).length + ' hari' : angka(air[0][1]) + ' dari target ' + angka(target) + ' ml'));
+  const makan = hitung(d.food_logs.map(x => [x.category, 1]));
+  L.push('- Makan dan minuman: ' + (makan.length ? makan.map(([k, n]) => k + ' ' + n + 'x').join(', ') + (banyak ? ', diisi ' + new Set(d.food_logs.map(x => x.log_date)).size + ' hari' : '') : 'belum dicatat'));
+  if (PAKAI_KEUANGAN && d.finance_logs.length) L.push('- Keuangan: ' + ['Masuk', 'Keluar'].map(j => j.toLowerCase() + ' ' + rupiah(jumlah(d.finance_logs.filter(x => x.tx_type === j), x => x.amount))).join(', '));
+  if (banyak) L.push('- Jurnal: diisi ' + d.journal_logs.filter(adaJurnal).length + ' hari');
+  if (terisi.includes(hariIni())) L.push('- Hari ini belum selesai, dan angkanya sudah ikut dihitung sampai pukul ' + jamKini() + '.');
+
+  if (banyak) {
+    L.push('', 'PERBANDINGAN PER HARI', 'tanggal | tidur semalam | jadwal selesai | ad-hoc selesai | menit detail | sholat | air putih ("–" = belum dicatat atau tidak ada)');
+    hari.forEach(x => {
+      const H = perHari[x.iso], tm = tidurMalam(H.sleep_logs)[0], p = H.prayer_logs[0], n = x.blok.filter(dihitung).length, menitHari = jumlah(H.activity_logs, y => y.duration_minutes);
+      L.push([HARI_PENDEK[hariKe(x.iso)] + ' ' + tglPendek(x.iso), tm ? fmtLama(lamaBaris(tm)) : '–', n ? x.blok.filter(b => b.tuntas).length + '/' + n : '–', x.adhocTugas.length ? x.adhocTugas.filter(t => t.tuntas).length + '/' + x.adhocTugas.length : '–',
+        menitHari ? angka(menitHari) : '–', p && SHOLAT.some(k => p.prayers && p.prayers[k] && typeof p.prayers[k].done === 'boolean') ? SHOLAT.filter(k => p.prayers[k] && p.prayers[k].done === true).length + '/5' : '–', H.water_logs.length ? angka(jumlah(H.water_logs, y => y.amount_ml)) + ' ml' : '–'].join(' | '));
+    });
+  }
+  return L.join('\n');
+}
 function catatanLengkap(dari, sampai, d) {
   const perHari = {}, hari = deretTanggal(dari, sampai), bagian = [];
   TABEL_HARIAN.forEach(t => d[t].forEach(x => {
@@ -3074,17 +3200,19 @@ function catatanLengkap(dari, sampai, d) {
     if (!perHari[iso]) perHari[iso] = Object.fromEntries(TABEL_HARIAN.map(n => [n, []]));
     perHari[iso][t].push(x);
   }));
-  const terisi = iso => !!perHari[iso] && TABEL_HARIAN.some(t => (PAKAI_KEUANGAN || t !== 'finance_logs') && perHari[iso][t].length);
+  // baris jurnal yang hanya berisi cerita tidak dihitung, karena cerita tidak ikut disalin
+  const ada = iso => !!perHari[iso] && TABEL_HARIAN.some(t => t === 'journal_logs' ? perHari[iso][t].some(adaJurnal) : (PAKAI_KEUANGAN || t !== 'finance_logs') && perHari[iso][t].length);
+  const terisi = hari.filter(ada), n = terisi.length;
+  if (!n) return null;
   for (let i = 0; i < hari.length; i++) {
-    if (terisi(hari[i])) { bagian.push(catatanHari(hari[i], perHari[hari[i]])); continue; }
-    let z = i; while (z + 1 < hari.length && !terisi(hari[z + 1])) z++;   // hari kosong berurutan diringkas menjadi satu baris
+    const besok = perHari[geser(hari[i], 1)];
+    if (ada(hari[i])) { bagian.push(catatanHari(hari[i], perHari[hari[i]], besok && tidurMalam(besok.sleep_logs)[0])); continue; }
+    let z = i; while (z + 1 < hari.length && !ada(hari[z + 1])) z++;   // hari kosong berurutan diringkas menjadi satu baris
     bagian.push(judulHari(hari[i]) + (z > i ? ' S.D. ' + judulHari(hari[z]) : '') + '\nBelum ada catatan.');
     i = z;
   }
-  const n = hari.filter(terisi).length;
-  if (!n) return null;
-  return { n, teks: ['CATATAN HARIAN ' + tglPanjang(dari) + (dari === sampai ? '' : ' s.d. ' + tglPanjang(sampai) + ' (' + n + ' dari ' + hari.length + ' hari ada catatannya)'),
-    'Yang "belum dicatat" bukan berarti tidak dilakukan. Baris yang menjorok adalah detail dari kegiatan di atasnya.'].join('\n') + '\n\n' + bagian.join('\n\n\n') };
+  const judul = 'CATATAN HARIAN ' + tglPanjang(dari) + (dari === sampai ? '' : ' s.d. ' + tglPanjang(sampai) + ' (' + n + ' dari ' + hari.length + ' hari ada catatannya)');
+  return { n, teks: [perintahAnalisa(n), judul, CARA_BACA, ringkasanAngka(terisi, perHari, d), 'KRONOLOGIS PER HARI', bagian.join('\n\n')].join('\n\n') };
 }
 const BELUM = 'Belum diisi';
 function barisRekap(r) {
@@ -3344,7 +3472,7 @@ function pasangRingkasan() {
     const hasil = catatanLengkap(r.dari, r.sampai, S.rekapData);
     if (!hasil) throw new Galat('Belum ada catatan pada rentang ini.');
     await salin(hasil.teks);
-    kabari('Catatan ' + hasil.n + ' hari tersalin. Tinggal ditempel di Claude.');
+    kabari('Catatan ' + hasil.n + ' hari tersalin beserta perintah analisanya. Tinggal ditempel di Claude.');
   });
   $('summary-copy-btn').onclick = () => aksi($('summary-copy-btn'), async () => {
     const r = S.rekapKini; if (!r) throw new Galat('Rekap belum termuat.');
