@@ -215,6 +215,8 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .lihat-foto { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--sm) 0 0; font: 600 12px/16px var(--teks); color: var(--primary); }
 .foto-mini { flex: none; width: 72px; height: 72px; padding: 0; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--outline-variant); border-radius: var(--r); background: var(--container); color: var(--outline); }
 .foto-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-jurnal button { display: block; max-width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.foto-jurnal img { display: block; max-width: 100%; max-height: 420px; border-radius: var(--r); }
 .foto-ambil { position: relative; overflow: hidden; cursor: pointer; }
 .foto-ambil input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
 .foto-ambil:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -654,6 +656,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <p class="kecil">Tinggi cukup diisi sekali. Berikutnya terisi sendiri dan dipakai untuk menghitung IMT.</p>
         <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span><input id="cek-note" class="isian" type="text" maxlength="500" placeholder="mis. cek di puskesmas"></label>
+        <div data-foto="cek"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="cek-submit-label">Simpan hasil cek</span></button>
           <button id="cek-cancel" class="tombol" type="button">Batal</button></div>
       </form>
@@ -734,6 +737,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <textarea id="jurnal-bebas" class="isian" rows="3" maxlength="8000" placeholder="Apa pun yang ingin ditulis..."></textarea></label>
         <label class="tumpuk-xs"><span class="label">Fakta vs kesan (opsional)</span>
           <input id="jurnal-fakta" class="isian" type="text" maxlength="500" placeholder="mis. Fakta: rapat molor 40 mnt. Kesan: hari kacau"></label>
+        <div data-foto="jurnal" data-label="Foto hari ini (opsional)"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="jurnal-submit-label">Simpan jurnal hari ini</span></button><button id="jurnal-batal" type="button" class="tombol" hidden>Batal</button></div>
         <button id="jurnal-delete" type="button" class="tautan bahaya" hidden>Hapus jurnal tanggal ini</button>
       </form>
@@ -2671,7 +2675,7 @@ function pasangTugas() {
        Berkasnya di Supabase Storage (bucket "foto", folder per akun); catatannya hanya menyimpan nama berkas di kolom foto.
    ============================================================ */
 /* [sisi terpanjang, ukuran berkas]. Surat dan struk harus terbaca; makanan cukup lebih kecil. */
-const UKURAN_FOTO = { food: [1400, 200e3] }, UKURAN_SURAT = [2000, 400e3];
+const UKURAN_FOTO = { food: [1400, 200e3], jurnal: [1400, 200e3] }, UKURAN_SURAT = [2000, 400e3];
 /* Keadaan isian foto per form: lama = nama berkas tersimpan, titip = foto dari "Simpan foto" yang dipindahkan,
    baru = foto kecil yang belum disimpan, asli = berkas asli dari kamera (hanya sampai catatannya disimpan) */
 const FOTO = {};
@@ -3385,7 +3389,7 @@ function pasangKesehatan() {
     if (isi.sistolik && isi.sistolik <= isi.diastolik) throw new Galat('Tekanan darah atas harus lebih besar dari yang bawah.');
     // tinggi yang terisi sendiri belum berarti ada yang diperiksa
     if (![isi.gula, isi.kolesterol, isi.asam_urat, isi.sistolik, isi.berat_kg].some(Boolean) && !(isi.tinggi_cm && (lama || isi.tinggi_cm !== tinggiAkhir()))) throw new Galat('Isi minimal satu hasil cek.');
-    await simpanSehat('cek_kesehatan', lama, isi);
+    await simpanDenganFoto('cek', lama, kolom => simpanSehat('cek_kesehatan', lama, Object.assign(isi, kolom)));
     formCek.tutup(); gambar(); kabari(lama ? 'Perubahan tersimpan.' : 'Hasil cek tersimpan.');
   });
 }
@@ -3808,16 +3812,41 @@ const kapital = s => s.charAt(0).toUpperCase() + s.slice(1);
 const JURNAL = [['syukur', 'jurnal-syukur'], ['tantangan', 'jurnal-tantangan'], ['rencana', 'jurnal-rencana'], ['bebas', 'jurnal-bebas'], ['fakta_vs_kesan', 'jurnal-fakta']];
 const JURNAL_KOSONG = { syukur: '', tantangan: '', rencana: '', bebas: '', fakta_vs_kesan: null };
 const adaJurnal = x => !!x && JURNAL.some(([k]) => adaIsi(x[k]));   // baris bisa ada hanya karena ceritanya
+/* Satu-satunya foto yang langsung tampil tanpa diketuk. Elemennya dipakai lagi selama fotonya sama, supaya tidak berkedip saat digambar ulang. */
+let fotoJurnal = null;
+function lepasFotoJurnal() { if (fotoJurnal && fotoJurnal.url) URL.revokeObjectURL(fotoJurnal.url); fotoJurnal = null; }
+function gambarFotoJurnal(nama) {
+  if (fotoJurnal && fotoJurnal.nama === nama) return fotoJurnal.el;
+  lepasFotoJurnal();
+  if (!nama) return null;
+  const kini = fotoJurnal = { nama, url: '', el: h('div', { class: 'foto-jurnal' }) };
+  const muat = async () => {
+    isiUlang(kini.el, h('p', { class: 'kecil', role: 'status' }, 'Memuat foto…'));
+    try {
+      const isi = await ambilFoto(nama);
+      if (fotoJurnal !== kini) return;
+      kini.url = URL.createObjectURL(isi);
+      const g1 = h('img', { src: kini.url, alt: 'Foto hari ini' });
+      isiUlang(kini.el, h('button', { type: 'button', 'aria-label': 'Buka foto hari ini', onclick: () => lihatFoto({ nama, judul: 'Foto hari ini' }) }, g1));
+      await new Promise(ok => { g1.onload = g1.onerror = ok; });
+    } catch (e) {
+      if (fotoJurnal !== kini || e instanceof Batal) return;
+      isiUlang(kini.el, h('p', { class: 'kecil' }, e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Foto gagal dimuat.'), h('button', { type: 'button', class: 'tombol ringkas', onclick: muat }, 'Coba lagi'));
+    }
+  };
+  kini.siap = muat();
+  return kini.el;
+}
 function gambarJurnal() {
   const { baris: x, contoh } = catatanHarian('journal_logs'), ada = adaJurnal(x);
-  if (perluIsi('jurnal', x)) { JURNAL.forEach(([k, id]) => { $(id).value = (x && x[k]) || ''; }); S.ubahJurnal = false; potretIsian('jurnal'); }
+  if (perluIsi('jurnal', x)) { JURNAL.forEach(([k, id]) => { $(id).value = (x && x[k]) || ''; }); S.ubahJurnal = false; aturFoto('jurnal', x && x.foto); potretIsian('jurnal'); }
   const tulis = !ada || S.ubahJurnal;   // yang sudah disimpan terlipat menjadi tampilan baca
   $('jurnal-submit-label').textContent = ada ? 'Perbarui jurnal hari ini' : 'Simpan jurnal hari ini';
   $('jurnal-status-badge').textContent = !S.hari ? '…' : ada ? 'Tersimpan' : 'Belum diisi';
   $('jurnal-baca').hidden = tulis; $('jurnal-ubah').hidden = tulis; $('jurnal-form').hidden = !tulis;
   $('jurnal-batal').hidden = $('jurnal-delete').hidden = !(tulis && ada);
   isiUlang($('jurnal-baca'), tulis ? [] : JURNAL.filter(([k]) => adaIsi(x[k])).map(([k]) =>
-    h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, NAMA_JURNAL[k]), ...x[k].split(/\n+/).filter(adaIsi).map(t => h('p', {}, t)))));
+    h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, NAMA_JURNAL[k]), ...x[k].split(/\n+/).filter(adaIsi).map(t => h('p', {}, t)))).concat(gambarFotoJurnal(x.foto) || []));
   $('jurnal-contoh').hidden = !contoh;
   $('jurnal-contoh').textContent = contoh ? 'Contoh: ' + contoh.syukur + ' Simpan jurnal asli untuk menggantinya.' : '';
   gambarCerita();
@@ -3830,13 +3859,16 @@ function pasangJurnal() {
     const isi = Object.fromEntries(JURNAL.map(([k, id]) => [k, $(id).value.trim()]));
     if (!Object.values(isi).some(Boolean)) throw new Galat('Jurnal masih kosong. Isi minimal satu kotak.');
     isi.fakta_vs_kesan = isi.fakta_vs_kesan || null;
-    tandaiIsi('cerita', await simpanHarian('journal_logs', isi));   // tempelan cerita yang belum disimpan tidak ikut hilang
-    gambar(); $('jurnal-kartu').scrollIntoView({ block: 'nearest' }); kabari('Jurnal tersimpan.');
+    tandaiIsi('cerita', await simpanDenganFoto('jurnal', catatanHarian('journal_logs').baris, kolom => simpanHarian('journal_logs', Object.assign(isi, kolom))));   // tempelan cerita yang belum disimpan tidak ikut hilang
+    gambar(); if (fotoJurnal) await fotoJurnal.siap;   // tinggi fotonya harus sudah pasti sebelum digulir
+    $('jurnal-kartu').scrollIntoView({ block: fotoJurnal ? 'start' : 'nearest' }); kabari('Jurnal tersimpan.');
   });
   tautanHapus($('jurnal-delete'), async () => {
     const x = catatanHarian('journal_logs').baris;
-    if (adaIsi(x.cerita)) tandaiIsi('cerita', await simpanBaris('journal_logs', x.id, JURNAL_KOSONG));
-    else await hapusBaris('journal_logs', x.id);
+    if (adaIsi(x.cerita)) {
+      tandaiIsi('cerita', await simpanBaris('journal_logs', x.id, Object.assign({}, JURNAL_KOSONG, x.foto ? { foto: null } : null)));
+      if (x.foto) buangFoto(x.foto);
+    } else await hapusBaris('journal_logs', x.id);
     gambar(); kabari('Jurnal dihapus.');
   });
   pasangCerita();
@@ -4059,6 +4091,7 @@ function resetSemuaForm() {
   lupakanIsian();
   $('admin-user-form').hidden = true;
   resetBlok(); resetUserBaru(); S.ubahJurnal = S.ubahCerita = false;
+  aturFoto('jurnal'); lepasFotoJurnal();
 }
 
 /* ============================================================
