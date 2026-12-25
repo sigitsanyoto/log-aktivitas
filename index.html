@@ -268,46 +268,42 @@ a.tombol { text-decoration: none; }
 #galeri-galat { flex: none; border-bottom: 1px solid var(--outline-variant); }
 #galeri-galat .pdf-pesan { padding-block: var(--md); }
 #galeri-isi { position: relative; flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
-.momen-daftar { --kotak: calc((min(100vw, 560px) - 52px) / 2); max-width: 560px; margin: 0 auto; padding: 0 var(--lg); }
+.momen-daftar { --kotak: calc((min(100vw, 560px) - 86px) / 2); max-width: 560px; margin: 0 auto; padding: 0 var(--lg); }
 .momen-daftar h3, .momen-daftar h4, .momen-daftar h5 { margin: 0; }
 .momen-hari { padding: var(--lg) 0 var(--xl); display: flex; flex-direction: column; gap: 20px; }
 .momen-hari + .momen-hari { border-top: 1px solid var(--outline); }
 .momen-kosong { font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
 .momen-kosong.momen-hari { padding: 14px 0; border-top-color: var(--outline-variant); }
-.momen-bagian { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--outline-variant); }
+.momen-bagian > .label { font-weight: 400; }
+.momen-bagian { display: flex; flex-direction: column; gap: var(--md); padding-top: 14px; border-top: 1px solid var(--outline-variant); }
 .momen-ujung { padding: var(--lg) var(--lg) max(var(--xl), env(safe-area-inset-bottom)); text-align: center; }
-.momen-butir { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.momen-butir:not(.ringkas) { padding-bottom: 10px; }
-.momen-butir:last-child { padding-bottom: 0; }
+.momen-butir { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .momen-baris { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 var(--sm); align-items: baseline; }
-.momen-baris.anak, .tanpa-jam .momen-baris { grid-template-columns: minmax(0, 1fr) auto; }
+.tanpa-jam .momen-baris { grid-template-columns: minmax(0, 1fr) auto; }
 .tanpa-jam .momen-jam { display: none; }
 .momen-jam { font-variant-numeric: tabular-nums; }
-.momen-baris h5 { font: 600 16px/24px var(--teks); overflow-wrap: anywhere; }
-.ringkas > .momen-baris h5 { font: 400 14px/20px var(--teks); }
-.momen-baris.anak h5 { font: 600 14px/20px var(--teks); }
-.redup > .momen-baris > * { color: var(--outline); }   /* paling redup yang masih mudah dibaca */
-.momen-selesai { color: var(--success); font-weight: 600; }
-.momen-uang { font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.momen-anak { display: flex; flex-direction: column; gap: var(--md); padding-left: var(--md); border-left: 2px solid var(--outline-variant); }
-.momen-anak > .momen-butir { padding-bottom: 0; }
-.momen-teks { display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
-.momen-baris:not(.anak) + .momen-teks { padding-left: 48px; }   /* sejajar dengan judulnya */
-.tanpa-jam .momen-teks { padding-left: 0; }
-.momen-teks p { white-space: pre-line; }
-/* Semua foto kotak yang sama besar: dua kotak dan jaraknya pas di dalam detail yang menjorok (52 = tepi 32 + jorokan 14 + jarak 6) */
-.momen-foto { display: flex; gap: 6px; width: calc(var(--kotak) * 2 + 6px); }
+.momen-baris h5 { font: 400 16px/24px var(--teks); overflow-wrap: anywhere; }   /* semua judul sama; pembedanya hanya tulisan di kanan */
+.momen-selesai { color: var(--success); }
+.momen-kanan { font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.momen-jam, .momen-kanan, .momen-isi { color: #5F6068; }
+.momen-isi { display: flex; flex-direction: column; gap: 14px; padding: 0 0 6px 48px; font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }   /* sejajar dengan judulnya */
+.tanpa-jam .momen-isi { padding-left: 0; }
+.momen-rincian { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.momen-rincian p { white-space: pre-line; }
+.momen-isi .tautan { align-self: flex-start; min-width: 0; margin: -6px 0; padding: 10px var(--lg) 10px 0; font: 400 13px/20px var(--teks); text-decoration: none; }
+.momen-jurnal { display: flex; flex-direction: column; gap: 4px; }
+.momen-jurnal .tumpuk .kecil { color: inherit; }
+/* Semua foto kotak yang sama besar: dua kotak dan jaraknya pas di bawah judul agenda (86 = tepi 32 + kolom jam 48 + jarak 6) */
+.momen-foto { margin-top: 4px; display: flex; gap: 6px; width: calc(var(--kotak) * 2 + 6px); }
 .momen-foto button { position: relative; flex: none; width: var(--kotak); height: var(--kotak); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: var(--sm); border-radius: var(--r); background: var(--container); color: var(--on-surface-variant); }
 .momen-foto button:focus-visible { outline-offset: -3px; }
 .momen-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Lebih dari dua: digeser ke samping di tempat. HP sendiri yang membedakan usapan ke samping dan ke bawah. */
-.momen-deret { position: relative; align-self: flex-start; }
-.momen-foto.geser { overflow: auto hidden; border-radius: var(--r); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.momen-deret { position: relative; margin-top: 4px; align-self: flex-start; }
+.momen-foto.geser { margin-top: 0; overflow: auto hidden; border-radius: var(--r); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .momen-foto.geser::-webkit-scrollbar { display: none; }
 .momen-foto.geser button { scroll-snap-align: start; }
 .momen-sisa { position: absolute; top: var(--sm); right: var(--sm); padding: 2px var(--sm); border-radius: 12px; background: rgba(27, 27, 30, .7); color: #fff; font: 600 12px/18px var(--teks); font-variant-numeric: tabular-nums; pointer-events: none; }
-.momen-jurnal { display: flex; flex-direction: column; gap: var(--xs); font-size: 16px; line-height: 26px; overflow-wrap: anywhere; }
-.momen-jurnal .tautan { align-self: flex-start; padding-left: 0; }
 .dua-baris { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .dua-baris[hidden] { display: none; }
 .angka-besar { font: 700 36px/44px var(--angka); letter-spacing: 2px; }
@@ -3696,19 +3692,19 @@ async function susunBulan(bulan) {
   try { await muatLetak(isi.flat().flatMap(fotoDari)); } catch (e) { if (e instanceof Batal) throw e; }
   return per;
 }
+const lamaTertulis = m => [m >= 60 && Math.floor(m / 60) + ' jam', m % 60 && m % 60 + ' menit'].filter(Boolean).join(' ').replace(/ /g, '\u00a0');   // jam dan durasi tidak terpotong di ujung baris
 /* Hasilnya [[nama bagian, [butir]]], kosong bila tidak ada catatan.
-   Butir: { jam, judul, kanan, redup, ringkas, info, teks, refs, anak, jurnal }; ringkas = cukup satu baris, tanpa detail di bawahnya. */
+   Butir: { jam, judul, kanan, ringkas, info, teks, refs, anak, jurnal }; ringkas = cukup satu baris, tanpa detail di bawahnya. */
 function susunHari(iso, d) {
   const urut = (daftar, jam) => daftar.slice().sort((a, b) => urutJam(jam)(a, b) || a.id - b.id);
   const jam = x => x.time_label, polos = b => !b.refs.length && !adaIsi(b.teks);
   const detail = (a, anak) => ({ jam: a.start_time, judul: a.name, teks: a.note, refs: fotoDari(a),
-    info: gabung((anak || adaIsi(a.end_time)) && rentangJam(a), a.duration_minutes && fmtSingkat(a.duration_minutes), a.physical_note && 'Fisik: ' + a.physical_note, a.adhoc_trigger && 'Pemicu: ' + a.adhoc_trigger, adaIsi(a.shift_tradeoff) && 'Dikorbankan: ' + a.shift_tradeoff) });
+    info: gabung((anak || adaIsi(a.end_time)) && rentangJam(a).replace('–', '\u2060–\u2060'), a.duration_minutes && lamaTertulis(a.duration_minutes), a.physical_note && 'Fisik: ' + a.physical_note, a.adhoc_trigger && 'Pemicu: ' + a.adhoc_trigger, adaIsi(a.shift_tradeoff) && 'Dikorbankan: ' + a.shift_tradeoff) });
   const K = kelompokDetail(iso, d.tasks, d.activity_logs, false);
   const rencana = K.jadwal.concat(K.adhoc).map(g => {
     const t = g.tugas, selesai = !!(t && t.done), lewat = dilewati(t), refs = t ? fotoDari(t) : [], anak = g.entri.map(a => detail(a, true)), digeser = g.blok && t && t.schedule_fit === 'geser_slot';
     const induk = { jam: jamHariIni(g), judul: g.nama, refs, anak, ringkas: !refs.length && !anak.length, tercatat: !!t || anak.length > 0,
       kanan: selesai ? 'selesai' : lewat ? 'tidak dikerjakan' : '',
-      redup: !anak.length && (lewat || (!selesai && iso < hariIni())),   // hari yang sudah lewat dan tidak dicentang: redup, tanpa sebutan
       info: gabung(digeser && 'Digeser dari ' + g.blok.time_label, t && t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, t && adaIsi(t.shift_tradeoff) && 'Dikorbankan: ' + t.shift_tradeoff) };
     // detail yang namanya sama dengan rencananya tidak perlu dua judul
     if (!refs.length && anak.length === 1 && anak[0].judul.trim().toLowerCase() === g.nama.trim().toLowerCase()) return Object.assign(induk, { info: gabung(anak[0].info, induk.info), teks: anak[0].teks, refs: anak[0].refs, anak: [] });
@@ -3716,7 +3712,7 @@ function susunHari(iso, d) {
   });
   const jurnal = d.journal_logs.find(x => adaJurnal(x) || fotoDari(x).length);
   const olahraga = urut(d.olahraga_logs, jam).map(x => {
-    const b = { jam: x.time_label, teks: x.note, refs: fotoDari(x) }, lama = x.durasi_detik && fmtDurasi(x.durasi_detik);
+    const b = { jam: x.time_label, teks: x.note, refs: fotoDari(x) }, lama = x.durasi_detik && fmtDurasi(x.durasi_detik).replace('mnt', 'menit').replace('dtk', 'detik');
     return Object.assign(b, polos(b) ? { ringkas: true, judul: gabung(judulOlahraga(x), lama) } : { judul: judulOlahraga(x), info: kapital(gabung(lama, hitunganOlahraga(x), rincianOlahraga(x))) });
   });
   const cek = urut(d.cek_kesehatan, jam).map(x => {
@@ -3727,7 +3723,7 @@ function susunHari(iso, d) {
     ['Kegiatan', rencana.concat(K.lepas.map(a => detail(a, false))).sort(urutJam(x => x.jam))],
     ['Makan dan minum', urut(d.food_logs, jam).map(x => ({ jam: x.time_label, judul: x.name, refs: fotoDari(x), ringkas: !fotoDari(x).length }))],
     ['Kesehatan', olahraga.concat(cek)],
-    ['Keuangan', urut(d.finance_logs, jam).map(x => ({ jam: x.time_label, judul: adaIsi(x.note) ? satuBaris(x.note) : kategoriUang(x), kanan: (x.tx_type === 'Masuk' ? '+' : '') + rupiah(x.amount), uang: true, refs: fotoDari(x), ringkas: !fotoDari(x).length }))],
+    ['Keuangan', urut(d.finance_logs, jam).map(x => ({ jam: x.time_label, judul: adaIsi(x.note) ? satuBaris(x.note) : kategoriUang(x), kanan: (x.tx_type === 'Masuk' ? '+' : '') + rupiah(x.amount), refs: fotoDari(x), ringkas: !fotoDari(x).length }))],
     ['Foto lain', urut(d.foto_catatan, () => '').map(x => ({ judul: x.judul, refs: fotoDari(x) }))],
     ['Jurnal', jurnal ? [{ judul: '', refs: fotoDari(jurnal), jurnal }] : []]
   ].filter(([, isi]) => isi.length);
@@ -3815,14 +3811,17 @@ function pasangHari(g, iso, bagian) {
   diamati.forEach(x => g.pengamat.observe(x));
   el.querySelectorAll('.momen-jurnal').forEach(ringkasJurnal);
 
-  function butir(x, anak) {
-    const kanan = x.kanan === 'selesai' ? h('span', { class: 'momen-selesai', role: 'img', 'aria-label': 'selesai' }, '✓') : x.kanan && h('span', { class: x.uang ? 'momen-uang' : 'kecil' }, x.kanan);
-    return h('article', { class: 'momen-butir' + (x.ringkas ? ' ringkas' : '') + (x.redup ? ' redup' : '') },
-      x.judul && h('div', { class: 'momen-baris' + (anak ? ' anak' : '') }, !anak && h('span', { class: 'kecil momen-jam' }, x.jam || ''), h('h5', {}, x.judul), kanan),
-      !x.ringkas && (x.info || adaIsi(x.teks)) && h('div', { class: 'momen-teks' }, x.info && h('p', { class: 'kecil' }, x.info), adaIsi(x.teks) && catatanRingkas(x.teks, x)),
-      x.refs.length > 0 && foto(x),
-      x.anak && x.anak.length > 0 && h('div', { class: 'momen-anak' }, x.anak.map(a => butir(a, true))),
-      x.jurnal && adaJurnal(x.jurnal) && jurnal(x.jurnal));
+  function butir(x) {
+    const kanan = x.kanan === 'selesai' ? h('span', { class: 'momen-selesai', role: 'img', 'aria-label': 'selesai' }, '✓') : x.kanan && h('span', { class: 'momen-kanan' }, x.kanan);
+    const isi = [!x.ringkas && rincian(x), x.anak && x.anak.map(a => rincian(Object.assign({}, a, { info: gabung(a.judul, a.info) }))), x.jurnal && adaJurnal(x.jurnal) && jurnal(x.jurnal)].flat().filter(Boolean);
+    return h('article', { class: 'momen-butir' },
+      x.judul && h('div', { class: 'momen-baris' }, h('span', { class: 'kecil momen-jam' }, x.jam || ''), h('h5', {}, x.judul), kanan),
+      isi.length > 0 && h('div', { class: 'momen-isi' }, isi));
+  }
+  /* Keterangan, catatan, lalu foto: kecil dan abu-abu di bawah judul agendanya */
+  function rincian(x) {
+    const teks = [x.info && h('p', {}, x.info), adaIsi(x.teks) && catatanRingkas(x.teks, x)].filter(Boolean);
+    return (teks.length > 0 || x.refs.length > 0) && h('div', { class: 'momen-rincian' }, teks, x.refs.length > 0 && foto(x));
   }
   /* Dua baris dulu; lengkapnya setelah "Selengkapnya" diketuk */
   function jurnal(j) {
