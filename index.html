@@ -224,10 +224,60 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 #foto-lihat[open] { display: flex; flex-direction: column; }
 #foto-kepala { position: relative; z-index: 1; flex: none; width: 100%; padding: max(var(--sm), env(safe-area-inset-top)) max(var(--lg), env(safe-area-inset-right)) var(--sm) max(var(--lg), env(safe-area-inset-left)); border-bottom: 1px solid var(--outline-variant); background: var(--lowest); transform-origin: 0 0; }
 #foto-lihat-judul { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-#foto-isi { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; padding-bottom: env(safe-area-inset-bottom); }
-#foto-isi > * { margin: auto; }
-#foto-isi img { display: block; max-width: 100%; max-height: 100%; cursor: zoom-in; }
-#foto-isi img.besar { max-width: none; max-height: none; width: 250%; flex: none; cursor: zoom-out; }
+#foto-isi { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+.foto-lembar { flex: 0 0 100%; min-width: 0; height: 100%; overflow: auto; overscroll-behavior: auto contain; display: flex; scroll-snap-align: start; scroll-snap-stop: always; }
+.foto-lembar > * { margin: auto; }
+.foto-lembar img { display: block; max-width: 100%; max-height: 100%; cursor: zoom-in; }
+.foto-lembar img.besar { max-width: none; max-height: none; width: 250%; flex: none; cursor: zoom-out; }
+#foto-nomor { flex: none; padding: var(--sm) var(--lg) max(var(--sm), env(safe-area-inset-bottom)); border-top: 1px solid var(--outline-variant); }
+#foto-nomor button:disabled { cursor: default; opacity: .35; }
+.foto-deret { display: flex; flex-wrap: wrap; gap: 12px; }
+.foto-petak { position: relative; width: 72px; display: flex; flex-direction: column; gap: 2px; }
+.foto-petak .kecil { font-size: 11px; line-height: 14px; text-align: center; }
+.foto-lepas { position: absolute; top: -10px; right: -10px; width: 36px; height: 36px; display: grid; place-items: center; }
+.foto-lepas span { width: 22px; height: 22px; border-radius: 50%; background: var(--on-surface); color: #fff; font: 600 16px/21px var(--teks); text-align: center; }
+.foto-hubung { display: flex; flex-direction: column; gap: var(--sm); padding: var(--md); border: 1px dashed var(--outline); border-radius: var(--r); }
+.foto-jurnal.banyak { display: flex; gap: var(--sm); overflow-x: auto; scrollbar-width: none; }
+.foto-jurnal.banyak > div { flex: none; min-width: 120px; }
+.foto-jurnal.banyak img { height: 200px; width: auto; max-width: 260px; object-fit: cover; }
+#hubungkan { width: min(400px, calc(100vw - 32px)); padding: var(--xl) var(--lg) var(--md); border: 0; border-radius: var(--r-lg); background: var(--lowest); color: var(--on-surface); }
+#hubungkan[open] { display: flex; flex-direction: column; gap: var(--lg); }
+#hubungkan::backdrop { background: rgba(27, 27, 30, .45); }
+.daftar-poin { list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: var(--sm); }
+a.tombol { text-decoration: none; }
+/* Galeri dan cerita foto */
+#kirim-foto { position: sticky; top: calc(env(safe-area-inset-top) + 8px); z-index: 5; }
+#galeri, #momen { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; }
+#galeri { background: var(--lowest); color: var(--on-surface); }
+#galeri[open], #momen[open] { display: flex; flex-direction: column; }
+#galeri-kepala { flex: none; padding: max(var(--sm), env(safe-area-inset-top)) var(--lg) var(--sm); border-bottom: 1px solid var(--outline-variant); }
+#galeri-kepala button:disabled { cursor: default; opacity: .35; }
+#galeri-isi { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 0 env(safe-area-inset-bottom); }
+.galeri-kotak { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; max-width: 720px; margin: 0 auto; }
+.galeri-kotak button { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; background: var(--container); color: var(--outline); }
+.galeri-kotak button:focus-visible { outline-offset: -3px; }
+.galeri-kotak img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.galeri-tgl { position: absolute; z-index: 1; left: 6px; top: 6px; min-width: 24px; padding: 2px 6px; border-radius: var(--r-sm); background: rgba(27, 27, 30, .62); color: #fff; font: 600 12px/18px var(--teks); text-align: center; }
+#momen { background: #111114; color: #fff; }
+#momen-kepala { flex: none; padding: max(10px, env(safe-area-inset-top)) var(--lg) var(--sm); display: flex; flex-direction: column; gap: var(--sm); }
+#momen-garis { display: flex; gap: 4px; }
+#momen-garis i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .3); }
+#momen-garis i.lewat { background: #fff; }
+#momen .tombol { background: none; border-color: rgba(255, 255, 255, .5); color: #fff; }
+#momen-panggung { position: relative; flex: 1; min-height: 0; }
+#momen-isi { position: absolute; inset: 0; overflow-y: auto; display: flex; }
+#momen-isi > * { margin: auto; }
+#momen-isi img { max-width: 100%; max-height: 100%; display: block; }
+#momen-isi .pdf-pesan button { position: relative; z-index: 2; }
+#momen-mundur, #momen-maju { position: absolute; z-index: 1; top: 0; bottom: 0; }
+#momen-mundur { left: 0; width: 30%; }
+#momen-maju { right: 0; width: 70%; }
+#momen:has(#momen-isi .pdf-pesan button) #momen-mundur, #momen:has(#momen-isi .pdf-pesan button) #momen-maju { top: auto; height: 25%; }
+#momen.penutup #momen-mundur, #momen.penutup #momen-maju { display: none; }
+#momen-kaki { flex: none; padding: var(--md) var(--lg) max(var(--lg), env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 2px; max-height: 30%; overflow-y: auto; }
+#momen .kecil, #momen .label { color: rgba(255, 255, 255, .78); }
+.momen-jurnal { width: 100%; max-width: 560px; padding: var(--xl) var(--lg); display: flex; flex-direction: column; gap: var(--lg); font-size: 16px; line-height: 26px; overflow-wrap: anywhere; }
+.angka-besar { font: 700 36px/44px var(--angka); letter-spacing: 2px; }
 
 /* Bacaan (PDF) & cerita */
 .bacaan { display: flex; width: 100%; text-align: left; min-height: 56px; align-items: center; gap: var(--md); padding: var(--sm) 0; }
@@ -300,6 +350,17 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <p id="memuat-teks" class="kecil" role="status">Memeriksa sesi…</p>
   <button id="memuat-ulang" type="button" class="tombol" hidden>Coba lagi</button>
   <button id="memuat-bacaan" type="button" class="tautan" hidden>Buka bacaan saja</button>
+</section>
+
+<!-- Kembali dari Google setelah izin diberikan -->
+<section data-layar="google" class="bingkai gerbang" hidden>
+  <h1 class="judul-app">Log Aktivitas</h1>
+  <h2 id="google-judul" class="judul">Google Drive</h2>
+  <p id="google-teks" role="status">Menyelesaikan…</p>
+  <p id="google-angka" class="angka-besar" hidden></p>
+  <div id="google-aksi" class="tumpuk" hidden><button id="google-tutup" type="button" class="tombol utama" style="flex:none">Tutup halaman ini</button>
+    <p id="google-petunjuk" class="kecil" hidden>Halaman ini tidak bisa menutup sendiri. Ketuk "Selesai" atau tanda silang di sudut layar, atau buka lagi aplikasinya dari layar utama HP.</p>
+    <button id="google-buka" type="button" class="tautan">Buka aplikasi di sini</button></div>
 </section>
 
 <section id="luring" data-layar="luring" class="bingkai gerbang" hidden>
@@ -416,6 +477,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     </div>
     <p id="nama-modul" class="label tengah"></p>
   </nav>
+  <div id="kirim-foto" class="pesan antar" role="status" hidden></div>
   <div id="galat-hari" class="pesan galat antar" role="alert" hidden><span></span><button type="button" class="tombol ringkas">Coba lagi</button></div>
 
   <!-- BERANDA: layar pembuka -->
@@ -722,6 +784,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 
   <!-- JURNAL -->
   <main data-modul="jurnal" class="tumpuk-lg" hidden>
+    <button id="galeri-buka" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-image"/></svg>Galeri foto</button>
     <section id="jurnal-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
       <div class="antar"><h2 class="judul">Jurnal reflektif</h2><span id="jurnal-status-badge" class="lencana">Belum diisi</span></div>
       <div id="jurnal-baca" class="cerita" data-dinamis hidden></div>
@@ -864,6 +927,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <a class="baris-menu" href="#/pengaturan/jadwal"><svg class="ik" aria-hidden="true"><use href="#i-event_repeat"/></svg><span>Jadwal ideal</span><span id="menu-jadwal" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
       <a class="baris-menu" href="#/pengaturan/profil"><svg class="ik" aria-hidden="true"><use href="#i-person"/></svg><span>Profil &amp; target air</span><span id="menu-air" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
       <a class="baris-menu" href="#/pengaturan/sandi"><svg class="ik" aria-hidden="true"><use href="#i-key"/></svg><span>Ubah kata sandi</span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
+      <a class="baris-menu" href="#/pengaturan/drive"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Google Drive</span><span id="menu-drive" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
       </div>
       <div class="daftar-menu">
       <a id="menu-user" class="baris-menu" href="#/pengaturan/user"><svg class="ik" aria-hidden="true"><use href="#i-group"/></svg><span>Manajemen user</span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
@@ -946,13 +1010,13 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <div class="baris"><button class="tombol utama" type="submit">Simpan perubahan user</button><button id="usr-cancel" class="tombol" type="button">Batal</button></div>
       </form>
-      <p class="kecil">User baru mulai dengan catatan kosong. Admin hanya mengatur nama, peran, status, dan kata sandi baru (tombol kunci); isi log anggota tetap tidak terlihat. Untuk menghentikan user, ubah statusnya menjadi Nonaktif. Menghapus akun dilakukan di Supabase Dashboard &gt; Authentication &gt; Users. Kalau ditolak karena akun itu punya foto, hapus dulu foldernya di Storage &gt; foto.</p>
+      <p class="kecil">User baru mulai dengan catatan kosong. Admin hanya mengatur nama, peran, status, dan kata sandi baru (tombol kunci); isi log anggota tetap tidak terlihat. Untuk menghentikan user, ubah statusnya menjadi Nonaktif. Menghapus akun dilakukan di Supabase Dashboard &gt; Authentication &gt; Users. Kalau ditolak karena akun itu punya foto lama di Supabase, hapus dulu foldernya di Storage &gt; foto.</p>
     </section>
 
     <section data-bagian="arsip" class="tumpuk-lg">
     <div class="kartu">
       <h3 class="judul">Arsip akun (JSON)</h3>
-      <p class="kecil">Untuk cadangan dan pemulihan akun ini saja. Arsip akun lain ditolak. Foto tidak ikut di arsip.</p>
+      <p class="kecil">Untuk cadangan dan pemulihan akun ini saja. Arsip akun lain ditolak. Foto tidak ikut di arsip; yang di Google Drive tetap ada di Drive-mu.</p>
       <div class="dua">
         <button id="backup-export-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-download"/></svg>Unduh</button>
         <button id="backup-copy-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-content_copy"/></svg>Salin</button>
@@ -971,6 +1035,26 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     </div>
     </section>
 
+    <section data-bagian="drive" class="tumpuk-lg">
+      <div class="kartu">
+        <div class="tumpuk-xs"><h3 id="drive-status" class="judul" data-dinamis></h3><p id="drive-akun" style="overflow-wrap:anywhere" data-dinamis></p></div>
+        <div class="tumpuk-sm"><button id="drive-hubungkan" type="button" class="tombol">Hubungkan Google Drive</button><button id="drive-putus" type="button" class="tautan bahaya" hidden>Putuskan</button></div>
+        <ul class="daftar-poin kecil">
+          <li>Foto baru disimpan di folder "Log Aktivitas" di Google Drive milikmu.</li>
+          <li>Aplikasi hanya bisa membuka berkas yang dibuatnya sendiri, bukan isi Drive-mu yang lain.</li>
+          <li>Izinnya disimpan terenkripsi di server aplikasi. Pengelola server secara teknis masih mungkin membuka foto dari aplikasi ini, walaupun tidak ada tombol untuk itu.</li>
+          <li>Setelah Putuskan, izin yang tersimpan dihapus dan fotonya tetap ada di Drive-mu. Untuk membukanya lagi di aplikasi, hubungkan akun Google yang sama.</li>
+          <li>Jangan hapus akses aplikasi ini di pengaturan akun Google kalau masih ingin memakainya: foto lama bisa tidak terbuka lagi dari aplikasi, walaupun tetap ada di Drive.</li>
+        </ul>
+      </div>
+      <div id="drive-admin" class="kartu" hidden>
+        <h3 class="judul-baris">Untuk pemasangan (Admin)</h3>
+        <p class="kecil">Alamat yang harus sama persis di Google Cloud, bagian Authorized redirect URIs:</p>
+        <p id="drive-alamat" class="mono" style="overflow-wrap:anywhere"></p>
+        <button id="drive-salin" type="button" class="tombol ringkas" style="align-self:flex-start">Salin alamat</button>
+      </div>
+    </section>
+
     <section data-bagian="contoh" class="kartu">
       <p class="kecil">Contoh diberi tanda, dan tidak pernah ikut rekap, pencarian, analisa, maupun arsip.</p>
       <div class="dua">
@@ -987,12 +1071,41 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <div id="pdf-isi" tabindex="-1"></div>
 </dialog>
 
+<!-- Galeri foto: satu bulan, lalu cerita satu hari -->
+<dialog id="galeri" aria-labelledby="galeri-bulan">
+  <div id="galeri-kepala" class="antar">
+    <div class="baris"><button id="galeri-lalu" type="button" class="tombol-ikon" aria-label="Bulan sebelumnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_left"/></svg></button>
+      <button id="galeri-depan" type="button" class="tombol-ikon" aria-label="Bulan berikutnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
+      <div class="tumpuk-xs" style="gap:0"><h2 id="galeri-bulan" class="judul-baris"></h2><span id="galeri-jumlah" class="kecil" data-dinamis></span></div></div>
+    <button id="galeri-tutup" type="button" class="tombol aktif">Tutup</button></div>
+  <div id="galeri-isi" tabindex="-1" data-dinamis></div>
+</dialog>
+<dialog id="momen" aria-labelledby="momen-tanggal">
+  <div id="momen-kepala"><div id="momen-garis" aria-hidden="true"></div>
+    <div class="antar"><h2 id="momen-tanggal" class="judul-baris"></h2><div class="baris" style="flex:none"><button id="momen-bagikan" type="button" class="tombol ringkas" style="min-height:44px" hidden>Bagikan</button><button id="momen-tutup" type="button" class="tombol ringkas" style="min-height:44px">Tutup</button></div></div></div>
+  <div id="momen-panggung"><div id="momen-isi" tabindex="-1" data-dinamis></div>
+    <button id="momen-mundur" type="button" aria-label="Foto sebelumnya"></button><button id="momen-maju" type="button" aria-label="Foto berikutnya"></button></div>
+  <div id="momen-kaki" role="status"><span id="momen-judul" class="judul-baris" data-dinamis></span><span id="momen-info" class="kecil" data-dinamis></span></div>
+</dialog>
+
 <!-- Foto dibuka penuh -->
 <dialog id="foto-lihat" aria-labelledby="foto-lihat-judul">
   <div id="foto-kepala" class="antar"><h2 id="foto-lihat-judul" class="judul-baris"></h2>
     <div class="baris" style="flex:none"><button id="foto-bagikan" type="button" class="tombol">Bagikan</button><button id="foto-tutup" type="button" class="tombol aktif">Tutup</button></div></div>
   <p id="foto-petunjuk" class="kecil" style="padding:8px 16px 0" hidden></p>
   <div id="foto-isi" tabindex="-1"></div>
+  <div id="foto-nomor" class="antar" hidden><button id="foto-sebelum" type="button" class="tombol-ikon" aria-label="Foto sebelumnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_left"/></svg></button><span id="foto-hitung" role="status"></span><button id="foto-sesudah" type="button" class="tombol-ikon" aria-label="Foto berikutnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button></div>
+</dialog>
+
+<!-- Menghubungkan Google Drive milik user -->
+<dialog id="hubungkan" aria-labelledby="hub-judul">
+  <h2 id="hub-judul" class="judul">Simpan foto ke Google Drive-mu</h2>
+  <div id="hub-isi" class="tumpuk" data-dinamis></div>
+  <form id="hub-form" class="tumpuk-sm garis-atas" novalidate hidden>
+    <label class="tumpuk-xs"><span class="kecil">Kalau halaman tadi menampilkan 6 angka, ketik di sini.</span><input id="hub-angka" class="isian angka" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000"></label>
+    <button class="tombol" type="submit">Pakai angka ini</button>
+  </form>
+  <button id="hub-tutup" type="button" class="tautan">Nanti saja</button>
 </dialog>
 
 <!-- Ditanyakan sebelum isian yang belum disimpan terbuang -->
@@ -1728,7 +1841,7 @@ const adaIsi = s => String(s || '').trim() !== '';
 let kabarTimer = null;
 function kabari(teks, jenis) {
   const el = $('kabar');
-  ($('foto-lihat').open ? $('foto-lihat') : document.body).append(el);   // di atas foto yang sedang terbuka
+  ($$('dialog[open]').pop() || document.body).append(el);   // di atas jendela yang sedang terbuka
   el.textContent = teks;
   el.className = 'kabar' + (jenis === 'galat' ? ' galat' : '');
   el.hidden = false;
@@ -1824,7 +1937,7 @@ const stateKosong = () => ({
   uid: null, profil: null, tanggal: null, blok: [], hari: null, galatHari: '',
   rentang: {}, modul: 'tugas', bagian: '', kembali: '#/pengaturan', tab: 'rekap', modeRekap: 'hari', saring: 'semua', cariTampil: 20,
   edit: {}, admin: null, userBaru: null, ubahJurnal: false, ubahCerita: false, detail: null, lihatLepas: false,
-  sehat: null, galatSehat: '', memuatSehat: false, banyak: {}, sorot: null,
+  drive: null, sehat: null, galatSehat: '', memuatSehat: false, banyak: {}, sorot: null,
   uangBulan: null, galatUang: null, memuatUang: '', batas: null,
   ikutHari: null, cariManual: false, rentangManual: false
 });
@@ -1836,9 +1949,10 @@ let memasangSesi = false; // sedang memasang token dari tautan (khusus script.go
 
 function bersihkanState() {
   if ($('pdf-baca').open) $('pdf-baca').close();
-  if ($('foto-lihat').open) $('foto-lihat').close();
+  ['hubungkan', 'foto-lihat', 'momen', 'galeri'].forEach(id => { if ($(id).open) $(id).close(); });
   if ($('tanya').open) $('tanya').close('');
-  simpananFoto.clear();
+  putusDrive.abort(); putusDrive = new AbortController(); izinKini = null; hitungKirim.total = hitungKirim.beres = 0;
+  [simpananFoto, simpananKecil, LETAK, KIRIM, folderDrive].forEach(m => m.clear());   // foto yang belum terkirim tetap ada di gudang HP
   epok++;
   S = stateKosong();
   parkirDetail();   // form detail dipindah dulu, supaya tidak ikut terhapus bersama daftarnya
@@ -1848,7 +1962,7 @@ function bersihkanState() {
   tutupMenuJadwal();
   ['search-query', 'search-dari', 'search-sampai', 'rekap-dari', 'rekap-sampai', 'backup-json', 'backup-file'].forEach(id => { $(id).value = ''; });
   $('kabar').hidden = true;
-  resetSemuaForm();
+  resetSemuaForm(); gambarKirim();
 }
 function layar(nama) {
   layarKini = nama;
@@ -1911,6 +2025,7 @@ async function mulai() {
   if (!await tungguSinyal()) { bukaLuring(); return; }
   $('ubah-koneksi').hidden = !!koneksi.tetap;
 
+  const google = bacaKembaliGoogle();   // sebelum Supabase melihat alamatnya
   let tautan = bacaTautan(location.hash);
   if (diAppsScript()) {
     const lok = await new Promise(ok => window.google.script.url.getLocation(ok));
@@ -1923,6 +2038,7 @@ async function mulai() {
   sb = window.supabase.createClient(koneksi.url, koneksi.key, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: KUNCI_SESI }
   });
+  if (google) return selesaikanGoogle(google);
   // setTimeout: Supabase melarang memanggil kliennya langsung di dalam callback ini
   sb.auth.onAuthStateChange((peristiwa, sesi) => setTimeout(() => tanganiSesi(peristiwa, sesi), 0));
   if (diAppsScript() && tautan && tautan.access_token) {
@@ -1975,7 +2091,7 @@ async function masuk(user) {
     history.replaceState(null, '', location.pathname + location.search + '#/beranda');
     layar('app');
     await muatHari(hariIni());
-    setTimeout(() => { if (ep === epok) buangFoto(); }, 5000);
+    muatStatusDrive().then(() => setTimeout(() => { if (ep === epok) sapuFoto(); }, 3000));
   } catch (e) {
     if (ep !== epok || e instanceof Batal) return;
     if (!(e instanceof Galat)) console.error(e);
@@ -1994,6 +2110,7 @@ async function keluar(teks, jenis) {
   layar('login');
   try { await sb.auth.signOut({ scope: 'local' }); } catch (e) { /* tetap lanjut: token lokal dihapus di bawah */ }
   hapusTokenLokal();
+  diGudang('kecil', true, t => t.clear()).catch(() => {});
 }
 function sesiHabis() {
   if (S.uid) keluar('Sesi berakhir. Masuk lagi untuk melanjutkan.', 'galat');
@@ -2002,9 +2119,9 @@ function sesiHabis() {
 const galatJaringan = e => /fetch|network|load failed|timeout/i.test((e && e.message) || '') || (e && e.name === 'AuthRetryableFetchError');
 const TANPA_SEHAT = 'Halaman Kesehatan belum bisa dipakai karena basis data belum diperbarui. Jalankan migrasi_kesehatan.sql di Supabase.';
 const TANPA_UANG = 'Keuangan belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_keuangan.sql di Supabase.';
-const TANPA_FOTO = 'Foto belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_foto.sql di Supabase.';
+const TANPA_FOTO = 'Foto belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_google_drive.sql di Supabase.';
 const PESAN_GALAT = [
-  [/bucket not found|could not find the .*foto|\bfoto\w*"? does not exist/i, TANPA_FOTO],
+  [/bucket not found|could not find the .*(foto|status_drive)|\bfoto\w*"? does not exist/i, TANPA_FOTO],
   [/object not found/i, 'Foto ini sudah tidak ada di tempat penyimpanan.'],
   [/exceed\w*.*(size|quota)|quota.*exceed/i, 'Foto gagal disimpan karena tempat penyimpanan di Supabase penuh.'],
   [/could not find the table .*keuangan_batas|"?(public\.)?keuangan_batas"? does not exist|'kategori' column|column .*\bkategori\b.* does not exist/i, TANPA_UANG],
@@ -2121,7 +2238,7 @@ async function simpanHarian(tabel, isi) {   // satu catatan per tanggal
 }
 async function hapusBaris(tabel, id) {
   const dihapus = await panggil(() => sb.from(tabel).delete().eq('id', id).eq('user_id', S.uid).select());
-  (dihapus || []).forEach(x => { if (x.foto) buangFoto(x.foto); });
+  (dihapus || []).forEach(x => fotoDari(x).forEach(buangFoto));
   S.rentang = {};
   if (S.hari && S.hari[tabel]) S.hari[tabel] = S.hari[tabel].filter(x => x.id !== id);
 }
@@ -2173,7 +2290,7 @@ function modulDariHash() {
   return NAMA_MODUL[m] ? m : 'beranda';
 }
 /* Profil & pengaturan: daftar menu, lalu satu bagian per halaman, mis. #/pengaturan/jadwal */
-const BAGIAN = { jadwal: 'Jadwal ideal', profil: 'Profil & target air', sandi: 'Ubah kata sandi', user: 'Manajemen user', arsip: 'Arsip data', contoh: 'Data contoh' };
+const BAGIAN = { jadwal: 'Jadwal ideal', profil: 'Profil & target air', sandi: 'Ubah kata sandi', user: 'Manajemen user', arsip: 'Arsip data', contoh: 'Data contoh', drive: 'Google Drive' };
 function bagianDariHash() {
   const [m, b] = location.hash.replace(/^#\/?/, '').split('/');
   return m === 'pengaturan' && Object.keys(BAGIAN).includes(b) ? b : '';
@@ -2264,7 +2381,7 @@ function ikutiHari(diam) {
   if (S.tanggal === kini) { S.ikutHari = kini; return false; }
   const beranda = S.modul === 'beranda';
   if (!beranda && !(S.ikutHari === S.tanggal && diam)) return false;
-  if ($('tanya').open || $('pdf-baca').open || $('foto-lihat').open || isianTertunda().length || Object.values(FOTO).some(f => f.sibuk)) return false;
+  if ($('tanya').open || $('pdf-baca').open || $$('dialog[open]').length || isianTertunda().length || Object.values(FOTO).some(f => f.sibuk)) return false;
   muatHari(kini);
   if (!beranda) kabari('Hari sudah berganti. Sekarang menampilkan hari ini.');
   return true;
@@ -2505,7 +2622,7 @@ function gambarTugas() {
     const cb = h('input', { type: 'checkbox', checked: t.done, onchange: () => aksi(cb, async () => {
       try { await simpanBaris('tasks', t.id, { done: cb.checked }); } finally { gambar(); }
     }) });
-    return h('div', { class: 'butir' + (t.is_demo ? ' contoh' : '') + (t.foto ? ' berfoto' : '') },
+    return h('div', { class: 'butir' + (t.is_demo ? ' contoh' : '') + (fotoDari(t).length ? ' berfoto' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
         h('span', { class: 'judul-baris judul-adhoc' + (t.done ? ' coret' : '') }, t.title),
         h('span', { class: 'kecil' }, adaIsi(t.time_label) && [h('span', { class: 'mono' }, t.time_label), ' • '], gabung('Ad-hoc', golongan(t), NAMA[t.priority_tier] || ('Prioritas ' + t.priority), t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + mnt + ' mnt')),
@@ -2515,7 +2632,7 @@ function gambarTugas() {
         adaIsi(t.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + t.shift_tradeoff))),
       h('div', { class: 'aksi' },
         !t.is_demo && tombolIkon('Edit kegiatan ' + t.title, 'edit', () => bukaTugas(t)),
-        tombolHapus('Hapus kegiatan ' + t.title, () => hapusRencana(t))), barisFoto(t.foto, t.title));
+        tombolHapus('Hapus kegiatan ' + t.title, () => hapusRencana(t))), barisFoto(fotoDari(t), t.title));
   }
   isiUlang($('daftar-tugas-besar'), Array.from(new Set(tasks.map(t => (t.parent_goal || '').trim()).filter(Boolean))).map(v => h('option', { value: v })));
   isiUlang($('daftar-pemicu'), Array.from(new Set(tasks.concat(entri).map(t => (t.adhoc_trigger || '').trim()).filter(Boolean))).map(v => h('option', { value: v })));
@@ -2582,7 +2699,7 @@ function bukaTugas(t, geserJam) {
   $('tugas-pemicu').value = t.adhoc_trigger || ''; $('tugas-korban').value = t.shift_tradeoff || '';
   $('tugas-time').value = geserJam ? '' : t.time_label || ''; $('tugas-parent').value = t.parent_goal || '';
   aturKeping('tugas-konteks', t.context_scope); aturKeping('tugas-prioritas', t.priority_tier); aturKategori('tugas-category', t.category, !!b);
-  $('tugas-tanggal').value = t.task_date || S.tanggal; aturFoto('tugas', b ? null : t.foto);
+  $('tugas-tanggal').value = t.task_date || S.tanggal; aturFoto('tugas', b ? null : fotoDari(t));
   segarkanTugas();
   potretIsian('tugas');
   tampilkanFormTugas();
@@ -2662,8 +2779,7 @@ function pasangTugas() {
     // menggeser jadwal berarti tetap akan dikerjakan
     if (geserJam && S.hari.tasks.some(t => t.id === id && t.tidak_dikerjakan)) isi.tidak_dikerjakan = false;
     const jadi = await simpanDenganFoto('tugas', lama, kolom => simpanBaris('tasks', id, Object.assign(isi, kolom)));
-    // fotonya berpindah ke kegiatan, jadi tidak ditampilkan dua kali. Bila fotonya dilepas atau diganti di sini, yang lama tetap ada.
-    if (dariFoto && jadi.foto === dariFoto.foto) await hapusBaris('foto_catatan', dariFoto.id).catch(() => {});
+    if (dariFoto) await pindahkanFoto(dariFoto, jadi).catch(() => {});
     await samakanDetail(lama && Object.assign({}, lama), jadi);
     resetTugas(); gambar(); if (S.modul === 'tugas') window.scrollTo(0, gulirT);
     kabari(tgl !== S.tanggal ? 'Kegiatan tersimpan untuk ' + tglPanjang(tgl) + '.' : !lama ? 'Kegiatan tersimpan.' : geserJam ? 'Jadwal digeser.' : 'Perubahan tersimpan.');
@@ -2671,18 +2787,27 @@ function pasangTugas() {
 }
 
 /* ============================================================
-   6b. FOTO: satu foto opsional per catatan
-       Berkasnya di Supabase Storage (bucket "foto", folder per akun); catatannya hanya menyimpan nama berkas di kolom foto.
+   6b. FOTO: sampai 10 foto per catatan
+       Berkasnya di Google Drive masing-masing user. Catatannya menyimpan daftar kode foto di kolom foto_daftar:
+       - kode tanpa "/" = foto di Google Drive; letak berkasnya ada di tabel foto_berkas
+       - kode dengan "/" = foto lama di Supabase Storage (nama berkasnya, juga ada di kolom foto)
    ============================================================ */
-/* [sisi terpanjang, ukuran berkas]. Surat dan struk harus terbaca; makanan cukup lebih kecil. */
-const UKURAN_FOTO = { food: [1400, 200e3], jurnal: [1400, 200e3] }, UKURAN_SURAT = [2000, 400e3];
-/* Keadaan isian foto per form: lama = nama berkas tersimpan, titip = foto dari "Simpan foto" yang dipindahkan,
-   baru = foto kecil yang belum disimpan, asli = berkas asli dari kamera (hanya sampai catatannya disimpan) */
+const MAKS_FOTO = 10;
+const UKURAN_FOTO = [2560, 1e6], UKURAN_KECIL = [0, 60e3, 360];   // [sisi terpanjang, ukuran berkas, paling sedikit sisi terpendek]
+const FORM_GALERI = ['act', 'food', 'or', 'jurnal'];              // hanya foto dari sini yang masuk Galeri, jadi hanya ini yang dibuatkan gambar kecil
+const NAMA_FORM = { foto: 'Foto', tugas: 'Rencana', act: 'Aktivitas', food: 'Makan', or: 'Olahraga', cek: 'Cek kesehatan', jurnal: 'Jurnal', fin: 'Keuangan' };
+/* Keadaan isian foto per form: isi = [{ ref, job, asli, url }], awal = kode foto yang tersimpan di catatannya, sibuk = jumlah yang sedang disiapkan */
 const FOTO = {};
-const simpananFoto = new Map();   // hanya di memori, dikosongkan saat akun berganti
-let nomorFoto = 0;
+const simpananFoto = new Map(), simpananKecil = new Map(), LETAK = new Map();   // hanya di memori, dikosongkan saat akun berganti
+const diDrive = ref => !ref.includes('/');
+function fotoDari(x) {
+  if (!x) return [];
+  const d = (x.foto_daftar || []).filter(r => diDrive(r) || r === x.foto);
+  return x.foto && !d.includes(x.foto) ? [x.foto].concat(d) : d;
+}
+const kolomFoto = refs => ({ foto: refs.find(r => !diDrive(r)) || null, foto_daftar: refs.length ? refs : null });
 const diIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-const bisaBagi = berkas => { try { return !!navigator.canShare && navigator.canShare({ files: [berkas] }); } catch (e) { return false; } };
+const bisaBagi = daftar => { try { return !!navigator.canShare && navigator.canShare({ files: daftar }); } catch (e) { return false; } };
 
 function bukaGambar(berkas) {
   return new Promise((ok, gagal) => {
@@ -2698,13 +2823,13 @@ function keJpeg(k, mutu) {
   if (!teks.startsWith('data:image/jpeg')) throw new Galat('Foto gagal diperkecil. Coba foto lain.');
   return new Blob([Uint8Array.from(atob(teks.slice(teks.indexOf(',') + 1)), c => c.charCodeAt(0))], { type: 'image/jpeg' });
 }
-async function kecilkan(berkas, [sisi, batas]) {
+async function kecilkan(berkas, [sisi, batas, sempit]) {
   const { g1, url } = await bukaGambar(berkas), k = document.createElement('canvas');
   try {
     const L = g1.naturalWidth, T = g1.naturalHeight, panjang = Math.max(L, T), pendek = Math.min(L, T);
     if (!pendek) throw new Galat('Berkas itu tidak bisa dibuka sebagai foto. Pilih foto lain.');
     // tangkapan layar yang sangat panjang tetap dijaga lebarnya, supaya tulisannya terbaca
-    let skala = Math.min(1, Math.max(sisi / panjang, Math.min(900 / pendek, 8000 / panjang)));
+    let skala = Math.min(1, Math.max(sisi / panjang, Math.min((sempit || 900) / pendek, 8000 / panjang)));
     let hasil = null;
     for (let i = 0; i < 6; i++, skala *= .8) {
       k.width = Math.max(1, Math.round(L * skala)); k.height = Math.max(1, Math.round(T * skala));
@@ -2720,6 +2845,262 @@ async function kecilkan(berkas, [sisi, batas]) {
   } finally { k.width = k.height = 0; URL.revokeObjectURL(url); }
 }
 
+/* ---- Gudang kecil di HP (IndexedDB): foto yang belum terkirim, dan gambar kecil untuk Galeri ---- */
+let gudang = null;
+function bukaGudang() {
+  return gudang || (gudang = new Promise((ok, gagal) => {
+    const r = indexedDB.open('log-aktivitas-foto', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('antrean', { keyPath: 'ref' }); r.result.createObjectStore('kecil'); };
+    r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); gudang = null; }; r.result.onclose = () => { gudang = null; }; ok(r.result); };
+    r.onerror = r.onblocked = () => gagal(r.error || new Error('gudang'));
+  }).catch(e => { gudang = null; throw e; }));
+}
+async function diGudang(toko, tulis, kerja, ulang) {
+  const db = await bukaGudang();
+  try {
+    return await new Promise((ok, gagal) => {
+      const t = db.transaction(toko, tulis ? 'readwrite' : 'readonly'), r = kerja(t.objectStore(toko));
+      t.oncomplete = () => ok(r && r.result);
+      t.onerror = t.onabort = () => gagal(t.error || new Error('gudang'));
+    });
+  } catch (e) {   // iPhone kadang memutus gudangnya saat aplikasi lama di latar belakang
+    if (ulang) throw e;
+    gudang = null;
+    return diGudang(toko, tulis, kerja, true);
+  }
+}
+const dariGudang = (toko, kunci) => diGudang(toko, false, t => t.get(kunci)).catch(() => null);
+
+/* ---- Google Drive: status, izin sementara, dan permintaan ke Drive ---- */
+class GalatDrive extends Galat { constructor(teks, kode) { super(teks); this.kode = kode; } }   // mengulang tidak akan menolong
+const GALAT_DRIVE = {
+  belum_terhubung: 'Google Drive belum terhubung. Buka Profil > Google Drive.',
+  izin_mati: 'Izin Google Drive sudah berakhir. Hubungkan ulang di Profil > Google Drive.',
+  izin_kurang: 'Izin menyimpan foto belum diberikan. Ulangi, dan centang izin Google Drive bila ada kotaknya.',
+  proses_basi: 'Prosesnya sudah kedaluwarsa atau pernah dipakai. Mulai lagi dari tombol Hubungkan.',
+  angka_salah: 'Angkanya tidak cocok. Periksa lagi.',
+  user_beda: 'Di browser ini yang masuk adalah user lain. Masuk dengan akun yang sama, lalu mulai lagi dari tombol Hubungkan.',
+  sesi_tidak_sah: 'Sesi tidak dikenali. Keluar, masuk lagi, lalu coba lagi.',
+  sql_belum: 'Basis data belum diperbarui. Jalankan migrasi_google_drive.sql di Supabase.',
+  rahasia_kosong: 'GOOGLE_CLIENT_ID atau GOOGLE_CLIENT_SECRET belum diisi di Supabase > Edge Functions > Secrets. Hubungi Admin.',
+  rahasia_salah: 'Google menolak Client ID atau Client Secret. Periksa keduanya di Supabase > Edge Functions > Secrets. Hubungi Admin.',
+  drive_api_mati: 'Google Drive API belum diaktifkan di Google Cloud. Hubungi Admin.',
+  alamat_beda: 'Alamat aplikasi belum cocok dengan yang didaftarkan di Google Cloud. Hubungi Admin.',
+  google_gangguan: 'Google sedang tidak menjawab dengan benar. Coba lagi sebentar lagi.',
+  tidak_terhubung: 'Fungsi "google-drive" tidak menjawab. Kalau internet lancar, periksa apakah fungsi itu sudah dipasang di Supabase dengan nama yang persis sama.',
+  ditolak_gerbang: 'Supabase menolak sebelum fungsinya berjalan. Matikan "Verify JWT with legacy secret" di pengaturan fungsi google-drive.',
+  gangguan: 'Google Drive gagal dihubungi. Coba lagi.'
+};
+const BISA_DIULANG = ['google_gangguan', 'tidak_terhubung', 'gangguan'];
+async function panggilFungsiDrive(isi) {   // selalu berhasil dengan { ok } atau { galat: kode }
+  const { data, error } = await sb.functions.invoke('google-drive', { body: isi });
+  if (!error) return { data: data && (data.ok || data.galat) ? data : { galat: 'gangguan' } };
+  const status = error.context && error.context.status;
+  return { data: { galat: status === 401 ? 'ditolak_gerbang' : !status || status === 404 ? 'tidak_terhubung' : 'gangguan' } };
+}
+function galatDrive(kode) {
+  const teks = GALAT_DRIVE[kode] || GALAT_DRIVE.gangguan;
+  return BISA_DIULANG.includes(kode) ? new Galat(teks) : new GalatDrive(teks, kode);
+}
+async function fungsiDrive(tindakan, isi) {
+  const r = await panggil(() => panggilFungsiDrive(Object.assign({ tindakan }, isi)));
+  if (r.ok) return r;
+  if (r.galat === 'izin_mati' && S.drive) aturStatusDrive(Object.assign({}, S.drive, { ulang: true }));
+  if (r.galat === 'belum_terhubung') aturStatusDrive({});
+  throw galatDrive(r.galat);
+}
+/* S.drive: null = belum diketahui, {} = belum terhubung, { akun, sejak, ulang } = terhubung, { galat } = gagal diperiksa */
+const driveSiap = () => !!(S.drive && S.drive.sejak && !S.drive.ulang);
+function aturStatusDrive(d) {
+  const lama = S.drive;
+  S.drive = d;
+  if (((lama && lama.sejak) || null) !== ((d && d.sejak) || null)) { izinKini = null; folderDrive.clear(); }
+  if (JSON.stringify(lama) === JSON.stringify(d)) return;
+  Object.keys(FOTO).forEach(gambarIsianFoto);
+  if (S.modul === 'pengaturan') gambarDrive();
+  if (driveSiap() && !(lama && lama.sejak === d.sejak && !lama.ulang)) kirimUlang();   // baru terhubung: yang tertunda langsung dikirim
+  else gambarKirim();
+}
+async function muatStatusDrive() {
+  try {
+    const d = (await panggil(() => sb.rpc('status_drive')))[0];
+    aturStatusDrive(d ? { akun: d.akun || '', sejak: d.terhubung_pada, ulang: d.perlu_ulang } : {});
+  } catch (e) {
+    if (e instanceof Batal) return;
+    if (!(e instanceof Galat)) console.error(e);
+    if (!(S.drive && S.drive.sejak)) aturStatusDrive({ galat: e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Google Drive gagal diperiksa.' });
+  }
+}
+let izinKini = null;   // { sampai, janji } izin sementara dari fungsi google-drive, hanya di memori
+function izinDrive(baru) {
+  if (baru || !izinKini || izinKini.sampai < Date.now()) {
+    const ini = izinKini = { sampai: Date.now() + 60000 };
+    ini.janji = fungsiDrive('token').then(r => { ini.sampai = Date.now() + (r.detik - 300) * 1000; return r.token; });
+    ini.janji.catch(() => { if (izinKini === ini) izinKini = null; });
+  }
+  return izinKini.janji;
+}
+const API_DRIVE = 'https://www.googleapis.com/drive/v3/files', UNGGAH_DRIVE = 'https://www.googleapis.com/upload/drive/v3/files';
+let putusDrive = new AbortController();   // memutus kiriman yang berjalan saat akun berganti
+async function drive(alamat, opsi) {
+  const ep = epok, luar = putusDrive.signal;
+  for (let i = 0; ; i++) {
+    const token = await izinDrive(i > 0), batas = new AbortController(), pewaktu = setTimeout(() => batas.abort(), 120000), putus = () => batas.abort();
+    if (ep !== epok) throw new Batal('akun berganti');
+    luar.addEventListener('abort', putus);
+    try {
+      const r = await fetch(alamat, Object.assign({}, opsi, { signal: batas.signal, headers: Object.assign({ Authorization: 'Bearer ' + token }, opsi && opsi.headers) }));
+      if (r.status === 401 && !i) continue;
+      const isi = !r.ok ? await r.json().catch(() => null) : opsi && opsi.berkas ? await r.blob() : await r.json();
+      if (ep !== epok) throw new Batal('akun berganti');
+      if (r.ok) return isi;
+      const sebab = JSON.stringify((isi && isi.error) || '');
+      if (/storageQuotaExceeded/.test(sebab)) throw new GalatDrive('Google Drive-mu penuh. Kosongkan sebagian isinya, lalu ketuk Kirim ulang.', 'penuh');
+      if (/accessNotConfigured|SERVICE_DISABLED/.test(sebab)) throw galatDrive('drive_api_mati');
+      if (r.status === 404) throw new GalatDrive('Foto ini tidak ada lagi di Google Drive' + (S.drive && S.drive.akun ? ' ' + S.drive.akun : '') + '. Mungkin sudah dihapus dari sana.', 'hilang');
+      console.warn('Google Drive', r.status, sebab);
+      throw new Galat(GALAT_DRIVE.google_gangguan);
+    } catch (e) {
+      if (ep !== epok) throw new Batal('akun berganti');
+      if (e instanceof Galat || e instanceof Batal) throw e;
+      throw new Galat('Tidak tersambung ke Google Drive.');
+    } finally { clearTimeout(pewaktu); luar.removeEventListener('abort', putus); }
+  }
+}
+const cariDrive = async (kunci, nilai) => (await drive(API_DRIVE + '?' + new URLSearchParams({ q: "appProperties has { key='" + kunci + "' and value='" + nilai + "' } and trashed = false", fields: 'files(id)', orderBy: 'createdTime' }))).files.map(x => x.id);
+const isiJson = isi => ({ headers: { 'Content-Type': 'application/json; charset=UTF-8' }, body: JSON.stringify(isi) });
+/* Folder "Log Aktivitas" > satu folder per bulan. Dicari lewat tanda di dalamnya, jadi boleh diganti nama atau dipindah oleh pemiliknya. */
+const folderDrive = new Map();
+function folder(kunci, nama, induk) {
+  if (!folderDrive.has(kunci)) {
+    const janji = (async () => {
+      const ada = await cariDrive('folder', kunci);
+      if (ada.length) return ada[0];
+      const isi = { name: nama, mimeType: 'application/vnd.google-apps.folder', appProperties: { folder: kunci } };
+      if (induk) isi.parents = [await induk()];
+      return (await drive(API_DRIVE + '?fields=id', Object.assign({ method: 'POST' }, isiJson(isi)))).id;
+    })();
+    janji.catch(() => folderDrive.delete(kunci));
+    folderDrive.set(kunci, janji);
+  }
+  return folderDrive.get(kunci);
+}
+const folderAkar = () => folder('akar', 'Log Aktivitas');
+const folderBulan = bulan => folder(bulan, bulan + ' ' + BULAN_PENUH[Number(bulan.slice(5)) - 1], folderAkar);
+const folderKecil = () => folder('kecil', 'Gambar kecil (untuk galeri aplikasi)', folderAkar);
+async function unggahDrive(berkas, nama, induk, tanda) {
+  const batas = 'log-aktivitas-' + crypto.randomUUID();
+  const isi = new Blob(['--' + batas + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify({ name: nama, mimeType: 'image/jpeg', parents: [induk], appProperties: tanda })
+    + '\r\n--' + batas + '\r\nContent-Type: image/jpeg\r\n\r\n', berkas, '\r\n--' + batas + '--']);
+  return (await drive(UNGGAH_DRIVE + '?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + batas }, body: isi })).id;
+}
+
+/* ---- Antrean kirim ----
+   Foto dikirim sejak dipilih, catatannya boleh disimpan duluan. Sampai terkirim, fotonya dititipkan di gudang HP,
+   jadi kalau internet putus atau aplikasi ditutup, pengirimannya dilanjutkan saat aplikasi dibuka lagi.
+   draf = catatannya belum disimpan. */
+const KIRIM = new Map();
+const hitungKirim = { total: 0, beres: 0 };
+let mengirim = false;
+const simpanAntrean = async j => { const isi = await j.isi.arrayBuffer(), kecil = j.kecil && await j.kecil.arrayBuffer();
+  await diGudang('antrean', true, t => t.put({ ref: j.ref, uid: j.uid, isi, kecil, nama: j.nama, bulan: j.bulan, draf: j.draf, dibuat: j.dibuat })); };
+const hapusAntrean = ref => diGudang('antrean', true, t => t.delete(ref)).catch(() => {});
+const keBlob = b => new Blob([b], { type: 'image/jpeg' });
+const dariAntrean = x => ({ ref: x.ref, uid: x.uid, isi: keBlob(x.isi), kecil: x.kecil && keBlob(x.kecil), nama: x.nama, bulan: x.bulan, draf: x.draf, dibuat: x.dibuat, status: 'antre', coba: 1, dititip: true });
+
+async function antrekan(j) {
+  KIRIM.set(j.ref, j); hitungKirim.total++;
+  try { await simpanAntrean(j); j.dititip = true; } catch (e) { j.dititip = false; }   // mode privat atau memori penuh: catatannya menunggu fotonya terkirim
+  kirimAntrean();
+}
+const pastikanBaris = async ref => {
+  const baca = () => panggil(() => sb.from('foto_berkas').select('*').eq('id', ref).maybeSingle());
+  const ada = await baca();
+  if (ada) return ada;
+  await panggil(() => sb.from('foto_berkas').upsert({ id: ref, user_id: S.uid }, { onConflict: 'id', ignoreDuplicates: true }));
+  return baca();
+};
+async function kirimAntrean() {
+  if (mengirim || !S.uid) return;
+  const ep = epok, ambil = () => Array.from(KIRIM.values()).find(j => j.status === 'antre');
+  if (!driveSiap() || !ambil()) return gambarKirim();
+  mengirim = true;
+  const kerja = async () => { for (let j; ep === epok && driveSiap() && (j = ambil());) await kirimSatu(j); };
+  let lain = false;
+  try {
+    // aplikasi yang terbuka di dua tab tidak boleh mengirim foto yang sama bersamaan
+    if (navigator.locks) await navigator.locks.request('log-aktivitas-kirim', { ifAvailable: true }, async kunci => { if (kunci) await kerja(); else lain = true; });
+    else await kerja();
+  } finally { mengirim = false; }
+  if (lain) setTimeout(kirimAntrean, 5000);
+  else if (ep !== epok || ambil()) setTimeout(kirimAntrean, 0);
+  gambarKirim();
+}
+async function kirimSatu(j) {
+  j.status = 'kirim'; j.pesan = ''; gambarKirim();
+  for (let i = 0; ; i++) {
+    try {
+      const jadi = await unggahFoto(j);
+      if (jadi) { LETAK.set(j.ref, jadi); ingatFoto(simpananFoto, j.ref, Promise.resolve(j.isi), 12); }
+      j.status = 'selesai';
+      break;
+    } catch (e) {
+      if (e instanceof Batal) { j.status = 'antre'; return; }
+      if (!(e instanceof Galat)) console.error(e);
+      if (e.kode === 'hilang') folderDrive.clear();   // foldernya baru saja dihapus: dibuat lagi
+      if ((e instanceof GalatDrive && e.kode !== 'hilang') || i >= 2 || j.buang) { j.status = 'gagal'; j.pesan = e instanceof Galat ? e.message : 'Foto gagal dikirim.'; break; }
+      const ep = epok;
+      await jeda(i ? 6000 : 2000);
+      if (ep !== epok) { j.status = 'antre'; return; }
+    }
+  }
+  if (j.status === 'selesai') { KIRIM.delete(j.ref); hitungKirim.beres++; await hapusAntrean(j.ref); }
+  if (j.buang) { KIRIM.delete(j.ref); buangFoto(j.ref); }   // dilepas dari form selagi dikirim
+  if (!Array.from(KIRIM.values()).some(x => ['antre', 'kirim'].includes(x.status))) hitungKirim.total = hitungKirim.beres = 0;
+  gambarKirim();
+}
+/* Aman diulang: berkas yang ternyata sudah sampai dicari dulu lewat tandanya, supaya tidak dobel */
+async function unggahFoto(j) {
+  const baris = await pastikanBaris(j.ref);
+  if (!baris || baris.dibuang) return null;
+  if (baris.drive_id) return baris;
+  const ulang = j.coba++ > 0, akun = S.drive.akun, nama = j.nama, bulan = j.bulan;
+  const id = (ulang && (await cariDrive('foto', j.ref))[0]) || await unggahDrive(j.isi, nama + '.jpg', await folderBulan(bulan), { foto: j.ref });
+  const kecil = j.kecil ? (ulang && (await cariDrive('kecil', j.ref))[0]) || await unggahDrive(j.kecil, nama + ' (kecil).jpg', await folderKecil(), { kecil: j.ref }) : null;
+  const jadi = await panggil(() => sb.from('foto_berkas').update({ drive_id: id, kecil_id: kecil, akun }).eq('id', j.ref).select().maybeSingle());
+  if (jadi && (ulang || j.nama !== nama || j.bulan !== bulan)) await namaiDrive(jadi, j.nama, j.bulan);
+  return jadi;
+}
+/* Setelah catatannya disimpan, berkasnya diberi nama sesuai judul dan ditaruh di folder bulannya. Gagal di sini tidak mengganggu apa pun. */
+async function namaiDrive(baris, nama, bulan) {
+  try {
+    const kini = await drive(API_DRIVE + '/' + baris.drive_id + '?fields=name,parents'), tujuan = await folderBulan(bulan), q = new URLSearchParams({ fields: 'id' });
+    // foto yang sengaja dipindah pemiliknya ke folder lain dibiarkan di sana
+    const milikKita = await Promise.all(Array.from(folderDrive.values()).map(f => f.catch(() => null)));
+    if (kini.parents && !kini.parents.includes(tujuan) && kini.parents.every(p => milikKita.includes(p))) { q.set('addParents', tujuan); q.set('removeParents', kini.parents.join(',')); }
+    if (kini.name !== nama + '.jpg' || q.has('addParents')) await drive(API_DRIVE + '/' + baris.drive_id + '?' + q, Object.assign({ method: 'PATCH' }, isiJson({ name: nama + '.jpg' })));
+  } catch (e) { if (!(e instanceof Galat || e instanceof Batal)) console.error(e); }
+}
+function kirimUlang() {
+  KIRIM.forEach(j => { if (j.status === 'gagal') j.status = 'antre'; });
+  kirimAntrean(); gambarKirim();
+}
+/* Bilah kecil di atas halaman, dan keterangan di foto yang ada di form */
+function gambarKirim() {
+  const semua = Array.from(KIRIM.values()), jalan = semua.filter(j => ['antre', 'kirim'].includes(j.status)), gagal = semua.filter(j => j.status === 'gagal');
+  const el = $('kirim-foto'), tahan = jalan.length > 0 && S.drive && !driveSiap(), n = gagal.length + jalan.length;
+  el.hidden = !S.uid || !n;
+  if (!el.hidden) {
+    const macet = tahan || (!jalan.length && gagal.length > 0), hubungkan = macet && !driveSiap() && !(S.drive && S.drive.galat);
+    el.className = 'pesan antar' + (macet ? ' galat' : '');
+    isiUlang(el, h('span', {}, macet ? n + ' foto belum terkirim. ' + (hubungkan ? 'Google Drive perlu dihubungkan' + (S.drive && S.drive.ulang ? ' ulang' : '') + '.' : (gagal[0] && gagal[0].pesan) || (S.drive && S.drive.galat) || '') + ' Fotonya masih tersimpan di HP ini.'
+      : 'Mengirim foto ' + Math.min(hitungKirim.total, hitungKirim.beres + 1) + ' dari ' + hitungKirim.total + '…'),
+      macet && h('button', { type: 'button', class: 'tombol ringkas', onclick: () => hubungkan ? bukaHubungkan() : muatStatusDrive().then(kirimUlang) }, hubungkan ? 'Hubungkan' : 'Kirim ulang'));
+  }
+  Object.values(FOTO).forEach(F => F.isi.forEach(x => { if (x.elStatus) x.elStatus.textContent = keteranganKirim(x); }));
+}
+const keteranganKirim = x => !x.job || x.job.status === 'selesai' ? '✓' : x.job.status === 'gagal' ? 'Belum terkirim' : 'Mengirim…';
+
 /* ---- Bagian foto di dalam form ---- */
 function pasangFoto() {
   $$('[data-foto]').forEach(w => {
@@ -2732,67 +3113,97 @@ function pasangFoto() {
   saatKirim($('foto-form'), async () => {
     wajibTermuat();
     const lama = S.edit.foto || null, F = FOTO.foto, judul = $('foto-judul').value.trim();
-    if (!F.baru && !F.lama && !F.sibuk) throw new Galat('Potret atau pilih fotonya dulu.');
+    if (!F.isi.length && !F.sibuk) throw new Galat('Potret atau pilih fotonya dulu.');
     if (!judul) { $('foto-judul').focus(); throw new Galat('Beri judul supaya mudah dicari.'); }
     await simpanDenganFoto('foto', lama, kolom => simpanBaris('foto_catatan', lama ? lama.id : null, Object.assign({ judul }, lama ? null : { log_date: S.tanggal }, kolom)));
     resetFoto(); gambar(); kabari(lama ? 'Perubahan tersimpan.' : 'Foto tersimpan.');
     if (!lama && S.modul === 'tugas') $('foto-list').scrollIntoView({ block: 'nearest' }); else window.scrollTo(0, gulirF);
   });
+  dialogMundur('foto-lihat', 'foto', lepasFoto);
   $('foto-tutup').onclick = () => $('foto-lihat').close();
-  $('foto-lihat').addEventListener('close', () => {
-    if (fotoKini) { URL.revokeObjectURL(fotoKini.url); fotoKini = null; }
-    $('foto-isi').replaceChildren();
-    if (history.state && history.state.foto) history.back();
-    normalkanPembesaran();
-  });
-  window.addEventListener('popstate', () => { if ($('foto-lihat').open && !(history.state && history.state.foto)) $('foto-lihat').close(); });
+  $('foto-isi').addEventListener('scroll', geserFoto, { passive: true });
+  $('foto-sebelum').onclick = () => keFoto(-1);
+  $('foto-sesudah').onclick = () => keFoto(1);
+  $('foto-lihat').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') keFoto(-1); if (e.key === 'ArrowRight') keFoto(1); });
+  window.addEventListener('online', () => { if (S.uid) muatStatusDrive().then(kirimUlang); });
+  pasangHubungkan(); pasangGaleri();
 }
-function aturFoto(k, lama, titip) {
-  if (FOTO[k] && FOTO[k].url) URL.revokeObjectURL(FOTO[k].url);
-  FOTO[k] = { lama: lama || null, titip: titip || null, hapus: false, baru: null, asli: null, url: '', sibuk: false };
+/* Usap balik di HP menutup jendelanya, bukan aplikasinya */
+function dialogMundur(id, kunci, saatTutup) {
+  $(id).addEventListener('close', () => { saatTutup(); if (history.state && history.state[kunci]) history.back(); normalkanPembesaran(); });
+  window.addEventListener('popstate', () => { if ($(id).open && !(history.state && history.state[kunci])) $(id).close(); });
+}
+function bukaDialog(id, kunci) {
+  if ($(id).open) return;
+  $(id).showModal(); history.pushState(Object.assign({}, history.state, { [kunci]: true }), '');
+}
+/* tersimpan = foto catatan yang dibuka, titip = foto dari "Simpan foto" yang dipindahkan. Foto baru yang batal disimpan dibuang. */
+function aturFoto(k, tersimpan, titip) {
+  if (FOTO[k]) FOTO[k].isi.forEach(lepasItem);
+  const awal = tersimpan || [];
+  FOTO[k] = { awal, isi: awal.concat(titip || []).map(ref => ({ ref })), sibuk: 0, petunjuk: false };
   gambarIsianFoto(k);
 }
-function gambarIsianFoto(k) {
-  const F = FOTO[k], w = document.querySelector('[data-foto="' + k + '"]'), isi = w.lastElementChild, ada = F.lama || F.titip;
-  w.querySelector('input[type="hidden"]').value = F.baru ? 'baru ' + F.no : F.hapus ? 'hapus' : '';
-  if (F.sibuk) { isiUlang(isi, h('p', { class: 'kecil', role: 'status' }, 'Menyiapkan foto…')); return; }
-  const lepas = h('button', { type: 'button', class: 'tombol ringkas', onclick: () => {
-    if (F.url) URL.revokeObjectURL(F.url);
-    Object.assign(F, { baru: null, asli: null, url: '', titip: null, hapus: !!F.lama, lama: null });
-    gambarIsianFoto(k);
-  } }, 'Hapus foto');
-  if (F.baru) {
-    isiUlang(isi, h('div', { class: 'baris', style: 'align-items:flex-start;gap:12px' },
-      h('button', { type: 'button', class: 'foto-mini', 'aria-label': 'Lihat foto', onclick: () => lihatFoto({ berkas: F.asli || F.baru, judul: F.asli ? 'Foto asli' : 'Foto', asli: !!F.asli }) }, h('img', { src: F.url, alt: '' })),
-      h('div', { class: 'tumpuk-sm', style: 'flex:1;align-items:flex-start' },
-        F.asli && h('button', { type: 'button', class: 'tombol ringkas aktif', style: 'min-height:44px', onclick: () => { simpanAsli(F.asli); if (diIphone() && !F.petunjuk) { F.petunjuk = true; gambarIsianFoto(k); } } }, 'Simpan foto asli ke HP'),
-        F.petunjuk && h('p', { class: 'kecil' }, 'Di menu itu pilih "Simpan Gambar". Kalau tidak ada, ketuk foto kecilnya lalu tekan lama fotonya.'),
-        h('p', { class: 'kecil' }, 'Foto di aplikasi disimpan dalam ukuran kecil. ' + (F.asli ? 'Simpan yang asli kalau foto ini penting.' : 'Foto aslinya tetap ada di HP.')), lepas)));
-  } else if (ada) {
-    isiUlang(isi, h('div', { class: 'baris', style: 'gap:12px' }, tombolFoto(ada, F.titip ? $('tugas-title').value : 'Foto'), lepas));
-  } else {
-    const ambil = (teks, nama, kamera) => {
-      let ketuk = 0;
-      return h('label', { class: 'tombol foto-ambil' }, ikon(nama), teks, h('input', { type: 'file', accept: 'image/*', capture: kamera && 'environment', 'aria-label': teks + ' foto', onclick: () => { ketuk = Date.now(); },
-        onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) pilihFoto(k, f, kamera || f.lastModified >= ketuk - 1000); } }));
-    };
-    // di komputer pilihan "Potret" hanya membuka berkas, jadi cukup satu tombol
-    isiUlang(isi, h('div', { class: 'dua' }, window.matchMedia('(any-pointer: coarse)').matches && ambil('Potret', 'photo_camera', true), ambil('Dari galeri', 'image', false)));
-  }
+function lepasItem(x) {
+  if (x.url) URL.revokeObjectURL(x.url);
+  if (x.job && !x.tersimpan && S.uid === x.job.uid) buangFoto(x.ref);
 }
-/* dariKamera: tombol "Potret", atau berkas yang baru dibuat setelah tombol galeri diketuk (menu galeri iPhone juga punya "Ambil Foto").
+const refForm = k => FOTO[k].isi.map(x => x.ref);
+function gambarIsianFoto(k) {
+  const F = FOTO[k], w = document.querySelector('[data-foto="' + k + '"]'), isi = w.lastElementChild, n = F.isi.length;
+  w.querySelector('input[type="hidden"]').value = refForm(k).join(' ');
+  const asli = F.isi.filter(x => x.asli && !x.tersimpan).map(x => x.asli), baru = F.isi.some(x => x.job);
+  const petak = F.isi.map((x, i) => {
+    const el = h('div', { class: 'foto-petak' },
+      h('button', { type: 'button', class: 'foto-mini', 'aria-label': 'Lihat foto ' + (i + 1), onclick: () => x.job ? lihatFoto({ berkas: [x.asli || x.job.isi], judul: x.asli ? 'Foto asli' : 'Foto', asli: !!x.asli }) : lihatFoto({ refs: [x.ref], judul: 'Foto' }) },
+        x.url ? h('img', { src: x.url, alt: '' }) : ikon('image', 'ik')),
+      h('button', { type: 'button', class: 'foto-lepas', 'aria-label': 'Hapus foto ' + (i + 1), onclick: () => { F.isi = F.isi.filter(y => y !== x); lepasItem(x); gambarIsianFoto(k); } }, h('span', {}, '×')));
+    if (x.job) el.append(x.elStatus = h('span', { class: 'kecil', role: 'status' }, keteranganKirim(x)));
+    return el;
+  });
+  const ambil = (teks, nama, kamera) => {
+    let ketuk = 0;
+    return h('label', { class: 'tombol foto-ambil' }, ikon(nama), teks, h('input', { type: 'file', accept: 'image/*', capture: kamera && 'environment', multiple: !kamera, 'aria-label': teks + ' foto', onclick: () => { ketuk = Date.now(); },
+      onchange: e => { const f = Array.from(e.target.files); e.target.value = ''; if (f.length) pilihFoto(k, f.map(b => ({ b, kamera: kamera || b.lastModified >= ketuk - 1000 }))); } }));
+  };
+  const D = S.drive;
+  isiUlang(isi,
+    n > 0 && h('div', { class: 'foto-deret' }, petak),
+    F.sibuk > 0 && h('p', { class: 'kecil', role: 'status' }, 'Menyiapkan ' + (F.sibuk > 1 ? F.sibuk + ' foto…' : 'foto…')),
+    asli.length > 0 && h('button', { type: 'button', class: 'tombol ringkas aktif', style: 'min-height:44px;align-self:flex-start', onclick: () => { simpanAsli(asli); if (diIphone() && !F.petunjuk) { F.petunjuk = true; gambarIsianFoto(k); } } }, asli.length > 1 ? 'Simpan ' + asli.length + ' foto asli ke HP' : 'Simpan foto asli ke HP'),
+    F.petunjuk && asli.length > 0 && h('p', { class: 'kecil' }, 'Di menu itu pilih "Simpan Gambar". Kalau tidak ada, ketuk foto kecilnya lalu tekan lama fotonya.'),
+    baru && h('p', { class: 'kecil' }, 'Yang disimpan di Google Drive adalah salinan sekitar 1 MB. ' + (asli.length ? 'Simpan yang asli kalau foto ini penting.' : 'Foto aslinya tetap ada di HP.')),
+    n < MAKS_FOTO && !F.sibuk && (driveSiap()
+      // di komputer pilihan "Potret" hanya membuka berkas, jadi cukup satu tombol
+      ? h('div', { class: 'dua' }, window.matchMedia('(any-pointer: coarse)').matches && ambil(n ? 'Potret lagi' : 'Potret', 'photo_camera', true), ambil(n ? 'Tambah' : 'Dari galeri', 'image', false))
+      : !D ? h('p', { class: 'kecil' }, 'Memeriksa Google Drive…')
+      : D.galat ? h('div', { class: 'tumpuk-xs' }, h('p', { class: 'kecil' }, D.galat), h('button', { type: 'button', class: 'tombol ringkas', style: 'align-self:flex-start', onclick: () => { aturStatusDrive(null); muatStatusDrive(); } }, 'Coba lagi'))
+      : h('div', { class: 'foto-hubung' }, h('p', { class: 'kecil' }, D.ulang ? 'Izin Google Drive sudah berakhir. Hubungkan ulang untuk menambah foto.' : 'Foto disimpan di Google Drive milikmu sendiri. Hubungkan dulu, cukup sekali.'),
+          h('button', { type: 'button', class: 'tombol aktif', onclick: bukaHubungkan }, D.ulang ? 'Hubungkan ulang' : 'Hubungkan Google Drive'))),
+    n >= MAKS_FOTO && h('p', { class: 'kecil' }, 'Sudah ' + MAKS_FOTO + ' foto, paling banyak untuk satu catatan.'));
+}
+/* kamera: tombol "Potret", atau berkas yang baru dibuat setelah tombol galeri diketuk (menu galeri iPhone juga punya "Ambil Foto").
    Bila ragu dianggap dari kamera, karena foto kamera yang tidak disimpan akan hilang. */
-async function pilihFoto(k, berkas, dariKamera) {
-  const F = FOTO[k], sah = () => FOTO[k] === F;
-  F.sibuk = true; gambarIsianFoto(k);
-  try {
-    const kecil = await kecilkan(berkas, UKURAN_FOTO[k] || UKURAN_SURAT);
+async function pilihFoto(k, daftar) {
+  const F = FOTO[k], sah = () => FOTO[k] === F, muat = MAKS_FOTO - F.isi.length, tanggal = S.tanggal, uid = S.uid;
+  if (F.sibuk) return;
+  if (daftar.length > muat) kabari('Paling banyak ' + MAKS_FOTO + ' foto per catatan. Hanya ' + muat + ' yang ditambahkan.', 'galat');
+  daftar = daftar.slice(0, muat);
+  F.sibuk = daftar.length; gambarIsianFoto(k);
+  for (const { b, kamera } of daftar) {
+    try {
+      const isi = await kecilkan(b, UKURAN_FOTO), kecil = FORM_GALERI.includes(k) ? await kecilkan(isi, UKURAN_KECIL) : null;
+      if (!sah()) return;
+      const job = { ref: crypto.randomUUID(), uid, isi, kecil, nama: tanggal + ' ' + jamKini() + ' ' + NAMA_FORM[k], bulan: tanggal.slice(0, 7), draf: true, dibuat: Date.now(), status: 'antre', coba: 0 };
+      F.isi.push({ ref: job.ref, job, asli: kamera ? b : null, url: URL.createObjectURL(kecil || isi) });
+      antrekan(job);
+    } catch (e) {
+      if (!(e instanceof Galat)) console.error(e);
+      if (sah()) kabari(e instanceof Galat ? e.message : 'Foto gagal disiapkan. Coba lagi.', 'galat');
+    }
     if (!sah()) return;
-    Object.assign(F, { baru: kecil, asli: dariKamera ? berkas : null, url: URL.createObjectURL(kecil), no: ++nomorFoto });
-  } catch (e) {
-    if (!(e instanceof Galat)) console.error(e);
-    if (sah()) kabari(e instanceof Galat ? e.message : 'Foto gagal disiapkan. Coba lagi.', 'galat');
-  } finally { F.sibuk = false; if (sah()) gambarIsianFoto(k); }
+    F.sibuk--; gambarIsianFoto(k);
+  }
 }
 
 /* ---- Menyimpan foto ke HP dan membagikannya. Menu bagikan harus dipanggil langsung saat tombol diketuk. ---- */
@@ -2802,90 +3213,231 @@ function unduhBerkas(berkas, nama) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 const namaBerkas = () => 'foto-' + hariIni() + '-' + jamKini().replace('.', '') + '.jpg';
-const tekanLama = berkas => lihatFoto({ berkas, judul: 'Foto asli', asli: true });
-function simpanAsli(berkas) {
-  if (!diIphone()) { unduhBerkas(berkas, namaBerkas()); kabari('Foto asli diunduh ke HP. Cari di folder Unduhan atau di galeri.'); return; }
-  if (!bisaBagi(berkas)) return tekanLama(berkas);
-  navigator.share({ files: [berkas] }).catch(e => { if (e.name !== 'AbortError') tekanLama(berkas); });
+const tekanLama = daftar => lihatFoto({ berkas: daftar, judul: 'Foto asli', asli: true });
+function simpanAsli(daftar) {
+  if (!diIphone()) { daftar.forEach((b, i) => setTimeout(() => unduhBerkas(b, namaBerkas().replace('.jpg', (i ? '-' + (i + 1) : '') + '.jpg')), i * 400)); kabari('Foto asli diunduh ke HP. Cari di folder Unduhan atau di galeri.'); return; }
+  if (!bisaBagi(daftar)) return tekanLama(daftar);
+  navigator.share({ files: daftar }).catch(e => { if (e.name !== 'AbortError') tekanLama(daftar); });
 }
 function bagikanFoto(berkas) {
   const f = new File([berkas], namaBerkas(), { type: 'image/jpeg' });
-  if (!bisaBagi(f)) { unduhBerkas(f, f.name); kabari('Browser ini tidak punya menu bagikan, jadi fotonya diunduh.'); return; }
+  if (!bisaBagi([f])) { unduhBerkas(f, f.name); kabari('Browser ini tidak punya menu bagikan, jadi fotonya diunduh.'); return; }
   navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') kabari('Menu bagikan tidak bisa dibuka. Tekan lama fotonya untuk menyimpan.', 'galat'); });
 }
 
-/* ---- Simpan, ambil, dan buang berkas di Supabase ---- */
-async function unggahFoto(berkas) {
-  const acak = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join('');
-  const nama = S.uid + '/' + hariIni() + '-' + acak + '.jpg';
-  await panggil(() => sb.storage.from('foto').upload(nama, berkas, { contentType: 'image/jpeg', cacheControl: '31536000' }));
-  ingatFoto(nama, Promise.resolve(berkas));
-  return nama;
-}
-/* Foto diunggah dulu, lalu catatannya disimpan, baru foto lama dibuang. simpan(kolom) menerima { foto } hanya bila fotonya berubah,
-   jadi catatan tanpa foto tetap bisa disimpan walau migrasi_foto.sql belum dijalankan. */
+/* ---- Simpan, ambil, dan buang ---- */
+/* simpan(kolom) menerima kolom foto hanya bila fotonya berubah, jadi catatan tanpa foto tetap bisa disimpan walau SQL-nya belum dijalankan.
+   Catatan tidak menunggu fotonya terkirim, kecuali HP ini tidak bisa menitipkan fotonya. */
 async function simpanDenganFoto(k, lama, simpan) {
   const F = FOTO[k];
   if (F.sibuk) throw new Galat('Foto masih disiapkan. Tunggu sebentar.');
-  let kolom = null, baru = null, jadi;
-  if (F.baru) { kabari('Mengunggah foto…'); baru = await unggahFoto(F.baru); kolom = { foto: baru }; }
-  else if (F.titip) kolom = { foto: F.titip };
-  else if (F.hapus) kolom = { foto: null };
-  try { jadi = await simpan(kolom); } catch (e) { if (baru) buangFoto(baru); throw e; }
-  if (kolom && lama && lama.foto && lama.foto !== kolom.foto) buangFoto(lama.foto);
+  const refs = refForm(k), tanpaTitipan = F.isi.filter(x => x.job && !x.job.dititip && x.job.status !== 'selesai');
+  if (tanpaTitipan.length) {
+    kabari('Menunggu foto selesai dikirim…');
+    if (tanpaTitipan.some(x => x.job.status === 'gagal')) kirimUlang();
+    while (tanpaTitipan.some(x => ['antre', 'kirim'].includes(x.job.status)) && driveSiap()) await jeda(250);
+    if (tanpaTitipan.some(x => !['selesai'].includes(x.job.status))) throw new Galat('Foto belum terkirim, jadi catatannya belum disimpan. Coba lagi.');
+  }
+  const jadi = await simpan(refs.join() !== F.awal.join() ? kolomFoto(refs) : null);
+  const nama = namaFoto(jadi), tanggal = jadi.task_date || jadi.log_date;
+  F.isi.forEach((x, i) => {
+    if (!x.job) return;
+    x.tersimpan = true;
+    fotoTersimpan(x.job, nama + (F.isi.length > 1 ? ' (' + (i + 1) + ')' : ''), tanggal.slice(0, 7));
+  });
+  F.awal.filter(r => !refs.includes(r)).forEach(buangFoto);
   return jadi;
 }
-/* Server memastikan dulu bahwa foto itu tidak dipakai catatan lain. Tanpa nama: semua foto yang tertinggal lebih dari sehari,
-   misalnya karena internet putus. Gagal di sini tidak mengganggu apa pun; dicoba lagi saat aplikasi dibuka berikutnya. */
-async function buangFoto(nama) {
-  try {
-    const sisa = await panggil(() => sb.rpc('foto_tak_terpakai', nama ? { p_nama: nama } : {}));
-    if (sisa && sisa.length) { await panggil(() => sb.storage.from('foto').remove(sisa)); sisa.forEach(n => simpananFoto.delete(n)); }
-  } catch (e) { /* dicoba lagi lain kali */ }
+/* Nama berkas di Google Drive, mis. "2026-12-25 12.15 Makan siang" */
+function namaFoto(x) {
+  const judul = x.title || x.judul || x.name || (x.jenis && judulOlahraga(x)) || (x.tx_type && (x.note || x.kategori || 'Transaksi')) || ('syukur' in x ? 'Jurnal' : 'Cek kesehatan');
+  return [x.task_date || x.log_date, x.time_label || x.start_time, judul].filter(Boolean).join(' ').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
 }
-function ingatFoto(nama, janji) {
-  simpananFoto.delete(nama); simpananFoto.set(nama, janji);
-  if (simpananFoto.size > 12) simpananFoto.delete(simpananFoto.keys().next().value);
+function fotoTersimpan(j, nama, bulan) {
+  Object.assign(j, { draf: false, nama, bulan });
+  if (j.status === 'selesai') { if (LETAK.has(j.ref)) namaiDrive(LETAK.get(j.ref), nama, bulan); }
+  else simpanAntrean(j).then(() => { if (j.status === 'selesai') return hapusAntrean(j.ref); }).catch(() => {});
+}
+/* Server memastikan dulu bahwa foto itu tidak dipakai catatan lain. Berkas di Google Drive dipindah ke Sampah Drive, jadi masih bisa dipulihkan sekitar 30 hari.
+   Gagal di sini tidak mengganggu apa pun; dicoba lagi saat aplikasi dibuka berikutnya. */
+async function buangFoto(ref) {
+  try {
+    if (!diDrive(ref)) return await buangLama(ref);
+    const j = KIRIM.get(ref);
+    if (j && j.status === 'kirim') { j.buang = true; return; }   // dilanjutkan kirimSatu setelah kirimannya berhenti
+    if (j) { KIRIM.delete(ref); if (hitungKirim.total) hitungKirim.total--; gambarKirim(); }
+    await pastikanBaris(ref);
+    const b = (await panggil(() => sb.rpc('buang_foto_berkas', { p_id: ref })))[0];
+    if (!b) {   // ternyata dipakai: simpanannya berhasil walau jawabannya tidak sampai
+      if (j) { Object.assign(j, { buang: false, draf: false, status: 'antre' }); KIRIM.set(ref, j); hitungKirim.total++; await simpanAntrean(j).catch(() => {}); kirimAntrean(); }
+      return;
+    }
+    await hapusAntrean(ref);
+    await sampahDrive(b);
+  } catch (e) { if (!(e instanceof Galat || e instanceof Batal)) console.error(e); }
+}
+async function sampahDrive(b) {
+  if (!driveSiap() || (b.akun && b.akun !== S.drive.akun)) return;   // menunggu akun Google yang sama terhubung lagi
+  const berkas = b.drive_id ? [b.drive_id, b.kecil_id] : (await cariDrive('foto', b.id)).concat(await cariDrive('kecil', b.id));
+  for (const id of berkas.filter(Boolean)) {
+    try { await drive(API_DRIVE + '/' + id + '?fields=id', Object.assign({ method: 'PATCH' }, isiJson({ trashed: true }))); }
+    catch (e) { if (e.kode !== 'hilang') throw e; }
+  }
+  await panggil(() => sb.from('foto_berkas').delete().eq('id', b.id));
+  [LETAK, simpananFoto, simpananKecil].forEach(m => m.delete(b.id));
+  diGudang('kecil', true, t => t.delete(S.uid + '|' + b.id)).catch(() => {});
+}
+/* Foto lama di Supabase. Tanpa nama: semua yang tertinggal lebih dari sehari. */
+async function buangLama(nama) {
+  const sisa = await panggil(() => sb.rpc('foto_tak_terpakai', nama ? { p_nama: nama } : {}));
+  if (sisa && sisa.length) { await panggil(() => sb.storage.from('foto').remove(sisa)); sisa.forEach(n => { simpananFoto.delete(n); simpananKecil.delete(n); }); }
+}
+/* Saat aplikasi dibuka: melanjutkan kiriman yang terputus dan membereskan foto yang batal dipakai */
+async function sapuFoto() {
+  const ep = epok;
+  buangLama().catch(() => {});
+  try {
+    const titipan = ((await diGudang('antrean', false, t => t.getAll()).catch(() => [])) || []).filter(x => x.uid === S.uid && !KIRIM.has(x.ref));
+    if (titipan.length) {
+      const dipakai = new Set(await panggil(() => sb.rpc('foto_dipakai')));
+      for (const x of titipan) {
+        if (KIRIM.has(x.ref) || Object.values(FOTO).some(F => F.isi.some(y => y.ref === x.ref))) continue;
+        if (dipakai.has(x.ref)) { const j = dariAntrean(x); j.draf = false; KIRIM.set(x.ref, j); hitungKirim.total++; }
+        else if (!x.draf || Date.now() - x.dibuat > 86400000) await buangFoto(x.ref);   // draf yang masih baru mungkin sedang ditulis di tab lain
+        if (ep !== epok) return;
+      }
+      kirimAntrean();
+    }
+    if (driveSiap()) for (const b of await panggil(() => sb.from('foto_berkas').select('*').eq('dibuang', true).limit(200))) { await sampahDrive(b); if (ep !== epok) return; }
+  } catch (e) { if (!(e instanceof Galat || e instanceof Batal)) console.error(e); }
+}
+
+function ingatFoto(peta, kunci, janji, maks) {
+  peta.delete(kunci); peta.set(kunci, janji);
+  if (peta.size > maks) peta.delete(peta.keys().next().value);
   return janji;
 }
-function ambilFoto(nama) {
-  if (simpananFoto.has(nama)) return ingatFoto(nama, simpananFoto.get(nama));
-  const janji = panggil(() => sb.storage.from('foto').download(nama));
-  janji.catch(() => { if (simpananFoto.get(nama) === janji) simpananFoto.delete(nama); });
-  return ingatFoto(nama, janji);
+function ambilFoto(ref, kecil) {
+  const peta = kecil ? simpananKecil : simpananFoto, maks = kecil ? 150 : 12;
+  if (peta.has(ref)) return ingatFoto(peta, ref, peta.get(ref), maks);
+  const janji = kecil ? ambilKecil(ref) : diDrive(ref) ? ambilDrive(ref) : panggil(() => sb.storage.from('foto').download(ref));
+  janji.catch(() => { if (peta.get(ref) === janji) peta.delete(ref); });
+  return ingatFoto(peta, ref, janji, maks);
+}
+/* Letak banyak foto sekaligus, supaya Galeri tidak bertanya satu per satu */
+async function muatLetak(refs) {
+  const perlu = refs.filter(r => diDrive(r) && !(LETAK.get(r) || {}).drive_id);
+  for (let i = 0; i < perlu.length; i += 100) (await panggil(() => sb.from('foto_berkas').select('*').in('id', perlu.slice(i, i + 100)))).forEach(b => LETAK.set(b.id, b));
+}
+async function titipanHp(ref) {
+  const j = KIRIM.get(ref);
+  if (j) return j;
+  const x = await dariGudang('antrean', ref);
+  return x && x.uid === S.uid ? dariAntrean(x) : null;
+}
+async function ambilDrive(ref, kecil) {
+  const ep = epok, j = await titipanHp(ref);
+  if (ep !== epok) throw new Batal('akun berganti');
+  if (j) return (kecil && j.kecil) || j.isi;
+  await muatLetak([ref]);
+  const b = LETAK.get(ref);
+  if (!b || !b.drive_id) throw new Galat('Foto ini belum selesai dikirim. Buka aplikasi di HP yang dipakai untuk menambahkannya, lalu tunggu sampai terkirim.');
+  if (!S.drive || S.drive.galat) await muatStatusDrive();
+  if (S.drive && S.drive.galat) throw new Galat(S.drive.galat);
+  if (!driveSiap()) throw galatDrive(S.drive && S.drive.ulang ? 'izin_mati' : 'belum_terhubung');
+  if (b.akun && S.drive.akun && b.akun !== S.drive.akun) throw new GalatDrive('Foto ini ada di Google Drive ' + b.akun + ', sedangkan yang terhubung sekarang ' + S.drive.akun + '.', 'akun_lain');
+  return drive(API_DRIVE + '/' + ((kecil && b.kecil_id) || b.drive_id) + '?alt=media', { berkas: true });
+}
+let jalurKecil = 0;
+const antreKecil = [];
+async function ambilKecil(ref) {
+  const kunci = S.uid + '|' + ref, ep = epok, ada = await dariGudang('kecil', kunci);
+  if (ada) return keBlob(ada);
+  if (jalurKecil >= 6) await new Promise(ok => antreKecil.push(ok));
+  jalurKecil++;
+  try {
+    if (ep !== epok) throw new Batal('akun berganti');
+    let b = diDrive(ref) ? await ambilDrive(ref, true) : await ambilFoto(ref);
+    if (b.size > 80e3) b = await kecilkan(b, UKURAN_KECIL);   // foto lama belum punya gambar kecil
+    const isi = await b.arrayBuffer();
+    if (ep === epok) diGudang('kecil', true, t => t.put(isi, kunci)).catch(() => {});
+    return b;
+  } finally { jalurKecil--; const lanjut = antreKecil.shift(); if (lanjut) lanjut(); }
 }
 
 /* Di daftar cukup tombol; fotonya baru diunduh saat diketuk */
-const tombolFoto = (nama, judul) => nama && h('button', { type: 'button', class: 'lihat-foto', 'aria-label': 'Lihat foto ' + judul, onclick: () => lihatFoto({ nama, judul }) }, ikon('photo_camera'), 'Lihat foto');
-const barisFoto = (nama, judul) => nama && h('div', { class: 'foto-baris' }, tombolFoto(nama, judul));
+const tombolFoto = (refs, judul) => refs.length > 0 && h('button', { type: 'button', class: 'lihat-foto', 'aria-label': 'Lihat ' + (refs.length > 1 ? refs.length + ' foto ' : 'foto ') + judul, onclick: () => lihatFoto({ refs, judul }) }, ikon('photo_camera'), 'Lihat foto' + (refs.length > 1 ? ' (' + refs.length + ')' : ''));
+const barisFoto = (refs, judul) => refs.length > 0 && h('div', { class: 'foto-baris' }, tombolFoto(refs, judul));
 
-/* ---- Foto penuh ---- */
+/* ---- Foto penuh: satu lembar per foto, digeser ke samping ---- */
 let fotoKini = null;
-async function lihatFoto({ nama, berkas, judul, asli }) {
-  const kini = fotoKini = { url: '' }, wadah = $('foto-isi');
+function lepasFoto() {
+  if (fotoKini) fotoKini.lembar.forEach(l => { if (l.url) URL.revokeObjectURL(l.url); });
+  fotoKini = null;
+  $('foto-isi').replaceChildren();
+}
+function lihatFoto({ refs, berkas, judul, asli, mulai }) {
+  lepasFoto();
+  const ambil = berkas ? berkas.map(b => async () => b) : refs.map(r => () => ambilFoto(r));
+  const kini = fotoKini = { judul, bagikan: !berkas, no: -1, lembar: ambil.map(a => ({ ambil: a, el: h('div', { class: 'foto-lembar' }), url: '', isi: null, muat: false })) };
   $('foto-lihat-judul').textContent = judul;
-  $('foto-bagikan').hidden = true;
   $('foto-petunjuk').hidden = !asli;
   $('foto-petunjuk').textContent = asli ? 'Tekan lama fotonya, lalu pilih "Simpan ke Foto".' : '';
-  if (!$('foto-lihat').open) { $('foto-lihat').showModal(); history.pushState({ foto: true }, ''); }   // usap balik menutup fotonya, bukan aplikasinya
+  $('foto-nomor').hidden = ambil.length < 2;
+  isiUlang($('foto-isi'), kini.lembar.map(l => l.el));
+  bukaDialog('foto-lihat', 'foto');
   tataKepalaPdf();
-  isiUlang(wadah, h('p', { class: 'pdf-pesan', role: 'status' }, 'Memuat…'));
+  $('foto-isi').scrollLeft = (mulai || 0) * $('foto-isi').clientWidth;
+  pilihLembar(mulai || 0);
+}
+function geserFoto() {
+  if (!fotoKini) return;
+  const w = $('foto-isi'), no = Math.max(0, Math.min(fotoKini.lembar.length - 1, Math.round(w.scrollLeft / Math.max(1, w.clientWidth))));
+  if (no !== fotoKini.no) pilihLembar(no);
+}
+function keFoto(n) {
+  if (!fotoKini) return;
+  const w = $('foto-isi'), no = Math.max(0, Math.min(fotoKini.lembar.length - 1, fotoKini.no + n));
+  w.scrollTo({ left: no * w.clientWidth, behavior: 'smooth' });
+}
+function pilihLembar(no) {
+  const kini = fotoKini, n = kini.lembar.length;
+  kini.no = no;
+  $('foto-hitung').textContent = (no + 1) + ' dari ' + n;
+  $('foto-sebelum').disabled = no === 0; $('foto-sesudah').disabled = no === n - 1;
+  aturBagikan();
+  [no, no + 1, no - 1].forEach(i => { if (kini.lembar[i]) muatLembar(kini, kini.lembar[i]); });
+}
+function aturBagikan() {
+  const l = fotoKini.lembar[fotoKini.no];
+  $('foto-bagikan').hidden = !fotoKini.bagikan || !l.isi;
+  $('foto-bagikan').onclick = () => bagikanFoto(l.isi);
+}
+async function muatLembar(kini, l) {
+  if (l.isi || l.muat) return;
+  l.muat = true;
+  isiUlang(l.el, h('p', { class: 'pdf-pesan', role: 'status' }, 'Memuat…'));
   try {
-    const isi = berkas || await ambilFoto(nama);
+    const isi = await l.ambil();
     if (fotoKini !== kini) return;
-    const g1 = h('img', { alt: judul, src: kini.url = URL.createObjectURL(isi) });
+    const g1 = h('img', { alt: kini.judul, src: l.url = URL.createObjectURL(l.isi = isi) }), wadah = l.el;
     g1.onclick = e => {   // ketuk untuk memperbesar di titik yang diketuk, ketuk lagi untuk mengecilkan
       const r = g1.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       if (g1.classList.toggle('besar')) { wadah.scrollLeft = x * g1.offsetWidth - wadah.clientWidth / 2; wadah.scrollTop = y * g1.offsetHeight - wadah.clientHeight / 2; }
     };
     isiUlang(wadah, g1);
-    $('foto-bagikan').hidden = !!berkas;
-    $('foto-bagikan').onclick = () => bagikanFoto(isi);
+    if (kini.no >= 0) aturBagikan();
   } catch (e) {
     if (fotoKini !== kini || e instanceof Batal) return;
-    isiUlang(wadah, h('div', { class: 'pdf-pesan' }, h('p', {}, e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Foto gagal dibuka.'),
-      h('button', { type: 'button', class: 'tombol', onclick: () => lihatFoto({ nama, judul }) }, 'Coba lagi')));
-  }
+    isiUlang(l.el, pesanFoto(e, () => muatLembar(kini, l)));
+  } finally { l.muat = false; }
+}
+/* Pesan saat foto gagal dibuka, dengan tombol yang bisa menyelesaikannya */
+function pesanFoto(e, ulang) {
+  if (!(e instanceof Galat)) console.error(e);
+  const hubung = ['belum_terhubung', 'izin_mati'].includes(e.kode);
+  return h('div', { class: 'pdf-pesan' }, h('p', {}, e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Foto gagal dibuka.'),
+    e.kode !== 'hilang' && h('button', { type: 'button', class: 'tombol', onclick: ev => { ev.stopPropagation(); if (hubung && !driveSiap()) bukaHubungkan(); else ulang(); } }, hubung && !driveSiap() ? 'Hubungkan' : 'Coba lagi'));
 }
 
 /* ---- "Simpan foto": foto dan judul saja, tampil di bawah daftar rencana tanggal itu ---- */
@@ -2902,7 +3454,7 @@ function bukaFormFoto(x) {
   if ($('foto-form').hidden) gulirF = window.scrollY;
   if (x || S.edit.foto) {
     resetFoto();
-    if (x) { S.edit.foto = x; $('foto-judul').value = x.judul; aturFoto('foto', x.foto); potretIsian('foto'); }
+    if (x) { S.edit.foto = x; $('foto-judul').value = x.judul; aturFoto('foto', fotoDari(x)); potretIsian('foto'); }
   }
   if (!tunda('tugas')) resetTugas();
   $('foto-judul-form').textContent = x ? 'Ubah foto' : 'Simpan foto'; $('foto-submit-label').textContent = x ? 'Simpan perubahan' : 'Simpan foto';
@@ -2913,13 +3465,19 @@ async function jadikanKegiatan(x) {
   if (!await bolehLanjut(ISIAN.filter(y => ['tugas', 'foto'].includes(y[0])))) return;
   resetTugas(); resetFoto();
   formT.dariFoto = x;
-  $('tugas-title').value = x.judul; aturFoto('tugas', null, x.foto);
+  $('tugas-title').value = x.judul; aturFoto('tugas', null, fotoDari(x));
   segarkanTugas(); potretIsian('tugas'); tampilkanFormTugas();
+}
+/* Foto yang ikut pindah ke kegiatan tidak ditampilkan dua kali. Yang dilepas dari form tetap ada di "Foto". */
+async function pindahkanFoto(asal, jadi) {
+  const pindah = fotoDari(jadi), semua = fotoDari(asal), sisa = semua.filter(r => !pindah.includes(r));
+  if (sisa.length === semua.length) return;
+  if (sisa.length) await simpanBaris('foto_catatan', asal.id, kolomFoto(sisa)); else await hapusBaris('foto_catatan', asal.id);
 }
 function gambarFotoHari() {
   const daftar = S.hari.foto_catatan.slice().sort((a, b) => a.id - b.id);
   isiUlang($('foto-list'), daftar.length > 0 && [h('h3', { class: 'label', style: 'padding:8px 4px 0' }, 'Foto'), daftar.map(x => h('div', { class: 'butir', id: 'foto-' + x.id },
-    h('div', { class: 'isi-butir', style: 'gap:4px' }, h('span', { class: 'judul-baris' }, x.judul), h('div', { class: 'baris', style: 'flex-wrap:wrap' }, tombolFoto(x.foto, x.judul),
+    h('div', { class: 'isi-butir', style: 'gap:4px' }, h('span', { class: 'judul-baris' }, x.judul), h('div', { class: 'baris', style: 'flex-wrap:wrap' }, tombolFoto(fotoDari(x), x.judul) || [],
       h('button', { type: 'button', class: 'tombol ringkas', 'aria-label': 'Jadikan kegiatan: ' + x.judul, onclick: () => jadikanKegiatan(x) }, 'Jadikan kegiatan'))),
     h('div', { class: 'aksi' }, tombolIkon('Edit foto ' + x.judul, 'edit', () => bukaFormFoto(x)),
       tombolHapus('Hapus foto ' + x.judul, async () => {
@@ -2933,6 +3491,224 @@ function gambarFotoHari() {
     S.sorot = null;
     setTimeout(() => { if ($(el)) $(el).scrollIntoView({ block: 'center' }); }, 80);
   }
+}
+
+/* ============================================================
+   6c. HUBUNGKAN GOOGLE DRIVE
+       Halaman Google dibuka di tempat terpisah, jadi form yang sedang diisi di sini tidak hilang.
+       Google lalu kembali ke alamat aplikasi dengan ?code=...&state=... (lihat selesaikanGoogle).
+   ============================================================ */
+const alamatGoogle = () => alamatAplikasi().replace(/index\.html$/, '');
+const HUB = { tahap: '', url: '', sejak: null, galat: '', pewaktu: null };
+function pasangHubungkan() {
+  $('hub-tutup').onclick = () => $('hubungkan').close();
+  $('hubungkan').addEventListener('close', () => { clearInterval(HUB.pewaktu); HUB.tahap = ''; });
+  saatKirim($('hub-form'), async () => {
+    const angka = $('hub-angka').value.replace(/\D/g, '');
+    if (angka.length !== 6) throw new Galat('Ketik 6 angka yang tampil di halaman tadi.');
+    await fungsiDrive('angka', { angka });
+    await periksaHubungan();
+  });
+  ['visibilitychange', 'focus'].forEach(n => (n === 'focus' ? window : document).addEventListener(n, () => { if (HUB.tahap === 'menunggu' && !document.hidden) periksaHubungan(); }));
+  $('drive-putus').onclick = () => {
+    const b = $('drive-putus');
+    if (!b.dataset.yakin) { b.dataset.yakin = '1'; b.textContent = 'Ketuk lagi untuk memutuskan'; setTimeout(() => { b.dataset.yakin = ''; b.textContent = 'Putuskan'; }, 3500); return; }
+    aksi(b, async () => { await fungsiDrive('putuskan'); aturStatusDrive({}); kabari('Google Drive sudah diputuskan.'); });
+  };
+  $('drive-hubungkan').onclick = bukaHubungkan;
+  $('drive-salin').onclick = () => aksi($('drive-salin'), () => salin(alamatGoogle()));
+}
+async function bukaHubungkan() {
+  HUB.sejak = (S.drive && S.drive.sejak) || null;
+  if (!$('hubungkan').open) $('hubungkan').showModal();
+  await siapkanHubungan('siap');
+}
+/* Tautannya disiapkan lebih dulu, karena HP hanya mau membuka halaman baru tepat saat tombolnya diketuk */
+async function siapkanHubungan(tahap) {
+  if (tahap === 'siap') { HUB.tahap = 'menyiapkan'; HUB.galat = ''; gambarHubungkan(); }
+  try {
+    HUB.url = (await fungsiDrive('mulai', { alamat: alamatGoogle() })).url;
+    if (tahap === 'siap') HUB.tahap = 'siap';
+  } catch (e) {
+    if (e instanceof Batal) return;
+    if (!(e instanceof Galat)) console.error(e);
+    if (tahap === 'siap') { HUB.tahap = 'galat'; HUB.galat = e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : GALAT_DRIVE.gangguan; }
+  }
+  if ($('hubungkan').open) gambarHubungkan();
+}
+async function periksaHubungan() {
+  await muatStatusDrive();
+  if (!driveSiap() || S.drive.sejak === HUB.sejak || !$('hubungkan').open) return;
+  clearInterval(HUB.pewaktu); HUB.tahap = 'selesai'; gambarHubungkan();
+}
+function gambarHubungkan() {
+  const t = HUB.tahap;
+  $('hub-form').hidden = t !== 'menunggu';
+  if (t !== 'menunggu') $('hub-angka').value = '';
+  $('hub-tutup').textContent = t === 'selesai' ? 'Selesai' : 'Nanti saja';
+  $('hub-tutup').className = t === 'selesai' ? 'tombol utama' : 'tautan';
+  const tautan = label => h('a', { class: 'tombol utama', style: 'flex:none', href: HUB.url, target: '_blank', rel: 'noopener', onclick: () => setTimeout(() => {
+    HUB.tahap = 'menunggu'; gambarHubungkan();
+    clearInterval(HUB.pewaktu); HUB.pewaktu = setInterval(() => { if (!document.hidden) periksaHubungan(); }, 4000);
+    siapkanHubungan('lagi');   // tautan berikutnya, kalau yang ini batal
+  }, 300) }, label);
+  isiUlang($('hub-isi'),
+    t === 'selesai' ? h('p', {}, 'Google Drive sudah terhubung' + (S.drive.akun ? ' ke ' + S.drive.akun : '') + '. Sekarang kamu bisa menambah foto.')
+    : t === 'galat' ? [h('p', { class: 'pesan galat' }, HUB.galat), h('button', { type: 'button', class: 'tombol', onclick: bukaHubungkan }, 'Coba lagi')]
+    : t === 'menunggu' ? [h('p', {}, 'Pilih akun dan ketuk Izinkan di halaman Google, lalu kembali ke sini.'), h('div', { class: 'tumpuk-sm' }, tautan('Buka lagi halaman Google'))]
+    : [h('ul', { class: 'daftar-poin' }, ['Foto disimpan di Google Drive milikmu, di folder "Log Aktivitas".', 'Aplikasi ini hanya bisa membuka berkas yang dibuatnya sendiri, bukan isi Drive-mu yang lain.', 'Cukup sekali. Bisa diputuskan kapan saja di Profil.'].map(x => h('li', {}, x))),
+        t === 'siap' ? tautan('Pilih akun Google') : h('p', { class: 'kecil', role: 'status' }, 'Menyiapkan…')]);
+}
+/* Bagian Google Drive di Profil */
+function gambarDrive() {
+  const D = S.drive, ada = !!(D && D.sejak);
+  $('menu-drive').textContent = !D || D.galat ? '' : !ada ? 'Belum terhubung' : D.ulang ? 'Perlu dihubungkan ulang' : 'Terhubung';
+  $('drive-status').textContent = !D ? 'Memeriksa…' : D.galat ? D.galat : !ada ? 'Belum terhubung' : D.ulang ? 'Izinnya sudah berakhir' : 'Terhubung ke Google Drive';
+  $('drive-akun').textContent = ada ? D.akun : '';
+  $('drive-akun').hidden = !(ada && D.akun);
+  $('drive-hubungkan').textContent = !ada ? 'Hubungkan Google Drive' : D.ulang ? 'Hubungkan ulang' : 'Ganti akun Google';
+  $('drive-hubungkan').className = 'tombol' + (ada && !D.ulang ? '' : ' utama');
+  $('drive-putus').hidden = !ada;
+  $('drive-admin').hidden = S.profil.role !== 'Admin';
+  $('drive-alamat').textContent = alamatGoogle();
+}
+
+/* ---- Kembali dari Google ---- */
+function bacaKembaliGoogle() {
+  const p = new URLSearchParams(location.search), tanda = p.get('state') || '';
+  if (!/^[0-9a-f]{64}$/.test(tanda) || !(p.get('code') || p.get('error'))) return null;
+  history.replaceState(null, '', location.pathname);   // kodenya tidak ditinggal di alamat
+  return { tanda, kode: p.get('code'), galat: p.get('error') };
+}
+/* Di iPhone halaman ini bisa terbuka di Safari yang belum masuk ke aplikasi. Kalau begitu, ditampilkan 6 angka untuk diketik di aplikasinya:
+   dengan cara itu izin hanya bisa dipasang oleh orang yang memegang halaman ini dan akun yang memulainya. */
+async function selesaikanGoogle(g) {
+  layar('google');
+  const tulis = (judul, teks, angka) => { $('google-judul').textContent = judul; $('google-teks').textContent = teks; $('google-angka').textContent = angka || ''; $('google-angka').hidden = !angka; $('google-aksi').hidden = false; };
+  $('google-tutup').onclick = () => { window.close(); setTimeout(() => { $('google-petunjuk').hidden = false; }, 400); };
+  $('google-buka').onclick = () => location.replace(alamatGoogle());
+  if (g.galat) return tulis('Belum terhubung', g.galat === 'access_denied' ? 'Izinnya tidak diberikan. Kembali ke aplikasi dan ketuk Hubungkan lagi kalau berubah pikiran.' : 'Google membatalkan prosesnya (' + g.galat + '). Kembali ke aplikasi, lalu coba lagi.');
+  const minta = async isi => (await panggilFungsiDrive(isi)).data;
+  try {
+    const { data } = await sb.auth.getSession();
+    let r = data && data.session ? await minta({ tindakan: 'selesai', tanda: g.tanda, kode: g.kode }) : { galat: 'sesi_tidak_sah' };
+    if (r.galat === 'sesi_tidak_sah') r = await minta({ tindakan: 'titip', tanda: g.tanda, kode: g.kode });
+    if (!r.ok) return tulis('Belum terhubung', GALAT_DRIVE[r.galat] || GALAT_DRIVE.gangguan);
+    if (r.angka) return tulis('Satu langkah lagi', 'Kembali ke aplikasi Log Aktivitas, lalu ketik angka ini di kotak yang terbuka. Jangan berikan angka ini kepada orang lain.', r.angka.slice(0, 3) + ' ' + r.angka.slice(3));
+    tulis('Google Drive sudah terhubung', (r.akun ? r.akun + '. ' : '') + 'Kembali ke aplikasi untuk menambah foto.');
+  } catch (e) { console.error(e); tulis('Belum terhubung', GALAT_DRIVE.gangguan); }
+}
+
+/* ============================================================
+   6d. GALERI FOTO: kotak-kotak per bulan, dan cerita per hari
+       Hanya momen: detail Aktivitas, makan, olahraga, dan "Foto hari ini". Struk, undangan, memo, dan hasil lab tidak ikut.
+   ============================================================ */
+let galeri = null;   // { bulan, hari: Map(iso -> { momen, jurnal }), url: [] }
+let cerita1 = null;  // { iso, lembar, no, url }
+function pasangGaleri() {
+  $('galeri-buka').onclick = () => bukaGaleri(S.tanggal.slice(0, 7));
+  $('galeri-tutup').onclick = () => $('galeri').close();
+  $('galeri-lalu').onclick = () => gantiBulan(-1);
+  $('galeri-depan').onclick = () => gantiBulan(1);
+  dialogMundur('galeri', 'galeri', lepasGaleri);
+  $('momen-tutup').onclick = () => $('momen').close();
+  dialogMundur('momen', 'momen', () => { if (cerita1) cerita1.lembar.forEach(l => { if (l.url) URL.revokeObjectURL(l.url); }); cerita1 = null; $('momen-isi').replaceChildren(); });
+  $('momen-mundur').onclick = () => keMomen(-1);
+  $('momen-maju').onclick = () => keMomen(1);
+  $('momen-isi').onclick = e => { if ($('momen').classList.contains('penutup')) keMomen(e.clientX < innerWidth * .3 ? -1 : 1); };
+  $('momen').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') keMomen(-1); if (e.key === 'ArrowRight') keMomen(1); });
+}
+function lepasGaleri() { if (galeri) galeri.url.forEach(u => URL.revokeObjectURL(u)); galeri = null; $('galeri-isi').replaceChildren(); }
+function geserBulan(bulan, n) { const [y, m] = bulan.split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + n, 1)); return d.toISOString().slice(0, 7); }
+function gantiBulan(n) { if (galeri) bukaGaleri(geserBulan(galeri.bulan, n)); }
+async function bukaGaleri(bulan) {
+  lepasGaleri();
+  const kini = galeri = { bulan, hari: new Map(), url: [] }, [y, m] = bulan.split('-').map(Number);
+  $('galeri-bulan').textContent = BULAN_PENUH[m - 1] + ' ' + y;
+  $('galeri-depan').disabled = bulan >= hariIni().slice(0, 7);
+  $('galeri-jumlah').textContent = '';
+  isiUlang($('galeri-isi'), h('p', { class: 'pdf-pesan', role: 'status' }, 'Memuat…'));
+  bukaDialog('galeri', 'galeri');
+  try {
+    const dari = bulan + '-01', sampai = geser(geserBulan(bulan, 1) + '-01', -1);
+    const [act, food, or, jurnal] = await Promise.all([...['activity_logs', 'food_logs'].map(t => ambilSemua(t, dari, sampai, false)), ambilSehat('olahraga_logs', dari, sampai), ambilSemua('journal_logs', dari, sampai, false)]);
+    if (galeri !== kini) return;
+    const semua = [];
+    const masuk = (x, jam, judul, info) => fotoDari(x).forEach((ref, i, d) => semua.push({ iso: x.log_date, ref, jam: jam || '', judul, info, ke: d.length > 1 ? (i + 1) + ' dari ' + d.length : '' }));
+    act.forEach(x => masuk(x, x.start_time, x.name, gabung(x.end_time && rentangJam(x), x.duration_minutes && fmtSingkat(x.duration_minutes), x.note)));
+    food.forEach(x => masuk(x, x.time_label, x.name, x.category));
+    or.forEach(x => masuk(x, x.time_label, judulOlahraga(x), kapital(gabung(x.durasi_detik && fmtDurasi(x.durasi_detik), hitunganOlahraga(x), x.note))));
+    semua.sort((a, b) => a.iso.localeCompare(b.iso) || urutJam(z => z.jam)(a, b));
+    const hari = iso => { if (!kini.hari.has(iso)) kini.hari.set(iso, { momen: [], jurnal: null, sampul: null }); return kini.hari.get(iso); };
+    semua.forEach(x => hari(x.iso).momen.push(x));
+    const n0 = semua.length;
+    jurnal.forEach(x => masuk(x, '', 'Foto hari ini', ''));
+    semua.slice(n0).forEach(x => { const d = hari(x.iso); d.momen.push(x); d.sampul = d.sampul || x; });
+    jurnal.forEach(x => { if (kini.hari.has(x.log_date) && adaJurnal(x)) kini.hari.get(x.log_date).jurnal = x; });
+    await muatLetak(semua.map(x => x.ref));
+    if (galeri !== kini) return;
+    $('galeri-jumlah').textContent = semua.length ? semua.length + ' foto, ' + kini.hari.size + ' hari' : '';
+    const urut = Array.from(kini.hari.keys()).sort();
+    isiUlang($('galeri-isi'), urut.length ? h('div', { class: 'galeri-kotak' }, urut.map(iso => kotak(iso, kini.hari.get(iso))))
+      : h('div', { class: 'pdf-pesan' }, h('p', {}, 'Belum ada foto di bulan ini.'), h('p', { class: 'kecil' }, 'Foto dari Aktivitas, Makan, Olahraga, dan Jurnal akan terkumpul di sini.')));
+  } catch (e) {
+    if (galeri !== kini || e instanceof Batal) return;
+    isiUlang($('galeri-isi'), pesanFoto(e, () => bukaGaleri(bulan)));
+  }
+  function kotak(iso, d) {
+    const b = h('button', { type: 'button', 'aria-label': 'Buka cerita ' + tglPanjang(iso) + ', ' + d.momen.length + ' foto', onclick: () => bukaMomen(iso) }, h('span', { class: 'galeri-tgl' }, String(pecah(iso)[2])));
+    ambilFoto((d.sampul || d.momen[0]).ref, true).then(isi => {
+      if (galeri !== kini) return;
+      const u = URL.createObjectURL(isi); kini.url.push(u);
+      b.prepend(h('img', { src: u, alt: '' }));
+    }).catch(e => { if (galeri === kini && !(e instanceof Batal)) b.prepend(ikon('image', 'ik')); });
+    return b;
+  }
+}
+
+/* ---- Cerita satu hari ---- */
+function bukaMomen(iso) {
+  const d = galeri.hari.get(iso);
+  cerita1 = { iso, no: -1, lembar: d.momen.map(x => ({ x, url: '', isi: null })).concat(d.jurnal ? [{ jurnal: d.jurnal }] : []) };
+  $('momen-tanggal').textContent = HARI[hariKe(iso)] + ', ' + tglPanjang(iso);
+  isiUlang($('momen-garis'), cerita1.lembar.map(() => h('i')));
+  bukaDialog('momen', 'momen');
+  tampilMomen(0);
+}
+function keMomen(n) {
+  if (!cerita1) return;
+  const no = cerita1.no + n;
+  if (no >= cerita1.lembar.length) return $('momen').close();
+  tampilMomen(Math.max(0, no));
+}
+async function tampilMomen(no) {
+  const kini = cerita1, l = kini.lembar[no], wadah = $('momen-isi');
+  kini.no = no;
+  Array.from($('momen-garis').children).forEach((g, i) => { g.className = i <= no ? 'lewat' : ''; });
+  $('momen-bagikan').hidden = true;
+  $('momen').classList.toggle('penutup', !!l.jurnal);
+  $('momen-judul').textContent = l.jurnal ? 'Jurnal hari ini' : l.x.judul;
+  $('momen-info').textContent = l.jurnal ? '' : gabung((l.x.info || '').startsWith(l.x.jam) ? '' : l.x.jam, l.x.info, l.x.ke);
+  $('momen-info').hidden = !$('momen-info').textContent;
+  if (l.jurnal) {
+    isiUlang(wadah, h('div', { class: 'momen-jurnal' }, JURNAL.filter(([k]) => adaIsi(l.jurnal[k])).map(([k]) =>
+      h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, NAMA_JURNAL[k]), l.jurnal[k].split(/\n+/).filter(adaIsi).map(t => h('p', {}, t))))));
+    wadah.scrollTop = 0;
+    return;
+  }
+  if (!l.isi) isiUlang(wadah, h('p', { class: 'pdf-pesan', role: 'status' }, 'Memuat…'));
+  try {
+    l.isi = l.isi || await ambilFoto(l.x.ref);
+    if (cerita1 !== kini || kini.no !== no) return;
+    l.url = l.url || URL.createObjectURL(l.isi);
+    isiUlang(wadah, h('img', { src: l.url, alt: l.x.judul }));
+    $('momen-bagikan').hidden = false; $('momen-bagikan').onclick = () => bagikanFoto(l.isi);
+  } catch (e) {
+    if (cerita1 !== kini || kini.no !== no || e instanceof Batal) return;
+    isiUlang(wadah, pesanFoto(e, () => tampilMomen(no)));
+  }
+  const lanjut = kini.lembar[no + 1];   // foto berikutnya disiapkan duluan, supaya ketukannya terasa langsung
+  if (lanjut && lanjut.x) ambilFoto(lanjut.x.ref).catch(() => {});
 }
 
 /* ============================================================
@@ -2987,7 +3763,7 @@ function gambarAktivitas() {
     if (D && D.entri && D.entri.id === a.id) return h('div', { 'data-slot': '' });
     return h('div', { class: 'detail' }, h('div', { class: 'isi-butir' }, h('span', {}, a.name),
       h('span', { class: 'kecil' }, gabung(rentangJam(a), a.duration_minutes && a.duration_minutes + ' mnt', a.physical_note && 'Fisik: ' + a.physical_note, a.adhoc_trigger && 'Pemicu: ' + a.adhoc_trigger, a.note)),
-      adaIsi(a.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + a.shift_tradeoff), a.foto && h('div', {}, tombolFoto(a.foto, a.name))),
+      adaIsi(a.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + a.shift_tradeoff), fotoDari(a).length > 0 && h('div', {}, tombolFoto(fotoDari(a), a.name))),
       h('div', { class: 'aksi' }, !a.is_demo && tombolIkon('Edit detail ' + a.name, 'edit', () => bukaDetail(null, a)),
         tombolHapus('Hapus detail ' + a.name, async () => { await hapusBaris('activity_logs', a.id); if (D && D.entri && D.entri.id === a.id) resetAct(); gambar(); })));
   }
@@ -3018,7 +3794,7 @@ function bukaDetail(kunci, a) {
     else if (!(x !== null && z !== null && a.duration_minutes === z - x)) $('act-dur').value = a.duration_minutes || '';
     $('act-phys').value = a.physical_note || ''; $('act-note').value = a.note || '';
     $('act-lain').open = adaIsi($('act-dur').value) || adaIsi(a.physical_note) || adaIsi(a.note);
-    segarkanAct(); aturFoto('act', a.foto);
+    segarkanAct(); aturFoto('act', fotoDari(a));
     potretIsian('act');
   }
   $('act-submit-label').textContent = a ? 'Simpan perubahan' : 'Simpan detail';
@@ -3091,11 +3867,11 @@ function pasangDaftarSederhana(o) {
     await (o.foto ? simpanDenganFoto(o.kunci, lama, simpan) : simpan(null));
     o.reset(); gambar(); kabari(id === null ? 'Tersimpan.' : 'Perubahan tersimpan.');
   });
-  o.butir = (x, judul, sub, kanan) => h('div', { class: 'butir' + (x.is_demo ? ' contoh' : '') + (x.foto ? ' berfoto' : '') },
+  o.butir = (x, judul, sub, kanan) => h('div', { class: 'butir' + (x.is_demo ? ' contoh' : '') + (fotoDari(x).length ? ' berfoto' : '') },
     h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, judul), h('span', { class: 'kecil' }, sub), lencanaContoh(x)), kanan,
     h('div', { class: 'aksi' },
-      !x.is_demo && tombolIkon('Edit ' + judul, 'edit', () => { S.edit[o.kunci] = x; o.isi(x); if (o.foto) aturFoto(o.kunci, x.foto); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; $(o.kunci + '-form').scrollIntoView({ block: 'center' }); }),
-      tombolHapus('Hapus ' + judul, async () => { await hapusBaris(o.tabel, x.id); if (S.edit[o.kunci] && S.edit[o.kunci].id === x.id) o.reset(); gambar(); })), barisFoto(x.foto, judul));
+      !x.is_demo && tombolIkon('Edit ' + judul, 'edit', () => { S.edit[o.kunci] = x; o.isi(x); if (o.foto) aturFoto(o.kunci, fotoDari(x)); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; $(o.kunci + '-form').scrollIntoView({ block: 'center' }); }),
+      tombolHapus('Hapus ' + judul, async () => { await hapusBaris(o.tabel, x.id); if (S.edit[o.kunci] && S.edit[o.kunci].id === x.id) o.reset(); gambar(); })), barisFoto(fotoDari(x), judul));
   return o;
 }
 let air, makan, uang;
@@ -3292,6 +4068,7 @@ function wajibSehat() {
 async function simpanSehat(tabel, lama, isi) {
   const baris = await simpanBaris(tabel, lama ? lama.id : null, isi);
   S.sehat[tabel] = S.sehat[tabel].filter(x => x.id !== baris.id).concat(baris).sort(baruDulu);
+  return baris;
 }
 async function hapusSehat(tabel, x) {
   await hapusBaris(tabel, x.id);
@@ -3335,7 +4112,7 @@ function formSehat(k, labelBaru, isi) {
     $(k + '-tgl').max = hariIni();
     $(k + '-time').value = (x && x.time_label) || ''; $(k + '-note').value = (x && x.note) || '';
     isi(x);
-    if (FOTO[k]) aturFoto(k, x && x.foto);
+    if (FOTO[k]) aturFoto(k, fotoDari(x));
     potretIsian(k);
     $(k + '-submit-label').textContent = x ? 'Simpan perubahan' : labelBaru;
     $(k + '-form').hidden = false; $(k + '-tambah').setAttribute('aria-expanded', 'true');
@@ -3406,10 +4183,10 @@ function gambarKesehatan() {
   const daftar = (k, tabel, kosong, judul, baris, buka) => {
     const semua = D[tabel], dicari = S.sorot && S.sorot.k === k ? semua.findIndex(x => x.id === S.sorot.id) + 1 : 0;
     const n = S.banyak[k] = Math.max(S.banyak[k] || 5, dicari);
-    isiUlang($(k + '-list'), semua.length ? [h('h3', { class: 'label' }, 'Riwayat'), semua.slice(0, n).map(x => h('div', { class: 'butir' + (x.foto ? ' berfoto' : ''), id: k + '-' + x.id },
+    isiUlang($(k + '-list'), semua.length ? [h('h3', { class: 'label' }, 'Riwayat'), semua.slice(0, n).map(x => h('div', { class: 'butir' + (fotoDari(x).length ? ' berfoto' : ''), id: k + '-' + x.id },
       h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, judul(x)), baris(x).filter(Boolean).map(t => h('span', { class: 'kecil' }, t))),
       h('div', { class: 'aksi' }, tombolIkon('Edit ' + judul(x) + ', ' + tglPendek(x.log_date), 'edit', () => buka(x)),
-        tombolHapus('Hapus ' + judul(x) + ', ' + tglPendek(x.log_date), async () => { await hapusSehat(tabel, x); if (S.edit[k] && S.edit[k].id === x.id) (k === 'or' ? formOr : formCek).tutup(); gambar(); kabari('Catatan dihapus.'); })), barisFoto(x.foto, judul(x)))),
+        tombolHapus('Hapus ' + judul(x) + ', ' + tglPendek(x.log_date), async () => { await hapusSehat(tabel, x); if (S.edit[k] && S.edit[k].id === x.id) (k === 'or' ? formOr : formCek).tutup(); gambar(); kabari('Catatan dihapus.'); })), barisFoto(fotoDari(x), judul(x)))),
       semua.length > n && h('button', { type: 'button', class: 'tombol', onclick: () => { S.banyak[k] = n + 20; gambarKesehatan(); } }, 'Tampilkan lagi (' + (semua.length - n) + ')')] : kosongkan(kosong));
   };
   daftar('or', 'olahraga_logs', 'Belum ada olahraga yang dicatat. Ketuk + untuk menambah.', judulOlahraga,
@@ -3812,41 +4589,46 @@ const kapital = s => s.charAt(0).toUpperCase() + s.slice(1);
 const JURNAL = [['syukur', 'jurnal-syukur'], ['tantangan', 'jurnal-tantangan'], ['rencana', 'jurnal-rencana'], ['bebas', 'jurnal-bebas'], ['fakta_vs_kesan', 'jurnal-fakta']];
 const JURNAL_KOSONG = { syukur: '', tantangan: '', rencana: '', bebas: '', fakta_vs_kesan: null };
 const adaJurnal = x => !!x && JURNAL.some(([k]) => adaIsi(x[k]));   // baris bisa ada hanya karena ceritanya
-/* Satu-satunya foto yang langsung tampil tanpa diketuk. Elemennya dipakai lagi selama fotonya sama, supaya tidak berkedip saat digambar ulang. */
+/* Satu-satunya foto yang langsung tampil tanpa diketuk: satu foto tampil besar, beberapa foto berderet dan bisa digeser.
+   Elemennya dipakai lagi selama fotonya sama, supaya tidak berkedip saat digambar ulang. */
 let fotoJurnal = null;
-function lepasFotoJurnal() { if (fotoJurnal && fotoJurnal.url) URL.revokeObjectURL(fotoJurnal.url); fotoJurnal = null; }
-function gambarFotoJurnal(nama) {
-  if (fotoJurnal && fotoJurnal.nama === nama) return fotoJurnal.el;
+function lepasFotoJurnal() { if (fotoJurnal) fotoJurnal.url.forEach(u => URL.revokeObjectURL(u)); fotoJurnal = null; }
+function gambarFotoJurnal(refs) {
+  const kunci = refs.join(' ') + ' ' + driveSiap(), banyak = refs.length > 1;
+  if (fotoJurnal && fotoJurnal.kunci === kunci) return fotoJurnal.el;
   lepasFotoJurnal();
-  if (!nama) return null;
-  const kini = fotoJurnal = { nama, url: '', el: h('div', { class: 'foto-jurnal' }) };
-  const muat = async () => {
-    isiUlang(kini.el, h('p', { class: 'kecil', role: 'status' }, 'Memuat foto…'));
-    try {
-      const isi = await ambilFoto(nama);
-      if (fotoJurnal !== kini) return;
-      kini.url = URL.createObjectURL(isi);
-      const g1 = h('img', { src: kini.url, alt: 'Foto hari ini' });
-      isiUlang(kini.el, h('button', { type: 'button', 'aria-label': 'Buka foto hari ini', onclick: () => lihatFoto({ nama, judul: 'Foto hari ini' }) }, g1));
-      await new Promise(ok => { g1.onload = g1.onerror = ok; });
-    } catch (e) {
-      if (fotoJurnal !== kini || e instanceof Batal) return;
-      isiUlang(kini.el, h('p', { class: 'kecil' }, e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Foto gagal dimuat.'), h('button', { type: 'button', class: 'tombol ringkas', onclick: muat }, 'Coba lagi'));
-    }
-  };
-  kini.siap = muat();
+  if (!refs.length) return null;
+  const kini = fotoJurnal = { kunci, url: [], el: h('div', { class: 'foto-jurnal' + (banyak ? ' banyak' : '') }) };
+  kini.siap = Promise.all(refs.map((ref, i) => {
+    const w = h('div'), muat = async () => {
+      isiUlang(w, h('p', { class: 'kecil', role: 'status' }, 'Memuat foto…'));
+      try {
+        const isi = await ambilFoto(ref, banyak);
+        if (fotoJurnal !== kini) return;
+        const u = URL.createObjectURL(isi); kini.url.push(u);
+        const g1 = h('img', { src: u, alt: 'Foto hari ini' });
+        isiUlang(w, h('button', { type: 'button', 'aria-label': 'Buka foto hari ini' + (banyak ? ' ' + (i + 1) : ''), onclick: () => lihatFoto({ refs, judul: 'Foto hari ini', mulai: i }) }, g1));
+        await new Promise(ok => { g1.onload = g1.onerror = ok; });
+      } catch (e) {
+        if (fotoJurnal !== kini || e instanceof Batal) return;
+        isiUlang(w, pesanFoto(e, muat));
+      }
+    };
+    kini.el.append(w);
+    return muat();
+  }));
   return kini.el;
 }
 function gambarJurnal() {
   const { baris: x, contoh } = catatanHarian('journal_logs'), ada = adaJurnal(x);
-  if (perluIsi('jurnal', x)) { JURNAL.forEach(([k, id]) => { $(id).value = (x && x[k]) || ''; }); S.ubahJurnal = false; aturFoto('jurnal', x && x.foto); potretIsian('jurnal'); }
+  if (perluIsi('jurnal', x)) { JURNAL.forEach(([k, id]) => { $(id).value = (x && x[k]) || ''; }); S.ubahJurnal = false; aturFoto('jurnal', fotoDari(x)); potretIsian('jurnal'); }
   const tulis = !ada || S.ubahJurnal;   // yang sudah disimpan terlipat menjadi tampilan baca
   $('jurnal-submit-label').textContent = ada ? 'Perbarui jurnal hari ini' : 'Simpan jurnal hari ini';
   $('jurnal-status-badge').textContent = !S.hari ? '…' : ada ? 'Tersimpan' : 'Belum diisi';
   $('jurnal-baca').hidden = tulis; $('jurnal-ubah').hidden = tulis; $('jurnal-form').hidden = !tulis;
   $('jurnal-batal').hidden = $('jurnal-delete').hidden = !(tulis && ada);
   isiUlang($('jurnal-baca'), tulis ? [] : JURNAL.filter(([k]) => adaIsi(x[k])).map(([k]) =>
-    h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, NAMA_JURNAL[k]), ...x[k].split(/\n+/).filter(adaIsi).map(t => h('p', {}, t)))).concat(gambarFotoJurnal(x.foto) || []));
+    h('div', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, NAMA_JURNAL[k]), ...x[k].split(/\n+/).filter(adaIsi).map(t => h('p', {}, t)))).concat(gambarFotoJurnal(fotoDari(x)) || []));
   $('jurnal-contoh').hidden = !contoh;
   $('jurnal-contoh').textContent = contoh ? 'Contoh: ' + contoh.syukur + ' Simpan jurnal asli untuk menggantinya.' : '';
   gambarCerita();
@@ -3866,8 +4648,8 @@ function pasangJurnal() {
   tautanHapus($('jurnal-delete'), async () => {
     const x = catatanHarian('journal_logs').baris;
     if (adaIsi(x.cerita)) {
-      tandaiIsi('cerita', await simpanBaris('journal_logs', x.id, Object.assign({}, JURNAL_KOSONG, x.foto ? { foto: null } : null)));
-      if (x.foto) buangFoto(x.foto);
+      tandaiIsi('cerita', await simpanBaris('journal_logs', x.id, Object.assign({}, JURNAL_KOSONG, fotoDari(x).length ? kolomFoto([]) : null)));
+      fotoDari(x).forEach(buangFoto);
     } else await hapusBaris('journal_logs', x.id);
     gambar(); kabari('Jurnal dihapus.');
   });
@@ -4628,7 +5410,7 @@ function gambarPengaturan() {
   $('menu-jadwal').textContent = S.blok.filter(b => !b.is_demo && b.active).length + ' aktif';
   $('menu-air').textContent = angka(p.water_target) + ' ml';
   $('menu-user').hidden = p.role !== 'Admin';
-  gambarBlok();
+  gambarBlok(); gambarDrive();
   if (bagian === 'user') gambarAdmin();
   const lama = dataLamaPerangkat();
   $('lama-perangkat').hidden = !lama;
@@ -4765,7 +5547,7 @@ async function susunArsip() {
   const data = {};
   for (const t of TABEL_DATA) data[t] = await ambilSemua(t, null, null, false);
   for (const t of TABEL_SEHAT) data[t] = await ambilSehat(t);
-  Object.values(data).forEach(d => d.forEach(x => { delete x.foto; }));   // fotonya tidak ikut arsip, jadi namanya juga tidak
+  Object.values(data).forEach(d => d.forEach(x => { delete x.foto; delete x.foto_daftar; }));   // fotonya tidak ikut arsip, jadi namanya juga tidak
   return { aplikasi: 'log-aktivitas', versi: 2, user_id: S.uid, email: S.profil.email, diekspor_pada: new Date().toISOString(), data };
 }
 async function pulihkan() {
@@ -4975,7 +5757,12 @@ function pasangPengaturan() {
     location.hash = '#/pengaturan';
     kabari('Kata sandi diganti.');
   });
-  $('logout-btn').onclick = async () => { if (await bolehLanjut()) keluar('Kamu sudah keluar.'); };
+  let tahuFoto = false;
+  $('logout-btn').onclick = async () => {
+    if (!await bolehLanjut()) return;
+    if (KIRIM.size && !tahuFoto) { tahuFoto = true; setTimeout(() => { tahuFoto = false; }, 8000); kabari(KIRIM.size + ' foto belum terkirim ke Google Drive. Tunggu sampai selesai, atau ketuk Keluar sekali lagi; pengirimannya baru dilanjutkan setelah kamu masuk lagi di HP ini.', 'galat'); return; }
+    keluar('Kamu sudah keluar.');
+  };
   $('fixed-tambah').onclick = bukaTambahBlok;
   $('fixed-cancel').onclick = tutupFormBlok;
   saatKirim($('fixed-form'), async () => {
