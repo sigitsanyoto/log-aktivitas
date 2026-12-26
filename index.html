@@ -4712,12 +4712,10 @@ function gambarAktivitas() {
   }
   function detail(a) {
     if (D && D.entri && D.entri.id === a.id) return h('div', { 'data-slot': '' });
-    // emosi dan pemicu tetap ada di isiannya, di Momen, dan di Analisa
-    const ket = gabung(rentangJam(a), a.duration_minutes && lamaTertulis(a.duration_minutes), a.physical_note && 'Fisik: ' + a.physical_note);
+    // hanya judul, cerita, dan foto; jam, durasi, emosi, dan pemicu tetap ada di isiannya, di Momen, dan di Analisa
     return h('div', { class: 'detail' }, h('div', { class: 'isi-butir' }, h('span', {}, a.name),
-      adaIsi(ket) && h('span', { class: 'kecil' }, ket),
       adaIsi(a.note) && catatanRingkas(a.note, a.id, 'kecil'),
-      adaIsi(a.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + a.shift_tradeoff), fotoDari(a).length > 0 && h('div', {}, tombolFoto(fotoDari(a), a.name))),
+      fotoDari(a).length > 0 && h('div', {}, tombolFoto(fotoDari(a), a.name))),
       h('div', { class: 'aksi' }, !a.is_demo && tombolIkon('Edit detail ' + a.name, 'edit', () => bukaDetail(null, a)),
         tombolHapus('Hapus detail ' + a.name, async () => { await hapusBaris('activity_logs', a.id); if (D && D.entri && D.entri.id === a.id) resetAct(); gambar(); })));
   }
