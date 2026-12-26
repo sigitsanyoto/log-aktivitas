@@ -93,9 +93,9 @@ a { color: var(--primary); }
 .kotak { background: var(--low); border-radius: var(--r-md); padding: var(--md); min-width: 0; }
 .butir { background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-md); padding: var(--md); display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sm); }
 .butir.contoh { border-style: dashed; }
-.agenda { display: flex; flex-wrap: wrap; align-items: flex-start; border-top: 1px solid var(--outline-variant); }
-:is(#jadwal-list, #jadwal-lepas, #foto-list, #luring-rencana, #luring-catatan) { gap: 0; }
-.agenda:first-child, .label + .agenda { border-top: 0; }
+.bingkai-daftar { background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-lg); padding: 3px var(--lg); min-width: 0; }
+.bingkai-daftar > * + * { border-top: 1px solid var(--high); }
+.agenda { display: flex; flex-wrap: wrap; align-items: flex-start; }
 .agenda > .centang { flex: none; margin-left: -8px; padding: 12px 12px 12px 8px; }
 .agenda-kepala { position: relative; flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--md); padding: 13px 0; }
 .agenda-kepala > .judul-baris { flex: 1; min-width: 0; }
@@ -117,11 +117,13 @@ a { color: var(--primary); }
 .laci .pil:disabled { opacity: .45; }
 .pil.yakin { background: var(--error-container); border-color: var(--error-container); color: var(--on-error-container); }
 .agenda.tanpa-centang :is(.agenda-bawah, .foto-baris) { padding-left: 0; }
+.tanpa-centang > .laci { gap: 6px; }
+.tanpa-centang > .laci .pil { padding: 0 10px; }   /* keempatnya sebaris di layar 414 */
 .agenda.tanpa-centang .agenda-kepala { flex: 0 0 100%; align-items: flex-start; }
 .agenda.tanpa-centang .agenda-jam { padding-top: 1px; }
 .agenda-kepala > .isi-butir :is(label, button) { position: relative; z-index: 1; }   /* ceklis dan "Selengkapnya" tetap bisa diketuk */
 .agenda > .persiapan-nanti { padding: 12px 0; }
-#jadwal-lepas > .antar { border-top: 1px solid var(--outline-variant); padding: 8px 0; }
+#jadwal-lepas .bingkai-daftar > .antar { padding: 8px 0; }
 /* Yang sudah dicatat: baris bergaris tipis tanpa kotak (seperti Momen), supaya tidak serupa isian. --kiri = lebar kolom jam */
 .hasil { --kiri: 40px; min-width: 0; }
 .hasil > .label { margin: 4px 0 6px; }
@@ -2756,6 +2758,7 @@ const golongan = x => gabung(x.category !== NAMA[x.context_scope] && x.category,
 /* Baris di Rencana: centang, nama, jam di kanan. Tombol dan keterangannya ada di laci yang terbuka bila namanya diketuk, satu laci saja setiap kali.
    Kategori, konteks, prioritas, "Ad-hoc", dan pemicu sengaja tidak ditampilkan (tetap ada di isiannya dan dipakai Analisa). */
 let laciBuka = '';
+const bingkaiDaftar = (...baris) => baris.flat(Infinity).some(Boolean) && h('div', { class: 'bingkai-daftar' }, baris);
 function tataLaci() {
   $$('[data-laci]').forEach(el => {
     const buka = el.dataset.laci === laciBuka;
@@ -2852,7 +2855,7 @@ function gambarTugas() {
     .concat(adhoc.map(t => ({ jam: t.time_label, selesai: t.done, butir: () => butirTugas(t) })))
     .sort(urutJam(x => x.jam));
   const tampil = S.saring === 'belum' ? semua.filter(x => !x.selesai) : semua;
-  isiUlang(elJ, tampil.map(x => x.butir()),
+  isiUlang(elJ, bingkaiDaftar(tampil.map(x => x.butir())),
     !tampil.length && semua.length > 0 && kosongkan(lepas.length ? 'Tidak ada lagi rencana yang belum selesai.' : 'Semua rencana tanggal ini sudah selesai.'),
     !semua.length && jadwal.length > 0 && kosongkan('Semua jadwal dilepas dari tanggal ini.'),
     !jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan/jadwal' }, 'Susun jadwal ideal'), '.'));
@@ -2879,9 +2882,9 @@ function gambarTugas() {
       h('div', { class: 'antar' },
         h('span', { class: 'kecil' }, lepas.length + ' jadwal dilepas'),
         h('button', { type: 'button', class: 'tombol ringkas', 'aria-expanded': String(buka), onclick: () => { S.lihatLepas = !buka; gambar(); } }, buka ? 'Sembunyikan' : 'Tampilkan')),
-      buka && lepas.map(x => h('div', { class: 'antar' },
+      buka && bingkaiDaftar(lepas.map(x => h('div', { class: 'antar' },
         h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, x.blok.title), h('span', { class: 'kecil' }, x.blok.time_label)),
-        kembalikan([x], 'Kembalikan', 'Kembalikan ' + x.blok.title))),
+        kembalikan([x], 'Kembalikan', 'Kembalikan ' + x.blok.title)))),
       buka && lepas.length > 1 && kembalikan(lepas, 'Kembalikan semua', 'Kembalikan semua jadwal'));
   }
 
@@ -3931,7 +3934,7 @@ function gambarCatatan() {
   if (!S.hari) return isiUlang($('foto-list'), []);
   const { nanti, ingat, selesai: sudah } = bagiKini(), selesai = S.saring === 'belum' ? [] : sudah;
   const judul = teks => h('h3', { class: 'label', style: 'padding-top:8px' }, teks);
-  isiUlang($('foto-list'), nanti.length + ingat.length > 0 && [judul('Perlu diingat'), barisNanti(nanti, true), ingat.map(x => butir(x, true))], selesai.length > 0 && [judul('Catatan yang selesai'), selesai.map(x => butir(x, false))]);
+  isiUlang($('foto-list'), nanti.length + ingat.length > 0 && [judul('Perlu diingat'), bingkaiDaftar(barisNanti(nanti, true), ingat.map(x => butir(x, true)))], selesai.length > 0 && [judul('Catatan yang selesai'), bingkaiDaftar(selesai.map(x => butir(x, false)))]);
   if (S.sorot && S.sorot.k === 'foto') {   // dibuka dari Cari
     const el = 'foto-' + S.sorot.id;
     S.sorot = null;
@@ -5461,9 +5464,9 @@ function isiSalinan(X, iso) {
   const judul = teks => h('h3', { class: 'label', style: 'padding-top:8px' }, teks);
   const semua = X.tasks.concat(X.agenda || []), { milik, nanti, ingat: catatan } = bagiCatatan(X.ingat, semua, iso);
   const siap = (kunci, agenda) => (milik.get(kunci) || []).filter(x => terisiPersiapan(x, agenda)).map(x => bagianPersiapan(x, agenda, false));
-  const tampilCatatan = catatan.length + nanti.length > 0 && [judul('Perlu diingat'), barisNanti(nanti, false), catatan.map(x => h('div', { class: 'agenda tanpa-centang' }, h('div', { class: 'agenda-kepala' }, h('div', { class: 'isi-butir' },
+  const tampilCatatan = catatan.length + nanti.length > 0 && [judul('Perlu diingat'), bingkaiDaftar(barisNanti(nanti, false), catatan.map(x => h('div', { class: 'agenda tanpa-centang' }, h('div', { class: 'agenda-kepala' }, h('div', { class: 'isi-butir' },
     adaIsi(teksCatatan(x)) ? isiCatatan(x, false) : h('span', {}, 'Foto'),
-    h('span', { class: 'kecil' }, gabung(x.log_date === hariIni() ? 'Hari ini' : HARI_PENDEK[hariKe(x.log_date)] + ', ' + tglPanjang(x.log_date), fotoDari(x).length > 0 && 'Ada foto'))))))];
+    h('span', { class: 'kecil' }, gabung(x.log_date === hariIni() ? 'Hari ini' : HARI_PENDEK[hariKe(x.log_date)] + ', ' + tglPanjang(x.log_date), fotoDari(x).length > 0 && 'Ada foto')))))))];
   if (iso < X.dari || iso > X.sampai) return { hitung: '', rencana: kosongkan('Rencana tanggal ini tidak ada di salinan HP.'), catatan: tampilCatatan };
   const tasks = X.tasks.filter(t => t.task_date === iso), jadwal = barisJadwal(iso, tasks, [], false), lepas = jadwal.filter(x => dilewati(x.tugas)).length;
   const baris = jadwal.filter(x => !dilewati(x.tugas)).map(x => {
@@ -5472,7 +5475,7 @@ function isiSalinan(X, iso) {
   }).concat(tasks.filter(bukanBlok).map(t => ({ jam: t.time_label, selesai: t.done, adhoc: true, siap: siap('t' + t.id, { nama: t.title, tgl: iso, selesai: t.done, tugas: t }), judul: t.title, ket: t.time_label || '' }))).sort(urutJam(x => x.jam));
   return {
     hitung: baris.length ? baris.filter(x => x.selesai).length + ' dari ' + baris.length + ' selesai' : 'Belum ada rencana',
-    rencana: [baris.map(x => barisAgenda({ centang: h('input', { type: 'checkbox', checked: x.selesai, disabled: true }), nama: x.judul, adhoc: x.adhoc, selesai: x.selesai, jam: x.ket, siap: x.siap })),
+    rencana: [bingkaiDaftar(baris.map(x => barisAgenda({ centang: h('input', { type: 'checkbox', checked: x.selesai, disabled: true }), nama: x.judul, adhoc: x.adhoc, selesai: x.selesai, jam: x.ket, siap: x.siap }))),
       !baris.length && kosongkan('Belum ada rencana untuk tanggal ini.'), lepas > 0 && h('p', { class: 'kecil' }, lepas + ' jadwal dilepas')],
     catatan: tampilCatatan
   };
