@@ -268,19 +268,24 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .isi-catatan .cek-baris > .isi-baris { flex: 1; min-width: 0; }
 .isi-catatan .tautan { align-self: flex-start; min-height: 40px; padding-left: 0; font-size: 13px; }
 /* Persiapan di bawah agenda */
-.persiapan { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; margin: -10px 0 -8px; }
+.persiapan { flex: 0 0 100%; min-width: 0; margin: -4px 0; }
 .centang + .aksi + .persiapan, .centang + .persiapan { padding-left: 34px; }
-.butir > .persiapan:only-child { flex: 1; margin: -8px 0; }
-.persiapan-tambah { display: inline-block; margin: -10px -6px; padding: 10px 6px; font: inherit; color: var(--primary); }
-.persiapan-buka { align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 0 var(--sm) 0 0; font: 400 13px/20px var(--teks); color: var(--primary); }
-.persiapan-buka .ik { transition: transform 120ms ease-out; }
-.persiapan-buka[aria-expanded="true"] .ik { transform: rotate(90deg); }
-.persiapan > .kecil { margin: -8px 0 8px; }
-.persiapan-isi { padding-bottom: 4px; }
-.persiapan-isi > .aksi { align-items: center; margin: 0 0 0 -8px; }
-.persiapan-isi .ubah { padding: 0 8px; font: 400 13px/20px var(--teks); color: var(--primary); }
-.persiapan-isi .aksi button { min-height: 40px; }
-.persiapan-isi .ubah:disabled { cursor: default; opacity: .45; }
+.persiapan-nanti { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.persiapan-nanti > .persiapan { flex: none; width: 100%; margin: 0 0 -4px; }
+.pil { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px 0 8px; border: 1px solid var(--outline); border-radius: 99px; background: var(--lowest); font: 400 13px/20px var(--teks); color: var(--on-surface); white-space: nowrap; }
+.persiapan > .kecil { margin-top: 6px; }
+.baris-waktu { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.pil::after { content: ""; position: absolute; inset: -5px 0; }   /* bidang ketuknya lebih tinggi dari gambarnya */
+.pil .ik { width: 16px; height: 16px; }
+.pil.terisi { border-color: var(--adhoc); color: var(--adhoc); }
+.pil.terkunci { border-color: var(--outline-variant); background: var(--low); color: var(--on-surface-variant); }
+.pil:is(.terisi, .terkunci) { padding-right: 8px; }
+.persiapan-buka .panah { transform: rotate(90deg); transition: transform 120ms ease-out; }
+.persiapan-buka[aria-expanded="true"] .panah { transform: rotate(-90deg); }
+.persiapan > .aksi { align-items: center; margin: 0 0 0 -8px; }
+.persiapan .ubah { padding: 0 8px; font: 400 13px/20px var(--teks); color: var(--primary); }
+.persiapan .aksi button { min-height: 40px; }
+.persiapan .ubah:disabled { cursor: default; opacity: .45; }
 .satu-baris { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
 
 /* Pesan */
@@ -417,9 +422,9 @@ a.tombol { text-decoration: none; }
 #pdf-tutup { flex: none; min-height: 44px; padding-left: var(--lg); padding-right: var(--lg); }
 #pdf-isi { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
 #pdf-isi canvas { display: block; width: 100%; height: 100%; }
-#tanya { width: min(384px, calc(100vw - 32px)); padding: var(--xl) var(--lg) var(--md); border: 0; border-radius: var(--r-lg); background: var(--lowest); color: var(--on-surface); }
-#tanya[open] { display: flex; flex-direction: column; gap: var(--md); }
-#tanya::backdrop { background: rgba(27, 27, 30, .45); }
+#tanya, #tanya-hapus { width: min(384px, calc(100vw - 32px)); padding: var(--xl) var(--lg) var(--md); border: 0; border-radius: var(--r-lg); background: var(--lowest); color: var(--on-surface); }
+#tanya[open], #tanya-hapus[open] { display: flex; flex-direction: column; gap: var(--md); }
+#tanya::backdrop, #tanya-hapus::backdrop { background: rgba(27, 27, 30, .45); }
 .pdf-halaman { width: 100%; max-width: 720px; margin: 0 auto; }
 .pdf-pesan { padding: var(--xl) var(--lg); display: flex; flex-direction: column; align-items: center; gap: var(--md); text-align: center; }
 button { touch-action: manipulation; }   /* ketukan cepat tidak memperbesar layar */
@@ -468,6 +473,8 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 <symbol id="i-chevron_left" viewBox="0 -960 960 960"><path d="M561-240 320-481l241-241 43 43-198 198 198 198-43 43Z"/></symbol>
 <symbol id="i-chevron_right" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></symbol>
 <symbol id="i-content_copy" viewBox="0 -960 960 960"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-620h60v620h500v60H180Zm120-180v-560 560Z"/></symbol>
+<symbol id="i-lock" viewBox="0 -960 960 960"><path fill="none" stroke="currentColor" stroke-width="64" stroke-linejoin="round" d="M210-560h540v430H210ZM330-560v-130a150 150 0 0 1 300 0v130"/></symbol>
+<symbol id="i-check" viewBox="0 -960 960 960"><path fill="none" stroke="currentColor" stroke-width="72" d="M180-470l200 200 400-420"/></symbol>
 <symbol id="i-delete" viewBox="0 -960 960 960"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-41v-60h188v-30h264v30h188v60h-41v570q0 24-18 42t-42 18H261Zm438-630H261v570h438v-570ZM367-266h60v-399h-60v399Zm166 0h60v-399h-60v399ZM261-750v570-570Z"/></symbol>
 <symbol id="i-download" viewBox="0 -960 960 960"><path d="M480-313 287-506l43-43 120 120v-371h60v371l120-120 43 43-193 193ZM220-160q-24 0-42-18t-18-42v-143h60v143h520v-143h60v143q0 24-18 42t-42 18H220Z"/></symbol>
 <symbol id="i-edit" viewBox="0 -960 960 960"><path d="M180-180h44l472-471-44-44-472 471v44Zm-60 60v-128l575-574q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L248-120H120Zm659-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z"/></symbol>
@@ -1272,6 +1279,12 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 </dialog>
 
 <!-- Ditanyakan sebelum isian yang belum disimpan terbuang -->
+<dialog id="tanya-hapus" aria-labelledby="tanya-hapus-judul">
+  <h2 id="tanya-hapus-judul" class="judul"></h2>
+  <p id="tanya-hapus-isi"></p>
+  <button id="tanya-hapus-ya" type="button" class="tombol utama">Ya, hapus keduanya</button>
+  <button id="tanya-hapus-batal" type="button" class="tautan" style="min-height:44px">Batal</button>
+</dialog>
 <dialog id="tanya" aria-labelledby="tanya-judul">
   <h2 id="tanya-judul" class="judul">Ada isian yang belum disimpan</h2>
   <p id="tanya-isi"></p>
@@ -2159,7 +2172,7 @@ let memasangSesi = false; // sedang memasang token dari tautan (khusus script.go
 function bersihkanState() {
   if ($('pdf-baca').open) $('pdf-baca').close();
   ['hubungkan', 'foto-lihat', 'galeri'].forEach(id => { if ($(id).open) $(id).close(); });
-  if ($('tanya').open) $('tanya').close('');
+  ['tanya', 'tanya-hapus'].forEach(id => { if ($(id).open) $(id).close(''); });
   putusDrive.abort(); putusDrive = new AbortController(); izinKini = null; hitungKirim.total = hitungKirim.beres = 0;
   [simpananFoto, simpananKecil, simpananLayar, LETAK, KIRIM, folderDrive].forEach(m => m.clear());   // foto yang belum terkirim tetap ada di gudang HP
   epok++;
@@ -2652,6 +2665,8 @@ function pasangKerangka() {
   setInterval(segarkanKepala, 60000);   // sapaan dan tanggal ikut berganti walau layar dibiarkan terbuka
   window.addEventListener('online', () => { if (S.galatHari && !isianTertunda(ISIAN_HARIAN).length) muatHari(S.tanggal); });
   window.addEventListener('beforeunload', e => { if (layarKini === 'app' && isianTertunda().length) { e.preventDefault(); e.returnValue = ''; } });
+  $('tanya-hapus-ya').onclick = () => $('tanya-hapus').close('ya');
+  $('tanya-hapus-batal').onclick = () => $('tanya-hapus').close('');
   $('tanya-kembali').onclick = () => $('tanya').close('kembali');
   $('tanya-buang').onclick = () => $('tanya').close('buang');
   window.addEventListener('hashchange', () => { tutupMenuJadwal(); if (layarKini !== 'app') return;
@@ -2727,6 +2742,13 @@ function aturKategori(id, nilai, pertahankan) {
 }
 /* Kategori lama "Pribadi" tidak ditulis dua kali bila konteksnya juga Pribadi */
 const golongan = x => gabung(x.category !== NAMA[x.context_scope] && x.category, NAMA[x.context_scope]);
+/* Baris di bawah nama agenda: jam, tombol Persiapan, dan tandanya; turun ke baris berikutnya hanya bila tidak muat.
+   Kategori, konteks, dan prioritas sengaja tidak ditampilkan (tetap ada di isiannya dan dipakai Analisa). Yang ditulis sendiri tetap tampil: di baris jam, atau di bawahnya bila ada tombolnya. */
+function barisWaktu(waktu, ditulis, tombol, ...tanda) {
+  const ada = [].concat(tombol || []).length > 0;
+  return [h('span', { class: 'baris-waktu' }, adaIsi(gabung(waktu, !ada && ditulis)) && h('span', { class: 'kecil' }, gabung(waktu, !ada && ditulis)), tombol, tanda),
+    ada && adaIsi(gabung(ditulis)) && h('span', { class: 'kecil' }, gabung(ditulis))];
+}
 const badgeDuluan = () => h('span', { class: 'lencana duluan' }, 'Kerjakan Duluan');
 
 /* ============================================================
@@ -2831,12 +2853,11 @@ function gambarTugas() {
       el.title = 'Lepas dari tanggal ini';
       return namaSaatDitekan(el, 'Lepas dari tanggal ini');
     };
-    const agenda = { nama: b.title, tgl: S.tanggal, kolom: { fixed_task_id: b.id } }, milik = (siap.get('b' + b.id) || []).filter(y => terisiPersiapan(y, agenda));
+    const agenda = { nama: b.title, tgl: S.tanggal, selesai, kolom: { fixed_task_id: b.id } }, milik = (siap.get('b' + b.id) || []).filter(y => terisiPersiapan(y, agenda)).map(y => bagianPersiapan(y, agenda, true));
     return h('div', { class: 'butir' + (b.is_demo ? ' contoh' : '') + (milik.length ? ' berlapis' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
         h('span', { class: 'judul-baris' }, b.title),
-        h('span', { class: 'kecil' }, b.time_label, !b.is_demo && !selesai && !milik.length && [' • ', tombolPersiapan(agenda)], ' • ' + gabung(golongan({ category: (t && t.category) || b.category, context_scope: (t && t.context_scope) || b.context_scope }), NAMA[tier], t && t.parent_goal, mnt > 0 && 'Log ' + lamaTertulis(mnt))),
-        h('span', { class: 'baris', style: 'flex-wrap:wrap;gap:4px' },
+        barisWaktu(b.time_label, [t && t.parent_goal, mnt > 0 && 'Log ' + lamaTertulis(mnt)], milik.length ? milik.map(y => y.tombol) : !b.is_demo && !selesai && tombolPersiapan(agenda),
           !selesai && tier === 'wajib_sekarang' && badgeDuluan(),
           digeser && h('span', { class: 'lencana' }, t.time_label ? 'Digeser ke ' + t.time_label : 'Digeser, jam belum ditentukan'),
           x.luarHari && h('span', { class: 'lencana' }, 'Dari hari lain'),
@@ -2846,7 +2867,7 @@ function gambarTugas() {
         !b.is_demo && !selesai && !digeser && tombolIkon('Geser jadwal ' + b.title, 'event_repeat', () => bukaTugas(t || rancangan(b), true)),
         !b.is_demo && !selesai && tombolLepas(),
         !b.is_demo && t && tombolIkon('Edit catatan jadwal ' + b.title, 'edit', () => bukaTugas(t))),
-      milik.map(y => barisPersiapan(y, agenda, true)));
+      milik.map(y => y.isi));
   }
 
   function butirTugas(t) {
@@ -2854,18 +2875,17 @@ function gambarTugas() {
     const cb = h('input', { type: 'checkbox', checked: t.done, onchange: () => aksi(cb, async () => {
       try { await simpanBaris('tasks', t.id, { done: cb.checked }); await ikutkanPersiapan(persiapanDi('t' + t.id), cb.checked); } finally { gambar(); }
     }) });
-    const agenda = { nama: t.title, tgl: S.tanggal, tugas: t, kolom: { task_id: t.id } }, milik = (siap.get('t' + t.id) || []).filter(y => terisiPersiapan(y, agenda));
+    const agenda = { nama: t.title, tgl: S.tanggal, selesai: t.done, tugas: t, kolom: { task_id: t.id } }, milik = (siap.get('t' + t.id) || []).filter(y => terisiPersiapan(y, agenda)).map(y => bagianPersiapan(y, agenda, true));
     return h('div', { class: 'butir' + (t.is_demo ? ' contoh' : '') + (fotoDari(t).length || milik.length ? ' berfoto' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
         h('span', { class: 'judul-baris judul-adhoc' }, t.title),
-        h('span', { class: 'kecil' }, adaIsi(t.time_label) && [t.time_label, ' • '], !t.is_demo && !t.done && !milik.length && [tombolPersiapan(agenda), ' • '], gabung('Ad-hoc', golongan(t), NAMA[t.priority_tier] || ('Prioritas ' + t.priority), t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + lamaTertulis(mnt))),
-        h('span', { class: 'baris', style: 'flex-wrap:wrap;gap:4px' },
+        barisWaktu([t.time_label, 'Ad-hoc'], [t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + lamaTertulis(mnt)], milik.length ? milik.map(y => y.tombol) : !t.is_demo && !t.done && tombolPersiapan(agenda),
           !t.done && t.priority_tier === 'wajib_sekarang' && badgeDuluan(),
           !t.schedule_fit && h('span', { class: 'lencana' }, 'Belum dikategorikan'), lencanaContoh(t)),
         adaIsi(t.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + t.shift_tradeoff))),
       h('div', { class: 'aksi' },
         !t.is_demo && tombolIkon('Edit kegiatan ' + t.title, 'edit', () => bukaTugas(t)),
-        tombolHapus('Hapus kegiatan ' + t.title, () => hapusRencana(t))), milik.map(y => barisPersiapan(y, agenda, true)), barisFoto(fotoDari(t), t.title));
+        milik.length ? tombolIkon('Hapus kegiatan ' + t.title, 'delete', () => aksi(null, () => hapusRencana(t, true))) : tombolHapus('Hapus kegiatan ' + t.title, () => hapusRencana(t))), milik.map(y => y.isi), barisFoto(fotoDari(t), t.title));
   }
   isiUlang($('daftar-tugas-besar'), Array.from(new Set(tasks.map(t => (t.parent_goal || '').trim()).filter(Boolean))).map(v => h('option', { value: v })));
   isiUlang($('daftar-pemicu'), Array.from(new Set(tasks.concat(entri).map(t => (t.adhoc_trigger || '').trim()).filter(Boolean))).map(v => h('option', { value: v })));
@@ -2897,17 +2917,26 @@ async function tandaiBanyak(daftar, tidak) {
   // form yang sedang mengubah jadwal yang baru dilepas ditutup
   if (tidak && S.edit.tugas && daftar.some(x => String(x.blok.id) === String(S.edit.tugas.fixed_task_id))) resetTugas();
 }
-async function hapusRencana(t) {
+/* Persiapannya dihapus lebih dulu, supaya tidak tertinggal sebagai catatan bila sinyal putus di tengah jalan */
+async function hapusRencana(t, tanya) {
+  if (tanya && !await tanyaHapus(t)) return;
   await selesaiCentang();
   const siap = persiapanDi('t' + t.id);
-  await hapusBaris('tasks', t.id);
+  for (const x of siap) await hapusBaris('foto_catatan', x.id);
+  try { await hapusBaris('tasks', t.id); } catch (e) { gambar(); throw e; }
   S.hari.activity_logs.forEach(a => { if (a.task_id === t.id) a.task_id = null; });   // detailnya tidak ikut terhapus
-  S.ingat.concat(S.hari.foto_catatan).forEach(x => { if (x.task_id === t.id) x.task_id = null; });
-  await jadiCatatan(siap, t.title);
   if (S.edit.tugas && S.edit.tugas.id === t.id) resetTugas();
   if (untukF && untukF.kolom && untukF.kolom.task_id === t.id || S.edit.foto && siap.some(x => x.id === S.edit.foto.id)) resetFoto();
   gambar();
-  if (siap.some(x => x.diingat)) kabari('Kegiatan dihapus. Persiapannya sekarang ada di "Perlu diingat".');
+  if (tanya) kabari('Kegiatan dan persiapannya dihapus.');
+}
+function tanyaHapus(t) {
+  const d = $('tanya-hapus');
+  if (d.open) return Promise.resolve(false);
+  $('tanya-hapus-judul').textContent = 'Hapus ' + t.title + ' beserta persiapannya?';
+  $('tanya-hapus-isi').textContent = 'Keduanya tidak bisa dikembalikan.' + (S.hari.activity_logs.some(a => a.task_id === t.id) ? ' Detail yang sudah ditulis di Aktivitas tetap ada.' : '');
+  d.returnValue = '';
+  return new Promise(ok => { d.addEventListener('close', () => ok(d.returnValue === 'ya'), { once: true }); d.showModal(); });
 }
 
 /* Form ini tersembunyi sampai tombol "+", pensil, atau ikon geser diketuk, dan tertutup lagi setelah disimpan atau dibatalkan.
@@ -3022,7 +3051,7 @@ function pasangTugas() {
     const siap = !b && lama && tgl !== lama.task_date ? persiapanDi('t' + lama.id) : [];
     const jadi = await simpanDenganFoto('tugas', lama, kolom => simpanBaris('tasks', id, Object.assign(isi, kolom)));
     // catatannya menjadi persiapan kegiatan ini. Kegiatannya sudah tersimpan; tanpa tautan ini catatannya tetap utuh.
-    if (dariFoto) await simpanBaris('foto_catatan', dariFoto.id, Object.assign({ task_id: jadi.id, log_date: tgl }, dariFoto.fixed_task_id && { fixed_task_id: null })).catch(() => {});
+    if (dariFoto) await simpanBaris('foto_catatan', dariFoto.id, Object.assign({ task_id: jadi.id, log_date: tgl }, tanpaJudul(dariFoto, nama), dariFoto.fixed_task_id && { fixed_task_id: null })).catch(() => {});
     await Promise.all(siap.map(x => simpanBaris('foto_catatan', x.id, { log_date: tgl }).catch(() => {})));   // ikut pindah tanggal
     await samakanDetail(lama && Object.assign({}, lama), jadi);
     resetTugas(); gambar(); if (S.modul === 'tugas') window.scrollTo(0, gulirT);
@@ -3367,6 +3396,10 @@ function pasangFoto() {
   saatKirim($('foto-form'), async () => {
     wajibTermuat();
     const lama = S.edit.foto || null, untuk = untukF, F = FOTO.foto, judul = $('foto-nama').value.trim(), isi = rapikanDaftar($('foto-judul').value);
+    if (untuk) {
+      const agenda = agendaDari(lama || Object.assign({ log_date: untuk.tgl }, untuk.kolom), S.hari.tasks.concat(S.agenda));
+      if (agenda && agenda.selesai) throw new Galat('Kegiatannya sudah selesai, jadi persiapannya terkunci. Hapus dulu centang kegiatannya.');
+    }
     if (untuk && !isi) { $('foto-judul').focus(); throw new Galat('Tulis dulu apa yang perlu disiapkan.'); }
     if (!judul && !isi && !F.isi.length && !F.sibuk) { $('foto-judul').focus(); throw new Galat('Tulis catatannya dulu, atau tambahkan foto.'); }
     await selesaiCentang();
@@ -3755,7 +3788,7 @@ function bukaFormFoto(x, untuk) {
   untukF = untuk || null;
   $('foto-judul-form').textContent = untuk ? 'Persiapan' : x ? 'Ubah catatan' : 'Catatan'; $('foto-submit-label').textContent = untuk ? 'Simpan persiapan' : x ? 'Simpan perubahan' : 'Simpan catatan';
   $('foto-keterangan').textContent = untuk ? 'Untuk ' + untuk.nama + ', ' + tanggalSingkat(untuk.tgl) + '.' : 'Untuk yang perlu diingat. Tetap tampil di Rencana sampai kamu ketuk "Sudah".';
-  $('foto-nama-wadah').hidden = !!untuk && !(x && adaIsi(x.judul)); document.querySelector('[data-foto="foto"]').hidden = !!untuk && !fotoDari(x).length;
+  $('foto-nama-wadah').hidden = !!untuk; document.querySelector('[data-foto="foto"]').hidden = !!untuk && !fotoDari(x).length;
   if (untuk && !x && !$('foto-judul').value) { $('foto-judul').value = '☐ '; tumbuhkan($('foto-judul')); potretIsian('foto'); }   // langsung berbentuk ceklis
   $('foto-form').hidden = false;
   if (!x) { const e = $('foto-judul'); e.focus({ preventScroll: true }); if (untuk) e.setSelectionRange(e.value.length, e.value.length); }
@@ -3891,7 +3924,7 @@ function gambarCatatan() {
 }
 /* ---- Persiapan: catatan yang menginduk ke satu agenda di satu tanggal ----
    Ad-hoc: task_id. Jadwal ideal: fixed_task_id + log_date, jadi tidak perlu membuat baris di tasks dan Rekap tidak berubah.
-   log_date = tanggal agendanya. diingat = agendanya belum selesai. Bila agendanya dihapus, persiapannya kembali menjadi catatan biasa. */
+   log_date = tanggal agendanya. diingat = agendanya belum selesai. Agendanya selesai = terkunci. Ad-hoc dihapus = ikut terhapus. */
 const persiapanBuka = new Set();   // yang daftarnya sedang terbuka
 const adaPersiapan = x => !!(x.task_id || x.fixed_task_id);
 /* ada = agendanya memang tampil di tanggal itu */
@@ -3905,10 +3938,9 @@ function agendaDari(x, tasks) {
   const t = tasks.find(y => y.task_date === x.log_date && String(y.fixed_task_id) === String(b.id));
   return { nama: b.title, tgl: x.log_date, selesai: !!t && (t.done || dilewati(t)), ada: !!t || terjadwal(b, x.log_date) };
 }
-/* Foto dan judul yang sudah ada di kegiatannya tidak diulang; bila tidak ada isi lain, tidak ada yang perlu ditampilkan */
+/* Judulnya selalu nama agenda, dan foto yang sudah ada di kegiatannya tidak diulang; bila tidak ada isi lain, tidak ada yang perlu ditampilkan */
 const fotoPersiapan = (x, agenda) => fotoDari(x).filter(r => !fotoDari(agenda.tugas).includes(r));
-const judulPersiapan = (x, agenda) => adaIsi(x.judul) && x.judul.trim() !== agenda.nama ? x.judul.trim() : '';
-const terisiPersiapan = (x, agenda) => adaIsi(x.isi) || !!judulPersiapan(x, agenda) || fotoPersiapan(x, agenda).length > 0;
+const terisiPersiapan = (x, agenda) => adaIsi(x.isi) || fotoPersiapan(x, agenda).length > 0;
 /* Catatan dan persiapan untuk satu tanggal. tasks = kegiatan tanggal itu dan agenda persiapan di tanggal lain.
    { milik: 't12' atau 'b3' -> persiapannya, nanti: [{ x, agenda }] yang harinya belum tiba, ingat, selesai: catatan biasa } */
 function bagiCatatan(daftar, tasks, iso) {
@@ -3930,16 +3962,18 @@ const persiapanDi = kunci => bagiKini().milik.get(kunci) || [];
 /* "Sab, 2 Jan"; tahunnya hanya bila bukan tahun ini */
 const tanggalSingkat = iso => HARI_PENDEK[hariKe(iso)] + ', ' + (pecah(iso)[0] === pecah(hariIni())[0] ? tglPendek(iso) : tglPanjang(iso));
 
-const tombolPersiapan = untuk => h('button', { type: 'button', class: 'persiapan-tambah', 'aria-label': 'Tambah persiapan untuk ' + untuk.nama,
-  onclick: e => { e.preventDefault(); bukaPersiapan(untuk, null); } }, '+ Persiapan');   // tombolnya di dalam baris centang: ketukannya tidak boleh ikut mencentang
-/* Satu baris "Persiapan · 2 dari 3"; diketuk, daftarnya terbuka di tempat. aktif = bisa dicentang dan diubah. */
-function barisPersiapan(x, agenda, aktif, nanti) {
-  const diubah = !!S.edit.foto && S.edit.foto.id === x.id, tulisan = h('span'), hitung = () => { const n = jumlahCentang(x); tulisan.textContent = 'Persiapan' + (n && ' · ' + n); };
-  const isi = h('div', { class: 'persiapan-isi isi-catatan' },
-    judulPersiapan(x, agenda) && h('span', {}, judulPersiapan(x, agenda)),
-    (x.isi || '').split('\n').map((b, no) => adaIsi(b) && barisTulis(x, b, no, aktif && !diubah, hitung)),
+/* Tombol lonjong: belum diisi (abu-abu, +), terisi (biru), agendanya selesai (gembok). Letaknya di dalam baris centang, jadi ketukannya tidak boleh ikut mencentang. */
+const pilPersiapan = (kelas, label, saat, ...isi) => h('button', { type: 'button', class: 'pil ' + kelas, 'aria-label': label, onclick: e => { e.preventDefault(); saat(); } }, isi);
+const tombolPersiapan = untuk => pilPersiapan('persiapan-tambah', 'Tambah persiapan untuk ' + untuk.nama, () => bukaPersiapan(untuk, null), ikon('add'), 'Persiapan');
+/* { tombol, isi }: "Persiapan · 2 dari 3", dan daftarnya yang terbuka bila diketuk. aktif = boleh dicentang dan diubah, kecuali agendanya sudah selesai. */
+function bagianPersiapan(x, agenda, aktif) {
+  const kunci = !!agenda.selesai, bisa = aktif && !kunci, diubah = !!S.edit.foto && S.edit.foto.id === x.id, tulisan = h('span');
+  const hitung = () => { const n = jumlahCentang(x); tulisan.textContent = 'Persiapan' + (n && ' · ' + n); };
+  const isi = h('div', { class: 'persiapan isi-catatan', id: 'foto-' + x.id },
+    (x.isi || '').split('\n').map((b, no) => adaIsi(b) && barisTulis(x, b, no, bisa && !diubah, hitung)),
     tombolFoto(fotoPersiapan(x, agenda), 'persiapan ' + agenda.nama),
-    aktif && h('div', { class: 'aksi' },
+    kunci && aktif && h('span', { class: 'kecil' }, 'Terkunci karena kegiatannya selesai. Perubahan ditulis di detail Aktivitas.'),
+    bisa && h('div', { class: 'aksi' },
       h('button', { type: 'button', class: 'ubah', disabled: diubah, 'aria-label': 'Ubah persiapan ' + agenda.nama, onclick: () => bukaPersiapan(agenda, x) }, 'Ubah'),
       tombolHapus('Hapus persiapan ' + agenda.nama, async () => {
         await selesaiCentang();
@@ -3947,12 +3981,15 @@ function barisPersiapan(x, agenda, aktif, nanti) {
         if (S.edit.foto && S.edit.foto.id === x.id) resetFoto();
         gambar(); kabari('Persiapan dihapus.');
       })));
-  const tombol = h('button', { type: 'button', class: 'persiapan-buka', onclick: () => { if (persiapanBuka.has(x.id)) persiapanBuka.delete(x.id); else persiapanBuka.add(x.id); tata(); } }, tulisan, ikon('chevron_right'));
+  const tombol = pilPersiapan('persiapan-buka ' + (kunci ? 'terkunci' : 'terisi'), null, () => { if (persiapanBuka.has(x.id)) persiapanBuka.delete(x.id); else persiapanBuka.add(x.id); tata(); },
+    ikon(kunci ? 'lock' : 'check'), tulisan, kunci && h('span', { class: 'sr' }, ' (terkunci)'), ikon('chevron_right', 'panah'));
+  tombol.dataset.persiapan = x.id;
   const tata = () => { isi.hidden = !persiapanBuka.has(x.id); tombol.setAttribute('aria-expanded', String(!isi.hidden)); };
   hitung(); tata();
-  return h('div', { class: 'persiapan', id: 'foto-' + x.id }, tombol, nanti && h('span', { class: 'kecil' }, 'untuk ' + agenda.nama + ', ' + tanggalSingkat(agenda.tgl)), isi);
+  return { tombol, isi };
 }
-const barisNanti = (daftar, aktif) => daftar.map(({ x, agenda }) => h('div', { class: 'butir' }, barisPersiapan(x, agenda, aktif, true)));
+const barisNanti = (daftar, aktif) => daftar.map(({ x, agenda }) => { const b = bagianPersiapan(x, agenda, aktif);
+  return h('div', { class: 'butir' }, h('div', { class: 'persiapan-nanti' }, b.tombol, h('span', { class: 'kecil' }, 'untuk ' + agenda.nama + ', ' + tanggalSingkat(agenda.tgl)), b.isi)); });
 /* untuk = { nama, tgl, kolom }: agendanya */
 async function bukaPersiapan(untuk, x) {
   if (!x && !$('foto-form').hidden && !S.edit.foto && untukF && untukF.nama === untuk.nama && untukF.tgl === untuk.tgl) return bukaFormFoto(null, untuk);   // sedang ditulis: dilanjutkan
@@ -3967,27 +4004,33 @@ async function ikutkanPersiapan(daftar, selesai) {
   await selesaiCentang();
   await Promise.all(ubah.map(x => simpanBaris('foto_catatan', x.id, { diingat: !selesai, log_date: iso }).catch(() => {})));
 }
-/* Agendanya dihapus: persiapannya tidak ikut hilang, tetapi menjadi catatan biasa */
+/* Catatan yang menjadi persiapan memakai nama agendanya, jadi judulnya dilepas: di kolom judul, atau baris pertama isinya bila itu yang menjadi nama kegiatan */
+function tanpaJudul(x, nama) {
+  const polos = t => t.trim().replace(/\s*:$/, '').toLowerCase(), [awal, ...sisa] = (x.isi || '').trim().split('\n'), isi = sisa.join('\n').trim();
+  if (adaIsi(x.judul)) return adaIsi(x.isi) || fotoDari(x).length ? { judul: null } : {};   // hanya judul: basis data tidak menerima catatan kosong
+  return isi && !uraiBaris(awal).jenis && polos(awal) === polos(nama) ? { isi } : {};
+}
+/* Jadwal idealnya dihapus dari daftar: persiapannya menjadi catatan biasa */
 async function jadiCatatan(daftar, nama) {
-  await Promise.all(daftar.map(x => simpanBaris('foto_catatan', x.id, Object.assign({ task_id: null, judul: x.judul || ('Persiapan ' + nama).slice(0, 200), log_date: x.log_date < hariIni() ? x.log_date : hariIni() },
+  await Promise.all(daftar.map(x => simpanBaris('foto_catatan', x.id, Object.assign({ task_id: null, judul: ('Persiapan ' + nama).slice(0, 200), log_date: x.log_date < hariIni() ? x.log_date : hariIni() },
     x.fixed_task_id && { fixed_task_id: null })).catch(() => {})));
 }
 /* Detail di Aktivitas: yang dicentang dimasukkan ke kotak catatan sebagai daftar, dan masih bisa diubah sebelum disimpan */
-function persiapanDetail() {
-  const D = S.detail, a = D && D.entri;
-  return !D || !S.hari ? [] : persiapanDi(D.kunci || (a.fixed_task_id ? 'b' + a.fixed_task_id : 't' + a.task_id)).flatMap(butirDicentang);
-}
+const kunciDetail = () => { const D = S.detail, a = D && D.entri; return !D ? '' : D.kunci || (a.fixed_task_id ? 'b' + a.fixed_task_id : 't' + a.task_id); };
+const persiapanDetail = () => S.detail && S.hari ? persiapanDi(kunciDetail()).flatMap(butirDicentang) : [];
 function ambilPersiapan() {
-  const e = $('act-note'), ada = new Set(e.value.split('\n').map(b => uraiBaris(b).isi.trim().toLowerCase()));
+  const e = $('act-note'), kunci = kunciDetail(), ini = S.detail.entri;
+  const lain = S.hari.activity_logs.filter(a => (a.fixed_task_id ? 'b' + a.fixed_task_id : 't' + a.task_id) === kunci && !(ini && a.id === ini.id)).map(a => a.note || '');
+  const ada = new Set([e.value].concat(lain).join('\n').split('\n').map(b => uraiBaris(b).isi.trim().toLowerCase()));
   const baru = persiapanDetail().filter(b => !ada.has(b.toLowerCase()));
-  if (!baru.length) return kabari('Semua yang dicentang sudah ada di catatan.');
+  if (!baru.length) return kabari('Semua yang dicentang sudah ada di detail.');
   e.value = [rapikanDaftar(e.value)].filter(adaIsi).concat(baru.map(b => '• ' + b)).join('\n');
   e.dispatchEvent(new Event('input', { bubbles: true }));
 }
 /* Di "Salin lengkap" */
 function salinanPersiapan(x, tasks) {
   const n = jumlahCentang(x);
-  return '- untuk ' + agendaDari(x, tasks).nama + (n ? ' (' + n + ' dicentang)' : '') + teksCatatan(x).trim().split('\n').filter(adaIsi).map(b => '\n    ' + b.trim()).join('');
+  return '- untuk ' + agendaDari(x, tasks).nama + (n ? ' (' + n + ' dicentang)' : '') + (x.isi || '').trim().split('\n').filter(adaIsi).map(b => '\n    ' + b.trim()).join('');
 }
 /* Di Momen hari ini. Foto yang sudah tampil di kegiatannya pada hari itu tidak diulang. */
 function momenCatatan(x, tasks) {
@@ -4641,11 +4684,11 @@ function gambarAktivitas() {
   }
 
   function rencana(g) {
-    const selesai = !!(g.tugas && g.tugas.done), sumber = g.tugas || g.blok;
+    const selesai = !!(g.tugas && g.tugas.done);
     return h('div', { class: 'rencana' + (g.contoh ? ' contoh' : '') },
       h('div', { class: 'antar', style: 'align-items:flex-start' },
         h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' + (g.blok ? '' : ' judul-adhoc') }, g.nama),
-          h('span', { class: 'kecil' }, gabung(jamRencana(g), !g.blok && 'Ad-hoc', golongan(sumber), selesai ? 'selesai' : dilewati(g.tugas) && 'tidak dikerjakan')), lencanaContoh(g.contoh && { is_demo: true })),
+          h('span', { class: 'kecil' }, gabung(jamRencana(g), !g.blok && 'Ad-hoc', selesai ? 'selesai' : dilewati(g.tugas) && 'tidak dikerjakan')), lencanaContoh(g.contoh && { is_demo: true })),
         !g.contoh && h('button', { type: 'button', class: 'tombol ringkas', style: 'flex:none', 'aria-label': 'Tambah detail untuk ' + g.nama, onclick: () => bukaDetail(g.kunci, null) }, '+ Detail')),
       g.entri.length > 0 && h('div', { class: 'daftar-detail' }, g.entri.map(detail)),
       D && D.kunci === g.kunci && !D.entri && h('div', { 'data-slot': '' }));
@@ -5378,7 +5421,7 @@ function waktuSalinan(w) {
 function isiSalinan(X, iso) {
   const judul = teks => h('h3', { class: 'label', style: 'padding-top:8px' }, teks);
   const semua = X.tasks.concat(X.agenda || []), { milik, nanti, ingat: catatan } = bagiCatatan(X.ingat, semua, iso);
-  const siap = (kunci, agenda) => (milik.get(kunci) || []).filter(x => terisiPersiapan(x, agenda)).map(x => barisPersiapan(x, agenda, false));
+  const siap = (kunci, agenda) => (milik.get(kunci) || []).filter(x => terisiPersiapan(x, agenda)).map(x => bagianPersiapan(x, agenda, false));
   const tampilCatatan = catatan.length + nanti.length > 0 && [judul('Perlu diingat'), barisNanti(nanti, false), catatan.map(x => h('div', { class: 'butir' }, h('div', { class: 'isi-butir' },
     adaIsi(teksCatatan(x)) ? isiCatatan(x, false) : h('span', {}, 'Foto'),
     h('span', { class: 'kecil' }, gabung(x.log_date === hariIni() ? 'Hari ini' : HARI_PENDEK[hariKe(x.log_date)] + ', ' + tglPanjang(x.log_date), fotoDari(x).length > 0 && 'Ada foto')))))];
@@ -5386,12 +5429,12 @@ function isiSalinan(X, iso) {
   const tasks = X.tasks.filter(t => t.task_date === iso), jadwal = barisJadwal(iso, tasks, [], false), lepas = jadwal.filter(x => dilewati(x.tugas)).length;
   const baris = jadwal.filter(x => !dilewati(x.tugas)).map(x => {
     const t = x.tugas, digeser = t && t.schedule_fit === 'geser_slot';
-    return { jam: jamHariIni(x), selesai: !!(t && t.done), siap: siap('b' + x.blok.id, { nama: x.blok.title, tgl: iso }), judul: x.blok.title, ket: gabung(x.blok.time_label, golongan({ category: (t && t.category) || x.blok.category, context_scope: (t && t.context_scope) || x.blok.context_scope }), digeser && (t.time_label ? 'Digeser ke ' + t.time_label : 'Digeser, jam belum ditentukan')) };
-  }).concat(tasks.filter(bukanBlok).map(t => ({ jam: t.time_label, selesai: t.done, adhoc: true, siap: siap('t' + t.id, { nama: t.title, tgl: iso, tugas: t }), judul: t.title, ket: gabung(t.time_label, 'Ad-hoc', golongan(t)) }))).sort(urutJam(x => x.jam));
+    return { jam: jamHariIni(x), selesai: !!(t && t.done), siap: siap('b' + x.blok.id, { nama: x.blok.title, tgl: iso, selesai: !!(t && t.done) }), judul: x.blok.title, ket: gabung(x.blok.time_label, digeser && (t.time_label ? 'Digeser ke ' + t.time_label : 'Digeser, jam belum ditentukan')) };
+  }).concat(tasks.filter(bukanBlok).map(t => ({ jam: t.time_label, selesai: t.done, adhoc: true, siap: siap('t' + t.id, { nama: t.title, tgl: iso, selesai: t.done, tugas: t }), judul: t.title, ket: gabung(t.time_label, 'Ad-hoc') }))).sort(urutJam(x => x.jam));
   return {
     hitung: baris.length ? baris.filter(x => x.selesai).length + ' dari ' + baris.length + ' selesai' : 'Belum ada rencana',
     rencana: [baris.map(x => h('div', { class: 'butir berlapis' }, h('label', { class: 'centang' }, h('input', { type: 'checkbox', checked: x.selesai, disabled: true }),
-      h('span', { class: 'isi-butir' }, h('span', { class: 'judul-baris' + (x.adhoc ? ' judul-adhoc' : '') }, x.judul), h('span', { class: 'kecil' }, x.ket))), x.siap)),
+      h('span', { class: 'isi-butir' }, h('span', { class: 'judul-baris' + (x.adhoc ? ' judul-adhoc' : '') }, x.judul), barisWaktu(x.ket, null, x.siap.map(y => y.tombol)))), x.siap.map(y => y.isi))),
       !baris.length && kosongkan('Belum ada rencana untuk tanggal ini.'), lepas > 0 && h('p', { class: 'kecil' }, lepas + ' jadwal dilepas')],
     catatan: tampilCatatan
   };
@@ -5412,7 +5455,7 @@ function pasangSinyal() {
   window.addEventListener('online', cekSinyal);
   window.addEventListener('offline', cekSinyal);
   document.addEventListener('click', e => {
-    if (!document.body.classList.contains('tanpa-sinyal') || !e.target.closest(DITAHAN)) return;
+    if (!document.body.classList.contains('tanpa-sinyal') || !e.target.closest(DITAHAN) || e.target.closest('.persiapan-buka')) return;
     e.preventDefault(); e.stopPropagation();
     kabari('Belum ada sinyal. Coba lagi setelah tersambung.');
   }, true);
@@ -6121,8 +6164,8 @@ function catatanHari(iso, H, tidurNanti) {
   if (tanpaJam.length) L.push('Tanpa jam:', ...tanpaJam);
   L.push(...barisSuasana(j).map(b => (b[0] === 'Kebaikan' ? 'Kebaikan hari itu' : b[0]) + ': ' + b[1].toLowerCase()));
   if (adaJurnal(j)) L.push('Jurnal:', ...isiJurnal(j).map(b => '- ' + b));
-  const siap = H.foto_catatan.filter(x => adaPersiapan(x) && agendaDari(x, H.tasks)), catatan = H.foto_catatan.filter(x => !siap.includes(x));
-  if (siap.length) L.push('Persiapan:', ...siap.sort((a, b) => a.id - b.id).map(x => salinanPersiapan(x, H.tasks)));
+  const siap = H.foto_catatan.filter(x => adaPersiapan(x) && agendaDari(x, H.tasks)), catatan = H.foto_catatan.filter(x => !siap.includes(x)), berisi = siap.filter(x => adaIsi(x.isi));
+  if (berisi.length) L.push('Persiapan:', ...berisi.sort((a, b) => a.id - b.id).map(x => salinanPersiapan(x, H.tasks)));
   if (catatan.length) L.push('Catatan yang perlu diingat:', ...catatan.sort((a, b) => a.id - b.id).map(salinanCatatan));
   if (kosong.length) L.push('Belum dicatat: ' + kosong.join('; '));
   return L.join('\n');
@@ -6494,7 +6537,8 @@ function kumpulkanCari(d) {
   d.olahraga_logs.forEach(x => { const r = [x.durasi_detik && durasiTertulis(x.durasi_detik)].concat(rincianOlahraga(x), rasaBadan(x), x.note); t('or', 'kesehatan', x.log_date, x.time_label, judulOlahraga(x), gabung(x.time_label, r), x, ['olahraga', judulOlahraga(x), x.durasi_detik && fmtDurasi(x.durasi_detik)].concat(r)); });
   d.cek_kesehatan.forEach(x => { const r = teksCek(x); t('cek', 'kesehatan', x.log_date, x.time_label, r.join(', '), gabung(x.time_label, rasaBadan(x), x.note), x, ['cek kesehatan tensi', rasaBadan(x), x.note].concat(r)); });
   d.foto_catatan.forEach(x => { const refs = fotoDari(x), agenda = adaPersiapan(x) && agendaDari(x, d.tasks), nama = agenda && 'Persiapan ' + agenda.nama;
-    t('foto', 'tugas', x.log_date, '', nama || judulCatatan(x) || 'Foto', gabung(agenda ? jumlahCentang(x) && jumlahCentang(x) + ' dicentang' : x.diingat ? 'Perlu diingat' : 'Selesai', refs.length > 0 && 'Ada foto'), x, ['catatan', refs.length > 0 && 'foto', nama, teksCatatan(x)]); });
+    if (agenda && !terisiPersiapan(x, agenda)) return;
+    t('foto', 'tugas', x.log_date, '', nama || judulCatatan(x) || 'Foto', gabung(agenda ? jumlahCentang(x) && jumlahCentang(x) + ' dicentang' : x.diingat ? 'Perlu diingat' : 'Selesai', refs.length > 0 && 'Ada foto'), x, ['catatan', refs.length > 0 && 'foto', nama, agenda ? x.isi : teksCatatan(x)]); });
   return r.sort((a, b) => a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : (b.jam < a.jam ? -1 : 1));
 }
 async function gambarCari() {
