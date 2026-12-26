@@ -124,9 +124,6 @@ select.isian { padding-right: 36px; background-image: url("data:image/svg+xml,%3
 .jam .isian { padding-left: 44px; }
 .jam-kini { position: absolute; left: 0; top: 0; width: 42px; height: 44px; display: grid; place-items: center; color: var(--on-surface-variant); border-radius: var(--r-md); }
 .jam-kini:hover { color: var(--primary); }
-.jam.berteks { display: flex; gap: var(--sm); }
-.jam.berteks .isian { padding-left: var(--md); }
-.jam.berteks .tombol { flex: none; }
 input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--primary); flex: none; }
 .centang { display: flex; gap: var(--md); align-items: flex-start; cursor: pointer; flex: 1; min-width: 0; }
 .centang-kecil { display: flex; gap: var(--sm); align-items: center; padding: var(--sm) var(--md); background: var(--low); border-radius: var(--r-md); cursor: pointer; }
@@ -198,7 +195,8 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .navigasi a[aria-current="page"] { border: 1.5px solid transparent; background: linear-gradient(var(--lowest), var(--lowest)) padding-box, var(--garis-warna) border-box; }
 @media (max-width: 359px) { .judul-app { font-size: 25px; } .navigasi { gap: 2px; } .navigasi a { font-size: 11.5px; } }
 
-@media (max-width: 359px) { .dua:has(> label > input[type="date"]) { grid-template-columns: minmax(0, 1fr); } .hari-grup.hari-grup { grid-template-columns: repeat(4, minmax(0, 1fr)); } .jam:not(.berteks) > .isian.isian { padding: var(--sm) 4px var(--sm) 40px; } }
+@media (max-width: 413px) { .jam-kategori { grid-template-columns: minmax(0, 1fr) 160px; gap: 8px; } .jam-kategori select { padding-left: 10px; padding-right: 30px; } .jam-kategori .jam > input { padding-left: 40px; padding-right: 4px; } }
+@media (max-width: 359px) { .jam-kategori { grid-template-columns: minmax(0, 1fr); gap: var(--md); } .dua:has(> label > input[type="date"]) { grid-template-columns: minmax(0, 1fr); } .hari-grup.hari-grup { grid-template-columns: repeat(4, minmax(0, 1fr)); } .jam > .isian.isian { padding: var(--sm) 4px var(--sm) 40px; } }
 /* Layar sangat sempit: tampilan HP yang diperbesar (Android), atau HP kecil dengan huruf besar */
 @media (max-width: 319px) { .judul-app { font-size: 22px; } .navigasi a { font-size: 10px; } .dua { grid-template-columns: minmax(0, 1fr); } .tombol.ringkas { white-space: normal; padding-inline: 4px; } #tambah-menu { right: -44px; } }
 
@@ -983,11 +981,13 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <fieldset><legend class="label" style="margin-bottom:4px">Jenis</legend><div class="keping-grup rata berdua">
           <label class="keping"><input type="radio" name="fin-type" value="Keluar" checked><span>Keluar</span></label>
           <label class="keping"><input type="radio" name="fin-type" value="Masuk"><span>Masuk</span></label></div></fieldset>
-        <fieldset><legend class="label" style="margin-bottom:4px">Kategori</legend><div id="fin-kategori" class="keping-grup"></div></fieldset>
+        <div class="dua jam-kategori">
+          <label class="tumpuk-xs"><span class="label">Jam</span><span class="jam" data-jam="fin-time" data-kini></span></label>
+          <label class="tumpuk-xs"><span class="label">Kategori</span><select id="fin-kategori" class="isian"></select></label>
+        </div>
         <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span>
           <input id="fin-note" class="isian" type="text" maxlength="300" placeholder="mis. makan siang, bensin"></label>
         <div data-foto="fin"></div>
-        <label class="tumpuk-xs"><span class="label">Jam (opsional)</span><span class="jam" data-jam="fin-time" data-teks="Sekarang"></span></label>
         <div class="baris"><button class="tombol utama" type="submit"><span id="fin-submit-label">Catat transaksi</span></button>
           <button id="fin-cancel" class="tombol" type="button" hidden>Batal</button></div>
       </form>
@@ -2618,10 +2618,8 @@ function pasangKerangka() {
     const id = w.dataset.jam;
     const input = h('input', { id, class: 'isian angka', type: 'text', inputmode: 'decimal', autocomplete: 'off', maxlength: 5, placeholder: w.dataset.contoh || 'jj.mm' });
     input.addEventListener('blur', () => { try { input.value = rapikanJam(input.value) || ''; } catch (e) { kabari(e.message, 'galat'); } input.dispatchEvent(new Event('change')); });
-    const teks = w.dataset.teks;
-    if (teks) w.classList.add('berteks');
-    w.append(input, h('button', { type: 'button', class: teks ? 'tombol' : 'jam-kini', 'aria-label': teks ? null : 'Isi jam sekarang', title: 'Isi jam sekarang',
-      onclick: e => { e.preventDefault(); input.value = jamKini(); input.dispatchEvent(new Event('input')); input.dispatchEvent(new Event('change')); } }, teks || ikon(w.dataset.ikon || 'schedule')));
+    w.append(input, h('button', { type: 'button', class: 'jam-kini', 'aria-label': 'Isi jam sekarang', title: 'Isi jam sekarang',
+      onclick: e => { e.preventDefault(); input.value = jamKini(); input.dispatchEvent(new Event('input')); input.dispatchEvent(new Event('change')); } }, ikon(w.dataset.ikon || 'schedule')));
   });
   $$('[data-keping]').forEach(w => {
     PILIHAN[w.dataset.keping].forEach(([nilai, label]) => w.append(
@@ -5737,8 +5735,7 @@ function perKategori(d, jenis) {
   return Array.from(m).sort((a, b) => b[1] - a[1]);
 }
 function gambarKategori(pilih) {
-  isiUlang($('fin-kategori'), KATEGORI_UANG[nilaiKeping('fin-type')].map(k =>
-    h('label', { class: 'keping' }, h('input', { type: 'radio', name: 'fin-kategori', value: k, checked: k === pilih }), h('span', {}, k))));
+  isiUlang($('fin-kategori'), h('option', { value: '' }, 'Pilih...'), KATEGORI_UANG[nilaiKeping('fin-type')].map(k => h('option', { value: k, selected: k === pilih }, k)));
 }
 const formatJumlah = e => {
   const s = e.target.value;
@@ -5757,10 +5754,10 @@ function pasangKeuangan() {
     kosongkan: () => { $('fin-time').value = ''; aturKeping('fin-type', 'Keluar'); gambarKategori(null); $('fin-amount').value = ''; $('fin-note').value = ''; },
     isi: x => { $('fin-time').value = x.time_label || ''; aturKeping('fin-type', x.tx_type); gambarKategori(x.kategori); $('fin-amount').value = angka(x.amount); $('fin-note').value = x.note; },
     baca: () => {
-      const amount = uraiRupiah($('fin-amount').value), lama = S.edit.fin, tx_type = nilaiKeping('fin-type'), kategori = nilaiKeping('fin-kategori');
+      const amount = uraiRupiah($('fin-amount').value), lama = S.edit.fin, tx_type = nilaiKeping('fin-type'), kategori = $('fin-kategori').value || null;
       // transaksi lama yang belum berkategori boleh diubah tanpa memilih kategori
       if (!kategori && !(lama && !lama.kategori && lama.tx_type === tx_type)) throw new Galat('Pilih kategorinya.');
-      return { time_label: rapikanJam($('fin-time').value), tx_type, amount, kategori, note: $('fin-note').value.trim() };
+      return { time_label: lama ? rapikanJam($('fin-time').value) : jamAtauKini('fin-time'), tx_type, amount, kategori, note: $('fin-note').value.trim() };
     } });
   $('batas-buka').onclick = () => {
     if (!$('batas-form').hidden) return tutupBatas();
@@ -5796,6 +5793,7 @@ async function muatUang(bulan) {
   if (S.modul === 'keuangan') gambarKeuangan();
 }
 function gambarKeuangan() {
+  contohJam($('fin-form'));
   gambarUangBulan();
   if (!S.hari) { isiUlang($('fin-list'), kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); return; }
   const semua = S.hari.finance_logs.slice().sort(urutJam(x => x.time_label));
