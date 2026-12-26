@@ -126,6 +126,11 @@ a { color: var(--primary); }
 .agenda-kepala > .isi-butir :is(label, button) { position: relative; z-index: 1; }   /* ceklis dan "Selengkapnya" tetap bisa diketuk */
 .agenda > .persiapan-nanti { padding: 12px 0; }
 #jadwal-lepas .bingkai-daftar > .antar { padding: 8px 0; }
+/* Rekening: nama di kiri, saldo atau tagihannya di kanan; tombolnya di laci seperti di Rencana */
+.rek-nilai { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+.rek-nilai > * { display: block; }
+.rek-tombol .tombol { min-height: 44px; padding-inline: 4px; }
+@media (max-width: 359px) { .dari-ke { grid-template-columns: minmax(0, 1fr); } }
 /* Yang sudah dicatat: baris bergaris tipis tanpa kotak (seperti Momen), supaya tidak serupa isian. --kiri = lebar kolom jam */
 .hasil { --kiri: 40px; min-width: 0; }
 .hasil > .label { margin: 4px 0 6px; }
@@ -494,7 +499,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 <symbol id="i-volunteer_activism" viewBox="0 -960 960 960"><path d="M646-456 482-616q-29.32-27.74-49.66-61.49Q412-711.24 412-751q0-53 35-91t87-38q34 0 62 17.5t50 43.5q22-26 50-43.5t62-17.5q52 0 87 38t35 91q0 39.66-20.5 73.33T810-616L646-456Zm0-83 120-119q20.12-19.85 37.06-42.32T820-751q0-28-17.5-48.5T758-820q-20 0-37 11t-30 27l-45 55-45-55q-13-16-30-27t-37-11q-27 0-44.5 20.5T472-751q0 28.21 16.94 50.68T526-658l120 119ZM255-200l307 90 248-78q0-20-15.5-33.5T758-235H549q-16 0-31.5-2.5T487-245l-96-29 19-61 94 32q11 4 22.5 6t22.5 2h56q0-21-14-36.5T557-355l-218-83h-84v238ZM40-80v-418h298q5.33 0 10.67 1 5.33 1 10.33 3l218 82q38 14 64.5 45t26.5 72h90q50.83 0 86.42 37Q880-221 880-170v26L567-48l-312-89v57H40Zm60-60h94v-298h-94v298Zm546-587Z"/></symbol>
 <symbol id="i-favorite" viewBox="0 -960 960 960"><path d="m480-121-41-37q-105.77-97.12-174.88-167.56Q195-396 154-451.5T96.5-552Q80-597 80-643q0-90.15 60.5-150.58Q201-854 290-854q57 0 105.5 27t84.5 78q42-54 89-79.5T670-854q89 0 149.5 60.42Q880-733.15 880-643q0 46-16.5 91T806-451.5Q765-396 695.88-325.56 626.77-255.12 521-158l-41 37Zm0-79q101.24-93 166.62-159.5Q712-426 750.5-476t54-89.14q15.5-39.13 15.5-77.72 0-66.14-42-108.64T670.22-794q-51.52 0-95.37 31.5T504-674h-49q-26-56-69.85-88-43.85-32-95.37-32Q224-794 182-751.5t-42 108.82q0 38.68 15.5 78.18 15.5 39.5 54 90T314-358q66 66 166 158Zm0-297Z"/></symbol>
 <symbol id="i-nyenyak" viewBox="0 -960 960 960"><path d="M484-80q-84 0-157.5-32t-128-86.5Q144-253 112-326.5T80-484q0-146 93-257.5T410-880q-18 98 11 192.63 29 94.64 100 165.74 71 71.1 165.5 100.14Q781-392.45 880-410.47q-26 144.2-138 237.34Q630-80 484-80Zm0-60q100 0 182-57t132-145q-90-8-173-41.5T478.5-480Q415-543 382-625.5T341-797q-88 48-144.5 130.5T140-484q0 143.33 100.33 243.67Q340.67-140 484-140Zm-6-340ZM610-620v-54l172-166H620v-60h250v54L698-680h172v60H610Z"/></symbol>
-<symbol id="i-add" viewBox="0 -960 960 960"><path d="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z"/></symbol>
+<symbol id="i-wallet" viewBox="0 -960 960 960"><path d="M180-233v53-600 547Zm0 113q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v134h-60v-134H180v600h600v-133h60v133q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm358-173q-30.52 0-52.26-21.44Q464-335.89 464-366v-227q0-30.11 21.74-51.56Q507.48-666 538-666h270q30.53 0 52.26 21.44Q882-623.11 882-593v227q0 30.11-21.74 51.56Q838.53-293 808-293H538Zm284-60v-253H524v253h298Zm-124.5-81.96Q716-453.92 716-481q0-26.25-19-44.63Q678-544 652-544t-45 18.37q-19 18.38-19 44.63 0 27.08 18.74 46.04Q625.47-416 652.24-416q26.76 0 45.26-18.96Z"/></symbol><symbol id="i-add" viewBox="0 -960 960 960"><path d="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z"/></symbol>
 <symbol id="i-bar_chart" viewBox="0 -960 960 960"><path d="M660-160v-280h140v280H660Zm-250 0v-640h140v640H410Zm-250 0v-440h140v440H160Z"/></symbol>
 <symbol id="i-bedtime" viewBox="0 -960 960 960"><path d="M484-80q-84 0-157.5-32t-128-86.5Q144-253 112-326.5T80-484q0-146 93-257.5T410-880q-18 98 11 192.63 29 94.64 100 165.74 71 71.1 165.5 100.14Q781-392.45 880-410.47q-26 144.2-138 237.34Q630-80 484-80Zm0-60q100 0 182-57t132-145q-90-8-173-41.5T478.5-480Q415-543 382-625.5T341-797q-88 48-144.5 130.5T140-484q0 143.33 100.33 243.67Q340.67-140 484-140Zm-6-340Z"/></symbol>
 <symbol id="i-check_box" viewBox="0 -960 960 960"><path d="m419-321 289-289-43-43-246 246-119-119-43 43 162 162ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Z"/></symbol>
@@ -1034,6 +1039,9 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <label class="tumpuk-xs"><span class="label">Jam</span><span class="jam" data-jam="fin-time" data-kini></span></label>
           <label class="tumpuk-xs"><span class="label">Kategori</span><select id="fin-kategori" class="isian"></select></label>
         </div>
+        <div id="fin-rek-wrap" class="tumpuk-xs" hidden>
+          <label class="tumpuk-xs"><span id="fin-rek-label" class="label">Dari</span><select id="fin-rek" class="isian" data-dinamis></select></label>
+          <p id="fin-rek-info" class="kecil merah" role="status"></p></div>
         <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span>
           <input id="fin-note" class="isian" type="text" maxlength="300" placeholder="mis. makan siang, bensin"></label>
         <div data-foto="fin"></div>
@@ -1119,6 +1127,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <div class="tumpuk-xs tengah"><h2 id="menu-nama" class="judul" data-dinamis></h2><p id="menu-peran" class="kecil" data-dinamis></p></div>
       <div class="daftar-menu">
       <a class="baris-menu" href="#/pengaturan/jadwal"><svg class="ik" aria-hidden="true"><use href="#i-event_repeat"/></svg><span>Jadwal ideal</span><span id="menu-jadwal" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
+      <a class="baris-menu" href="#/pengaturan/rekening"><svg class="ik" aria-hidden="true"><use href="#i-wallet"/></svg><span>Rekening</span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
       <a class="baris-menu" href="#/pengaturan/profil"><svg class="ik" aria-hidden="true"><use href="#i-person"/></svg><span>Profil &amp; target air</span><span id="menu-air" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
       <a class="baris-menu" href="#/pengaturan/sandi"><svg class="ik" aria-hidden="true"><use href="#i-key"/></svg><span>Ubah kata sandi</span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
       <a class="baris-menu" href="#/pengaturan/drive"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Google Drive</span><span id="menu-drive" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></a>
@@ -1155,6 +1164,49 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <p class="kecil">Perangkat ini tetap masuk. Perangkat lain yang memakai akunmu perlu masuk lagi.</p>
       <p class="kecil">Lupa kata sandi lama? Hubungi Admin.</p>
     </form>
+
+    <section data-bagian="rekening" class="tumpuk-lg">
+      <div id="rek-atas" class="tumpuk" data-dinamis></div>
+      <form id="pindah-form" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" novalidate hidden>
+        <h3 id="pindah-judul" class="judul">Pindah</h3>
+        <label class="tumpuk-xs"><span class="label">Jumlah (Rp)</span><input id="pindah-amount" class="isian" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 500.000"></label>
+        <div class="dua dari-ke">
+          <label class="tumpuk-xs"><span class="label">Dari</span><select id="pindah-dari" class="isian" data-dinamis></select></label>
+          <label class="tumpuk-xs"><span class="label">Ke</span><select id="pindah-ke" class="isian" data-dinamis></select></label>
+        </div>
+        <p id="pindah-info" class="kecil" role="status" data-dinamis></p>
+        <div class="dua">
+          <label class="tumpuk-xs"><span class="label">Tanggal</span><input id="pindah-tgl" class="isian" type="date"></label>
+          <label class="tumpuk-xs"><span class="label">Jam</span><span class="jam" data-jam="pindah-time"></span></label>
+        </div>
+        <label class="tumpuk-xs"><span class="label">Biaya admin (Rp, opsional)</span><input id="pindah-biaya" class="isian" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 2.500"></label>
+        <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span><input id="pindah-note" class="isian" type="text" maxlength="300"></label>
+        <div class="baris"><button class="tombol utama" type="submit"><span id="pindah-submit-label">Simpan</span></button><button id="pindah-cancel" class="tombol" type="button">Batal</button></div>
+      </form>
+      <div id="rek-list" class="tumpuk" data-dinamis></div>
+      <button id="rek-tambah" type="button" class="tombol" aria-expanded="false" aria-controls="rek-form" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-add"/></svg>Tambah rekening</button>
+      <form id="rek-form" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)" novalidate hidden>
+        <h3 id="rek-judul" class="judul">Tambah rekening</h3>
+        <p id="rek-ket" class="kecil"></p>
+        <label id="rek-nama-wrap" class="tumpuk-xs"><span class="label">Nama</span><input id="rek-nama" class="isian" type="text" maxlength="40" autocomplete="off" placeholder="mis. BCA, Tunai, ShopeePay"></label>
+        <fieldset id="rek-jenis-wrap"><legend class="label" style="margin-bottom:4px">Jenis</legend><div class="keping-grup rata berdua">
+          <label class="keping"><input type="radio" name="rek-jenis" value="bank" checked><span>Bank</span></label>
+          <label class="keping"><input type="radio" name="rek-jenis" value="tunai"><span>Tunai</span></label>
+          <label class="keping"><input type="radio" name="rek-jenis" value="kartu"><span>Kartu kredit</span></label>
+          <label class="keping"><input type="radio" name="rek-jenis" value="dompet"><span>Dompet digital</span></label></div></fieldset>
+        <fieldset id="rek-bentuk-wrap"><legend class="label" style="margin-bottom:4px">Isinya</legend><div class="keping-grup rata berdua">
+          <label class="keping"><input type="radio" name="rek-bentuk" value="saldo" checked><span>Saldo, seperti ShopeePay</span></label>
+          <label class="keping"><input type="radio" name="rek-bentuk" value="tagihan"><span>Tagihan, seperti SPayLater</span></label></div></fieldset>
+        <label id="rek-saldo-wrap" class="tumpuk-xs"><span class="label">Saldo sekarang (Rp)</span><input id="rek-saldo" class="isian" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 1.500.000"></label>
+        <div id="rek-tagihan-wrap" class="tumpuk">
+          <label class="tumpuk-xs"><span class="label">Tagihan sekarang (Rp)</span><input id="rek-tagihan" class="isian" type="text" inputmode="numeric" autocomplete="off" placeholder="0 kalau tidak ada"></label>
+          <label class="tumpuk-xs"><span class="label">Sisa plafond (Rp)</span><input id="rek-sisa" class="isian" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 5.000.000"></label>
+        </div>
+        <label id="rek-tempo-wrap" class="tumpuk-xs"><span class="label">Tanggal jatuh tempo tiap bulan (opsional)</span><input id="rek-tempo" class="isian" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="mis. 5"></label>
+        <div class="baris"><button class="tombol utama" type="submit"><span id="rek-submit-label">Simpan rekening</span></button><button id="rek-cancel" class="tombol" type="button">Batal</button></div>
+      </form>
+      <div id="rek-riwayat" class="tumpuk" data-dinamis></div>
+    </section>
 
     <section data-bagian="jadwal" class="tumpuk">
       <p id="fixed-summary-label" class="kecil" data-dinamis></p>
@@ -1212,14 +1264,14 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <div class="kartu">
       <h3 class="judul">Cadangan otomatis</h3>
       <p id="cadangan-status" role="status" data-dinamis hidden></p>
-      <p class="kecil">Seminggu sekali, saat aplikasi dibuka, semua catatanmu disimpan ke folder "Log Aktivitas" di Google Drive milikmu. Fotonya tidak ikut. Lima cadangan terakhir disimpan, yang lebih lama masuk ke Sampah Drive.</p>
+      <p class="kecil">Seminggu sekali, saat aplikasi dibuka, semua catatanmu, termasuk saldo rekening, disimpan ke folder "Log Aktivitas" di Google Drive milikmu. Fotonya tidak ikut. Lima cadangan terakhir disimpan, yang lebih lama masuk ke Sampah Drive.</p>
       <button id="cadangan-kini" type="button" class="tombol" hidden>Cadangkan sekarang</button>
       <a id="cadangan-hubung" class="tombol" href="#/pengaturan/drive" hidden>Buka pengaturan Google Drive</a>
       <div id="cadangan-daftar" class="tumpuk-sm garis-atas" data-dinamis hidden></div>
     </div>
     <div class="kartu">
       <h3 class="judul">Arsip akun (JSON)</h3>
-      <p class="kecil">Untuk cadangan dan pemulihan akun ini saja. Arsip akun lain ditolak. Foto tidak ikut di arsip; yang di Google Drive tetap ada di Drive-mu.</p>
+      <p class="kecil">Untuk cadangan dan pemulihan akun ini saja. Saldo rekening ikut di dalamnya. Arsip akun lain ditolak. Foto tidak ikut di arsip; yang di Google Drive tetap ada di Drive-mu.</p>
       <div class="dua">
         <button id="backup-export-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-download"/></svg>Unduh</button>
         <button id="backup-copy-btn" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-content_copy"/></svg>Salin</button>
@@ -2174,6 +2226,7 @@ const stateKosong = () => ({
   edit: {}, admin: null, userBaru: null, ubahJurnal: false, ubahCerita: false, detail: null, lihatLepas: false,
   drive: null, cadangan: null, cadanganPeriksa: 0, mencadangkan: false, sehat: null, galatSehat: '', memuatSehat: false, banyak: {}, sorot: null,
   ingat: [], agenda: [], uangBulan: null, galatUang: null, memuatUang: '', batas: null,
+  rekening: null, riwayat: null, riwayatTampil: 10, rekBasi: false, memuatRek: null, galatRek: '', tanpaRek: false, lihatSembunyi: false,
   ikutHari: null, cariManual: false, rentangManual: false
 });
 let S = stateKosong();
@@ -2357,10 +2410,14 @@ function sesiHabis() {
 const galatJaringan = e => /fetch|network|load failed|timeout/i.test((e && e.message) || '') || (e && e.name === 'AuthRetryableFetchError');
 const TANPA_SEHAT = 'Halaman Kesehatan belum bisa dipakai karena basis data belum diperbarui. Jalankan migrasi_kesehatan.sql di Supabase.';
 const TANPA_UANG = 'Keuangan belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_keuangan.sql di Supabase.';
+const TANPA_REK = 'Rekening belum bisa dipakai karena basis data belum diperbarui. Jalankan migrasi_rekening.sql di Supabase.';
 const TANPA_FOTO = 'Foto belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_google_drive.sql di Supabase.';
 const TANPA_CATATAN = 'Catatan belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_catatan.sql di Supabase.';
 const TANPA_PERSIAPAN = 'Persiapan untuk jadwal belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_persiapan.sql di Supabase.';
 const PESAN_GALAT = [
+  [/could not find .*(rekening|simpan_pindah|pindah_id)|(rekening\w*|simpan_pindah|pindah_id)\b.* does not exist/i, TANPA_REK],
+  [/(insert or )?update on table .*violates foreign key constraint "(finance_logs_rekening|rekening_pindah_(dari|ke))_fk"|rekening_tidak_ada|pindah_tidak_ada/i, 'Rekening atau catatan itu sudah tidak ada. Muat ulang data lalu coba lagi.'],
+  [/violates check constraint "rekening_\w+"/i, 'Angka atau isian rekeningnya di luar batas wajar.'],
   [/'fixed_task_id' column of 'foto_catatan'|column .*foto_catatan\.fixed_task_id\b.* does not exist/i, TANPA_PERSIAPAN],
   [/'(isi|diingat|task_id)' column of 'foto_catatan'|column .*foto_catatan\.(isi|diingat|task_id)\b.* does not exist|null value in column "judul" of relation "foto_catatan"/i, TANPA_CATATAN],
   [/bucket not found|could not find the .*(foto|status_drive)|\bfoto\w*"? does not exist/i, TANPA_FOTO],
@@ -2484,11 +2541,14 @@ async function hapusBaris(tabel, id) {
   const dihapus = await panggil(() => sb.from(tabel).delete().eq('id', id).eq('user_id', S.uid).select());
   (dihapus || []).forEach(x => fotoDari(x).forEach(buangFoto));
   S.rentang = {}; jadwalkanSalinan(tabel);
+  if (tabel === 'finance_logs') S.rekBasi = true;
   if (tabel === 'foto_catatan') S.ingat = S.ingat.filter(x => x.id !== id);
   if (S.hari && S.hari[tabel]) S.hari[tabel] = S.hari[tabel].filter(x => x.id !== id);
 }
 function pasang(tabel, baris) {
+  if (tabel === 'finance_logs') catatTerakhir(baris);
   S.rentang = {}; jadwalkanSalinan(tabel);
+  if (tabel === 'finance_logs') S.rekBasi = true;
   if (tabel === 'foto_catatan') S.ingat = S.ingat.filter(x => x.id !== baris.id).concat(baris.diingat ? baris : []);
   if (tabel === 'tasks') S.agenda = S.agenda.filter(x => x.id !== baris.id).concat(baris);
   if (S.hari && S.hari[tabel]) {
@@ -2548,7 +2608,7 @@ function modulDariHash() {
   return NAMA_MODUL[m] ? m : 'beranda';
 }
 /* Profil & pengaturan: daftar menu, lalu satu bagian per halaman, mis. #/pengaturan/jadwal */
-const BAGIAN = { jadwal: 'Jadwal ideal', profil: 'Profil & target air', sandi: 'Ubah kata sandi', user: 'Manajemen user', arsip: 'Arsip data', contoh: 'Data contoh', drive: 'Google Drive' };
+const BAGIAN = { jadwal: 'Jadwal ideal', rekening: 'Rekening', profil: 'Profil & target air', sandi: 'Ubah kata sandi', user: 'Manajemen user', arsip: 'Arsip data', contoh: 'Data contoh', drive: 'Google Drive' };
 function bagianDariHash() {
   const [m, b] = location.hash.replace(/^#\/?/, '').split('/');
   return m === 'pengaturan' && Object.keys(BAGIAN).includes(b) ? b : '';
@@ -2602,6 +2662,7 @@ function segarkanKepala() {
 const ISIAN = [   // [kunci, form, nama, halaman]. Empat yang pertama diisi ulang setiap data tanggal dimuat.
   ['jurnal', 'jurnal-form', 'Jurnal', 'jurnal'], ['cerita', 'cerita-form', 'Cerita hari ini', 'jurnal'], ['ibadah', 'ibadah-form', 'Sholat 5 waktu', 'ibadah'], ['tidur', 'sleep-form', 'Tidur semalam', 'tidur'],
   ['lain', 'lain-form', 'Tidur lain', 'tidur'], ['water', 'water-form', 'Air putih', 'makanan'], ['food', 'food-form', 'Makanan/minuman', 'makanan'], ['fin', 'fin-form', 'Keuangan', 'keuangan'], ['batas', 'batas-form', 'Batas pengeluaran', 'keuangan'],
+  ['rek', 'rek-form', 'Rekening', 'pengaturan/rekening'], ['pindah', 'pindah-form', 'Pindah uang', 'pengaturan/rekening'],
   ['tugas', 'tugas-form', 'Rencana Kegiatan', 'tugas'], ['foto', 'foto-form', 'Catatan', 'tugas'], ['act', 'act-form', 'Detail aktivitas', 'aktivitas'], ['blok', 'fixed-form', 'Jadwal ideal', 'pengaturan/jadwal'],
   ['or', 'or-form', 'Olahraga', 'kesehatan'], ['cek', 'cek-form', 'Cek kesehatan', 'kesehatan'],
   ['userBaru', 'tambah-user-form', 'Tambah user', 'pengaturan/user']];
@@ -2684,7 +2745,7 @@ function pasangKerangka() {
   $('tanya-buang').onclick = () => $('tanya').close('buang');
   window.addEventListener('hashchange', () => { tutupMenuJadwal(); if (layarKini !== 'app') return;
     const asal = S.modul;
-    S.modul = modulDariHash(); S.bagian = bagianDariHash();
+    S.modul = modulDariHash(); S.bagian = bagianDariHash(); S.galatRek = '';
     if (S.bagian !== 'sandi') $('sandi-form').reset();   // kata sandi tidak ditinggal di halaman yang sudah ditutup
     if (S.bagian !== 'user' && !$('reset-form').hidden) tutupReset();
     if (S.bagian) S.kembali = asal === 'pengaturan' ? '#/pengaturan' : '#/' + asal;   // dari "Atur jadwal", Kembali berarti ke halaman tadi
@@ -2699,7 +2760,7 @@ function pasangKerangka() {
     const [profil, blok] = await Promise.all([
       panggil(() => sb.from('profiles').select('*').eq('id', S.uid).maybeSingle()), ambilBlok()]);
     if (!profil || profil.status !== 'Aktif') return keluar('Akun ini sedang dinonaktifkan. Hubungi Admin.', 'galat');
-    S.profil = profil; S.blok = blok; S.rentang = {}; S.admin = null; S.sehat = null; S.galatSehat = ''; S.uangBulan = S.galatUang = null;
+    S.profil = profil; S.blok = blok; S.rentang = {}; S.admin = null; S.sehat = null; S.galatSehat = ''; S.uangBulan = S.galatUang = null; basikanRek();
     await muatHari(S.tanggal);
     if (!S.galatHari) kabari('Data terbaru sudah dimuat.');
   });
@@ -4865,6 +4926,7 @@ function pasangDaftarSederhana(o) {
   $(o.kunci + '-cancel').onclick = o.reset;
   saatKirim($(o.kunci + '-form'), async () => {
     wajibTermuat();
+    if (o.siap) await o.siap();
     const isi = o.baca(), lama = S.edit[o.kunci] || null, id = lama ? lama.id : null;
     if (id === null) isi.log_date = S.tanggal;
     const simpan = kolom => simpanBaris(o.tabel, id, Object.assign(isi, kolom));
@@ -5951,15 +6013,17 @@ function tutupBatas() {
 }
 function pasangKeuangan() {
   ['fin-amount', 'batas-jumlah'].forEach(i => $(i).addEventListener('input', formatJumlah));
-  $$('input[name="fin-type"]').forEach(e => e.addEventListener('change', () => gambarKategori(null)));
-  uang = pasangDaftarSederhana({ kunci: 'fin', tabel: 'finance_logs', foto: true, tambah: 'Catat transaksi',
-    kosongkan: () => { $('fin-time').value = ''; aturKeping('fin-type', 'Keluar'); gambarKategori(null); $('fin-amount').value = ''; $('fin-note').value = ''; },
-    isi: x => { $('fin-time').value = x.time_label || ''; aturKeping('fin-type', x.tx_type); gambarKategori(x.kategori); $('fin-amount').value = angka(x.amount); $('fin-note').value = x.note; },
+  $$('input[name="fin-type"]').forEach(e => e.addEventListener('change', () => { gambarKategori(null); if (!S.edit.fin) rekPilih = null; gambarPilihRek(); }));
+  $('fin-rek').addEventListener('change', () => { rekPilih = $('fin-rek').value; ingatkanRek(); });
+  $('fin-amount').addEventListener('input', ingatkanRek);
+  uang = pasangDaftarSederhana({ kunci: 'fin', tabel: 'finance_logs', foto: true, tambah: 'Catat transaksi', siap: wajibRek,
+    kosongkan: () => { $('fin-time').value = ''; aturKeping('fin-type', 'Keluar'); gambarKategori(null); $('fin-amount').value = ''; $('fin-note').value = ''; rekPilih = null; gambarPilihRek(); },
+    isi: x => { $('fin-time').value = x.time_label || ''; aturKeping('fin-type', x.tx_type); gambarKategori(x.kategori); $('fin-amount').value = angka(x.amount); $('fin-note').value = x.note; rekPilih = x.rekening_id ? String(x.rekening_id) : ''; gambarPilihRek(); },
     baca: () => {
       const amount = uraiRupiah($('fin-amount').value), lama = S.edit.fin, tx_type = nilaiKeping('fin-type'), kategori = $('fin-kategori').value || null;
       // transaksi lama yang belum berkategori boleh diubah tanpa memilih kategori
       if (!kategori && !(lama && !lama.kategori && lama.tx_type === tx_type)) throw new Galat('Pilih kategorinya.');
-      return { time_label: lama ? rapikanJam($('fin-time').value) : jamAtauKini('fin-time'), tx_type, amount, kategori, note: $('fin-note').value.trim() };
+      return { time_label: lama ? rapikanJam($('fin-time').value) : jamAtauKini('fin-time'), tx_type, amount, kategori, note: $('fin-note').value.trim(), ...kolomRek(lama, tx_type) };
     } });
   $('batas-buka').onclick = () => {
     if (!$('batas-form').hidden) return tutupBatas();
@@ -5997,10 +6061,12 @@ async function muatUang(bulan) {
 function gambarKeuangan() {
   contohJam($('fin-form'));
   gambarUangBulan();
+  if (!S.rekening && !S.galatRek || S.rekBasi) muatRekening();
+  gambarPilihRek();
   if (!S.hari) { isiUlang($('fin-list'), kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); return; }
   const semua = S.hari.finance_logs.slice().sort(urutJam(x => x.time_label));
   $('fin-list').classList.toggle('tanpa-jam', !semua.some(x => x.time_label));   // jamnya opsional: tanpa jam sama sekali, kolomnya hilang
-  isiUlang($('fin-list'), daftarHasil(semua.map(x => uang.butir(x, adaIsi(x.note) ? x.note : kategoriUang(x), gabung(x.tx_type, adaIsi(x.note) && kategoriUang(x)),
+  isiUlang($('fin-list'), daftarHasil(semua.map(x => uang.butir(x, adaIsi(x.note) ? x.note : kategoriUang(x), gabung(x.tx_type, adaIsi(x.note) && kategoriUang(x), namaRek(x.rekening_id)),
     h('span', { class: 'nilai ' + (x.tx_type === 'Masuk' ? 'hijau' : 'merah') }, (x.tx_type === 'Masuk' ? '+' : '-') + rupiah(x.amount)))), 'Belum ada transaksi untuk tanggal ini.'));
 }
 function gambarUangBulan() {
@@ -6026,12 +6092,290 @@ function gambarUangBulan() {
     h('div', { class: 'batang', 'aria-hidden': 'true' }, h('div', { style: 'width:' + n / keluarRp * 100 + '%' }))))]);
 }
 
+/* ---- Rekening: Profil > Rekening, dan pilihan "Dari"/"Ke" di Keuangan ----
+   plafond terisi = rekening berupa tagihan (kartu kredit, paylater), jadi nilai = tagihannya. Kosong = nilai adalah saldonya.
+   Nilainya dihitung di basis data (daftar_rekening) dari angka awal, transaksi, dan perpindahan. Tidak ada saldo yang tampil di Keuangan. */
+const KELOMPOK_REK = [['Bank dan tunai', ['bank', 'tunai']], ['Kartu kredit', ['kartu']], ['Dompet digital', ['dompet']]];
+const tagih = r => r.plafond !== null;
+const tersedia = r => tagih(r) ? r.plafond - r.nilai : r.nilai;   // yang masih bisa dipakai
+const cariRek = id => (S.rekening || []).find(r => String(r.id) === String(id)) || null;
+const namaRek = id => { const r = id && cariRek(id); return r ? r.nama : ''; };
+const rekTampil = () => (S.rekening || []).filter(r => !r.sembunyi);
+const basikanRek = () => { S.rekBasi = true; S.riwayat = null; S.galatRek = ''; };
+const kelompokRek = (daftar, isi) => KELOMPOK_REK.map(([nama, jenis]) => [nama, daftar.filter(r => jenis.includes(r.jenis))]).filter(k => k[1].length).map(([nama, d]) => isi(nama, d));
+const pilihanRek = (el, daftar, pilih, kosong) => isiUlang(el, kosong && h('option', { value: '' }, kosong),
+  kelompokRek(daftar, (nama, d) => h('optgroup', { label: nama }, d.map(r => h('option', { value: r.id, selected: String(r.id) === pilih }, r.nama)))));
+
+/* Satu pemuatan pada satu waktu; yang meminta di tengah jalan menunggu hasil terbarunya */
+function muatRekening() {
+  const s = S;
+  if (!s.memuatRek) s.memuatRek = ambilRekening().finally(() => { s.memuatRek = null; });
+  return s.memuatRek;
+}
+async function ambilRekening() {
+  const ep = epok, halaman = () => S.modul === 'pengaturan' && S.bagian === 'rekening';
+  try {
+    do {
+      S.rekBasi = false;
+      const [daftar, riwayat] = await Promise.all([panggil(() => sb.rpc('daftar_rekening', {}, { get: true })), halaman() ? ambilRiwayat() : null]);
+      if (ep !== epok) return;
+      S.rekening = daftar; S.galatRek = ''; S.tanpaRek = false;
+      if (riwayat) S.riwayat = riwayat;
+    } while (S.rekBasi || halaman() && !S.riwayat);
+  } catch (e) {
+    if (ep !== epok || e instanceof Batal) return;
+    if (!(e instanceof Galat)) console.error(e);
+    S.rekBasi = false; S.tanpaRek = e.message === TANPA_REK;
+    S.galatRek = e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Rekening gagal dimuat.';
+  }
+  if (S.modul === 'keuangan') gambarKeuangan();
+  if (halaman()) gambarRekening();
+}
+/* Perpindahan terbaru beserta biaya adminnya, yang tersimpan sebagai transaksi di Keuangan */
+async function ambilRiwayat() {
+  const n = S.riwayatTampil;
+  const baris = await panggil(() => sb.from('rekening_pindah').select('*').eq('user_id', S.uid).order('log_date', { ascending: false }).order('id', { ascending: false }).range(0, n));
+  const id = baris.map(x => x.id), biaya = id.length ? await panggil(() => sb.from('finance_logs').select('*').eq('user_id', S.uid).in('pindah_id', id)) : [];
+  return { lagi: baris.length > n, baris: baris.slice(0, n).map(x => Object.assign(x, { biaya: biaya.find(b => b.pindah_id === x.id) || null })).sort(baruDulu) };
+}
+/* Biaya admin ikut berubah di Keuangan, jadi yang sudah termuat di sana dibaca ulang */
+async function segarkanUang() {
+  S.rentang = {}; S.uangBulan = S.galatUang = null; S.rekBasi = true;
+  const iso = S.tanggal, ep = epok;
+  const [baris] = await Promise.all([S.hari ? ambilSemua('finance_logs', iso, iso, true) : null, muatRekening()]).catch(e => { if (e instanceof Batal) throw e; basikanRek(); return [null]; });   // yang tadi sudah tersimpan
+  if (baris && ep === epok && S.hari && S.tanggal === iso) S.hari.finance_logs = baris;
+}
+
+/* ---- Pilihan "Dari"/"Ke" di Keuangan ---- */
+let rekPilih = null;   // null = ikuti yang terakhir dipakai
+function rekTerakhir(jenis) {
+  const k = jenis === 'Masuk' ? 'terakhir_masuk' : 'terakhir_keluar', d = rekTampil();
+  const r = d.length === 1 ? d[0] : d.filter(x => x[k]).sort((a, b) => b[k] - a[k])[0];
+  return r ? String(r.id) : '';
+}
+/* Dicatat langsung, supaya pilihannya tidak berganti sendiri saat transaksi berikutnya sudah mulai ditulis */
+function catatTerakhir(x) {
+  const r = x.rekening_id && !x.pindah_id && cariRek(x.rekening_id), k = x.tx_type === 'Masuk' ? 'terakhir_masuk' : 'terakhir_keluar';
+  if (r && !(r[k] > x.id)) r[k] = x.id;
+}
+function gambarPilihRek() {
+  const lama = S.edit.fin, jenis = nilaiKeping('fin-type'), asli = lama && cariRek(lama.rekening_id), daftar = rekTampil().concat(asli && asli.sembunyi ? asli : []);
+  const utuh = 'fin' in potret && !isianTertunda(ISIAN.filter(x => x[0] === 'fin')).length;
+  $('fin-rek-wrap').hidden = !daftar.length;
+  $('fin-rek-label').textContent = jenis === 'Masuk' ? 'Ke' : 'Dari';
+  // transaksi lama yang belum punya rekening boleh dibiarkan begitu
+  pilihanRek($('fin-rek'), daftar, rekPilih === null ? rekTerakhir(jenis) : rekPilih, !lama ? 'Pilih...' : !lama.rekening_id && 'Tidak dicatat');
+  if (utuh) potretIsian('fin');   // terisi sendiri, bukan ketikan pemakai
+  ingatkanRek();
+}
+function ingatkanRek() {
+  const r = cariRek($('fin-rek').value), n = Number($('fin-amount').value.replace(/\D/g, '')), lama = S.edit.fin;
+  const dulu = r && lama && String(lama.rekening_id) === String(r.id) ? (lama.tx_type === 'Keluar' ? 1 : -1) * lama.amount : 0;
+  $('fin-rek-info').textContent = r && n && nilaiKeping('fin-type') === 'Keluar' && n > tersedia(r) + dulu ? kurangRek(r) : '';
+}
+const kurangRek = r => (tagih(r) ? 'Sisa plafond ' : 'Saldo ') + r.nama + ' tidak cukup untuk jumlah ini. Tetap bisa disimpan.';
+async function wajibRek() {
+  if (S.rekening || S.tanpaRek) return;
+  await muatRekening();
+  if (!S.rekening && !S.tanpaRek) throw new Galat(S.galatRek || 'Rekening belum termuat. Coba lagi.');
+}
+function kolomRek(lama, jenis) {
+  if ($('fin-rek-wrap').hidden) return {};
+  const id = $('fin-rek').value;
+  if (!id && !(lama && !lama.rekening_id)) throw new Galat(jenis === 'Masuk' ? 'Pilih uangnya masuk ke mana.' : 'Pilih uangnya dari mana.');
+  return { rekening_id: id ? Number(id) : null };
+}
+
+/* ---- Halaman Rekening ---- */
+function gambarRekening() {
+  if ((!S.rekening || !S.riwayat) && !S.galatRek || S.rekBasi) muatRekening();
+  const R = S.rekening, galat = S.galatRek && h('div', { class: 'pesan galat antar', role: 'alert' }, h('span', {}, S.galatRek), h('button', { type: 'button', class: 'tombol ringkas', onclick: () => { S.galatRek = ''; gambarRekening(); } }, 'Coba lagi'));
+  $('rek-tambah').hidden = !R || !$('rek-form').hidden;
+  if (!R) { isiUlang($('rek-atas'), galat || kosongkan('Memuat…')); isiUlang($('rek-list'), []); isiUlang($('rek-riwayat'), []); return; }
+  const tampil = rekTampil(), sembunyi = R.filter(r => r.sembunyi);
+  const uangku = jumlah(tampil.filter(r => !tagih(r)), r => r.nilai), utang = jumlah(tampil.filter(tagih), r => r.nilai), bersih = uangku - utang;
+  const baris = (nama, nilai, warna) => h('div', { class: 'antar' }, h('span', {}, nama), h('span', { class: 'nilai ' + (warna || '') }, rupiah(nilai)));
+  isiUlang($('rek-atas'), galat, tampil.length ? [
+    h('div', { class: 'kartu', style: 'gap:4px' }, baris('Uang saya', uangku), baris('Tagihan', utang, utang > 0 && 'merah'), baris('Bersih', bersih, bersih < 0 ? 'merah' : 'biru')),
+    h('div', { class: 'tiga rek-tombol' }, Object.keys(MUTASI).map(k => h('button', { type: 'button', class: 'tombol ringkas', onclick: () => aksi(null, () => bukaPindah(k)) }, MUTASI[k].nama)))
+  ] : kosongkan(sembunyi.length ? 'Semua rekening disembunyikan.' : 'Belum ada rekening. Tambahkan bank, tunai, kartu kredit, atau dompet digital yang dipakai.'));
+  isiUlang($('rek-list'),
+    kelompokRek(tampil, (nama, d) => h('div', { class: 'tumpuk-xs' }, h('h3', { class: 'label' }, nama), bingkaiDaftar(d.map(barisRek)))),
+    sembunyi.length > 0 && h('div', { class: 'antar' }, h('span', { class: 'kecil' }, sembunyi.length + ' rekening disembunyikan'),
+      h('button', { type: 'button', class: 'tombol ringkas', 'aria-expanded': String(S.lihatSembunyi), onclick: () => { S.lihatSembunyi = !S.lihatSembunyi; gambarRekening(); } }, S.lihatSembunyi ? 'Tutup' : 'Tampilkan')),
+    sembunyi.length > 0 && S.lihatSembunyi && bingkaiDaftar(sembunyi.map(barisRek)));
+  const W = S.riwayat;
+  isiUlang($('rek-riwayat'), W && W.baris.length > 0 && h('div', { class: 'kartu' }, h('h3', { class: 'judul' }, 'Riwayat pindah'),
+    h('div', { class: 'hasil', style: '--kiri:46px' }, W.baris.map(barisPindah),
+      W.lagi && h('button', { type: 'button', class: 'tombol', onclick: e => aksi(e.currentTarget, async () => { S.riwayatTampil += 20; S.rekBasi = true; await muatRekening(); }) }, 'Tampilkan lagi'))));
+}
+function barisRek(r) {
+  const kunci = 'rek' + r.id, buka = laciBuka === kunci, sisa = tersedia(r);
+  const el = h('div', { class: 'agenda tanpa-centang', 'data-laci': kunci },
+    h('div', { class: 'agenda-kepala' },
+      h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' }, pembukaLaci(r.nama, r.nama)),
+        tagih(r) && h('span', { class: 'kecil' + (sisa < 0 ? ' merah' : '') }, sisa < 0 ? 'Lewat plafond ' + rupiah(-sisa) : 'Sisa plafond ' + rupiah(sisa)),
+        r.jatuh_tempo && h('span', { class: 'kecil' }, 'Jatuh tempo tanggal ' + r.jatuh_tempo)),
+      h('span', { class: 'rek-nilai' }, h('span', { class: !tagih(r) && r.nilai < 0 ? 'merah' : '' }, rupiah(r.nilai)), tagih(r) && h('span', { class: 'kecil' }, 'tagihan'))),
+    h('div', { class: 'agenda-bawah laci', hidden: !buka }, barisLaci([
+      !r.sembunyi && pilTeks('Sesuaikan', 'Sesuaikan ' + r.nama, () => bukaRek(r, true)),
+      h('button', { type: 'button', class: 'pil', 'aria-label': (r.sembunyi ? 'Tampilkan lagi ' : 'Sembunyikan ') + r.nama, onclick: e => aksi(e.currentTarget, () => sembunyikanRek(r)) }, r.sembunyi ? 'Tampilkan lagi' : 'Sembunyikan')],
+    [tombolIkon('Ubah ' + r.nama, 'edit', () => bukaRek(r)), tombolHapus('Hapus ' + r.nama, () => hapusRek(r))])));
+  if (buka) el.querySelector('.agenda-nama').setAttribute('aria-expanded', 'true');
+  return el;
+}
+async function sembunyikanRek(r) {
+  await simpanBaris('rekening', r.id, { sembunyi: !r.sembunyi });
+  S.rekBasi = true; laciBuka = ''; await muatRekening();
+  kabari(r.sembunyi ? r.nama + ' tampil lagi.' : r.nama + ' disembunyikan' + (r.nilai ? ', dan angkanya tidak ikut dijumlahkan.' : '.'));
+}
+async function hapusRek(r) {
+  if (r.dipakai) throw new Galat(r.nama + ' sudah punya catatan. Ketuk Sembunyikan kalau sudah tidak dipakai.');
+  await hapusBaris('rekening', r.id);
+  if (S.edit.rek && S.edit.rek.id === r.id) tutupRek();
+  S.rekBasi = true; await muatRekening(); kabari('Rekening dihapus.');
+}
+
+/* ---- Form rekening: tambah, ubah (nama dan jatuh tempo), atau sesuaikan (angkanya) ---- */
+let gulirR = 0, sesuai = false;
+function segarkanRek() {
+  const r = S.edit.rek, jenis = r ? r.jenis : nilaiKeping('rek-jenis'), t = r ? tagih(r) : jenis === 'kartu' || jenis === 'dompet' && nilaiKeping('rek-bentuk') === 'tagihan';
+  $('rek-nama-wrap').hidden = sesuai; $('rek-jenis-wrap').hidden = !!r; $('rek-bentuk-wrap').hidden = !!r || jenis !== 'dompet';
+  $('rek-saldo-wrap').hidden = r && !sesuai || t; $('rek-tagihan-wrap').hidden = r && !sesuai || !t; $('rek-tempo-wrap').hidden = sesuai || !t;
+  $('rek-ket').textContent = sesuai ? 'Isi angka yang sebenarnya sekarang. Selisihnya tidak dicatat sebagai pemasukan atau pengeluaran.' : !r && t ? 'Belanja yang sudah termasuk di tagihan ini tidak perlu dicatat lagi di Keuangan.' : '';
+  $('rek-ket').hidden = !$('rek-ket').textContent;
+}
+function tutupRek() {
+  delete S.edit.rek; sesuai = false;
+  $('rek-form').reset(); $('rek-form').hidden = true;
+  $('rek-tambah').hidden = !S.rekening; $('rek-tambah').setAttribute('aria-expanded', 'false');
+  segarkanRek(); potretIsian('rek');
+}
+async function bukaRek(r, angkanya) {
+  if (!await bolehLanjut(ISIAN.filter(x => x[0] === 'rek'))) return;
+  if ($('rek-form').hidden) gulirR = window.scrollY;
+  tutupRek(); tutupPindah();
+  sesuai = !!angkanya;
+  if (r) {
+    S.edit.rek = r; $('rek-nama').value = r.nama; $('rek-tempo').value = r.jatuh_tempo || '';
+    if (r.nilai >= 0) $(tagih(r) ? 'rek-tagihan' : 'rek-saldo').value = angka(r.nilai);
+    if (tagih(r) && tersedia(r) >= 0) $('rek-sisa').value = angka(tersedia(r));
+  }
+  segarkanRek(); potretIsian('rek');
+  $('rek-judul').textContent = !r ? 'Tambah rekening' : (sesuai ? 'Sesuaikan ' : 'Ubah ') + r.nama;
+  $('rek-submit-label').textContent = r ? 'Simpan perubahan' : 'Simpan rekening';
+  $('rek-form').hidden = false; $('rek-tambah').hidden = true; $('rek-tambah').setAttribute('aria-expanded', 'true');
+  $('rek-form').scrollIntoView({ block: 'start' });
+}
+/* Boleh nol, tetapi harus diisi */
+function bacaNilai(id, nama) {
+  const s = $(id).value.trim(), n = Number(s.replace(/\D/g, ''));
+  if (!/\d/.test(s)) { $(id).focus(); throw new Galat('Isi ' + nama + '. Tulis 0 kalau tidak ada.'); }
+  if (/^[-−]/.test(s)) throw new Galat('Angkanya tidak boleh negatif.');
+  if (n > 1e12) throw new Galat('Angkanya melebihi Rp1 triliun. Periksa lagi.');
+  return n;
+}
+async function simpanRek() {
+  const r = S.edit.rek, tampak = id => !$(id).hidden, isi = {};
+  if (tampak('rek-nama-wrap')) {
+    isi.nama = $('rek-nama').value.trim();
+    if (!isi.nama) throw new Galat('Tulis nama rekeningnya.');
+    const sama = (S.rekening || []).find(x => x.nama.toLowerCase() === isi.nama.toLowerCase() && !(r && x.id === r.id));
+    if (sama) throw new Galat('Sudah ada rekening bernama ' + sama.nama + (sama.sembunyi ? ' yang disembunyikan.' : '.'));
+  }
+  if (tampak('rek-tempo-wrap')) isi.jatuh_tempo = bacaAngka('rek-tempo', 'Tanggal jatuh tempo', 1, 31, 0);
+  const t = tampak('rek-tagihan-wrap'), nilai = t ? bacaNilai('rek-tagihan', 'tagihannya') : tampak('rek-saldo-wrap') ? bacaNilai('rek-saldo', 'saldonya') : null, sisa = t ? bacaNilai('rek-sisa', 'sisa plafondnya') : null;
+  if (sesuai) await panggil(() => sb.rpc('sesuaikan_rekening', { p_id: r.id, p_nilai: nilai, p_sisa: sisa }));
+  else await simpanBaris('rekening', r ? r.id : null, r ? isi : Object.assign(isi, { jenis: nilaiKeping('rek-jenis'), awal: nilai, plafond: t ? nilai + sisa : null }));
+  const teks = sesuai ? r.nama + ' sudah disesuaikan.' : r ? 'Perubahan tersimpan.' : 'Rekening ditambahkan.';
+  tutupRek(); laciBuka = ''; S.rekBasi = true; await muatRekening();
+  if (r) window.scrollTo(0, gulirR);
+  kabari(teks);
+}
+
+/* ---- Tarik tunai, bayar tagihan, pindah: uangnya hanya berpindah, jadi tidak dihitung sebagai masuk atau keluar ---- */
+const MUTASI = {
+  tarik: { nama: 'Tarik tunai', dari: r => r.jenis !== 'tunai' && (!tagih(r) || r.jenis === 'kartu'), ke: r => r.jenis === 'tunai', kurang: ['Tambahkan rekening bank dulu.', 'Tambahkan rekening Tunai dulu.'] },
+  bayar: { nama: 'Bayar tagihan', dari: r => !tagih(r), ke: tagih, kurang: ['Tambahkan bank atau rekening lain yang punya saldo dulu.', 'Tambahkan kartu kredit atau paylater dulu.'] },
+  pindah: { nama: 'Pindah', dari: r => !tagih(r), ke: r => !tagih(r), kurang: ['Tambahkan rekening yang punya saldo dulu.', 'Tambahkan rekening yang punya saldo dulu.'] }
+};
+function jenisPindah(x) {
+  const a = cariRek(x.dari_id), z = cariRek(x.ke_id);
+  return z && tagih(z) ? 'bayar' : z && z.jenis === 'tunai' && a && a.jenis !== 'tunai' ? 'tarik' : 'pindah';
+}
+let jenisP = 'tarik';
+function barisPindah(x) {
+  const nama = MUTASI[jenisPindah(x)].nama, th = x.log_date.slice(0, 4);
+  return barisHasil({ kiri: [tglPendek(x.log_date), th !== hariIni().slice(0, 4) && th, x.time_label], judul: nama, nilai: h('span', { class: 'nilai' }, rupiah(x.amount)), nama,
+    ket: [namaRek(x.dari_id) + ' → ' + namaRek(x.ke_id), x.biaya && 'Biaya admin ' + rupiah(x.biaya.amount), x.note],
+    aksi: [tombolIkon('Ubah ' + nama, 'edit', () => aksi(null, () => bukaPindah(jenisPindah(x), x))), tombolHapus('Hapus ' + nama, async () => {
+      await hapusBaris('rekening_pindah', x.id);
+      if (x.biaya) fotoDari(x.biaya).forEach(buangFoto);
+      if (S.edit.pindah && S.edit.pindah.id === x.id) tutupPindah();
+      await segarkanUang(); kabari('Dihapus. Saldonya kembali seperti semula.');
+    })] });
+}
+function tutupPindah() {
+  delete S.edit.pindah;
+  $('pindah-form').reset(); $('pindah-form').hidden = true;
+  potretIsian('pindah');
+}
+async function bukaPindah(k, x) {
+  const M = MUTASI[k], ikut = r => !r.sembunyi || x && [x.dari_id, x.ke_id].includes(r.id), dari = S.rekening.filter(r => ikut(r) && M.dari(r)), ke = S.rekening.filter(r => ikut(r) && M.ke(r));
+  if (!dari.length || !ke.length) throw new Galat(M.kurang[dari.length ? 1 : 0]);
+  if (k === 'pindah' && dari.length < 2) throw new Galat('Pindah memerlukan dua rekening yang punya saldo.');
+  if (!await bolehLanjut(ISIAN.filter(y => y[0] === 'pindah'))) return;
+  tutupPindah(); tutupRek();
+  jenisP = k;
+  // yang terakhir dipakai untuk hal yang sama sudah terpilih
+  const acuan = x || (S.riwayat ? S.riwayat.baris : []).find(y => jenisPindah(y) === k), pilih = (daftar, id) => { const r = daftar.length === 1 ? daftar[0] : daftar.find(y => y.id === id); return r ? String(r.id) : ''; };
+  const a = pilih(dari, acuan && acuan.dari_id), z = pilih(ke, acuan && acuan.ke_id);
+  pilihanRek($('pindah-dari'), dari, a, 'Pilih...'); pilihanRek($('pindah-ke'), ke, z, 'Pilih...');
+  $('pindah-tgl').max = hariIni(); $('pindah-tgl').value = x ? x.log_date : hariIni();
+  if (x) { S.edit.pindah = x; $('pindah-amount').value = angka(x.amount); $('pindah-biaya').value = x.biaya ? angka(x.biaya.amount) : ''; $('pindah-time').value = x.time_label || ''; $('pindah-note').value = x.note; }
+  $('pindah-judul').textContent = M.nama; $('pindah-submit-label').textContent = x ? 'Simpan perubahan' : 'Simpan';
+  segarkanPindah(); potretIsian('pindah');
+  $('pindah-form').hidden = false; $('pindah-form').scrollIntoView({ block: 'start' });
+}
+function segarkanPindah() {
+  const a = cariRek($('pindah-dari').value), z = cariRek($('pindah-ke').value), x = S.edit.pindah, n = i => Number($(i).value.replace(/\D/g, '')), total = n('pindah-amount') + n('pindah-biaya');
+  const dulu = x && a && x.dari_id === a.id ? x.amount + (x.biaya ? x.biaya.amount : 0) : 0, tagihan = z && tagih(z) ? z.nilai + (x && x.ke_id === z.id ? x.amount : 0) : null;
+  $('pindah-time').placeholder = !x && $('pindah-tgl').value === hariIni() ? 'sekarang' : 'opsional';
+  isiUlang($('pindah-info'), [
+    tagihan !== null && h('span', { style: 'display:block' }, 'Tagihan ' + z.nama + ' ' + rupiah(tagihan) + (n('pindah-amount') > tagihan ? '. Jumlah ini lebih besar.' : '')),
+    a && total > tersedia(a) + dulu && h('span', { class: 'merah', style: 'display:block' }, kurangRek(a))]);
+  $('pindah-info').hidden = !$('pindah-info').firstChild;
+}
+async function simpanPindah() {
+  const x = S.edit.pindah, jml = uraiRupiah($('pindah-amount').value), dari = Number($('pindah-dari').value), ke = Number($('pindah-ke').value);
+  if (!dari) throw new Galat('Pilih uangnya dari mana.');
+  if (!ke) throw new Galat(jenisP === 'bayar' ? 'Pilih tagihan yang dibayar.' : 'Pilih uangnya ke mana.');
+  if (dari === ke) throw new Galat('Pilih dua rekening yang berbeda.');
+  const tgl = bacaTanggal('pindah-tgl'), biaya = adaIsi($('pindah-biaya').value) && /[1-9]/.test($('pindah-biaya').value) ? uraiRupiah($('pindah-biaya').value) : 0, nama = MUTASI[jenisP].nama;
+  await panggil(() => sb.rpc('simpan_pindah', { p_id: x ? x.id : null, p_tanggal: tgl, p_jam: rapikanJam($('pindah-time').value) || (!x && tgl === hariIni() ? jamKini() : null), p_dari: dari, p_ke: ke, p_jumlah: jml, p_biaya: biaya,
+    p_catatan: $('pindah-note').value.trim(), p_nama_biaya: 'Biaya admin ' + (jenisP === 'pindah' ? 'pindah uang' : nama.toLowerCase()) }));
+  if (x && x.biaya && !biaya) fotoDari(x.biaya).forEach(buangFoto);
+  tutupPindah(); await segarkanUang();
+  kabari(nama + ' tersimpan.' + (biaya ? ' Biaya adminnya masuk ke Keuangan.' : ''));
+}
+function pasangRekening() {
+  ['rek-saldo', 'rek-tagihan', 'rek-sisa', 'pindah-amount', 'pindah-biaya'].forEach(i => $(i).addEventListener('input', formatJumlah));
+  $$('input[name="rek-jenis"], input[name="rek-bentuk"]').forEach(e => e.addEventListener('change', segarkanRek));
+  ['pindah-amount', 'pindah-biaya', 'pindah-tgl'].forEach(i => $(i).addEventListener('input', segarkanPindah));
+  ['pindah-dari', 'pindah-ke', 'pindah-tgl'].forEach(i => $(i).addEventListener('change', segarkanPindah));
+  $('rek-tambah').onclick = () => bukaRek(null);
+  $('rek-cancel').onclick = () => { const r = S.edit.rek; tutupRek(); if (r) window.scrollTo(0, gulirR); };
+  $('pindah-cancel').onclick = tutupPindah;
+  saatKirim($('rek-form'), simpanRek);
+  saatKirim($('pindah-form'), simpanPindah);
+}
+
 function resetSemuaForm() {
   Object.keys(PILIHAN_IKON).forEach(j => aturIkon(j, null));
   resetTidurLain();
   if (formOr) { formOr.tutup(); formCek.tutup(); }
   if (!formT) return;
-  resetTugas(); resetFoto(); resetAct(); [air, makan, uang].forEach(o => o.reset()); tutupBatas();
+  resetTugas(); resetFoto(); resetAct(); [air, makan, uang].forEach(o => o.reset()); tutupBatas(); tutupRek(); tutupPindah();
   Object.keys(terisiUntuk).forEach(k => { delete terisiUntuk[k]; });
   lupakanIsian();
   $('admin-user-form').hidden = true;
@@ -6663,6 +7007,7 @@ function gambarPengaturan() {
   $('menu-user').hidden = p.role !== 'Admin';
   gambarBlok(); gambarDrive(); gambarCadangan();
   if (bagian === 'user') gambarAdmin();
+  if (bagian === 'rekening') gambarRekening();
   const lama = dataLamaPerangkat();
   $('lama-perangkat').hidden = !lama;
   $('menu-arsip').textContent = lama ? 'Ada data lama' : '';
@@ -6799,6 +7144,11 @@ async function susunArsip() {
   const data = {};
   for (const t of TABEL_DATA) data[t] = await ambilSemua(t, null, null, false);
   for (const t of TABEL_SEHAT) data[t] = await ambilSehat(t);
+  for (const t of ['rekening', 'rekening_pindah']) data[t] = await ambilSemua(t, null, null, false).catch(e => { if (e.message === TANPA_REK) return []; throw e; });
+  const rek = new Set(data.rekening.map(x => x.id));   // yang dirujuk harus ada di arsip yang sama, supaya bisa dipulihkan
+  data.rekening_pindah = data.rekening_pindah.filter(x => rek.has(x.dari_id) && rek.has(x.ke_id));
+  const pindah = new Set(data.rekening_pindah.map(x => x.id));
+  data.finance_logs.forEach(x => { if (x.rekening_id && !rek.has(x.rekening_id)) x.rekening_id = null; if (x.pindah_id && !pindah.has(x.pindah_id)) x.pindah_id = null; });
   // catatan yang hanya berisi foto tidak ikut, karena fotonya memang tidak diarsipkan
   const kegiatan = new Set(data.tasks.map(t => t.id)), jadwal = new Set(data.fixed_tasks.map(b => b.id));
   data.foto_catatan = (await ambilSehat('foto_catatan')).filter(x => adaIsi(teksCatatan(x)));
@@ -6822,7 +7172,7 @@ async function pulihkan(dariDrive) {
   pesan(msg, n ? n + ' catatan dikembalikan. Catatan yang masih ada tidak ditimpa.' : 'Tidak ada yang hilang; semua isi arsip masih ada di akun ini.', 'baik');
   if (dariDrive) msg.scrollIntoView({ block: 'center' });
 }
-async function segarkanSemua() { S.rentang = {}; S.sehat = null; S.galatSehat = ''; S.uangBulan = S.galatUang = null; S.blok = await ambilBlok(); await muatHari(S.tanggal); }
+async function segarkanSemua() { S.rentang = {}; S.sehat = null; S.galatSehat = ''; S.uangBulan = S.galatUang = null; basikanRek(); S.blok = await ambilBlok(); await muatHari(S.tanggal); }
 
 /* ---- Pemindahan sekali jalan dari versi lama (localStorage / "Salin JSON" lama) ---- */
 const POLA_LAMA = /^(?:u(\d+)_)?log_aktivitas_(tugas|fixed_tasks|entries|water|food|sleep|ibadah|jurnal|keuangan)_v1(?:_(\d{4}-\d{2}-\d{2}))?$/;
@@ -7163,7 +7513,7 @@ function pasangGerbang() {
    ============================================================ */
 pasangIkon(); pasangKerangka();
 pasangFoto(); pasangCadangan();
-pasangTugas(); pasangAktivitas(); pasangMakanan(); pasangTidur(); pasangKesehatan(); pasangIbadah(); pasangJurnal(); pasangKeuangan();
+pasangTugas(); pasangAktivitas(); pasangMakanan(); pasangTidur(); pasangKesehatan(); pasangIbadah(); pasangJurnal(); pasangKeuangan(); pasangRekening();
 pasangRingkasan(); pasangPengaturan(); pasangGerbang();
 resetSemuaForm();
 pasangLuring(); pasangLayanan();
