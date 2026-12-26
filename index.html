@@ -183,7 +183,6 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 
 /* Lencana */
 .lencana { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--r-sm); background: var(--container); font: 400 13px/17px var(--teks); color: var(--on-surface-variant); white-space: nowrap; flex: none; align-self: flex-start; }
-.lencana.duluan { background: var(--tertiary-container); color: var(--on-tertiary-container); }
 .lencana.contoh { border: 1px dashed var(--outline); background: none; }
 .lencana.admin { background: var(--primary); color: var(--on-primary); }
 
@@ -275,6 +274,13 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .pil { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px 0 8px; border: 1px solid var(--outline); border-radius: 99px; background: var(--lowest); font: 400 13px/20px var(--teks); color: var(--on-surface); white-space: nowrap; }
 .persiapan > .kecil { margin-top: 6px; }
 .baris-waktu { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.baris-waktu > .kecil:not(:only-child) { min-width: 38px; }   /* lebar angka jam berbeda-beda; tombol sesudahnya tetap lurus */
+@media (max-width: 350px) { .baris-waktu > .kecil:not(:only-child) { min-width: 0; } .baris-waktu > .kecil:empty { display: none; } }   /* supaya jam dan tombolnya tetap muat sebaris */
+.bendera { position: relative; display: inline-flex; margin-left: 6px; padding: 0; border: 0; background: none; color: #A8780A; vertical-align: -2px; }
+.bendera .ik { width: 16px; height: 16px; }
+.bendera::after { content: ""; position: absolute; inset: -14px -14px -6px -6px; }
+.tetap-sebaris { white-space: nowrap; }
+.tanda-selesai { color: var(--success); }
 .pil::after { content: ""; position: absolute; inset: -5px 0; }   /* bidang ketuknya lebih tinggi dari gambarnya */
 .pil .ik { width: 16px; height: 16px; }
 .pil.terisi { border-color: var(--adhoc); color: var(--adhoc); }
@@ -479,7 +485,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 <symbol id="i-download" viewBox="0 -960 960 960"><path d="M480-313 287-506l43-43 120 120v-371h60v371l120-120 43 43-193 193ZM220-160q-24 0-42-18t-18-42v-143h60v143h520v-143h60v143q0 24-18 42t-42 18H220Z"/></symbol>
 <symbol id="i-edit" viewBox="0 -960 960 960"><path d="M180-180h44l472-471-44-44-472 471v44Zm-60 60v-128l575-574q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L248-120H120Zm659-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z"/></symbol>
 <symbol id="i-sticky_note_2" viewBox="0 -960 960 960"><path d="M180-180h400v-200h200v-400H180v600Zm0 60q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v420L600-120H180Zm120-300v-60h170v60H300Zm0-160v-60h360v60H300ZM180-180v-600 600Z"/></symbol><symbol id="i-edit_note" viewBox="0 -960 960 960"><path d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></symbol>
-<symbol id="i-event_busy" viewBox="0 -960 960 960"><path d="m381-218-43-43 100-99-100-99 43-43 99 100 99-100 43 43-100 99 100 99-43 43-99-100-99 100ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-60h65v60h340v-60h65v60h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></symbol>
+<symbol id="i-bendera" viewBox="0 -960 960 960"><path d="M200-120v-680h360l16 80h224v400H520l-16-80H280v280h-80Z"/></symbol><symbol id="i-event_busy" viewBox="0 -960 960 960"><path d="m381-218-43-43 100-99-100-99 43-43 99 100 99-100 43 43-100 99 100 99-43 43-99-100-99 100ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-60h65v60h340v-60h65v60h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></symbol>
 <symbol id="i-event_repeat" viewBox="0 -960 960 960"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-60h65v60h340v-60h65v60h65q24 0 42 18t18 42v300h-60v-110H180v430h324v60H180ZM760 0q-73 0-127.5-45.5T564-160h62q13 44 49.5 72T760-60q58 0 99-41t41-99q0-58-41-99t-99-41q-29 0-54 10.5T662-300h58v60H560v-160h60v57q27-26 63-41.5t77-15.5q83 0 141.5 58.5T960-200q0 83-58.5 141.5T760 0ZM180-630h600v-130H180v130Zm0 0v-130 130Z"/></symbol>
 <symbol id="i-monitor_heart" viewBox="0 -960 960 960"><path fill="none" stroke="currentColor" stroke-width="60" stroke-linejoin="round" d="M480-160C260-335 130-450 130-600c0-110 80-190 180-190 70 0 130 35 170 100 40-65 100-100 170-100 100 0 180 80 180 190 0 150-130 265-350 440ZM150-500h190l60-100 110 200 60-100h240"/></symbol>
 <symbol id="i-key" viewBox="0 -960 960 960"><path d="M232-432q-20-20-20-48t20-48q20-20 48-20t48 20q20 20 20 48t-20 48q-20 20-48 20t-48-20Zm48 192q-100 0-170-70T40-480q0-100 70-170t170-70q72 0 126 34t85 103h356l113 113-167 153-88-64-88 64-75-60h-51q-25 60-78.5 98.5T280-240Zm0-60q58 0 107-38.5t63-98.5h114l54 45 88-63 82 62 85-79-51-51H450q-12-56-60-96.5T280-660q-75 0-127.5 52.5T100-480q0 75 52.5 127.5T280-300Z"/></symbol>
@@ -2119,6 +2125,14 @@ function tautanHapus(el, kerja) {
 const tombolIkon = (label, nama, saat) => h('button', { type: 'button', 'aria-label': label, title: label, onclick: saat }, ikon(nama));
 
 /* Nama ikon muncul saat ditekan lama. Tekan lama hanya menampilkan nama, tidak menjalankan tombolnya. */
+function munculkanNama(b, nama) {
+  const tampil = h('div', { class: 'nama-ikon', 'aria-hidden': 'true' }, nama);
+  document.body.append(tampil);
+  const k = b.getBoundingClientRect(), t = tampil.getBoundingClientRect();
+  tampil.style.left = Math.max(8, Math.min(k.left + k.width / 2 - t.width / 2, document.documentElement.clientWidth - t.width - 8)) + 'px';
+  tampil.style.top = (k.top - t.height - 6 < 8 ? k.bottom + 6 : k.top - t.height - 6) + 'px';
+  return tampil;
+}
 function namaSaatDitekan(b, nama) {
   let timer = null, tampil = null, tahan = false;
   const lepas = () => { clearTimeout(timer); if (tampil) { const t = tampil; tampil = null; setTimeout(() => { t.remove(); tahan = false; }, 1200); } };
@@ -2129,11 +2143,7 @@ function namaSaatDitekan(b, nama) {
     timer = setTimeout(() => {
       if (!b.isConnected || b.disabled) return;
       tahan = true;
-      tampil = h('div', { class: 'nama-ikon', 'aria-hidden': 'true' }, nama);
-      document.body.append(tampil);
-      const k = b.getBoundingClientRect(), t = tampil.getBoundingClientRect();
-      tampil.style.left = Math.max(8, Math.min(k.left + k.width / 2 - t.width / 2, document.documentElement.clientWidth - t.width - 8)) + 'px';
-      tampil.style.top = (k.top - t.height - 6 < 8 ? k.bottom + 6 : k.top - t.height - 6) + 'px';
+      tampil = munculkanNama(b, nama);
     }, 450);
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => b.addEventListener(n, lepas));
@@ -2743,13 +2753,22 @@ function aturKategori(id, nilai, pertahankan) {
 /* Kategori lama "Pribadi" tidak ditulis dua kali bila konteksnya juga Pribadi */
 const golongan = x => gabung(x.category !== NAMA[x.context_scope] && x.category, NAMA[x.context_scope]);
 /* Baris di bawah nama agenda: jam, tombol Persiapan, dan tandanya; turun ke baris berikutnya hanya bila tidak muat.
-   Kategori, konteks, dan prioritas sengaja tidak ditampilkan (tetap ada di isiannya dan dipakai Analisa). Yang ditulis sendiri tetap tampil: di baris jam, atau di bawahnya bila ada tombolnya. */
+   Kategori, konteks, prioritas, "Ad-hoc", dan pemicu sengaja tidak ditampilkan (tetap ada di isiannya dan dipakai Analisa). Tujuan dan lamanya tampil di baris jam, atau di bawahnya bila ada tombolnya. */
 function barisWaktu(waktu, ditulis, tombol, ...tanda) {
   const ada = [].concat(tombol || []).length > 0;
-  return [h('span', { class: 'baris-waktu' }, adaIsi(gabung(waktu, !ada && ditulis)) && h('span', { class: 'kecil' }, gabung(waktu, !ada && ditulis)), tombol, tanda),
+  return [h('span', { class: 'baris-waktu' }, (ada || adaIsi(gabung(waktu, !ada && ditulis))) && h('span', { class: 'kecil' }, gabung(waktu, !ada && ditulis)), tombol, tanda),
     ada && adaIsi(gabung(ditulis)) && h('span', { class: 'kecil' }, gabung(ditulis))];
 }
-const badgeDuluan = () => h('span', { class: 'lencana duluan' }, 'Kerjakan Duluan');
+/* Nama agenda; yang wajib didahulukan diberi bendera yang selalu sebaris dengan kata terakhirnya */
+function judulAgenda(nama, kelas, duluan) {
+  if (!duluan) return h('span', { class: 'judul-baris' + kelas }, nama);
+  const b = h('button', { type: 'button', class: 'bendera', 'aria-label': 'Kerjakan duluan', title: 'Kerjakan duluan', onclick: () => {
+    $$('.nama-ikon').forEach(x => x.remove());
+    const t = munculkanNama(b, 'Kerjakan duluan'); setTimeout(() => t.remove(), 1800);
+  } }, ikon('bendera'));
+  const i = nama.trim().lastIndexOf(' ') + 1, akhir = nama.trim().slice(i), pendek = akhir.length <= 20;
+  return h('span', { class: 'judul-baris' + kelas }, pendek ? nama.trim().slice(0, i) : nama, h('span', { class: 'tetap-sebaris' }, pendek && akhir, b));
+}
 
 /* ============================================================
    6. RENCANA KEGIATAN
@@ -2856,9 +2875,8 @@ function gambarTugas() {
     const agenda = { nama: b.title, tgl: S.tanggal, selesai, kolom: { fixed_task_id: b.id } }, milik = (siap.get('b' + b.id) || []).filter(y => terisiPersiapan(y, agenda)).map(y => bagianPersiapan(y, agenda, true));
     return h('div', { class: 'butir' + (b.is_demo ? ' contoh' : '') + (milik.length ? ' berlapis' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
-        h('span', { class: 'judul-baris' }, b.title),
+        judulAgenda(b.title, '', !selesai && tier === 'wajib_sekarang'),
         barisWaktu(b.time_label, [t && t.parent_goal, mnt > 0 && 'Log ' + lamaTertulis(mnt)], milik.length ? milik.map(y => y.tombol) : !b.is_demo && !selesai && tombolPersiapan(agenda),
-          !selesai && tier === 'wajib_sekarang' && badgeDuluan(),
           digeser && h('span', { class: 'lencana' }, t.time_label ? 'Digeser ke ' + t.time_label : 'Digeser, jam belum ditentukan'),
           x.luarHari && h('span', { class: 'lencana' }, 'Dari hari lain'),
           lencanaContoh(b)),
@@ -2878,9 +2896,8 @@ function gambarTugas() {
     const agenda = { nama: t.title, tgl: S.tanggal, selesai: t.done, tugas: t, kolom: { task_id: t.id } }, milik = (siap.get('t' + t.id) || []).filter(y => terisiPersiapan(y, agenda)).map(y => bagianPersiapan(y, agenda, true));
     return h('div', { class: 'butir' + (t.is_demo ? ' contoh' : '') + (fotoDari(t).length || milik.length ? ' berfoto' : '') },
       h('label', { class: 'centang' }, cb, h('span', { class: 'isi-butir' },
-        h('span', { class: 'judul-baris judul-adhoc' }, t.title),
-        barisWaktu([t.time_label, 'Ad-hoc'], [t.parent_goal, t.adhoc_trigger && 'Pemicu: ' + t.adhoc_trigger, mnt > 0 && 'Log ' + lamaTertulis(mnt)], milik.length ? milik.map(y => y.tombol) : !t.is_demo && !t.done && tombolPersiapan(agenda),
-          !t.done && t.priority_tier === 'wajib_sekarang' && badgeDuluan(),
+        judulAgenda(t.title, ' judul-adhoc', !t.done && t.priority_tier === 'wajib_sekarang'),
+        barisWaktu(t.time_label, [t.parent_goal, mnt > 0 && 'Log ' + lamaTertulis(mnt)], milik.length ? milik.map(y => y.tombol) : !t.is_demo && !t.done && tombolPersiapan(agenda),
           !t.schedule_fit && h('span', { class: 'lencana' }, 'Belum dikategorikan'), lencanaContoh(t)),
         adaIsi(t.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + t.shift_tradeoff))),
       h('div', { class: 'aksi' },
@@ -4684,19 +4701,21 @@ function gambarAktivitas() {
   }
 
   function rencana(g) {
-    const selesai = !!(g.tugas && g.tugas.done);
+    const tanda = g.tugas && g.tugas.done ? h('span', { class: 'tanda-selesai', role: 'img', 'aria-label': 'selesai' }, '✓') : dilewati(g.tugas) && h('span', { role: 'img', 'aria-label': 'tidak dikerjakan' }, '–');
     return h('div', { class: 'rencana' + (g.contoh ? ' contoh' : '') },
       h('div', { class: 'antar', style: 'align-items:flex-start' },
         h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' + (g.blok ? '' : ' judul-adhoc') }, g.nama),
-          h('span', { class: 'kecil' }, gabung(jamRencana(g), !g.blok && 'Ad-hoc', selesai ? 'selesai' : dilewati(g.tugas) && 'tidak dikerjakan')), lencanaContoh(g.contoh && { is_demo: true })),
+          (adaIsi(jamRencana(g)) || tanda) && h('span', { class: 'kecil' }, jamRencana(g), adaIsi(jamRencana(g)) && tanda && ' ', tanda), lencanaContoh(g.contoh && { is_demo: true })),
         !g.contoh && h('button', { type: 'button', class: 'tombol ringkas', style: 'flex:none', 'aria-label': 'Tambah detail untuk ' + g.nama, onclick: () => bukaDetail(g.kunci, null) }, '+ Detail')),
       g.entri.length > 0 && h('div', { class: 'daftar-detail' }, g.entri.map(detail)),
       D && D.kunci === g.kunci && !D.entri && h('div', { 'data-slot': '' }));
   }
   function detail(a) {
     if (D && D.entri && D.entri.id === a.id) return h('div', { 'data-slot': '' });
+    // emosi dan pemicu tetap ada di isiannya, di Momen, dan di Analisa
+    const ket = gabung(rentangJam(a), a.duration_minutes && lamaTertulis(a.duration_minutes), a.physical_note && 'Fisik: ' + a.physical_note);
     return h('div', { class: 'detail' }, h('div', { class: 'isi-butir' }, h('span', {}, a.name),
-      h('span', { class: 'kecil' }, gabung(rentangJam(a), a.duration_minutes && lamaTertulis(a.duration_minutes), namaIkon('emosi', a.emosi), a.physical_note && 'Fisik: ' + a.physical_note, a.adhoc_trigger && 'Pemicu: ' + a.adhoc_trigger)),
+      adaIsi(ket) && h('span', { class: 'kecil' }, ket),
       adaIsi(a.note) && catatanRingkas(a.note, a.id, 'kecil'),
       adaIsi(a.shift_tradeoff) && h('span', { class: 'kecil' }, 'Dikorbankan: ' + a.shift_tradeoff), fotoDari(a).length > 0 && h('div', {}, tombolFoto(fotoDari(a), a.name))),
       h('div', { class: 'aksi' }, !a.is_demo && tombolIkon('Edit detail ' + a.name, 'edit', () => bukaDetail(null, a)),
@@ -5430,7 +5449,7 @@ function isiSalinan(X, iso) {
   const baris = jadwal.filter(x => !dilewati(x.tugas)).map(x => {
     const t = x.tugas, digeser = t && t.schedule_fit === 'geser_slot';
     return { jam: jamHariIni(x), selesai: !!(t && t.done), siap: siap('b' + x.blok.id, { nama: x.blok.title, tgl: iso, selesai: !!(t && t.done) }), judul: x.blok.title, ket: gabung(x.blok.time_label, digeser && (t.time_label ? 'Digeser ke ' + t.time_label : 'Digeser, jam belum ditentukan')) };
-  }).concat(tasks.filter(bukanBlok).map(t => ({ jam: t.time_label, selesai: t.done, adhoc: true, siap: siap('t' + t.id, { nama: t.title, tgl: iso, selesai: t.done, tugas: t }), judul: t.title, ket: gabung(t.time_label, 'Ad-hoc') }))).sort(urutJam(x => x.jam));
+  }).concat(tasks.filter(bukanBlok).map(t => ({ jam: t.time_label, selesai: t.done, adhoc: true, siap: siap('t' + t.id, { nama: t.title, tgl: iso, selesai: t.done, tugas: t }), judul: t.title, ket: t.time_label || '' }))).sort(urutJam(x => x.jam));
   return {
     hitung: baris.length ? baris.filter(x => x.selesai).length + ' dari ' + baris.length + ' selesai' : 'Belum ada rencana',
     rencana: [baris.map(x => h('div', { class: 'butir berlapis' }, h('label', { class: 'centang' }, h('input', { type: 'checkbox', checked: x.selesai, disabled: true }),
@@ -5455,7 +5474,7 @@ function pasangSinyal() {
   window.addEventListener('online', cekSinyal);
   window.addEventListener('offline', cekSinyal);
   document.addEventListener('click', e => {
-    if (!document.body.classList.contains('tanpa-sinyal') || !e.target.closest(DITAHAN) || e.target.closest('.persiapan-buka')) return;
+    if (!document.body.classList.contains('tanpa-sinyal') || !e.target.closest(DITAHAN) || e.target.closest('.persiapan-buka, .bendera')) return;
     e.preventDefault(); e.stopPropagation();
     kabari('Belum ada sinyal. Coba lagi setelah tersambung.');
   }, true);
