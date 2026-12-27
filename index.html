@@ -131,10 +131,6 @@ a { color: var(--primary); }
 .rek-nilai > * { display: block; }
 .rek-tombol .tombol { min-height: 44px; padding-inline: 4px; }
 @media (max-width: 359px) { .dari-ke { grid-template-columns: minmax(0, 1fr); } }
-/* Jurnal | Belajar di atas halaman Jurnal */
-.pilih-bagian { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--xs); padding: var(--xs); background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-lg); }
-.pilih-bagian a { display: grid; place-items: center; min-height: 44px; border: 1.5px solid transparent; border-radius: var(--r); font: 400 15px/20px var(--teks); color: var(--on-surface-variant); text-decoration: none; }
-.pilih-bagian a[aria-current="page"] { border-color: var(--primary); color: var(--primary); }
 .isi-hapus { position: relative; display: block; }
 .isi-hapus .isian { padding-right: 44px; text-overflow: ellipsis; }
 .isi-hapus button { position: absolute; right: 0; top: 0; width: 44px; height: 44px; display: grid; place-items: center; color: var(--on-surface-variant); }
@@ -1009,7 +1005,6 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 
   <!-- JURNAL -->
   <main data-modul="jurnal" class="tumpuk-lg" hidden>
-   <nav class="pilih-bagian" aria-label="Bagian Jurnal"><a href="#/jurnal" data-jurnal="">Jurnal</a><a href="#/jurnal/bacaan" data-jurnal="bacaan">Belajar</a></nav>
    <div id="jurnal-bagian" class="tumpuk-lg">
     <button id="galeri-buka" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-image"/></svg>Momen hari ini</button>
     <section id="jurnal-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
@@ -1051,9 +1046,9 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       </form>
     </section>
    </div>
-    <section id="baca-kartu" class="kartu" hidden>
-      <h2 class="judul">Belajar hari ini</h2>
-      <form id="baca-form" class="tumpuk" novalidate>
+    <section id="baca-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
+      <div class="antar"><h2 class="judul">Belajar hari ini</h2><button id="baca-tambah" type="button" class="tombol-ikon" aria-label="Tambah catatan belajar" aria-expanded="false" aria-controls="baca-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button></div>
+      <form id="baca-form" class="tumpuk" novalidate hidden>
         <fieldset><legend class="label" style="margin-bottom:4px">Jenis</legend><div id="baca-jenis" class="keping-grup rata berempat"></div></fieldset>
         <div class="tumpuk-xs"><label class="label" for="baca-judul">Judul</label>
           <span class="isi-hapus"><input id="baca-judul" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. Atomic Habits"><button id="baca-hapus" type="button" aria-label="Kosongkan judul" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-close"/></svg></button></span>
@@ -1069,7 +1064,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <div class="tumbuh" style="--tinggi:72px"><textarea id="baca-note" class="isian" maxlength="20000" placeholder="mis. kutipan atau yang ingin diingat"></textarea></div></div>
         <div data-foto="baca"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="baca-submit-label">Simpan</span></button>
-          <button id="baca-cancel" class="tombol" type="button" hidden>Batal</button></div>
+          <button id="baca-cancel" class="tombol" type="button">Batal</button></div>
       </form>
       <div id="baca-list" class="hasil" data-dinamis></div>
     </section>
@@ -2667,7 +2662,7 @@ function modulDariHash() {
   const m = location.hash.replace(/^#\/?/, '').split('/')[0];
   return NAMA_MODUL[m] ? m : 'beranda';
 }
-/* Profil & pengaturan: daftar menu, lalu satu bagian per halaman, mis. #/pengaturan/jadwal. Jurnal: #/jurnal/bacaan */
+/* Profil & pengaturan: daftar menu, lalu satu bagian per halaman, mis. #/pengaturan/jadwal. #/jurnal/bacaan = halaman Jurnal, digulir ke kartu Belajar */
 const BAGIAN = { jadwal: 'Jadwal ideal', rekening: 'Rekening', profil: 'Profil & target air', sandi: 'Ubah kata sandi', user: 'Manajemen user', arsip: 'Arsip data', contoh: 'Data contoh', drive: 'Google Drive' };
 function bagianDariHash() {
   const [m, b] = location.hash.replace(/^#\/?/, '').split('/');
@@ -2804,8 +2799,9 @@ function pasangKerangka() {
   $('tanya-kembali').onclick = () => $('tanya').close('kembali');
   $('tanya-buang').onclick = () => $('tanya').close('buang');
   window.addEventListener('hashchange', () => { tutupMenuJadwal(); if (layarKini !== 'app') return;
-    const asal = S.modul;
+    const asal = S.modul, dulu = S.bagian;
     S.modul = modulDariHash(); S.bagian = bagianDariHash(); S.galatRek = '';
+    if (S.bagian === 'bacaan' && dulu !== 'bacaan') S.sorot = { k: 'baca' };   // dari Cari bagiannya sudah dipasang bukaTanggal, jadi sorotnya tidak tertimpa
     if (S.bagian !== 'sandi') $('sandi-form').reset();   // kata sandi tidak ditinggal di halaman yang sudah ditutup
     if (S.bagian !== 'user' && !$('reset-form').hidden) tutupReset();
     if (S.bagian) S.kembali = asal === 'pengaturan' ? '#/pengaturan' : '#/' + asal;   // dari "Atur jadwal", Kembali berarti ke halaman tadi
@@ -5017,9 +5013,19 @@ const barisHasil = ({ id, kiri, judul, nilai, ket, contoh, refs = [], nama, aksi
 const daftarHasil = (baris, kosong) => baris.length ? [h('h3', { class: 'label' }, 'Sudah dicatat'), baris] : kosongkan(kosong);
 
 /* Pola yang sama untuk air, makanan, keuangan, dan belajar: satu form + daftar */
+/* o.lipat: formnya tersembunyi, dibuka lewat "+" atau pensil, dan tertutup lagi setelah disimpan */
 function pasangDaftarSederhana(o) {
-  o.reset = () => { delete S.edit[o.kunci]; o.kosongkan(); if (o.foto) aturFoto(o.kunci); $(o.kunci + '-submit-label').textContent = o.tambah; $(o.kunci + '-cancel').hidden = true; potretIsian(o.kunci); };
-  $(o.kunci + '-cancel').onclick = o.reset;
+  const lipat = tutup => { if (!o.lipat) return; $(o.kunci + '-form').hidden = tutup; $(o.kunci + '-tambah').setAttribute('aria-expanded', String(!tutup)); $(o.kunci + '-cancel').hidden = false; };
+  const kePangkal = letak => { if (o.lipat) $(o.kunci + '-kartu').scrollIntoView({ block: letak }); };
+  o.reset = () => { delete S.edit[o.kunci]; o.kosongkan(); if (o.foto) aturFoto(o.kunci); $(o.kunci + '-submit-label').textContent = o.tambah; $(o.kunci + '-cancel').hidden = true; lipat(true); potretIsian(o.kunci); };
+  $(o.kunci + '-cancel').onclick = () => { o.reset(); kePangkal('nearest'); };
+  const bolehGanti = () => !o.lipat || bolehLanjut(ISIAN.filter(x => x[0] === o.kunci));
+  if (o.lipat) $(o.kunci + '-tambah').onclick = async () => {
+    const buka = $(o.kunci + '-form').hidden || !!S.edit[o.kunci];
+    if (!await bolehGanti()) return;
+    o.reset();
+    if (buka) { lipat(false); kePangkal('start'); }
+  };
   saatKirim($(o.kunci + '-form'), async () => {
     wajibTermuat();
     if (o.siap) await o.siap();
@@ -5027,10 +5033,11 @@ function pasangDaftarSederhana(o) {
     if (id === null) isi.log_date = S.tanggal;
     const simpan = kolom => simpanBaris(o.tabel, id, Object.assign(isi, kolom));
     await (o.foto ? simpanDenganFoto(o.kunci, lama, simpan) : simpan(null));
-    o.reset(); gambar(); kabari(id === null ? 'Tersimpan.' : 'Perubahan tersimpan.');
+    o.reset(); gambar(); kePangkal('nearest'); kabari(id === null ? 'Tersimpan.' : 'Perubahan tersimpan.');
   });
-  o.butir = (x, judul, sub, nilai, lagi) => barisHasil({ kiri: x.time_label || '–', judul, nilai, ket: [sub, lagi], contoh: x, refs: fotoDari(x), nama: judul, aksi: [
-      !x.is_demo && tombolIkon('Edit ' + judul, 'edit', () => { S.edit[o.kunci] = x; o.isi(x); if (o.foto) aturFoto(o.kunci, fotoDari(x)); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; $(o.kunci + '-form').scrollIntoView({ block: 'center' }); }),
+  o.butir = (x, judul, sub, nilai, lagi) => barisHasil({ id: o.lipat && o.kunci + '-' + x.id, kiri: x.time_label || '–', judul, nilai, ket: [sub, lagi], contoh: x, refs: fotoDari(x), nama: judul, aksi: [
+      !x.is_demo && tombolIkon('Edit ' + judul, 'edit', async () => { if (!await bolehGanti()) return; S.edit[o.kunci] = x; o.isi(x); if (o.foto) aturFoto(o.kunci, fotoDari(x)); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; lipat(false);
+        if (o.lipat) kePangkal('start'); else $(o.kunci + '-form').scrollIntoView({ block: 'center' }); }),
       tombolHapus('Hapus ' + judul, async () => { await hapusBaris(o.tabel, x.id); if (S.edit[o.kunci] && S.edit[o.kunci].id === x.id) o.reset(); gambar(); })] });
   return o;
 }
@@ -5905,9 +5912,7 @@ function tataTambahan(tutup) {
   $('jurnal-lagi').hidden = !buka; $('jurnal-tambah').hidden = buka;
 }
 function gambarJurnal() {
-  $$('[data-jurnal]').forEach(a => { a.dataset.jurnal === S.bagian ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-  $('jurnal-bagian').hidden = S.bagian === 'bacaan'; $('baca-kartu').hidden = S.bagian !== 'bacaan';
-  if (S.bagian === 'bacaan') return gambarBaca();
+  gambarBaca();
   const { baris: x, contoh } = catatanHarian('journal_logs'), ada = adaHarian(x);
   if (perluIsi('jurnal', x)) { $('jurnal-isi').value = gabungJurnal(x); tataJurnal(); tutupAlat('jurnal-isi'); S.ubahJurnal = false; aturFoto('jurnal', fotoDari(x)); ['suasana', 'cuaca', 'kebaikan'].forEach(j => aturIkon(j, x && x[j])); tataTambahan(true); potretIsian('jurnal'); }
   const tulis = !ada || S.ubahJurnal;   // yang sudah disimpan terlipat menjadi tampilan baca
@@ -6535,7 +6540,7 @@ function pasangBaca() {
     if (!S.edit.baca && (judulOtomatis || !$('baca-judul').value.trim())) { $('baca-judul').value = judulMilik(k)[0] || ''; judulOtomatis = true; }
     S.judulSemua = false; ikutLink(true); gambarJudul();
   } }), h('span', {}, v[0]))));
-  catatBaca = pasangDaftarSederhana({ kunci: 'baca', tabel: 'bacaan_logs', foto: true, tambah: 'Simpan',
+  catatBaca = pasangDaftarSederhana({ kunci: 'baca', tabel: 'bacaan_logs', foto: true, lipat: true, tambah: 'Simpan',
     kosongkan: () => { ['baca-time', 'baca-hal', 'baca-menit', 'baca-note'].forEach(i => { $(i).value = ''; }); isiTerakhir(); S.judulSemua = false; tumbuhkan($('baca-note')); gambarJudul(); },
     isi: x => { aturKeping('baca-jenis', x.jenis || null); $('baca-judul').value = x.judul; $('baca-time').value = x.time_label || ''; isiAngka('baca-hal', x.halaman); isiAngka('baca-menit', x.menit); $('baca-note').value = x.note || ''; $('baca-link').value = x.link || ''; S.judulSemua = false; tumbuhkan($('baca-note')); gambarJudul(); },
     baca: () => {
@@ -6555,9 +6560,15 @@ function pasangBaca() {
 function gambarBaca() {
   contohJam($('baca-form'));
   if (!S.judulBaca) muatJudul();
+  $('baca-list').hidden = !!S.hari && !S.hari.bacaan_logs.length;   // belum ada catatan: cukup judul dan "+"
   if (!S.hari) { isiUlang($('baca-list'), kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); return; }
   isiUlang($('baca-list'), daftarHasil(S.hari.bacaan_logs.slice().sort((a, b) => urutJam(x => x.time_label)(a, b) || a.id - b.id)
-    .map(x => catatBaca.butir(x, x.judul, teksBaca(x), null, (adaIsi(x.note) || x.link) && h('div', {}, adaIsi(x.note) && catatanRingkas(x.note, 'baca' + x.id, 'kecil'), bukaLink(x)))), 'Belum ada catatan belajar untuk tanggal ini.'));
+    .map(x => catatBaca.butir(x, x.judul, teksBaca(x), null, (adaIsi(x.note) || x.link) && h('div', {}, adaIsi(x.note) && catatanRingkas(x.note, 'baca' + x.id, 'kecil'), bukaLink(x))))));
+  if (S.sorot && S.sorot.k === 'baca') {   // dibuka dari Cari, atau kembali ke isian yang belum disimpan
+    const el = 'baca-' + S.sorot.id;
+    S.sorot = null;
+    setTimeout(() => { if ($(el)) $(el).scrollIntoView({ block: 'center' }); else $('baca-kartu').scrollIntoView({ block: 'start' }); }, 80);
+  }
 }
 
 function resetSemuaForm() {
@@ -7136,7 +7147,7 @@ async function gambarCari() {
     const kas = hasil.filter(r => r.modul === 'keuangan').map(r => r.x);
     isiUlang($('search-count'), hasil.length + ' hasil', [['Masuk', 'hijau'], ['Keluar', 'merah']].map(([jenis, warna]) => kas.some(x => x.tx_type === jenis) && [' · ', h('span', { class: 'nilai ' + warna }, jenis + ' ' + rupiah(totalUang(kas, jenis)))]));
     if (!hasil.length) return [kosongkan('Tidak ada catatan yang cocok pada rentang ini.')];
-    return [hasil.slice(0, S.cariTampil).map(r => h('button', { type: 'button', class: 'metrik', onclick: () => { S.sorot = r.ke === 'kesehatan' || r.modul === 'foto' ? { k: r.modul, id: r.x.id } : null; bukaTanggal(r.iso, r.ke); } },
+    return [hasil.slice(0, S.cariTampil).map(r => h('button', { type: 'button', class: 'metrik', onclick: () => { S.sorot = r.ke === 'kesehatan' || ['foto', 'baca'].includes(r.modul) ? { k: r.modul, id: r.x.id } : null; bukaTanggal(r.iso, r.ke); } },
       h('span', { class: 'judul-baris' }, r.judul.length > 120 ? r.judul.slice(0, 120) + '…' : r.judul),
       h('span', { class: 'kecil' }, gabung(tglPanjang(r.iso), MODUL_CARI.find(m => m[0] === r.modul)[1], r.sub)))),
       hasil.length > S.cariTampil && h('button', { type: 'button', class: 'tombol', onclick: () => { S.cariTampil += 40; gambarCari(); } }, 'Tampilkan lagi (' + (hasil.length - S.cariTampil) + ')')];
