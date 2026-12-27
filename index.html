@@ -326,6 +326,8 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .isi-catatan { display: flex; flex-direction: column; overflow-wrap: anywhere; }
 .isi-catatan .cek-baris { display: flex; align-items: flex-start; gap: var(--sm); min-height: 40px; padding: 8px 0; cursor: pointer; }
 .isi-catatan .cek-baris > .isi-baris { flex: 1; min-width: 0; }
+/* Hanya di Perlu diingat, tidak di Persiapan: baris yang dicentang tercoret */
+.coret input:checked + .isi-baris, .coret-tetap > .isi-baris { text-decoration: line-through; color: var(--on-surface-variant); }
 .isi-catatan .tautan { align-self: flex-start; min-height: 40px; padding-left: 0; font-size: 13px; }
 /* Persiapan di bawah agenda */
 .persiapan { flex: 0 0 100%; min-width: 0; margin: -4px 0; }
@@ -353,7 +355,6 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 
 /* Tanggal yang belum terjadi: isian baru disembunyikan, yang sudah ada tetap bisa diubah */
 .hari-depan .isian-baru:not(.mengubah) { display: none; }
-#water-form.mengubah .hanya-baru { display: none; }
 /* Pesan */
 .pesan { padding: var(--md); border-radius: var(--r-md); background: var(--low); font-size: 13px; line-height: 20px; }
 .pesan.galat { background: var(--error-container); color: var(--on-error-container); }
@@ -398,7 +399,26 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 #menu-nama { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 /* Pembayaran di dalam form catatan lain */
 .bayar { border-left: 2px solid var(--high); padding-left: var(--md); }
-.menu-harga { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: var(--sm); }
+.menu-harga { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sm); }
+.berharga .menu-harga { grid-template-columns: minmax(0, 1fr) 112px; }
+#food-menu-wrap:not(.berharga) .menu-harga > :last-child:not(:first-child) { display: none; }
+.dari-total { display: flex; align-items: center; justify-content: space-between; gap: var(--md); }
+.dari-total > label { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sm); }
+.dari-total :is(.nilai, .label) { flex: none; white-space: nowrap; }
+#act-bayar-dua > .penuh { grid-column: 1 / -1; }
+/* Isian tambahan di balik ikon bernama kecil: garis tebal = terbuka, biru = sudah terisi */
+.ikon-isian { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.ikon-isian button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 0; border: 1px solid var(--outline-variant); border-radius: var(--r-md); background: var(--lowest); color: var(--on-surface); font: 400 13px/17px var(--teks); }
+.ikon-isian .ik { width: 22px; height: 22px; }
+.ikon-isian [aria-expanded="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.ikon-isian .terisi { border-color: var(--adhoc); color: var(--adhoc); }
+.ikon-isian .terisi[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--adhoc); }
+[data-panel$=":foto"] > [data-foto] > .label { display: none; }
+/* Satu baris berisi enam, dan pilihan yang namanya tampil di judulnya */
+.ikon-grup[data-enam] { --kolom: 6; column-gap: 0; }
+@media (max-width: 399px) { .ikon-grup[data-enam] .ikon-pilih { font-size: 11.5px; } .ikon-grup[data-enam] .ikon-pilih > span:first-child { width: 40px; height: 40px; } }
+@media (max-width: 359px) { .ikon-grup[data-enam] { --kolom: 3; } .ikon-isian { gap: 4px; } .ikon-isian button { font-size: 11.5px; } }
+.ikon-grup[data-nama-di] .ikon-pilih { position: relative; }
 .menu-harga .isian.nilai { text-align: right; font-variant-numeric: tabular-nums; }
 /* Isian yang belum disimpan: tepat di atas tombol Simpan */
 .belum { display: flex; align-items: center; gap: 6px; margin-bottom: -4px; font-size: 13px; line-height: 20px; color: #7A5600; }
@@ -838,8 +858,8 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <form id="act-form" class="kotak tumpuk" novalidate>
         <input id="act-bagian-k" type="hidden">
         <div id="act-modul-wrap" class="keping-grup rata macam" role="group" aria-label="Macam catatan"><label class="keping"><input type="radio" name="act-modul" value=""><span>Umum</span></label><label class="keping"><input type="radio" name="act-modul" value="baca"><span>Belajar</span></label><label class="keping"><input type="radio" name="act-modul" value="hibur"><span>Hiburan</span></label><label id="act-modul-or" class="keping"><input type="radio" name="act-modul" value="or"><span>Olahraga</span></label></div>
-        <label id="act-name-wrap" class="tumpuk-xs"><span class="label">Apa yang dikerjakan</span>
-          <input id="act-name" class="isian" type="text" maxlength="200" placeholder="mis. Rapat tim"><span id="act-name-info" class="kecil">Boleh kosong kalau catatannya diisi.</span></label>
+        <label id="act-name-wrap" class="tumpuk-xs"><span class="label">Apa yang dikerjakan<span id="act-name-info"> (boleh kosong)</span></span>
+          <input id="act-name" class="isian" type="text" maxlength="200" placeholder="mis. Rapat tim"></label>
         <div id="act-baca-isi" class="tumpuk">
         <label class="tumpuk-xs"><span class="label">Jenis</span><select id="act-baca-jenis" class="isian"></select></label>
         <div class="tumpuk-xs"><label class="label" for="act-baca-judul">Judul</label>
@@ -876,6 +896,12 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <div class="tumpuk-xs"><span class="label">Bagaimana rasanya di badan? (opsional)</span><div data-ikon-pilih="act-or" style="--kolom:5"></div></div>
         </div>
+        <div class="tumpuk-xs"><label class="label" for="act-note">Catatan</label>
+          <div class="tumbuh" style="--tinggi:96px"><textarea id="act-note" class="isian" maxlength="20000" placeholder="Ceritakan apa saja: jalannya, hasilnya, atau yang kamu rasakan"></textarea></div>
+          <button id="act-ambil" type="button" class="tombol ringkas" style="align-self:flex-start;min-height:40px;margin-top:4px" hidden>Ambil dari Persiapan</button></div>
+        <div class="tumpuk-xs"><span class="label">Emosi (opsional)</span><div data-ikon-pilih="emosi" data-enam></div></div>
+        <div class="ikon-isian" data-ikon-isian="act" role="group" aria-label="Isian tambahan"><button type="button" data-isian="jam" aria-expanded="false" aria-controls="act-panel-jam"><svg class="ik" aria-hidden="true"><use href="#i-schedule"/></svg><span>Jam</span></button><button type="button" data-isian="bersama" aria-expanded="false" aria-controls="act-panel-bersama"><svg class="ik" aria-hidden="true"><use href="#i-group"/></svg><span>Bersama</span></button><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="foto" aria-expanded="false" aria-controls="act-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span></button></div>
+        <div id="act-panel-jam" data-panel="act:jam" class="tumpuk" hidden>
         <div class="dua">
           <label class="tumpuk-xs"><span class="label">Jam mulai</span><span class="jam" data-jam="act-start"></span></label>
           <label class="tumpuk-xs"><span class="label">Jam selesai</span><span class="jam" data-jam="act-end"></span></label>
@@ -883,16 +909,14 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <p id="act-durasi" class="kecil"></p>
         <label id="act-lewat-wrap" class="centang-kecil" hidden>
           <input id="act-lewat" type="checkbox"><span class="kecil">Selesai lewat tengah malam (hari berikutnya)</span></label>
-        <div class="tumpuk-xs"><label class="label" for="act-note">Catatan</label>
-          <p id="act-petunjuk" class="kecil">Ceritakan apa saja: jalannya kegiatan, hasilnya, atau yang kamu rasakan. Bisa juga lewat mikrofon di keyboard.</p>
-          <div class="tumbuh" style="--tinggi:96px"><textarea id="act-note" class="isian" maxlength="20000" aria-describedby="act-petunjuk"></textarea></div>
-          <button id="act-ambil" type="button" class="tombol ringkas" style="align-self:flex-start;min-height:40px;margin-top:4px" hidden>Ambil dari Persiapan</button></div>
+        </div>
+        <div id="act-panel-bersama" data-panel="act:bersama" hidden>
         <div class="tumpuk-xs"><label class="label" for="act-bersama">Bersama siapa (opsional)</label>
           <input id="act-bersama" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. istri, anak">
           <div id="act-orang" data-dinamis></div></div>
-        <div class="tumpuk-xs"><span class="label">Emosi (opsional)</span><div data-ikon-pilih="emosi" style="--kolom:3"></div></div>
+        </div>
         <div data-bayar="act" hidden></div>
-        <div data-foto="act"></div>
+        <div id="act-panel-foto" data-panel="act:foto" hidden><div data-foto="act"></div></div>
         <div class="baris">
           <button class="tombol utama" type="submit"><span id="act-submit-label">Simpan detail</span></button>
           <button id="act-cancel" class="tombol" type="button">Tutup</button>
@@ -903,43 +927,46 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 
   <!-- MAKANAN & AIR -->
   <main data-modul="makanan" class="tumpuk-lg" hidden>
-    <section class="kartu">
-      <div class="antar"><h2 class="judul" data-hari="Air putih">Air putih hari ini</h2><span id="water-target-label" class="kecil" data-dinamis></span></div>
+    <section id="water-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
+      <div class="antar"><div><h2 class="judul" data-hari="Air putih">Air putih hari ini</h2><span id="water-target-label" class="kecil" data-dinamis></span></div><button id="water-tambah" type="button" class="tombol-ikon isian-baru" aria-label="Tambah jumlah lain" aria-expanded="false" aria-controls="water-lain"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button></div>
       <div class="kotak tumpuk-sm tengah">
         <p id="water-total" class="angka-utama" data-dinamis></p>
         <div class="batang"><div id="water-progress" style="width:0%"></div></div>
       </div>
       <form id="water-form" class="tumpuk isian-baru" novalidate>
         <label id="water-tgl-wrap" class="tumpuk-xs" hidden><span class="label">Tanggal</span><input id="water-tgl" class="isian" type="date"></label>
-        <div class="dua">
-          <label class="tumpuk-xs"><span class="label">Jam</span><span class="jam" data-jam="water-time" data-kini></span></label>
-          <label class="tumpuk-xs"><span class="label">Jumlah (ml)</span>
-            <input id="water-amount" class="isian" type="number" inputmode="numeric" min="1" max="5000" placeholder="mis. 250"></label>
+        <label class="tumpuk-xs"><span class="label">Jam</span><span class="jam" data-jam="water-time" data-kini></span></label>
+        <div class="tiga">
+          <button type="button" class="tombol ringkas" style="min-height:44px" data-air="200">200 ml</button>
+          <button type="button" class="tombol ringkas" style="min-height:44px" data-air="330">330 ml</button>
+          <button type="button" class="tombol ringkas" style="min-height:44px" data-air="500">500 ml</button>
         </div>
-        <div class="tumpuk-xs"><p class="kecil hanya-baru">Sekali ketuk langsung tercatat:</p><div class="tiga">
-          <button type="button" class="tombol ringkas" data-air="200">200 ml</button>
-          <button type="button" class="tombol ringkas" data-air="330">330 ml</button>
-          <button type="button" class="tombol ringkas" data-air="500">500 ml</button>
-        </div></div>
+        <div id="water-lain" class="tumpuk" hidden>
+        <label class="tumpuk-xs"><span class="label">Jumlah lain (ml)</span>
+          <input id="water-amount" class="isian" type="number" inputmode="numeric" min="1" max="5000" placeholder="mis. 250"></label>
         <div class="baris"><button class="tombol utama" type="submit"><span id="water-submit-label">Catat minum</span></button>
-          <button id="water-cancel" class="tombol" type="button" hidden>Batal</button></div>
+          <button id="water-cancel" class="tombol" type="button">Batal</button></div>
+        </div>
       </form>
       <div id="water-list" class="hasil" data-dinamis></div>
     </section>
-    <section class="kartu">
-      <h2 class="judul" data-hari="Makanan/minuman">Makanan/minuman hari ini</h2>
-      <form id="food-form" class="tumpuk isian-baru" novalidate>
+    <section id="food-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
+      <div class="antar"><h2 class="judul" data-hari="Makanan/minuman">Makanan/minuman hari ini</h2><button id="food-tambah" type="button" class="tombol-ikon isian-baru" aria-label="Tambah makanan/minuman" aria-expanded="false" aria-controls="food-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button></div>
+      <form id="food-form" class="tumpuk isian-baru" novalidate hidden>
         <label id="food-tgl-wrap" class="tumpuk-xs" hidden><span class="label">Tanggal</span><input id="food-tgl" class="isian" type="date"></label>
         <div class="dua">
           <label class="tumpuk-xs"><span class="label">Jam</span><span class="jam" data-jam="food-time" data-kini></span></label>
           <label class="tumpuk-xs"><span class="label">Kategori</span>
             <select id="food-cat" class="isian"><option value="">Pilih...</option><option>Sarapan</option><option>Makan Siang</option><option>Makan Malam</option><option>Camilan</option><option>Minuman</option></select></label>
         </div>
-        <div id="food-nama-wrap" class="tumpuk-xs"><span id="food-name-label" class="label">Makanan/minuman yang dikonsumsi</span>
-          <div class="tumbuh" style="--tinggi:46px"><textarea id="food-name" class="isian" rows="1" maxlength="1000" aria-labelledby="food-name-label" placeholder="mis. Nasi uduk"></textarea></div></div>
+        <div id="food-menu-wrap" class="tumpuk-xs"><input id="food-name" type="hidden">
+          <div class="menu-harga" aria-hidden="true"><span class="label">Menu</span><span class="label">Harga (Rp)</span></div>
+          <div id="food-menu" class="tumpuk-sm"></div>
+          <button id="food-menu-tambah" type="button" class="tautan" style="align-self:flex-start;padding-left:0;min-height:40px">+ Tambah menu</button></div>
         <div data-bayar="food" hidden></div>
-        <div class="tumpuk-xs"><span class="label">Bagaimana rasanya? (opsional)</span><div data-ikon-pilih="food" style="--kolom:5"></div></div>
-        <div data-foto="food"></div>
+        <div class="tumpuk-xs"><span class="label">Rasanya<span id="food-rasa"> (opsional)</span></span><div data-ikon-pilih="food" data-nama-di="food-rasa" style="--kolom:5"></div></div>
+        <div class="ikon-isian" data-ikon-isian="food" role="group" aria-label="Isian tambahan"><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="food-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="foto" aria-expanded="false" aria-controls="food-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span></button></div>
+        <div id="food-panel-foto" data-panel="food:foto" hidden><div data-foto="food"></div></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="food-submit-label">Catat makanan/minuman</span></button>
           <button id="food-cancel" class="tombol" type="button" hidden>Batal</button></div>
       </form>
@@ -2249,16 +2276,20 @@ const namaBanyak = (jenis, daftar) => PILIHAN_IKON[jenis].filter(p => (daftar ||
 const gambarIkon = (jenis, k) => { const p = pilihanIkon(jenis, k); return p && h('span', { role: 'img', 'aria-label': p[1], title: p[1], style: 'display:inline-block;vertical-align:middle' }, ikon(p[2])); };
 const wadahIkon = jenis => document.querySelector('[data-ikon-pilih="' + jenis + '"]');
 const nilaiIkon = jenis => $$('[aria-pressed="true"]', wadahIkon(jenis)).map(b => b.dataset.nilai);
-const aturIkon = (jenis, nilai) => $$('button', wadahIkon(jenis)).forEach(b => b.setAttribute('aria-pressed', String([].concat(nilai || []).includes(b.dataset.nilai))));
+function aturIkon(jenis, nilai) {
+  const w = wadahIkon(jenis), v = [].concat(nilai || []);
+  $$('button', w).forEach(b => b.setAttribute('aria-pressed', String(v.includes(b.dataset.nilai))));
+  if (w.dataset.namaDi) $(w.dataset.namaDi).textContent = v.length ? ': ' + namaIkon(jenis, v[0]) : ' (opsional)';
+}
 function pasangIkon() {
   $$('[data-ikon-pilih]').forEach(w => {
     const jenis = w.dataset.ikonPilih, banyak = 'banyak' in w.dataset;
-    w.className = 'ikon-grup'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', { kualitas: 'Kualitas tidur', emosi: 'Emosi', suasana: 'Suasana hati', cuaca: 'Cuaca', kebaikan: 'Kebaikan', food: 'Bagaimana rasanya', or: 'Rasanya di badan', 'act-or': 'Rasanya di badan', cek: 'Keadaan badan', hibur: 'Kesan', 'act-hibur': 'Kesan' }[jenis]);
+    w.className = 'ikon-grup'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', { kualitas: 'Kualitas tidur', emosi: 'Emosi', suasana: 'Suasana hati', cuaca: 'Cuaca', kebaikan: 'Kebaikan', food: 'Rasanya', or: 'Rasanya di badan', 'act-or': 'Rasanya di badan', cek: 'Keadaan badan', hibur: 'Kesan', 'act-hibur': 'Kesan' }[jenis]);
     w.append(...PILIHAN_IKON[jenis].map(([k, nama, gb]) => h('button', { type: 'button', class: 'ikon-pilih', 'data-nilai': k, 'aria-pressed': 'false', onclick: () => {
       const lama = nilaiIkon(jenis), ada = lama.includes(k);
       aturIkon(jenis, ada ? lama.filter(x => x !== k) : banyak ? lama.concat(k) : k);
       if (jenis === 'suasana') tataTambahan();
-    } }, h('span', {}, ikon(gb)), h('span', {}, nama))));
+    } }, h('span', {}, ikon(gb)), h('span', { class: w.dataset.namaDi && 'sr' }, nama))));
   });
 }
 /* Kolomnya hanya dikirim bila ada isinya atau memang sudah ada di barisnya, supaya aplikasi tetap bisa menyimpan sebelum migrasi_suasana.sql dijalankan */
@@ -2350,6 +2381,7 @@ function tandaiSalah(kotak) {
   return el;
 }
 function tunjukkanSalah(kotak) {
+  [].concat(kotak).map(cariKotak).forEach(bukaPanelUntuk);
   const e = [].concat(kotak).map(cariKotak).find(x => x && x.getClientRects().length);
   if (e && e.matches('input, textarea, select')) e.focus({ preventScroll: true });
   tandaiSalah(kotak);
@@ -2945,9 +2977,9 @@ const ISIAN = [   // [kunci, form, nama, halaman]. Empat yang pertama diisi ulan
 const ISIAN_HARIAN = ISIAN.slice(0, 4);
 const potret = {};
 /* ganti = { id: isinya }: dihitung seolah-olah kotak itu berisi demikian */
-const isiForm = (id, ganti = {}) => $$('input:not([type=file]), select, textarea, button[aria-pressed]', $(id)).filter(e => !e.closest('[data-bayar]')).map(e =>
+const isiForm = (id, ganti = {}) => $$('input:not([type=file]), select, textarea, button[aria-pressed]', $(id)).filter(e => !e.closest('[data-bayar], #food-menu')).map(e =>
   e.id in ganti ? ganti[e.id].trim() : e.tagName === 'BUTTON' ? e.getAttribute('aria-pressed') : ['checkbox', 'radio'].includes(e.type) ? e.checked : e.value.trim()).concat($$('[data-bayar]', $(id)).map(w => tandaBayar(w.dataset.bayar))).join('\u0001');
-const potretIsian = kunci => { potret[kunci] = isiForm(ISIAN.find(x => x[0] === kunci)[1]); tandaBelum(kunci); };
+const potretIsian = kunci => { potret[kunci] = isiForm(ISIAN.find(x => x[0] === kunci)[1]); aturPanel(kunci); tandaBelum(kunci); };
 const isianTertunda = daftar => (daftar || ISIAN).filter(([k, id]) => k in potret && potret[k] !== isiForm(id));
 const namaIsian = daftar => daftar.map(x => x[2]).join(', ');
 /* Keempat form harian dianggap belum terisi, jadi diisi lagi dari data yang baru dimuat */
@@ -2972,7 +3004,7 @@ const bolehTinggal = k => bolehLanjut(ISIAN.filter(x => x[0] === k));
 /* ---- "Belum disimpan", tepat di atas tombol Simpan: ada selama isinya berbeda dari yang tersimpan, termasuk fotonya ---- */
 const BERTANDA = ['act', 'food', 'fin', 'tugas', 'foto', 'or', 'jurnal', 'baca', 'hibur', 'cek'];
 const fotoBerubah = k => !!FOTO[k] && refForm(k).join() !== FOTO[k].awal.join();
-function tandaBelum(k) { const e = $(k + '-belum'); if (e) e.hidden = !(kotor(k) || k in potret && fotoBerubah(k)); }
+function tandaBelum(k) { tataPanel(k); const e = $(k + '-belum'); if (e) e.hidden = !(kotor(k) || k in potret && fotoBerubah(k)); }
 function pasangBelum() {
   BERTANDA.forEach(k => {
     const f = $(ISIAN.find(x => x[0] === k)[1]);
@@ -3037,6 +3069,7 @@ async function pasangDrafDetail(d) {
   isiDariDraf(d); pilihBagian(d.nilai['act-bagian-k']); durasiOtomatis = d.durasiOtomatis;
   tumbuhkan($('act-note')); gambarOrang('act'); gambarJudul('act-baca'); contohHibur('act-hibur'); segarkanAct(); isiDariDraf(d); segarkanOlahraga('act-or');
   if (d.bayar) { Object.assign(bayar.act, d.bayar); gambarDari('act'); tataBayar('act'); if (d.bayar.buka && !S.rekening) muatRekening(); }
+  aturPanel('act'); aturAmbil();
   tandaBelum('act');
   return kotor('act') || (resetAct(), gambar(), false);
 }
@@ -4355,7 +4388,8 @@ function isiCatatan(x, aktif) {
   const baris = (x.isi || '').split('\n').map((b, no) => {
     if (!adaIsi(b)) { jarak = true; return null; }
     const el = barisTulis(x, b, no, aktif, () => { hitung.textContent = jumlahCentang(x); });
-    const r = { el, isi: el.matches('.isi-baris') ? el : el.querySelector('.isi-baris'), jarak };
+    const u = uraiBaris(b), r = { el, isi: el.matches('.isi-baris') ? el : el.querySelector('.isi-baris'), jarak };
+    if (u.jenis === 'cek') el.classList.add(aktif ? 'coret' : u.centang ? 'coret-tetap' : 'coret');
     jarak = false;
     return r;
   }).filter(Boolean);
@@ -4515,12 +4549,19 @@ async function jadiCatatan(daftar, nama) {
 /* Detail di Aktivitas: yang dicentang dimasukkan ke kotak catatan sebagai daftar, dan masih bisa diubah sebelum disimpan */
 const kunciDetail = () => { const D = S.detail, a = D && D.entri; return !D ? '' : D.kunci || (a.fixed_task_id ? 'b' + a.fixed_task_id : 't' + a.task_id); };
 const persiapanDetail = () => S.detail && S.hari ? persiapanDi(kunciDetail()).flatMap(butirDicentang) : [];
-function ambilPersiapan() {
-  const e = $('act-note'), kunci = kunciDetail(), ini = S.detail.entri;
+/* Yang dicentang dan belum ada di detail mana pun dari agenda ini. Tombolnya hanya tampil kalau ada yang bisa diambil. */
+function bisaDiambil() {
+  const semua = persiapanDetail();
+  if (!semua.length) return [];
+  const kunci = kunciDetail(), ini = S.detail.entri;
   const lain = S.hari.activity_logs.filter(a => (a.fixed_task_id ? 'b' + a.fixed_task_id : 't' + a.task_id) === kunci && !(ini && a.id === ini.id)).map(a => a.note || '');
-  const ada = new Set([e.value].concat(lain).join('\n').split('\n').map(b => uraiBaris(b).isi.trim().toLowerCase()));
-  const baru = persiapanDetail().filter(b => !ada.has(b.toLowerCase()));
-  if (!baru.length) return kabari('Semua yang dicentang sudah ada di detail.');
+  const ada = new Set([$('act-note').value].concat(lain).join('\n').split('\n').map(b => uraiBaris(b).isi.trim().toLowerCase()));
+  return semua.filter(b => !ada.has(b.toLowerCase()));
+}
+function aturAmbil() { $('act-ambil').hidden = !bisaDiambil().length; }
+function ambilPersiapan() {
+  const e = $('act-note'), baru = bisaDiambil();
+  if (!baru.length) return aturAmbil();
   e.value = [rapikanDaftar(e.value)].filter(adaIsi).concat(baru.map(b => '• ' + b)).join('\n');
   e.dispatchEvent(new Event('input', { bubbles: true }));
 }
@@ -5509,7 +5550,7 @@ function gambarAktivitas() {
       !semua.length && K.jadwal.length > 0 && kosongkan('Semua jadwal dilepas dari tanggal ini.'),
       !K.jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan/jadwal' }, 'Susun jadwal ideal'), '.')),
     K.lepas.length > 0 && bagian('Tanpa rencana', [h('p', { class: 'kecil' }, 'Aktivitas yang tidak terhubung ke rencana mana pun.'), h('div', { class: 'daftar-detail' }, K.lepas.map(a => detail(a)))]));
-  $('act-ambil').hidden = !persiapanDetail().length;
+  aturAmbil();
   if (D) {
     const slot = wadah.querySelector('[data-slot]');
     if (slot) slot.append(formDetail); else resetAct();
@@ -5544,7 +5585,7 @@ function segarkanAct() {
   const otomatis = a !== null && z !== null ? (z > a ? z - a : $('act-lewat').checked ? z - a + 1440 : null) : null;
   const lama = S.detail && S.detail.entri, durasi = durasiDetail(jamKetik($('act-start').value), jamKetik($('act-end').value), otomatis);
   if ($('act-or-m')) isiDurasiOtomatis(otomatis);
-  $('act-durasi').textContent = gabung(durasi ? 'Durasi ' + lamaTertulis(durasi) : 'Jam boleh dikosongkan.', lama && lama.physical_note && 'Fisik: ' + lama.physical_note);
+  $('act-durasi').textContent = gabung(durasi && 'Durasi ' + lamaTertulis(durasi), lama && lama.physical_note && 'Fisik: ' + lama.physical_note); $('act-durasi').hidden = !$('act-durasi').textContent;
   return otomatis;
 }
 /* Durasi mengikuti jamnya. Durasi yang dulu diketik sendiri dipertahankan selama jamnya tidak diubah, atau jam barunya tidak bisa dihitung. */
@@ -5652,7 +5693,7 @@ function pasangAktivitas() {
   resetAct();
   ['act-start', 'act-end', 'act-lewat'].forEach(i => ['input', 'change'].forEach(e => $(i).addEventListener(e, segarkanAct)));
   $('act-note').addEventListener('input', e => { const t = e.target, tinggi = t.offsetHeight; tumbuhkan(t); if (t.offsetHeight > tinggi) ikutiTulisan(t); });
-  $('act-bersama').addEventListener('input', () => gambarOrang('act'));
+  $('act-bersama').addEventListener('input', () => gambarOrang('act')); $('act-note').addEventListener('input', aturAmbil);
   $$('input[name="act-modul"]').forEach(e => e.addEventListener('change', () => gantiBagian(e.value)));
   $('act-cancel').onclick = async () => { if (!await bolehTinggal('act')) return; resetAct(); gambar(); };
   saatKirim(formDetail, async () => {
@@ -5732,18 +5773,25 @@ function tombolLipat(id, buka, nama, pensil) {
   b.querySelector('use').setAttribute('href', buka ? '#i-close' : pensil ? '#i-edit' : '#i-add');
 }
 /* o.lipat (namanya): formnya tersembunyi, dibuka lewat "+" atau pensil, dan tertutup lagi setelah disimpan.
-   o.jenis: "+" memunculkan menu jenisnya dulu, dan formnya terbuka setelah salah satunya dipilih. "Ganti" memakai menu yang sama tanpa membuang yang sudah diketik. */
+   o.jenis: "+" memunculkan menu jenisnya dulu, dan formnya terbuka setelah salah satunya dipilih. "Ganti" memakai menu yang sama tanpa membuang yang sudah diketik.
+   o.lipatan: hanya bagian form itu yang dilipat, sisanya selalu tampil (Air putih). */
 function pasangDaftarSederhana(o) {
   // Kotak Tanggal hanya ada saat mengubah. Yang dari agenda dan biaya admin mengikuti tanggal asalnya.
   const aturTanggal = x => { $(o.kunci + '-form').classList.toggle('mengubah', !!x); const e = $(o.kunci + '-tgl'), boleh = !!x && !x.detail && !x.pindah_id; $(o.kunci + '-tgl-wrap').hidden = !boleh; e.max = x && x.log_date > hariIni() ? x.log_date : hariIni(); e.value = boleh ? x.log_date : ''; };
-  const lipat = tutup => { if (!o.lipat) return; $(o.kunci + '-form').hidden = tutup; tombolLipat(o.kunci + '-tambah', !tutup, 'Tambah ' + o.lipat); $(o.kunci + '-cancel').hidden = false; if (!tutup && o.saatBuka) o.saatBuka(); };
+  const lipatan = o.lipatan || o.kunci + '-form';
+  const lipat = tutup => { if (!o.lipat) return; $(lipatan).hidden = tutup; tombolLipat(o.kunci + '-tambah', !tutup, 'Tambah ' + o.lipat); $(o.kunci + '-cancel').hidden = false; if (!tutup && o.saatBuka) o.saatBuka(); };
   const kePangkal = letak => { if (o.lipat) $(o.kunci + '-kartu').scrollIntoView({ block: letak }); };
   o.reset = () => { delete S.edit[o.kunci]; o.kosongkan(); aturBayar(o.kunci, null); aturTanggal(null); if (o.foto) aturFoto(o.kunci); $(o.kunci + '-submit-label').textContent = o.tambah; $(o.kunci + '-cancel').hidden = true; lipat(true); potretIsian(o.kunci); };
+  o.buka = () => lipat(false);
   const bolehGanti = () => bolehTinggal(o.kunci);
   $(o.kunci + '-cancel').onclick = async () => { if (!await bolehGanti()) return; o.reset(); kePangkal('nearest'); };
   if (o.lipat) $(o.kunci + '-tambah').onclick = async () => {
-    const tertutup = $(o.kunci + '-form').hidden, menuTerbuka = o.jenis && !$(o.kunci + '-menu').hidden;
+    const tertutup = $(lipatan).hidden, menuTerbuka = o.jenis && !$(o.kunci + '-menu').hidden;
     tutupMenuJadwal();
+    if (o.lipatan && !S.edit[o.kunci]) {   // jam yang sudah diketik di atasnya tidak ikut hilang
+      if (tertutup) { lipat(false); $('water-amount').focus({ preventScroll: true }); return $(lipatan).scrollIntoView({ block: 'nearest' }); }
+      if (!$('water-amount').value) return lipat(true);
+    }
     if (menuTerbuka && tertutup || !await bolehGanti()) return;
     o.reset();
     if (!tertutup) kePangkal('nearest'); else if (o.jenis) bukaMenu($(o.kunci + '-tambah')); else { lipat(false); kePangkal('start'); }
@@ -5822,34 +5870,33 @@ function menuMakan(nama) {
   return b.map((x, i) => i && x.slice(1) === x.slice(1).toLowerCase() ? x.charAt(0).toLowerCase() + x.slice(1) : x).join(', ');
 }
 function pasangMakanan() {
-  air = pasangDaftarSederhana({ kunci: 'water', tabel: 'water_logs', tambah: 'Catat minum',
+  air = pasangDaftarSederhana({ kunci: 'water', tabel: 'water_logs', tambah: 'Catat minum', lipat: 'jumlah lain', lipatan: 'water-lain',
     kosongkan: () => { $('water-time').value = ''; $('water-amount').value = ''; },
     isi: x => { $('water-time').value = x.time_label || ''; $('water-amount').value = x.amount_ml; },
     baca: () => {
+      if ($('water-lain').hidden) throw new Galat('Ketuk 200, 330, atau 500 ml. Untuk jumlah lain, ketuk tombol +.');
       const n = Number($('water-amount').value);
       if (!Number.isInteger(n) || n < 1 || n > 5000) throw salah('water-amount', 'Jumlah air putih harus antara 1 dan 5.000 ml.');
       return { time_label: S.edit.water ? bacaJam('water-time') : jamAtauKini('water-time'), amount_ml: n };
     } });
-  makan = pasangDaftarSederhana({ kunci: 'food', tabel: 'food_logs', foto: true, tambah: 'Catat makanan/minuman',
-    kosongkan: () => { $('food-time').value = ''; $('food-cat').value = ''; $('food-name').value = ''; tumbuhkan($('food-name')); tutupAlat('food-name'); aturIkon('food', null); },
-    isi: x => { $('food-time').value = x.time_label || ''; $('food-cat').value = x.category; $('food-name').value = x.name; tumbuhkan($('food-name')); tutupAlat('food-name'); aturIkon('food', x.wajah); },
+  makan = pasangDaftarSederhana({ kunci: 'food', tabel: 'food_logs', foto: true, lipat: 'makanan/minuman', tambah: 'Catat makanan/minuman',
+    kosongkan: () => { $('food-time').value = ''; $('food-cat').value = ''; $('food-name').value = ''; aturIkon('food', null); },
+    isi: x => { $('food-time').value = x.time_label || ''; $('food-cat').value = x.category; $('food-name').value = x.name; aturIkon('food', x.wajah); },
     baca: () => {
       if (!$('food-cat').value) throw salah('food-cat', 'Pilih kategorinya.');
-      if (bayar.food.buka) salinMenu();
+      salinMenu();
       const nama = rapikanDaftar($('food-name').value);
       if (nama.length > 1000) throw new Galat('Daftar menunya terlalu panjang. Pisahkan menjadi dua catatan.');
-      if (!menuMakan(nama)) throw salah(bayar.food.buka ? 'food-menu-0' : 'food-name', 'Tulis apa yang dimakan atau diminum.');
+      if (!menuMakan(nama)) throw salah('food-menu-0', 'Tulis apa yang dimakan atau diminum.');
       return { time_label: S.edit.food ? bacaJam('food-time') : jamAtauKini('food-time'), category: $('food-cat').value, name: nama, ...kolomWajah(S.edit.food, 'food') };
     } });
-  pasangAlat('food-name', ['titik']);
-  $('food-name').addEventListener('input', e => { const t = e.target, tinggi = t.offsetHeight; tumbuhkan(t); if (t.offsetHeight > tinggi) ikutiTulisan(t); });
   $$('[data-air]').forEach(b => { b.onclick = () => {
     const n = Number(b.dataset.air), ketik = $('water-amount').value;
     if (S.edit.water) { $('water-amount').value = n; return; }   // sedang mengubah catatan: hanya mengisi kotaknya
     return aksi($$('[data-air]'), async () => {
       wajibTermuat(true);
       await simpanBaris('water_logs', null, { time_label: jamAtauKini('water-time'), amount_ml: n, log_date: S.tanggal });
-      if (!S.edit.water) { air.reset(); $('water-amount').value = ketik; }
+      if (!S.edit.water) { air.reset(); if (ketik) { $('water-amount').value = ketik; air.buka(); } }
       gambar(); kabari(n + ' ml tercatat.');
     });
   }; });
@@ -7214,43 +7261,51 @@ const ambilBayarSehat = () => S.tanpaBayar ? [] : panggil(() => sb.from('finance
 function pasangBayar() {
   $$('[data-bayar]').forEach(w => {
     const k = w.dataset.bayar, id = k + '-bayar', menu = k === 'food';
-    bayar[k] = { buka: false, lama: null, rek: null };
+    bayar[k] = { buka: false, lama: null, rek: null, yakin: false };
     const jumlahnya = h('label', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Dibayar (Rp)'), h('input', { id: id + '-jumlah', class: 'isian', type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: 'mis. 25.000', oninput: e => { formatJumlah(e); ingatkanBayar(k); } }));
-    const kategori = k === 'act' && h('label', { id: id + '-kategori-wrap', class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Kategori'), h('select', { id: id + '-kategori', class: 'isian' }, h('option', { value: '' }, 'Pilih...'), KATEGORI_UANG.Keluar.map(n => h('option', { value: n }, n))));
-    w.append(
-      h('button', { id: id + '-tambah', type: 'button', class: 'tombol ringkas', style: 'align-self:flex-start;min-height:40px', 'aria-expanded': 'false', 'aria-controls': id + '-isi', onclick: () => aksi(null, () => bukaBayar(k)) }, '+ Bayar'),
-      h('div', { id: id + '-isi', class: 'tumpuk bayar', hidden: true },
-        menu ? [h('div', { class: 'tumpuk-xs' }, h('div', { class: 'menu-harga', 'aria-hidden': 'true' }, h('span', { class: 'label' }, 'Menu'), h('span', { class: 'label' }, 'Harga (Rp)')), h('div', { id: 'food-menu', class: 'tumpuk-sm' }),
-          h('button', { id: 'food-menu-tambah', type: 'button', class: 'tautan', style: 'align-self:flex-start;padding-left:0;min-height:40px', onclick: () => tambahMenu('', '', true) }, '+ Tambah menu')),
-          h('div', { class: 'antar garis-atas' }, h('span', {}, 'Total'), h('span', { id: 'food-bayar-total', class: 'nilai angka-utama', role: 'status' }))]
-          : kategori ? h('div', { id: id + '-dua' }, jumlahnya, kategori) : jumlahnya,
-        h('div', { id: id + '-dari', class: 'tumpuk-xs', hidden: true }, h('label', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Dari'), h('select', { id: id + '-rek', class: 'isian', onchange: e => { bayar[k].rek = e.target.value; ingatkanBayar(k); } }))),
-        h('p', { id: id + '-info', class: 'kecil merah', role: 'status', hidden: true }),
-        h('button', { id: id + '-tutup', type: 'button', class: 'tautan', style: 'align-self:flex-start;padding-left:0;min-height:40px;font-size:13px', onclick: () => tutupBayar(k) }, 'Tanpa bayar')));
+    const pilihRek = h('select', { id: id + '-rek', class: 'isian', onchange: e => { bayar[k].rek = e.target.value; ingatkanBayar(k); } }), info = h('p', { id: id + '-info', class: 'kecil merah', role: 'status', hidden: true });
+    const isi = (kelas, ...x) => h('div', { id: id + '-isi', class: 'tumpuk' + kelas, hidden: true }, x, info);
+    if (menu) {   // harganya ada di samping tiap menu, jadi di sini cukup satu baris
+      w.append(isi('', h('div', { class: 'dari-total' }, h('span', { id: id + '-tanpa-dari' }, 'Total'), h('label', { id: id + '-dari', hidden: true }, h('span', { class: 'label' }, 'Dari'), pilihRek), h('span', { id: 'food-bayar-total', class: 'nilai angka-utama', role: 'status', 'aria-label': 'Total' }))));
+      $('food-menu-tambah').onclick = () => tambahMenu('', '', true);
+      isiMenu([]);
+    } else {
+      const dari = h('label', { id: id + '-dari', class: 'tumpuk-xs', hidden: true }, h('span', { class: 'label' }, 'Dari'), pilihRek);
+      if (k === 'act') w.append(isi('', h('div', { id: id + '-dua', class: 'dua' }, jumlahnya,
+        h('label', { id: id + '-kategori-wrap', class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Kategori'), h('select', { id: id + '-kategori', class: 'isian' }, h('option', { value: '' }, 'Pilih...'), KATEGORI_UANG.Keluar.map(n => h('option', { value: n }, n)))), dari)));
+      else w.append(h('button', { id: id + '-tambah', type: 'button', class: 'tombol ringkas', style: 'align-self:flex-start;min-height:40px', 'aria-expanded': 'false', 'aria-controls': id + '-isi', onclick: () => aksi(null, () => bukaBayar(k)) }, '+ Bayar'),
+        isi(' bayar', jumlahnya, dari), h('button', { id: id + '-tutup', type: 'button', class: 'tautan', hidden: true, style: 'align-self:flex-start;min-height:40px;font-size:13px', onclick: () => tutupBayar(k) }, 'Tanpa bayar'));
+    }
     tataBayar(k);
   });
 }
 function tataBayar(k) {
   const b = bayar[k], id = k + '-bayar';
   document.querySelector('[data-bayar="' + k + '"]').hidden = S.tanpaBayar !== false && !b.lama;
-  $(id + '-tambah').hidden = b.buka; $(id + '-tambah').setAttribute('aria-expanded', String(b.buka)); $(id + '-isi').hidden = !b.buka;
-  if (k === 'food') $('food-nama-wrap').hidden = b.buka;
-  if (k === 'act') { const umum = !$('act-bagian-k').value; $('act-bayar-kategori-wrap').hidden = !umum; $('act-bayar-dua').className = umum ? 'dua' : ''; }   // Belajar, Hiburan, dan Olahraga sudah punya kategorinya
+  $(id + '-isi').hidden = !b.buka;
+  if ($(id + '-tambah')) { $(id + '-tambah').hidden = b.buka; $(id + '-tambah').setAttribute('aria-expanded', String(b.buka)); $(id + '-tutup').hidden = !b.buka; }
+  if (k === 'food') $('food-menu-wrap').classList.toggle('berharga', b.buka);
+  if (k === 'act') { const umum = !$('act-bagian-k').value; $('act-bayar-kategori-wrap').hidden = !umum; $('act-bayar-dari').classList.toggle('penuh', umum); }   // Belajar, Hiburan, dan Olahraga sudah punya kategorinya
+  tataPanel(k);
 }
 /* f = transaksi yang tersimpan untuk catatan yang sedang dibuka, atau null */
 function aturBayar(k, f) {
   const b = bayar[k];
   if (!b) return;
-  Object.assign(b, { buka: !!f, lama: f || null, rek: f ? String(f.rekening_id || '') : null });
-  if (k === 'food') isiMenu(f ? menuTersimpan(f) : []); else $(k + '-bayar-jumlah').value = f ? angka(f.amount) : '';
+  Object.assign(b, { buka: !!f, lama: f || null, rek: f ? String(f.rekening_id || '') : null, yakin: false });
+  if (k === 'food') { isiMenu(f ? menuTersimpan(f) : barisNama().map(nama => ({ nama, harga: null }))); salinMenu(); } else $(k + '-bayar-jumlah').value = f ? angka(f.amount) : '';
   if (k === 'act') $('act-bayar-kategori').value = f && KATEGORI_UANG.Keluar.includes(f.kategori) ? f.kategori : '';
   gambarDari(k); tataBayar(k);
   if (f && (!S.rekening || S.rekBasi)) muatRekening();
 }
 async function bukaBayar(k) {
   const b = bayar[k];
-  b.buka = true;
-  if (k === 'food') isiMenu(pisahMenu($('food-name').value).map(nama => ({ nama, harga: null })));
+  b.buka = true; b.yakin = false;
+  if (k === 'food') {   // "Soto ayam, es teh" di satu kotak dipisah, supaya masing-masing punya harga
+    salinMenu();
+    const menu = pisahMenu($('food-name').value);
+    if (barisNama().length === 1 && menu.length > 1) { isiMenu(menu.map(nama => ({ nama, harga: null }))); salinMenu(); }
+  }
   tataBayar(k); gambarDari(k);
   const kosong = k === 'food' && $$('[data-menu]', $('food-menu')).find(e => !e.value);
   (k === 'food' ? kosong || $$('[data-harga]', $('food-menu'))[0] : $(k + '-bayar-jumlah')).focus({ preventScroll: true });
@@ -7259,8 +7314,15 @@ async function bukaBayar(k) {
 }
 function tutupBayar(k) {
   bayar[k].buka = false;
-  if (k === 'food') { salinMenu(); tumbuhkan($('food-name')); }
   tataBayar(k);
+}
+/* Ikon Bayar diketuk lagi: pembayarannya batal. Yang sudah berisi ditanyakan dulu, dan tidak ditanyakan lagi saat disimpan. */
+async function batalBayar(k) {
+  const b = bayar[k], n = totalKetik(k);
+  if ((n || b.lama) && !await tanyaDialog('Tanpa bayar?', b.lama ? 'Pembayarannya ' + rupiah(b.lama.amount) + ' dihapus dari Keuangan saat catatan ini disimpan. Catatannya tetap ada.' : (k === 'food' ? 'Harga' : 'Jumlah') + ' yang sudah diisi akan dikosongkan. Yang lain tetap.', 'Ya, tanpa bayar')) return;
+  if (k === 'food') { barisMenu().forEach(x => { x.harga.value = ''; }); hitungMenu(); } else $(k + '-bayar-jumlah').value = '';
+  b.yakin = true;
+  tutupBayar(k); tandaBelum(k); if (DRAF[k]) jadwalkanDraf(k);
 }
 
 /* ---- Harga per menu di Makan ---- */
@@ -7278,20 +7340,21 @@ function menuTersimpan(f) {
   if (!menu.some(x => x.harga) && menu.length) menu[0].harga = f.amount;
   return menu;
 }
+const barisNama = () => String($('food-name').value).split('\n').map(x => uraiBaris(x).isi.trim()).filter(Boolean);
 const barisMenu = () => $$('.menu-harga', $('food-menu')).map(w => ({ nama: w.querySelector('[data-menu]'), harga: w.querySelector('[data-harga]') }));
 const menuTerisi = () => barisMenu().filter(x => adaIsi(x.nama.value) || adaIsi(x.harga.value));
 function salinMenu() { $('food-name').value = tulisMenu(barisMenu().map(x => satuBaris(x.nama.value)).filter(Boolean)); }
 function isiMenu(menu) { $('food-menu').replaceChildren(); (menu.length ? menu : [{ nama: '', harga: null }]).forEach(x => tambahMenu(x.nama, x.harga)); hitungMenu(); }
 function tambahMenu(nama, harga, fokus) {
   const n = $('food-menu').children.length;
-  if (n >= MAKS_MENU) return kabari('Paling banyak ' + MAKS_MENU + ' menu dalam satu catatan.', 'galat');
+  if (fokus && n >= MAKS_MENU) return kabari('Paling banyak ' + MAKS_MENU + ' menu dalam satu catatan.', 'galat');
   const maju = e => {   // Enter pindah ke kotak berikutnya, bukan menyimpan
     if (e.key !== 'Enter') return;
     e.preventDefault();
-    const semua = $$('input', $('food-menu')), i = semua.indexOf(e.target);
-    if (semua[i + 1]) semua[i + 1].focus(); else if (adaIsi(semua[i - 1].value)) tambahMenu('', '', true);
+    const semua = $$('input', $('food-menu')).filter(x => x.getClientRects().length), i = semua.indexOf(e.target);
+    if (semua[i + 1]) semua[i + 1].focus(); else if (adaIsi(e.target.closest('.menu-harga').querySelector('[data-menu]').value)) tambahMenu('', '', true);
   };
-  const kotak = h('input', { id: 'food-menu-' + n, class: 'isian', type: 'text', maxlength: 200, autocomplete: 'off', placeholder: n ? '' : 'mis. Soto ayam', 'aria-label': 'Menu ' + (n + 1), 'data-menu': '', value: nama, onkeydown: maju, oninput: () => { salinMenu(); hitungMenu(); } });
+  const kotak = h('input', { id: 'food-menu-' + n, class: 'isian', type: 'text', maxlength: 200, autocomplete: 'off', enterkeyhint: 'next', placeholder: n ? '' : 'mis. Soto ayam', 'aria-label': 'Menu ' + (n + 1), 'data-menu': '', value: nama, onkeydown: maju, oninput: () => { salinMenu(); hitungMenu(); } });
   $('food-menu').append(h('div', { class: 'menu-harga' }, kotak,
     h('input', { id: 'food-harga-' + n, class: 'isian nilai', type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: 'opsional', 'aria-label': 'Harga menu ' + (n + 1), 'data-harga': '', value: harga ? angka(harga) : '', onkeydown: maju, oninput: e => { formatJumlah(e); hitungMenu(); } })));
   if (fokus) kotak.focus();
@@ -7303,7 +7366,7 @@ function hitungMenu() { $('food-bayar-total').textContent = rupiah(totalKetik('f
 /* ---- "Dari" ---- */
 function gambarDari(k) {
   const b = bayar[k], asli = b.lama && cariRek(b.lama.rekening_id), daftar = rekTampil().concat(asli && asli.sembunyi ? asli : []);
-  $(k + '-bayar-dari').hidden = !daftar.length;
+  $(k + '-bayar-dari').hidden = !daftar.length; if (k === 'food') $('food-bayar-tanpa-dari').hidden = !!daftar.length;
   pilihanRek($(k + '-bayar-rek'), daftar, b.rek === null ? rekTerakhir('Keluar') : b.rek, !b.lama ? 'Pilih...' : !b.lama.rekening_id && 'Tidak dicatat');
   ingatkanBayar(k);
 }
@@ -7320,12 +7383,55 @@ function tandaBayar(k) {
   return isi ? JSON.stringify([isi, b.rek, k === 'act' && $('act-bayar-kategori').value]) : b.lama ? 'kosong' : '';
 }
 
+/* ---- Isian tambahan di balik ikon: Jam, Bersama, Bayar, dan Foto di detail Aktivitas; Bayar dan Foto di Makan ----
+   Ikonnya berwarna kalau sudah terisi. Catatan yang dibuka untuk diubah langsung menampilkan isian yang berisi. */
+const PANEL = { act: ['jam', 'bersama', 'bayar', 'foto'], food: ['bayar', 'foto'] };
+const panelBuka = { act: new Set(), food: new Set() };
+const TERISI = {
+  jam: () => ['act-start', 'act-end'].some(i => adaIsi($(i).value)) || !!$('act-durasi').textContent,
+  bersama: () => adaIsi($('act-bersama').value),
+  bayar: k => bayar[k].buka && totalKetik(k) > 0,
+  foto: k => FOTO[k].isi.length > 0 || FOTO[k].sibuk > 0
+};
+const panelSiap = k => !!PANEL[k] && !!bayar[k] && !!FOTO[k];
+function tataPanel(k) {
+  if (!panelSiap(k)) return;
+  PANEL[k].forEach(n => {
+    const b = document.querySelector('[data-ikon-isian="' + k + '"] [data-isian="' + n + '"]'), buka = n === 'bayar' ? bayar[k].buka : panelBuka[k].has(n), terisi = TERISI[n](k), nama = b.lastElementChild.textContent;
+    b.setAttribute('aria-expanded', String(buka)); b.classList.toggle('terisi', terisi); b.setAttribute('aria-label', nama + (terisi ? ', sudah terisi' : ''));
+    if (n === 'bayar') b.hidden = S.tanpaBayar !== false && !bayar[k].lama; else $(k + '-panel-' + n).hidden = !buka;
+  });
+}
+/* Dipanggil setiap formnya selesai diisi aplikasi */
+function aturPanel(k) {
+  if (!panelSiap(k)) return;
+  panelBuka[k] = new Set(PANEL[k].filter(n => n !== 'bayar' && TERISI[n](k)));
+  tataPanel(k);
+}
+async function ketukPanel(k, n) {
+  if (n === 'bayar') return bayar[k].buka ? batalBayar(k) : bukaBayar(k);
+  const s = panelBuka[k], buka = !s.has(n);
+  if (buka) s.add(n); else s.delete(n);
+  tataPanel(k);
+  if (!buka) return;
+  if (n === 'bersama') $('act-bersama').focus({ preventScroll: true });
+  $(k + '-panel-' + n).scrollIntoView({ block: 'nearest' });
+}
+/* Isian yang salah tidak boleh tertinggal di balik ikonnya */
+function bukaPanelUntuk(e) {
+  const w = e && e.closest('[data-panel]');
+  if (!w || !w.hidden) return;
+  const [k, n] = w.dataset.panel.split(':');
+  panelBuka[k].add(n); tataPanel(k);
+}
+const pasangPanel = () => $$('[data-isian]').forEach(b => { b.onclick = () => aksi(null, () => ketukPanel(b.closest('[data-ikon-isian]').dataset.ikonIsian, b.dataset.isian)); });
+
 /* ---- Menyimpan ---- */
 /* Dipanggil sebelum catatannya disimpan. false = batal: pembayaran yang tersimpan tidak jadi dihapus. null = tanpa pembayaran. */
 async function siapBayar(k) {
   const b = bayar[k];
   if (!b) return null;
-  if (!b.buka) return !b.lama || await tanyaDialog('Hapus pembayarannya?', rupiah(b.lama.amount) + ' dihapus dari Keuangan. Catatannya tetap ada.', 'Ya, hapus pembayarannya') ? null : false;
+  if (!b.buka) return !b.lama || b.yakin || await tanyaDialog('Hapus pembayarannya?', rupiah(b.lama.amount) + ' dihapus dari Keuangan. Catatannya tetap ada.', 'Ya, hapus pembayarannya') ? null : false;
   await wajibRek();
   let amount, rincian = null;
   if (k === 'food') {
@@ -7334,10 +7440,10 @@ async function siapBayar(k) {
     if (!baris.length) throw salah('food-menu-0', 'Tulis apa yang dimakan atau diminum.');
     rincian = baris.map(x => ({ nama: satuBaris(x.nama.value), harga: adaIsi(x.harga.value) ? uangDi(x.harga.id) : null }));
     amount = jumlah(rincian, x => x.harga);
-    if (!amount) throw salah(baris[0].harga.id, 'Isi harga minimal satu menu, atau ketuk "Tanpa bayar".');
+    if (!amount) throw salah(baris[0].harga.id, 'Isi harga minimal satu menu, atau ketuk ikon Bayar kalau tidak jadi bayar.');
     if (amount > 1e10) throw new Galat('Jumlah melebihi Rp10 miliar. Periksa lagi angkanya.');
   } else {
-    if (!adaIsi($(k + '-bayar-jumlah').value)) throw salah(k + '-bayar-jumlah', 'Isi jumlah yang dibayar, atau ketuk "Tanpa bayar".');
+    if (!adaIsi($(k + '-bayar-jumlah').value)) throw salah(k + '-bayar-jumlah', 'Isi jumlah yang dibayar, atau ketuk ' + (k === 'act' ? 'ikon Bayar kalau tidak jadi bayar.' : '"Tanpa bayar".'));
     amount = uangDi(k + '-bayar-jumlah');
   }
   let kategori = BAYAR[k][1];
@@ -9043,7 +9149,7 @@ function pasangGerbang() {
    12. MULAI
    ============================================================ */
 pasangIkon(); pasangKerangka();
-pasangBayar(); pasangFoto(); pasangCadangan(); pasangBelum();
+pasangBayar(); pasangPanel(); pasangFoto(); pasangCadangan(); pasangBelum();
 pasangSalah(); pasangTugas(); pasangAktivitas(); pasangMakanan(); pasangTidur(); pasangKesehatan(); pasangIbadah(); pasangJurnal(); pasangDraf(); pasangBaca(); pasangKeuangan(); pasangRekening();
 pasangRingkasan(); pasangPengaturan(); pasangGerbang();
 resetSemuaForm();
