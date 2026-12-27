@@ -131,12 +131,10 @@ a { color: var(--primary); }
 .rek-nilai > * { display: block; }
 .rek-tombol .tombol { min-height: 44px; padding-inline: 4px; }
 @media (max-width: 359px) { .dari-ke { grid-template-columns: minmax(0, 1fr); } }
-/* Bagian Belajar atau Hiburan di form detail: dipisah garis tipis, bukan kotak di dalam kotak */
-.bagian-catat { padding: var(--md) 0; border-block: 1px solid var(--outline-variant); }
-.bagian-catat:first-child { padding-top: 0; border-top: 0; }
-#act-form .tautan { font-size: 13px; margin: -8px 0; min-height: 40px; }
-#act-form .tautan.kiri { align-self: flex-start; padding-left: 0; }
-#act-form .tautan.kanan { flex: none; padding-right: 0; text-align: right; }
+/* Menu jenis dari tombol "+" di Belajar dan Hiburan */
+.menu-jenis { align-self: flex-end; width: min(100%, 208px); }
+.menu-jenis button { width: 100%; text-align: left; }
+.jenis-kini .tautan { flex: none; min-height: 40px; margin: -8px 0; padding-right: 0; font-size: 13px; }
 .isi-hapus { position: relative; display: block; }
 .isi-hapus .isian { padding-right: 44px; text-overflow: ellipsis; }
 .isi-hapus button { position: absolute; right: 0; top: 0; width: 44px; height: 44px; display: grid; place-items: center; color: var(--on-surface-variant); }
@@ -386,6 +384,12 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .foto-petak .kecil { line-height: 16px; text-align: center; }
 .foto-lepas { position: absolute; top: -10px; right: -10px; width: 36px; height: 36px; display: grid; place-items: center; }
 .foto-lepas span { width: 22px; height: 22px; border-radius: 50%; background: var(--on-surface); color: #fff; font: 400 15px/21px var(--teks); text-align: center; }
+#menu-nama { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.asli-petak-petak { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sm); }
+.asli-petak { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0; text-align: center; }
+.asli-gambar { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; overflow: hidden; border-radius: var(--r); background: var(--low); color: var(--on-surface-variant); }
+.asli-gambar img { width: 100%; height: 100%; object-fit: cover; }
+#foto-bawah { flex: none; padding: var(--sm) max(var(--lg), env(safe-area-inset-right)) max(var(--sm), env(safe-area-inset-bottom)) max(var(--lg), env(safe-area-inset-left)); border-top: 1px solid var(--outline-variant); }
 .foto-hubung { display: flex; flex-direction: column; gap: var(--sm); padding: var(--md); border: 1px dashed var(--outline); border-radius: var(--r); }
 .foto-jurnal.banyak { display: flex; gap: var(--sm); overflow-x: auto; scrollbar-width: none; }
 .foto-jurnal.banyak > div { flex: none; min-width: 120px; }
@@ -805,14 +809,12 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <div id="act-list" class="tumpuk-lg" data-dinamis></div>
     <div id="act-parkir" hidden>
       <form id="act-form" class="kotak tumpuk" novalidate>
-        <label id="act-name-wrap" class="tumpuk-xs"><span id="act-name-label" class="label">Apa yang dikerjakan</span>
-          <input id="act-name" class="isian" type="text" maxlength="200" placeholder="mis. Rapat tim"></label>
-        <div id="act-bagian" class="tumpuk bagian-catat" role="group" aria-labelledby="act-bagian-judul" hidden>
         <input id="act-bagian-k" type="hidden">
-        <div class="antar"><h4 id="act-bagian-judul" class="judul-baris"></h4><button id="act-lepas" type="button" class="tautan kanan"></button></div>
-        <div id="act-modul-wrap" class="keping-grup rata berdua" role="group" aria-label="Belajar atau hiburan"><label class="keping"><input type="radio" name="act-modul" value="baca"><span>Belajar</span></label><label class="keping"><input type="radio" name="act-modul" value="hibur"><span>Hiburan</span></label></div>
+        <div id="act-modul-wrap" class="keping-grup rata" role="group" aria-label="Macam catatan"><label class="keping"><input type="radio" name="act-modul" value=""><span>Umum</span></label><label class="keping"><input type="radio" name="act-modul" value="baca"><span>Belajar</span></label><label class="keping"><input type="radio" name="act-modul" value="hibur"><span>Hiburan</span></label></div>
+        <label id="act-name-wrap" class="tumpuk-xs"><span class="label">Apa yang dikerjakan</span>
+          <input id="act-name" class="isian" type="text" maxlength="200" placeholder="mis. Rapat tim"></label>
         <div id="act-baca-isi" class="tumpuk">
-        <fieldset><legend class="label" style="margin-bottom:4px">Jenis</legend><div id="act-baca-jenis" class="keping-grup rata berempat"></div></fieldset>
+        <label class="tumpuk-xs"><span class="label">Jenis</span><select id="act-baca-jenis" class="isian"></select></label>
         <div class="tumpuk-xs"><label class="label" for="act-baca-judul">Judul</label>
           <span class="isi-hapus"><input id="act-baca-judul" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. Atomic Habits"><button id="act-baca-hapus" type="button" aria-label="Kosongkan judul" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-close"/></svg></button></span>
           <div id="act-baca-lama" class="tumpuk-xs" data-dinamis></div></div>
@@ -821,13 +823,11 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <span class="isi-hapus"><input id="act-baca-link" class="isian" type="text" inputmode="url" maxlength="4000" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tempel link di sini"><button id="act-baca-link-hapus" type="button" aria-label="Kosongkan link" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-close"/></svg></button></span></div>
         </div>
         <div id="act-hibur-isi" class="tumpuk">
-        <fieldset><legend class="label" style="margin-bottom:4px">Jenis</legend><div id="act-hibur-jenis" class="keping-grup rata berdua"></div></fieldset>
-        <label class="tumpuk-xs"><span class="label">Judul</span><input id="act-hibur-judul" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. Laskar Pelangi"></label>
+        <label class="tumpuk-xs"><span class="label">Jenis</span><select id="act-hibur-jenis" class="isian"></select></label>
+        <label class="tumpuk-xs"><span id="act-hibur-judul-label" class="label">Judul</span><input id="act-hibur-judul" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. Laskar Pelangi"></label>
         <div class="tumpuk-xs"><span class="label">Bagaimana kesannya? (opsional)</span><div data-ikon-pilih="act-hibur" style="--kolom:5"></div></div>
-        <label class="tumpuk-xs"><span class="label">Tempat (opsional)</span><input id="act-hibur-tempat" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. bioskop, taman kota"></label>
+        <label id="act-hibur-tempat-wrap" class="tumpuk-xs"><span class="label">Tempat (opsional)</span><input id="act-hibur-tempat" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. bioskop, taman kota"></label>
         </div>
-        </div>
-        <button id="act-tambah" type="button" class="tautan kiri"></button>
         <div class="dua">
           <label class="tumpuk-xs"><span class="label">Jam mulai</span><span class="jam" data-jam="act-start"></span></label>
           <label class="tumpuk-xs"><span class="label">Jam selesai</span><span class="jam" data-jam="act-end"></span></label>
@@ -1074,9 +1074,10 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
    </div>
     <section id="baca-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
       <div class="antar"><h2 class="judul">Belajar hari ini</h2><button id="baca-tambah" type="button" class="tombol-ikon" aria-label="Tambah catatan belajar" aria-expanded="false" aria-controls="baca-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button></div>
+      <div id="baca-menu" class="daftar-menu menu-jenis" role="group" aria-label="Pilih jenis" hidden></div>
       <form id="baca-form" class="tumpuk" novalidate hidden>
         <p id="baca-dari" class="kecil" hidden></p>
-        <fieldset><legend class="label" style="margin-bottom:4px">Jenis</legend><div id="baca-jenis" class="keping-grup rata berempat"></div></fieldset>
+        <input id="baca-jenis" type="hidden"><div class="antar jenis-kini"><p id="baca-jenis-nama" class="judul-baris"></p><button id="baca-ganti" type="button" class="tautan">Ganti</button></div>
         <div class="tumpuk-xs"><label class="label" for="baca-judul">Judul</label>
           <span class="isi-hapus"><input id="baca-judul" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. Atomic Habits"><button id="baca-hapus" type="button" aria-label="Kosongkan judul" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-close"/></svg></button></span>
           <div id="baca-lama" class="tumpuk-xs" data-dinamis></div></div>
@@ -1097,13 +1098,14 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     </section>
     <section id="hibur-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
       <div class="antar"><h2 class="judul">Hiburan hari ini</h2><button id="hibur-tambah" type="button" class="tombol-ikon" aria-label="Tambah catatan hiburan" aria-expanded="false" aria-controls="hibur-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button></div>
+      <div id="hibur-menu" class="daftar-menu menu-jenis" role="group" aria-label="Pilih jenis" hidden></div>
       <form id="hibur-form" class="tumpuk" novalidate hidden>
         <p id="hibur-dari" class="kecil" hidden></p>
-        <fieldset><legend class="label" style="margin-bottom:4px">Jenis</legend><div id="hibur-jenis" class="keping-grup rata berdua"></div></fieldset>
-        <label class="tumpuk-xs"><span class="label">Judul</span><input id="hibur-judul" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. Laskar Pelangi"></label>
+        <input id="hibur-jenis" type="hidden"><div class="antar jenis-kini"><p id="hibur-jenis-nama" class="judul-baris"></p><button id="hibur-ganti" type="button" class="tautan">Ganti</button></div>
+        <label class="tumpuk-xs"><span id="hibur-judul-label" class="label">Judul</span><input id="hibur-judul" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. Laskar Pelangi"></label>
         <label id="hibur-waktu" class="tumpuk-xs"><span class="label">Jam</span><span class="jam" data-jam="hibur-time" data-kini></span></label>
         <div class="tumpuk-xs"><span class="label">Bagaimana kesannya? (opsional)</span><div data-ikon-pilih="hibur" style="--kolom:5"></div></div>
-        <label class="tumpuk-xs"><span class="label">Tempat (opsional)</span><input id="hibur-tempat" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. bioskop, taman kota"></label>
+        <label id="hibur-tempat-wrap" class="tumpuk-xs"><span class="label">Tempat (opsional)</span><input id="hibur-tempat" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. bioskop, taman kota"></label>
         <div class="tumpuk-xs"><label class="label" for="hibur-bersama">Bersama siapa (opsional)</label>
           <input id="hibur-bersama" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. istri, anak">
           <div id="hibur-orang" data-dinamis></div></div>
@@ -1402,6 +1404,17 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       </div>
     </section>
 
+    <section data-bagian="asli" class="tumpuk-lg">
+      <div class="kartu">
+        <p class="kecil">Dikirim apa adanya, tidak dikecilkan, ke folder "Foto asli" di Google Drive-mu. Lebih enak lewat Wi-Fi.</p>
+        <button id="asli-pilih" type="button" class="tombol utama" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-image"/></svg>Pilih dari galeri</button>
+        <input id="asli-berkas" type="file" accept="image/*,image/heic,image/heif" multiple hidden>
+        <div id="asli-hubung" class="tumpuk-sm" data-dinamis></div>
+        <div id="asli-kirim" class="pesan" role="status" data-dinamis hidden></div>
+      </div>
+      <div class="kartu"><h3 class="judul">Tersimpan</h3><div id="asli-daftar" class="tumpuk" data-dinamis></div></div>
+    </section>
+
     <section data-bagian="contoh" class="kartu">
       <p class="kecil">Contoh diberi tanda, dan tidak pernah ikut rekap, pencarian, analisa, maupun arsip.</p>
       <div class="dua">
@@ -1435,6 +1448,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <div class="baris" style="flex:none"><button id="foto-bagikan" type="button" class="tombol">Bagikan</button><button id="foto-tutup" type="button" class="tombol aktif">Tutup</button></div></div>
   <p id="foto-petunjuk" class="kecil" style="padding:8px 16px 0" hidden></p>
   <div id="foto-isi" tabindex="-1"></div>
+  <div id="foto-bawah" class="antar" hidden><span id="foto-ukuran" class="kecil"></span><button id="foto-hapus" type="button" class="tautan bahaya">Hapus foto ini</button></div>
   <div id="foto-nomor" class="antar" hidden><button id="foto-sebelum" type="button" class="tombol-ikon" aria-label="Foto sebelumnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_left"/></svg></button><span id="foto-hitung" role="status"></span><button id="foto-sesudah" type="button" class="tombol-ikon" aria-label="Foto berikutnya"><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button></div>
 </dialog>
 
@@ -2332,6 +2346,7 @@ function bersihkanState() {
   if ($('pdf-baca').open) $('pdf-baca').close();
   ['hubungkan', 'foto-lihat', 'galeri'].forEach(id => { if ($(id).open) $(id).close(); });
   ['tanya', 'tanya-hapus'].forEach(id => { if ($(id).open) $(id).close(''); });
+  lupakanAsli(); ASLI = asliBaru();
   putusDrive.abort(); putusDrive = new AbortController(); izinKini = null; hitungKirim.total = hitungKirim.beres = 0;
   [simpananFoto, simpananKecil, simpananLayar, LETAK, KIRIM, folderDrive].forEach(m => m.clear());   // foto yang belum terkirim tetap ada di gudang HP
   epok++;
@@ -2719,7 +2734,7 @@ function modulDariHash() {
   return NAMA_MODUL[m] ? m : 'beranda';
 }
 /* Profil & pengaturan: daftar menu, lalu satu bagian per halaman, mis. #/pengaturan/jadwal. #/jurnal/bacaan dan #/jurnal/hiburan = halaman Jurnal, digulir ke kartunya */
-const BAGIAN = { jadwal: 'Jadwal ideal', rekening: 'Rekening', profil: 'Profil & target air', sandi: 'Ubah kata sandi', user: 'Manajemen user', arsip: 'Arsip data', contoh: 'Data contoh', drive: 'Google Drive' };
+const BAGIAN = { jadwal: 'Jadwal ideal', rekening: 'Rekening', profil: 'Profil & target air', sandi: 'Ubah kata sandi', user: 'Manajemen user', arsip: 'Arsip data', contoh: 'Data contoh', drive: 'Google Drive', asli: 'Foto asli' };
 const KARTU_JURNAL = { bacaan: 'baca', hiburan: 'hibur' };
 function bagianDariHash() {
   const [m, b] = location.hash.replace(/^#\/?/, '').split('/');
@@ -2859,6 +2874,7 @@ function pasangKerangka() {
     const asal = S.modul, dulu = S.bagian;
     S.modul = modulDariHash(); S.bagian = bagianDariHash(); S.galatRek = '';
     if (S.modul === 'jurnal' && S.bagian && dulu !== S.bagian) S.sorot = { k: KARTU_JURNAL[S.bagian] };   // dari Cari bagiannya sudah dipasang bukaTanggal, jadi sorotnya tidak tertimpa
+    if (S.bagian !== 'asli') ASLI.terbuka = false;
     if (S.bagian !== 'sandi') $('sandi-form').reset();   // kata sandi tidak ditinggal di halaman yang sudah ditutup
     if (S.bagian !== 'user' && !$('reset-form').hidden) tutupReset();
     if (S.bagian) S.kembali = asal === 'pengaturan' ? '#/pengaturan' : '#/' + asal;   // dari "Atur jadwal", Kembali berarti ke halaman tadi
@@ -3144,10 +3160,10 @@ async function hapusRencana(t, tanya) {
   if (tanya) kabari('Kegiatan dan persiapannya dihapus.');
 }
 const tanyaHapus = t => tanyaDialog('Hapus ' + t.title + ' beserta persiapannya?', 'Keduanya tidak bisa dikembalikan.' + (S.hari.activity_logs.some(a => a.task_id === t.id) ? ' Detail yang sudah ditulis di Aktivitas tetap ada.' : ''));
-function tanyaDialog(judul, isi) {
+function tanyaDialog(judul, isi, ya = 'Ya, hapus keduanya') {
   const d = $('tanya-hapus');
   if (d.open) return Promise.resolve(false);
-  $('tanya-hapus-judul').textContent = judul; $('tanya-hapus-isi').textContent = isi;
+  $('tanya-hapus-judul').textContent = judul; $('tanya-hapus-isi').textContent = isi; $('tanya-hapus-ya').textContent = ya;
   d.returnValue = '';
   return new Promise(ok => { d.addEventListener('close', () => ok(d.returnValue === 'ya'), { once: true }); d.showModal(); });
 }
@@ -3396,10 +3412,10 @@ const driveSiap = () => !!(S.drive && S.drive.sejak && !S.drive.ulang);
 function aturStatusDrive(d) {
   const lama = S.drive;
   S.drive = d;
-  if (((lama && lama.sejak) || null) !== ((d && d.sejak) || null)) { izinKini = null; folderDrive.clear(); S.cadangan = null; }
+  if (((lama && lama.sejak) || null) !== ((d && d.sejak) || null)) { izinKini = null; folderDrive.clear(); S.cadangan = null; lupakanAsli(); }
   if (JSON.stringify(lama) === JSON.stringify(d)) return;
   Object.keys(FOTO).forEach(gambarIsianFoto);
-  if (S.modul === 'pengaturan') { gambarDrive(); gambarCadangan(); }
+  if (S.modul === 'pengaturan') { gambarDrive(); gambarCadangan(); gambarAsli(); }
   if (driveSiap() && !(lama && lama.sejak === d.sejak && !lama.ulang)) {   // baru terhubung: yang tertunda langsung dikirim
     const ep = epok;
     kirimUlang(); setTimeout(() => { if (ep === epok) cadanganOtomatis(); }, 5000);
@@ -3430,13 +3446,13 @@ let putusDrive = new AbortController();   // memutus kiriman yang berjalan saat 
 async function drive(alamat, opsi) {
   const ep = epok, luar = putusDrive.signal;
   for (let i = 0; ; i++) {
-    const token = await izinDrive(i > 0), batas = new AbortController(), pewaktu = setTimeout(() => batas.abort(), 120000), putus = () => batas.abort();
+    const token = await izinDrive(i > 0), batas = new AbortController(), pewaktu = setTimeout(() => batas.abort(), (opsi && opsi.tunggu) || 120000), putus = () => batas.abort();
     if (ep !== epok) throw new Batal('akun berganti');
     luar.addEventListener('abort', putus);
     try {
       const r = await fetch(alamat, Object.assign({}, opsi, { signal: batas.signal, headers: Object.assign({ Authorization: 'Bearer ' + token }, opsi && opsi.headers) }));
       if (r.status === 401 && !i) continue;
-      const isi = !r.ok ? await r.json().catch(() => null) : opsi && opsi.berkas ? await r.blob() : await r.json();
+      const isi = !r.ok ? await r.json().catch(() => null) : opsi && opsi.mentah ? r : opsi && opsi.berkas ? await r.blob() : await r.json();
       if (ep !== epok) throw new Batal('akun berganti');
       if (r.ok) return isi;
       const sebab = JSON.stringify((isi && isi.error) || '');
@@ -3473,11 +3489,11 @@ function folder(kunci, nama, induk) {
 const folderAkar = () => folder('akar', 'Log Aktivitas');
 const folderBulan = bulan => folder(bulan, bulan + ' ' + BULAN_PENUH[Number(bulan.slice(5)) - 1], folderAkar);
 const folderKecil = () => folder('kecil', 'Gambar kecil (untuk galeri aplikasi)', folderAkar);
-async function unggahDrive(berkas, nama, induk, tanda, jenis = 'image/jpeg') {
+async function unggahDrive(berkas, nama, induk, tanda, jenis = 'image/jpeg', tunggu = 0) {
   const batas = 'log-aktivitas-' + crypto.randomUUID();
   const isi = new Blob(['--' + batas + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify({ name: nama, mimeType: jenis, parents: [induk], appProperties: tanda })
     + '\r\n--' + batas + '\r\nContent-Type: ' + jenis + '\r\n\r\n', berkas, '\r\n--' + batas + '--']);
-  return (await drive(UNGGAH_DRIVE + '?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + batas }, body: isi })).id;
+  return (await drive(UNGGAH_DRIVE + '?uploadType=multipart&fields=id', { method: 'POST', tunggu, headers: { 'Content-Type': 'multipart/related; boundary=' + batas }, body: isi })).id;
 }
 
 /* ---- Antrean kirim ----
@@ -3718,8 +3734,8 @@ function simpanAsli(daftar) {
   if (!bisaBagi(daftar)) return tekanLama(daftar);
   navigator.share({ files: daftar }).catch(e => { if (e.name !== 'AbortError') tekanLama(daftar); });
 }
-function bagikanFoto(berkas) {
-  const f = new File([berkas], namaBerkas(), { type: 'image/jpeg' });
+function bagikanFoto(berkas, milik) {
+  const f = milik ? new File([berkas], milik.name, { type: milik.mimeType }) : new File([berkas], namaBerkas(), { type: 'image/jpeg' });
   if (!bisaBagi([f])) { unduhBerkas(f, f.name); kabari('Browser ini tidak punya menu bagikan, jadi fotonya diunduh.'); return; }
   navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') kabari('Menu bagikan tidak bisa dibuka. Tekan lama fotonya untuk menyimpan.', 'galat'); });
 }
@@ -3878,14 +3894,14 @@ function ambilLayar(ref, perlu) {
 
 let jalurKecil = 0;
 const antreKecil = [];
-async function ambilKecil(ref) {
+async function ambilKecil(ref, ambil) {
   const kunci = S.uid + '|' + ref, ep = epok, ada = await dariGudang('kecil', kunci);
   if (ada) return keBlob(ada);
   if (jalurKecil >= 6) await new Promise(ok => antreKecil.push(ok));
   jalurKecil++;
   try {
     if (ep !== epok) throw new Batal('akun berganti');
-    let b = diDrive(ref) ? await ambilDrive(ref, true) : await ambilFoto(ref);
+    let b = ambil ? await ambil() : diDrive(ref) ? await ambilDrive(ref, true) : await ambilFoto(ref);
     if (b.size > 80e3) b = await kecilkan(b, UKURAN_KECIL);   // foto lama belum punya gambar kecil
     const isi = await b.arrayBuffer();
     if (ep === epok) diGudang('kecil', true, t => t.put(isi, kunci)).catch(() => {});
@@ -3904,14 +3920,16 @@ function lepasFoto() {
   fotoKini = null;
   $('foto-isi').replaceChildren();
 }
-function lihatFoto({ refs, berkas, judul, asli, mulai }) {
+function lihatFoto({ refs, berkas, ambil: sendiri, judul, asli, mulai, milik }) {   // milik: berkas di halaman Foto asli
   lepasFoto();
-  const ambil = berkas ? berkas.map(b => async () => b) : refs.map(r => () => ambilFoto(r));
-  const kini = fotoKini = { judul, bagikan: !berkas, no: -1, lembar: ambil.map(a => ({ ambil: a, el: h('div', { class: 'foto-lembar' }), url: '', isi: null, muat: false })) };
+  const ambil = sendiri || berkas ? sendiri || berkas.map(b => async () => b) : refs.map(r => () => ambilFoto(r));
+  const kini = fotoKini = { judul, milik, bagikan: !berkas, no: -1, lembar: ambil.map(a => ({ ambil: a, el: h('div', { class: 'foto-lembar' }), url: '', isi: null, muat: false })) };
   $('foto-lihat-judul').textContent = judul;
   $('foto-petunjuk').hidden = !asli;
   $('foto-petunjuk').textContent = asli ? 'Tekan lama fotonya, lalu pilih "Simpan ke Foto".' : '';
   $('foto-nomor').hidden = ambil.length < 2;
+  $('foto-bawah').hidden = !milik; $('foto-ukuran').textContent = milik ? teksUkuran(milik.size) : '';
+  $('foto-bagikan').textContent = milik ? 'Simpan' : 'Bagikan';
   isiUlang($('foto-isi'), kini.lembar.map(l => l.el));
   bukaDialog('foto-lihat', 'foto');
   tataKepalaPdf();
@@ -3939,7 +3957,7 @@ function pilihLembar(no) {
 function aturBagikan() {
   const l = fotoKini.lembar[fotoKini.no];
   $('foto-bagikan').hidden = !fotoKini.bagikan || !l.isi;
-  $('foto-bagikan').onclick = () => bagikanFoto(l.isi);
+  $('foto-bagikan').onclick = () => bagikanFoto(l.isi, fotoKini.milik);
 }
 async function muatLembar(kini, l) {
   if (l.isi || l.muat) return;
@@ -3953,6 +3971,7 @@ async function muatLembar(kini, l) {
       const r = g1.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       if (g1.classList.toggle('besar')) { wadah.scrollLeft = x * g1.offsetWidth - wadah.clientWidth / 2; wadah.scrollTop = y * g1.offsetHeight - wadah.clientHeight / 2; }
     };
+    if (kini.milik) g1.onerror = () => isiUlang(wadah, h('div', { class: 'pdf-pesan' }, h('p', {}, 'Format foto ini tidak bisa ditampilkan di sini, tapi tetap bisa disimpan.')));
     isiUlang(wadah, g1);
     if (kini.no >= 0) aturBagikan();
   } catch (e) {
@@ -4676,6 +4695,212 @@ function pasangPetak(f) {
 }
 
 /* ============================================================
+   6d2. FOTO ASLI (khusus Admin): foto dari galeri HP dikirim apa adanya ke folder "Foto asli" di Google Drive-nya sendiri
+       Dibuka dengan mengetuk nama di halaman Profil lima kali. Daftarnya dibaca langsung dari Drive lewat tanda di berkasnya (appProperties asli),
+       jadi tidak perlu tabel, tidak ikut Momen, Cari, atau Salin lengkap, dan tidak tersentuh pembersih foto (sapuFoto hanya melihat foto_berkas).
+       Yang belum terkirim hanya ada di memori: kalau aplikasinya ditutup, fotonya dipilih lagi.
+   ============================================================ */
+const POTONG_ASLI = 2 * 1024 * 1024;   // kelipatan 256 KB, aturan Google
+const KOLOM_ASLI = 'id,name,size,mimeType,createdTime,appProperties';
+const asliBaru = () => ({ terbuka: false, antre: [], jalan: false, beres: 0, daftar: null, lanjut: '', memuat: false, galat: '' });
+let ASLI = asliBaru();
+const jumlahAsli = () => ASLI.antre.length;
+const teksUkuran = b => b >= 1048576 ? (b / 1048576).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const TIPE_FOTO = { heic: 'image/heic', heif: 'image/heif', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', dng: 'image/x-adobe-dng', avif: 'image/avif' };
+const tipeFoto = f => /^image\//.test(f.type) ? f.type : TIPE_FOTO[(f.name.split('.').pop() || '').toLowerCase()] || '';
+function lupakanAsli() {
+  (ASLI.daftar || []).forEach(x => { if (x.url) URL.revokeObjectURL(x.url); });
+  ASLI.daftar = null; ASLI.lanjut = ''; ASLI.galat = '';
+}
+
+/* ---- Mengirim: satu per satu, sepotong demi sepotong, supaya sinyal yang putus tidak mengulang dari awal ---- */
+async function kirimPotong(alamat, isi, rentang) {
+  const ep = epok, luar = putusDrive.signal, batas = new AbortController(), pewaktu = setTimeout(() => batas.abort(), 180000), putus = () => batas.abort();
+  luar.addEventListener('abort', putus);
+  try {
+    const r = await fetch(alamat, { method: 'PUT', headers: { 'Content-Range': rentang }, body: isi, signal: batas.signal });
+    const data = r.status === 308 ? null : await r.json().catch(() => null);
+    if (ep !== epok) throw new Batal('akun berganti');
+    return { r, data };
+  } catch (e) {
+    if (ep !== epok) throw new Batal('akun berganti');
+    if (e instanceof Batal) throw e;
+    throw new Galat('Tidak tersambung ke Google Drive.');
+  } finally { clearTimeout(pewaktu); luar.removeEventListener('abort', putus); }
+}
+/* Hasilnya data berkasnya bila sudah lengkap, atau null bila masih ada sisanya. j.posisi maju sampai yang benar-benar diterima Google. */
+function terimaPotong(j, { r, data }, akhir) {
+  if (r.ok) return data && data.id ? data : (() => { throw new Galat(GALAT_DRIVE.google_gangguan); })();
+  if (r.status === 308) {
+    const x = /-(\d+)$/.exec(r.headers.get('Range') || ''), tiba = x ? Number(x[1]) + 1 : akhir;
+    if (tiba === null || tiba < j.posisi) { j.sesi = ''; throw new Galat('Pengirimannya terputus.'); }   // tidak diketahui sampai mana: mulai lagi
+    j.posisi = tiba;
+    return null;
+  }
+  if (r.status < 500) j.sesi = '';   // sesi kirimnya sudah tidak berlaku
+  if (/storageQuotaExceeded/.test(JSON.stringify(data || ''))) throw new GalatDrive('Google Drive-mu penuh. Kosongkan sebagian isinya, lalu ketuk Kirim ulang.', 'penuh');
+  throw new Galat(GALAT_DRIVE.google_gangguan);
+}
+async function unggahAsli(j) {
+  const f = j.file, n = f.size;
+  if (j.sesi) {   // melanjutkan yang terputus: tanya dulu sudah sampai mana
+    const ada = terimaPotong(j, await kirimPotong(j.sesi, null, 'bytes */' + n), null);
+    if (ada) return ada;
+  } else {
+    if (j.kecil === undefined) j.kecil = await kecilkan(f, UKURAN_KECIL).catch(() => null);   // format yang tidak bisa dibuka di HP ini tetap dikirim
+    if (j.kecil && !j.kecilId) j.kecilId = await unggahDrive(j.kecil, j.nama + ' (kecil).jpg', await folderKecil(), { asliKecil: S.uid });
+    const induk = await folder('asli', 'Foto asli', folderAkar), tanda = Object.assign({ asli: S.uid }, j.kecilId && { kecil: j.kecilId });
+    const r = await drive(UNGGAH_DRIVE + '?uploadType=resumable&fields=' + KOLOM_ASLI, { method: 'POST', mentah: true,
+      headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': j.tipe, 'X-Upload-Content-Length': String(n) },
+      body: JSON.stringify({ name: j.nama, mimeType: j.tipe, parents: [induk], appProperties: tanda }) });
+    j.posisi = 0; j.sesi = r.headers.get('Location') || '';
+    if (!j.sesi) return { id: await unggahDrive(f, j.nama, induk, tanda, j.tipe, 30 * 60000), name: j.nama, size: n, mimeType: j.tipe, appProperties: tanda };   // alamat sesinya tidak terbaca: kirim sekaligus
+  }
+  for (let diam = 0; ;) {
+    const dari = j.posisi, akhir = Math.min(n, dari + POTONG_ASLI);
+    const jadi = terimaPotong(j, await kirimPotong(j.sesi, f.slice(dari, akhir), 'bytes ' + dari + '-' + (akhir - 1) + '/' + n), akhir);
+    if (jadi) return jadi;
+    if (j.posisi === dari && ++diam > 2 || j.posisi >= n) { j.sesi = ''; throw new Galat(GALAT_DRIVE.google_gangguan); }
+    gambarKirimAsli();
+  }
+}
+async function jalankanAsli() {
+  const A = ASLI;
+  if (A.jalan) return;
+  A.jalan = true;
+  let layar = null;
+  const jaga = async () => { try { if (!document.hidden && (!layar || layar.released)) layar = await navigator.wakeLock.request('screen'); } catch (e) { /* layarnya boleh mati sendiri */ } };
+  try {
+    for (let j; A === ASLI && driveSiap() && (j = A.antre.find(x => x.status === 'antre'));) {
+      await jaga();
+      j.status = 'kirim'; j.pesan = ''; gambarKirimAsli();
+      for (let i = 0; ; i++) {
+        try {
+          const jadi = await unggahAsli(j);
+          if (A !== ASLI) return;
+          A.antre.splice(A.antre.indexOf(j), 1); A.beres++;
+          if (A.daftar) A.daftar.unshift(jadi);
+          gambarDaftarAsli();
+          break;
+        } catch (e) {
+          if (e instanceof Batal || A !== ASLI) return;
+          if (!(e instanceof Galat)) console.error(e);
+          if (e.kode === 'hilang') { folderDrive.clear(); j.sesi = ''; }   // foldernya baru saja dihapus: dibuat lagi
+          if ((e instanceof GalatDrive && e.kode !== 'hilang') || i >= 2) { j.status = 'gagal'; j.pesan = e instanceof Galat ? e.message : 'Fotonya gagal dikirim.'; break; }
+          await jeda(i ? 6000 : 2000);
+          if (A !== ASLI) return;
+        }
+      }
+      gambarKirimAsli();
+    }
+  } finally {
+    A.jalan = false;
+    if (layar) layar.release().catch(() => {});
+    if (A === ASLI) { if (!A.antre.length) { if (A.beres) kabari(A.beres + ' foto tersimpan.'); A.beres = 0; } gambarKirimAsli(); }
+  }
+}
+function ulangAsli() {
+  if (!ASLI.antre.length) return;
+  ASLI.antre.forEach(j => { if (j.status === 'gagal') j.status = 'antre'; });
+  jalankanAsli(); gambarKirimAsli();
+}
+function pilihAsli(berkas) {
+  const foto = berkas.filter(f => f.size && tipeFoto(f));
+  foto.forEach(f => ASLI.antre.push({ file: f, nama: f.name || 'foto', tipe: tipeFoto(f), status: 'antre', pesan: '', posisi: 0, sesi: '', kecil: undefined, kecilId: '' }));
+  if (foto.length < berkas.length) kabari((berkas.length - foto.length) + ' berkas dilewati karena bukan foto.', 'galat');
+  jalankanAsli(); gambarKirimAsli();
+}
+
+/* ---- Halamannya ---- */
+async function muatAsli() {
+  const A = ASLI;
+  if (A.memuat || !driveSiap()) return;
+  A.memuat = true; A.galat = ''; gambarDaftarAsli();
+  const awal = !A.daftar, dulu = S.drive.sejak;
+  try {
+    const r = await drive(API_DRIVE + '?' + new URLSearchParams(Object.assign({ q: "appProperties has { key='asli' and value='" + S.uid + "' } and trashed = false", fields: 'nextPageToken,files(' + KOLOM_ASLI + ')', orderBy: 'createdTime desc', pageSize: 60 }, !awal && A.lanjut && { pageToken: A.lanjut })));
+    if (A !== ASLI || !S.drive || S.drive.sejak !== dulu) return;
+    const ada = new Set((A.daftar || []).map(x => x.id));   // yang baru dikirim bisa muncul lagi di halaman berikutnya
+    A.daftar = (A.daftar || []).concat(r.files.filter(x => !ada.has(x.id))); A.lanjut = r.nextPageToken || '';
+  } catch (e) {
+    if (e instanceof Batal) return;
+    if (!(e instanceof Galat)) console.error(e);
+    A.galat = e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Daftarnya gagal dimuat.';
+  } finally { A.memuat = false; if (A === ASLI) gambarDaftarAsli(); }
+}
+const halamanAsli = () => S.modul === 'pengaturan' && S.bagian === 'asli';
+function gambarAsli() {
+  if (!halamanAsli()) return;
+  const D = S.drive, siap = driveSiap();
+  $('asli-pilih').hidden = !siap;
+  $('asli-hubung').hidden = siap;
+  isiUlang($('asli-hubung'), !siap && (!D ? h('p', { class: 'kecil' }, 'Memeriksa Google Drive…') : D.galat ? h('p', { class: 'kecil' }, D.galat)
+    : [h('p', { class: 'kecil' }, D.ulang ? 'Izin Google Drive sudah berakhir. Hubungkan ulang dulu.' : 'Hubungkan Google Drive dulu, cukup sekali.'), h('button', { type: 'button', class: 'tombol aktif', onclick: bukaHubungkan }, D.ulang ? 'Hubungkan ulang' : 'Hubungkan Google Drive')]));
+  gambarKirimAsli(); gambarDaftarAsli();
+  if (siap && !ASLI.daftar && !ASLI.galat) muatAsli();
+}
+function gambarKirimAsli() {
+  if (!halamanAsli()) return;
+  const A = ASLI, gagal = A.antre.filter(j => j.status === 'gagal'), kini = A.antre.find(j => j.status === 'kirim'), el = $('asli-kirim');
+  el.hidden = !A.antre.length;
+  if (el.hidden) return isiUlang(el);
+  const macet = !kini && gagal.length > 0;
+  el.className = 'pesan tumpuk-xs' + (macet ? ' galat' : '');
+  isiUlang(el, h('span', {}, macet ? gagal.length + ' foto belum terkirim. ' + gagal[0].pesan
+    : 'Mengirim foto ' + (A.beres + 1) + ' dari ' + (A.beres + A.antre.length - gagal.length) + (kini && kini.file.size > POTONG_ASLI ? ' (' + Math.round(kini.posisi / kini.file.size * 100) + '% dari ' + teksUkuran(kini.file.size) + ')' : '') + '. Biarkan aplikasinya terbuka.'),
+    macet && h('div', { class: 'baris' }, h('button', { type: 'button', class: 'tombol ringkas', onclick: ulangAsli }, 'Kirim ulang'),
+      h('button', { type: 'button', class: 'tombol ringkas', onclick: () => { A.antre = A.antre.filter(j => j.status !== 'gagal'); gambarKirimAsli(); } }, 'Batalkan')));
+}
+function petakAsli(x) {
+  if (x.el) return x.el;
+  const jenis = (x.name.split('.').pop() || '').toUpperCase().slice(0, 5), gbr = h('span', { class: 'asli-gambar' }, ikon('image', 'ik')), kecil = x.appProperties && x.appProperties.kecil;
+  x.el = h('button', { type: 'button', class: 'asli-petak', 'aria-label': 'Buka ' + x.name + ', ' + teksUkuran(x.size), onclick: () => bukaAsli(x) }, gbr, h('span', { class: 'kecil' }, kecil ? teksUkuran(x.size) : jenis + ', ' + teksUkuran(x.size)));
+  if (kecil) ambilKecil('asli|' + x.id, () => drive(API_DRIVE + '/' + kecil + '?alt=media', { berkas: true })).then(b => {
+    if (ASLI.daftar && ASLI.daftar.includes(x)) isiUlang(gbr, h('img', { alt: '', src: x.url = URL.createObjectURL(b) }));
+  }).catch(() => { /* tetap bisa dibuka lewat ikonnya */ });
+  return x.el;
+}
+function gambarDaftarAsli() {
+  if (!halamanAsli()) return;
+  const A = ASLI, d = A.daftar;
+  isiUlang($('asli-daftar'), d && d.length > 0 && h('div', { class: 'asli-petak-petak' }, d.map(petakAsli)), d && !d.length && !A.memuat && kosongkan('Belum ada foto.'),
+    A.memuat ? h('p', { class: 'kecil', role: 'status' }, 'Memuat…') : A.galat ? [h('p', { class: 'kecil' }, A.galat), h('button', { type: 'button', class: 'tombol ringkas', onclick: muatAsli }, 'Coba lagi')]
+      : A.lanjut && h('button', { type: 'button', class: 'tombol', onclick: muatAsli }, 'Muat foto sebelumnya'));
+}
+function bukaAsli(x) {
+  lihatFoto({ ambil: [() => drive(API_DRIVE + '/' + x.id + '?alt=media', { berkas: true, tunggu: 15 * 60000 })], judul: x.name, milik: x });
+}
+async function hapusAsli() {
+  const x = fotoKini && fotoKini.milik, A = ASLI;
+  if (!x) return;
+  const buang = id => drive(API_DRIVE + '/' + id + '?fields=id', Object.assign({ method: 'PATCH' }, isiJson({ trashed: true })));
+  try { await buang(x.id); } catch (e) { if (e.kode !== 'hilang') throw e; }
+  if (x.appProperties && x.appProperties.kecil) await buang(x.appProperties.kecil).catch(() => {});
+  diGudang('kecil', true, t => t.delete(S.uid + '|asli|' + x.id)).catch(() => {});
+  if (A !== ASLI) return;
+  if (x.url) URL.revokeObjectURL(x.url);
+  if (A.daftar) A.daftar = A.daftar.filter(y => y !== x);
+  if (fotoKini && fotoKini.milik === x) $('foto-lihat').close();
+  gambarDaftarAsli(); kabari('Dipindah ke Sampah Google Drive.');
+}
+function pasangAsli() {
+  let ketuk = [];
+  $('menu-nama').onclick = () => {
+    if (!S.profil || S.profil.role !== 'Admin') return;
+    const kini = Date.now();
+    ketuk = ketuk.filter(t => kini - t < 4000).concat(kini);
+    if (ketuk.length < 5) return;
+    ketuk = []; ASLI.terbuka = true; location.hash = '#/pengaturan/asli';
+  };
+  $('asli-pilih').onclick = () => $('asli-berkas').click();
+  $('asli-berkas').onchange = e => { const b = Array.from(e.target.files); e.target.value = ''; if (b.length) pilihAsli(b); };
+  tautanHapus($('foto-hapus'), hapusAsli);
+  const sambung = () => { if (S.uid && !document.hidden && ASLI.antre.some(j => j.status === 'gagal') && !ASLI.jalan) ulangAsli(); };   // kembali dari aplikasi lain, atau sinyalnya ada lagi
+  document.addEventListener('visibilitychange', sambung); window.addEventListener('online', sambung);
+  window.addEventListener('beforeunload', e => { if (jumlahAsli()) { e.preventDefault(); e.returnValue = ''; } });
+}
+
+/* ============================================================
    6e. CADANGAN OTOMATIS: arsip JSON akun ini disimpan ke folder "Log Aktivitas" di Google Drive user, seminggu sekali saat aplikasi dibuka
        Waktunya dibaca dari berkas yang memang ada di Drive, jadi berlaku sama di semua perangkat dan tidak perlu kolom di basis data.
    ============================================================ */
@@ -4978,7 +5203,7 @@ function bukaDetail(kunci, a) {
   if (!S.judulBaca) muatJudul();
   $('act-submit-label').textContent = a ? 'Simpan perubahan' : 'Simpan detail';
   gambarAktivitas();
-  // bagian Belajar atau Hiburan yang terbuka sendiri sudah berisi nama agendanya, jadi keyboard tidak langsung menutupinya
+  // di Belajar dan Hiburan, keyboard tidak langsung menutupi pilihan jenisnya
   if ($('act-bagian-k').value) formDetail.scrollIntoView({ block: 'start' });
   else { $('act-name').focus({ preventScroll: true }); formDetail.scrollIntoView({ block: 'nearest' }); }
 }
@@ -5030,17 +5255,15 @@ function pasangAktivitas() {
   ['act-start', 'act-end', 'act-lewat'].forEach(i => ['input', 'change'].forEach(e => $(i).addEventListener(e, segarkanAct)));
   $('act-note').addEventListener('input', e => { const t = e.target, tinggi = t.offsetHeight; tumbuhkan(t); if (t.offsetHeight > tinggi) ikutiTulisan(t); });
   $('act-bersama').addEventListener('input', () => gambarOrang('act'));
-  $('act-tambah').onclick = () => { pilihBagian(asalBagian || 'baca'); $('act-bagian').scrollIntoView({ block: 'nearest' }); };
-  $('act-lepas').onclick = () => pilihBagian('');
-  $$('input[name="act-modul"]').forEach(e => e.addEventListener('change', () => pilihBagian(e.value)));
+  $$('input[name="act-modul"]').forEach(e => e.addEventListener('change', () => gantiBagian(e.value)));
   $('act-cancel').onclick = () => { resetAct(); gambar(); };
   saatKirim(formDetail, async () => {
     wajibTermuat();
     const D = S.detail;
     if (!D) return;
     const B = bacaBagian(), L = D.entri && lekatDetail(D.entri, S.hari);
-    let name = $('act-name').value.trim();
-    if (B && (!name || L && samaJudul(name, L.x.judul) && name === D.entri.name)) name = B.isi.judul;   // tanpa nama sendiri: mengikuti judulnya
+    // Belajar dan Hiburan: namanya mengikuti judul. Nama lain dari versi sebelumnya dipertahankan selama judulnya tidak diubah.
+    const name = !B ? $('act-name').value.trim() : L && B.isi.judul === L.x.judul ? D.entri.name : B.isi.judul;
     if (!name) { $('act-name').focus(); throw new Galat('Tulis dulu apa yang dikerjakan.'); }
     const mulai = rapikanJam($('act-start').value), selesai = rapikanJam($('act-end').value);
     $('act-start').value = mulai || ''; $('act-end').value = selesai || '';
@@ -5050,6 +5273,7 @@ function pasangAktivitas() {
     if (selesai && menit(selesai) < menit(mulai) && !$('act-lewat').checked) {
       throw new Galat('Jam selesai (' + selesai + ') lebih awal dari jam mulai (' + mulai + '). Betulkan, atau centang "Selesai lewat tengah malam".');
     }
+    if (L && !B && !await tanyaDialog('Jadikan Umum?', 'Catatannya hilang dari ' + (L.k === 'baca' ? 'Belajar' : 'Hiburan') + ' di Jurnal, bersama jenis' + (L.k === 'baca' ? ', halaman, dan link-nya.' : ', kesan, dan tempatnya.') + ' Detailnya tetap ada di Aktivitas.', 'Ya, jadikan Umum')) return;
     const isi = { name, start_time: mulai, end_time: selesai, duration_minutes: durasiDetail(mulai, selesai, otomatis), note: rapikanDaftar($('act-note').value), ...kolomIkon(D.entri, 'emosi'), ...kolomBersama(D.entri) };
     if (D.entri) {
       await simpanDenganFoto('act', D.entri, kolom => simpanBaris('activity_logs', D.entri.id, Object.assign(isi, kolom)));
@@ -5070,7 +5294,7 @@ function pasangAktivitas() {
     }
     if ('bersama' in isi) muatOrang();
     kosongkanDetail(); gambar(); kabari('Detail tersimpan. Bisa langsung tambah lagi.');   // form tetap terbuka untuk detail berikutnya
-    if (S.detail) { $('act-name').focus({ preventScroll: true }); formDetail.scrollIntoView({ block: 'nearest' }); }
+    if (S.detail) { if (!$('act-bagian-k').value) $('act-name').focus({ preventScroll: true }); formDetail.scrollIntoView({ block: 'nearest' }); }
   });
 }
 
@@ -5099,19 +5323,33 @@ function tombolLipat(id, buka, nama, pensil) {
   b.setAttribute('aria-expanded', String(buka)); b.setAttribute('aria-label', buka ? 'Tutup isian' : nama);
   b.querySelector('use').setAttribute('href', buka ? '#i-close' : pensil ? '#i-edit' : '#i-add');
 }
-/* o.lipat (namanya): formnya tersembunyi, dibuka lewat "+" atau pensil, dan tertutup lagi setelah disimpan */
+/* o.lipat (namanya): formnya tersembunyi, dibuka lewat "+" atau pensil, dan tertutup lagi setelah disimpan.
+   o.jenis: "+" memunculkan menu jenisnya dulu, dan formnya terbuka setelah salah satunya dipilih. "Ganti" membuka menu itu lagi tanpa membuang yang sudah diketik. */
 function pasangDaftarSederhana(o) {
-  const lipat = tutup => { if (!o.lipat) return; $(o.kunci + '-form').hidden = tutup; tombolLipat(o.kunci + '-tambah', !tutup, 'Tambah ' + o.lipat); $(o.kunci + '-cancel').hidden = false; if (!tutup && o.saatBuka) o.saatBuka(); };
+  const lipat = tutup => { if (!o.lipat) return; $(o.kunci + '-form').hidden = tutup; if (o.jenis) $(o.kunci + '-menu').hidden = true; tombolLipat(o.kunci + '-tambah', !tutup, 'Tambah ' + o.lipat); $(o.kunci + '-cancel').hidden = false; if (!tutup && o.saatBuka) o.saatBuka(); };
   const kePangkal = letak => { if (o.lipat) $(o.kunci + '-kartu').scrollIntoView({ block: letak }); };
   o.reset = () => { delete S.edit[o.kunci]; o.kosongkan(); if (o.foto) aturFoto(o.kunci); $(o.kunci + '-submit-label').textContent = o.tambah; $(o.kunci + '-cancel').hidden = true; lipat(true); potretIsian(o.kunci); };
   $(o.kunci + '-cancel').onclick = () => { o.reset(); kePangkal('nearest'); };
   const bolehGanti = () => !o.lipat || bolehLanjut(ISIAN.filter(x => x[0] === o.kunci));
   if (o.lipat) $(o.kunci + '-tambah').onclick = async () => {
-    const buka = $(o.kunci + '-form').hidden;
+    const buka = $(o.kunci + '-form').hidden && !(o.jenis && !$(o.kunci + '-menu').hidden);
     if (!await bolehGanti()) return;
     o.reset();
-    if (buka) { lipat(false); kePangkal('start'); } else kePangkal('nearest');
+    if (buka && o.jenis) bukaMenu(); else if (buka) { lipat(false); kePangkal('start'); } else kePangkal('nearest');
   };
+  let mengganti = false;
+  const bukaMenu = () => {
+    mengganti = !$(o.kunci + '-form').hidden;
+    lipat(false); $(o.kunci + '-form').hidden = true; $(o.kunci + '-menu').hidden = false; kePangkal('nearest');
+  };
+  if (o.jenis) {
+    $(o.kunci + '-menu').append(...Object.entries(o.jenis).map(([v, n]) => h('button', { type: 'button', class: 'baris-menu', onclick: () => {
+      aturJenis(o.kunci, v); gantiJenis(o.kunci);
+      if (!mengganti) potretIsian(o.kunci);
+      lipat(false); kePangkal('start');
+    } }, h('span', {}, n[0]))));
+    $(o.kunci + '-ganti').onclick = bukaMenu;
+  }
   saatKirim($(o.kunci + '-form'), async () => {
     wajibTermuat();
     if (o.siap) await o.siap();
@@ -6042,7 +6280,7 @@ function pasangJurnal() {
     if (kini.height > dulu.height) ikutiTulisan(e);
   });
   $('jurnal-tambah').onclick = () => { $('jurnal-lagi').hidden = false; tataTambahan(); };
-  const tutupJurnal = () => { tandaiIsi('jurnal', null); gambarJurnal(); $('jurnal-kartu').scrollIntoView({ block: 'nearest' }); };   // isi yang tersimpan dipasang lagi
+  const tutupJurnal = () => { delete terisiUntuk.jurnal; gambarJurnal(); $('jurnal-kartu').scrollIntoView({ block: 'nearest' }); };   // isi yang tersimpan dipasang lagi
   $('jurnal-tombol').onclick = async () => {
     const e = $('jurnal-isi');
     if (S.ubahJurnal) { if (await bolehLanjut(ISIAN.filter(x => x[0] === 'jurnal'))) tutupJurnal(); return; }
@@ -6578,7 +6816,8 @@ function pasangRekening() {
 let catatBaca, catatHibur, noJudul = 0;
 const TABEL_CATAT = { baca: 'bacaan_logs', hibur: 'hiburan_logs' }, NAMA_CATAT = { baca: 'belajar', hibur: 'hiburan' }, KATEGORI_CATAT = { Belajar: 'baca', Hiburan: 'hibur' };
 const JENIS_BELAJAR = { buku: ['Buku', 'mis. Atomic Habits'], video: ['Video', 'mis. Cara kerja otak'], kajian: ['Kajian', 'mis. Al-Hikam, Ahad pagi'], kursus: ['Kursus', 'mis. Bahasa Inggris'] };
-const JENIS_HIBURAN = { film: ['Film', 'mis. Laskar Pelangi'], konser: ['Konser', 'mis. Konser Tulus'], jalan: ['Jalan-jalan', 'mis. Kebun Raya Bogor'], lainnya: ['Lainnya', 'mis. Main gim bersama anak'] };
+const JENIS_HIBURAN = { film: ['Film', 'mis. Laskar Pelangi', 'Judul film'], konser: ['Konser', 'mis. Konser Tulus', 'Nama konser'], jalan: ['Jalan-jalan', 'mis. Kebun Raya Bogor', 'Ke mana'], lainnya: ['Lainnya', 'mis. Main gim bersama anak'] };
+const DAFTAR_JENIS = { baca: JENIS_BELAJAR, hibur: JENIS_HIBURAN };
 const namaJenis = x => x.jenis ? JENIS_BELAJAR[x.jenis][0] : '';
 const rinciBaca = x => gabung(x.halaman && 'Sampai hal. ' + angka(x.halaman), x.menit && lamaTertulis(x.menit));
 const teksBaca = x => gabung(namaJenis(x), rinciBaca(x));
@@ -6640,11 +6879,12 @@ function rapikanLink(teks) {
 const bukaLink = x => /^https?:\/\//i.test(x.link || '') && h('a', { class: 'tautan buka-link', href: x.link, target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Buka link ' + x.judul }, 'Buka');
 
 /* ---- Isian Belajar, dipakai di dua form: 'baca' (Jurnal) dan 'act-baca' (detail Aktivitas) ----
-   judulOtomatis: isi kotak judul bukan hasil ketikan, jadi boleh ikut berganti dengan jenisnya. lama: catatan yang sedang diubah. bawaan: nama agendanya. */
+   Jenisnya di isian k + '-jenis': di Jurnal dipilih dari menu tombol "+", di detail Aktivitas dari daftar pilihan.
+   judulOtomatis: isi kotak judul bukan hasil ketikan, jadi boleh ikut berganti dengan jenisnya. lama: catatan yang sedang diubah. */
 const JUDUL_TAMPIL = 4;
 const isianBaca = { baca: {}, 'act-baca': {} };
 const jenisDari = x => (x && x.jenis) || 'buku';
-const jenisPilih = k => nilaiKeping(k + '-jenis') || 'buku';
+const jenisPilih = k => $(k + '-jenis').value || 'buku';
 const judulMilik = jenis => (S.judulBaca || []).filter(x => jenisDari(x) === jenis).map(x => x.judul);
 const judulSama = (teks, jenis) => judulMilik(jenis).find(j => samaJudul(j, teks));
 async function muatJudul() {
@@ -6655,20 +6895,20 @@ async function muatJudul() {
     S.judulBaca = [];
     baris.forEach(x => { if (!judulSama(x.judul, jenisDari(x))) S.judulBaca.push({ judul: x.judul, jenis: x.jenis, link: x.link }); });
   } catch (e) { return; }   // form tetap bisa dipakai tanpa daftar judul; dicoba lagi saat halamannya digambar
-  if (!S.edit.baca && !isianTertunda(ISIAN.filter(x => x[0] === 'baca')).length) { isiBaca('baca', null); potretIsian('baca'); }
+  if (!S.edit.baca && !isianTertunda(ISIAN.filter(x => x[0] === 'baca')).length) { isiBaca('baca', null, { jenis: !$('baca-form').hidden && jenisPilih('baca') }); potretIsian('baca'); }   // jenis yang sudah dipilih dari menu tetap
   Object.keys(isianBaca).forEach(gambarJudul);
 }
-/* Form baru di Jurnal mulai dari jenis dan judul yang terakhir dicatat; di detail Aktivitas dari nama agendanya */
-function isiBaca(k, x, agenda) {
-  const jenis = x ? x.jenis || null : (agenda && tebakJenis('baca', agenda)) || jenisDari((S.judulBaca || [])[0]);
-  Object.assign(isianBaca[k], { lama: x, bawaan: agenda || '', semua: false, judulOtomatis: !x, linkOtomatis: !x });
-  aturKeping(k + '-jenis', jenis);
-  $(k + '-judul').value = x ? x.judul : agenda || judulMilik(jenis)[0] || '';
+/* Form baru di Jurnal mulai dari judul yang terakhir dicatat; di detail Aktivitas judulnya kosong dan jenisnya ditebak dari nama agendanya */
+function isiBaca(k, x, { jenis, agenda } = {}) {
+  jenis = x ? x.jenis : jenis || (agenda && tebakJenis('baca', agenda)) || jenisDari((S.judulBaca || [])[0]);
+  Object.assign(isianBaca[k], { lama: x, semua: false, judulOtomatis: !x, linkOtomatis: !x });
+  aturJenis(k, jenis);
+  $(k + '-judul').value = x ? x.judul : (k === 'baca' && judulMilik(jenis)[0]) || '';
   isiAngka(k + '-hal', x && x.halaman); $(k + '-link').value = (x && x.link) || '';
   ikutLink(k); gambarJudul(k);
 }
 function bacaBaca(k) {
-  const judul = satuBaris($(k + '-judul').value), lama = isianBaca[k].lama, jenis = nilaiKeping(k + '-jenis'), pakai = jenisPilih(k);
+  const judul = satuBaris($(k + '-judul').value), lama = isianBaca[k].lama, jenis = $(k + '-jenis').value, pakai = jenisPilih(k);
   let link = null;
   if (!judul) { $(k + '-judul').focus(); throw new Galat('Tulis dulu judulnya.'); }
   if (pakai !== 'buku') try { link = rapikanLink($(k + '-link').value); } catch (e) { $(k + '-link').focus(); throw e; }
@@ -6681,24 +6921,32 @@ function ikutLink(k, pilih) {
   const x = (S.judulBaca || []).find(y => jenisDari(y) === jenisPilih(k) && samaJudul(y.judul, $(k + '-judul').value));
   $(k + '-link').value = (x && x.link) || ''; I.linkOtomatis = true;
 }
-/* Kotaknya kosong, berisi nama agenda, atau berisi judul yang sudah ada: semua judul lain sejenis. Sedang mengetik: hanya yang cocok. */
+/* Kotaknya kosong atau berisi judul yang sudah ada: semua judul lain sejenis. Sedang mengetik: hanya yang cocok. */
 function gambarJudul(k) {
-  const I = isianBaca[k], jenis = jenisPilih(k), isi = $(k + '-judul').value.trim().toLowerCase(), semua = !isi || judulSama(isi, jenis) || (I.judulOtomatis && !!I.bawaan);
+  const I = isianBaca[k], jenis = jenisPilih(k), isi = $(k + '-judul').value.trim().toLowerCase(), semua = !isi || judulSama(isi, jenis);
   const cocok = judulMilik(jenis).filter(j => j.toLowerCase() !== isi && (semua || j.toLowerCase().includes(isi))), sisa = I.semua ? 0 : cocok.length - JUDUL_TAMPIL;
   $(k + '-hapus').hidden = !$(k + '-judul').value;
   $(k + '-judul').placeholder = JENIS_BELAJAR[jenis][1]; $(k + '-hal-wrap').hidden = jenis !== 'buku'; $(k + '-link-wrap').hidden = jenis === 'buku'; $(k + '-link-hapus').hidden = !$(k + '-link').value;
   isiUlang($(k + '-lama'), cocok.length > 0 && [h('p', { class: 'kecil' }, 'Pernah dicatat, ketuk untuk memilih:'),
-    h('div', { class: 'judul-lama' }, (sisa > 0 ? cocok.slice(0, JUDUL_TAMPIL) : cocok).map(j => h('button', { type: 'button', class: 'pil', onclick: () => { $(k + '-judul').value = j; I.judulOtomatis = true; I.bawaan = ''; I.semua = false; ikutLink(k, true); gambarJudul(k); } }, h('span', {}, j))),
+    h('div', { class: 'judul-lama' }, (sisa > 0 ? cocok.slice(0, JUDUL_TAMPIL) : cocok).map(j => h('button', { type: 'button', class: 'pil', onclick: () => { $(k + '-judul').value = j; I.judulOtomatis = true; I.semua = false; ikutLink(k, true); gambarJudul(k); } }, h('span', {}, j))),
       sisa > 0 && h('button', { type: 'button', class: 'pil biru', onclick: () => { I.semua = true; gambarJudul(k); } }, sisa + ' judul lain'))]);
 }
-const kepingJenis = (id, daftar, saat) => $(id).append(...Object.entries(daftar).map(([v, n]) => h('label', { class: 'keping' }, h('input', { type: 'radio', name: id, value: v, onchange: () => saat(v) }), h('span', {}, n[0]))));
+/* Jenis kosong hanya pada catatan lama, atau hiburan yang belum dipilih jenisnya */
+function aturJenis(k, jenis) {
+  $(k + '-jenis').value = jenis || '';
+  if (!$(k + '-jenis-nama')) return;
+  const n = DAFTAR_JENIS[k][jenis];
+  $(k + '-jenis-nama').textContent = n ? n[0] : 'Jenisnya belum dipilih'; $(k + '-ganti').textContent = n ? 'Ganti' : 'Pilih';
+}
+function gantiJenis(k) {
+  if (k.endsWith('hibur')) return contohHibur(k);
+  const I = isianBaca[k];
+  // mengubah catatan lama: judulnya tetap. Catatan baru di Jurnal: judul terakhir dari jenis itu, kecuali sudah diketik sendiri.
+  if (k === 'baca' && !I.lama && (I.judulOtomatis || !$(k + '-judul').value.trim())) { $(k + '-judul').value = judulMilik(jenisPilih(k))[0] || ''; I.judulOtomatis = true; }
+  I.semua = false; ikutLink(k, true); gambarJudul(k);
+}
 function pasangIsianBaca(k) {
   const I = isianBaca[k];
-  kepingJenis(k + '-jenis', JENIS_BELAJAR, v => {
-    // mengubah catatan lama: judulnya tetap. Catatan baru: nama agendanya atau judul terakhir dari jenis itu, kecuali sudah diketik sendiri.
-    if (!I.lama && (I.judulOtomatis || !$(k + '-judul').value.trim())) { $(k + '-judul').value = I.bawaan || judulMilik(v)[0] || ''; I.judulOtomatis = true; }
-    I.semua = false; ikutLink(k, true); gambarJudul(k);
-  });
   const ketik = () => { I.judulOtomatis = false; ikutLink(k); gambarJudul(k); };
   $(k + '-judul').addEventListener('input', ketik);
   $(k + '-hapus').onclick = () => { $(k + '-judul').value = ''; ketik(); $(k + '-judul').focus(); };
@@ -6708,12 +6956,16 @@ function pasangIsianBaca(k) {
 
 /* ---- Isian Hiburan: 'hibur' (Jurnal) dan 'act-hibur' (detail Aktivitas) ---- */
 function isiHibur(k, x, agenda) {
-  aturKeping(k + '-jenis', x ? x.jenis : agenda ? tebakJenis('hibur', agenda) || 'lainnya' : null);
-  $(k + '-judul').value = x ? x.judul : agenda || ''; $(k + '-tempat').value = (x && x.tempat) || ''; aturIkon(k, x && x.wajah); contohHibur(k);
+  aturJenis(k, x ? x.jenis : agenda && tebakJenis('hibur', agenda));
+  $(k + '-judul').value = x ? x.judul : ''; $(k + '-tempat').value = (x && x.tempat) || ''; aturIkon(k, x && x.wajah); contohHibur(k);
 }
-const contohHibur = k => { $(k + '-judul').placeholder = JENIS_HIBURAN[nilaiKeping(k + '-jenis') || 'film'][1]; };
+function contohHibur(k) {
+  const jenis = $(k + '-jenis').value, n = JENIS_HIBURAN[jenis] || [];
+  $(k + '-judul').placeholder = n[1] || 'mis. Laskar Pelangi'; $(k + '-judul-label').textContent = n[2] || 'Judul';
+  $(k + '-tempat-wrap').hidden = jenis === 'jalan' && !$(k + '-tempat').value;   // tujuannya sudah ditulis di atasnya
+}
 function bacaHibur(k) {
-  const judul = satuBaris($(k + '-judul').value), jenis = nilaiKeping(k + '-jenis');
+  const judul = satuBaris($(k + '-judul').value), jenis = $(k + '-jenis').value;
   if (!jenis) throw new Galat('Pilih dulu jenisnya.');
   if (!judul) { $(k + '-judul').focus(); throw new Galat('Tulis dulu judulnya.'); }
   return { jenis, judul, wajah: nilaiIkon(k)[0] || null, tempat: satuBaris($(k + '-tempat').value) || null };
@@ -6735,14 +6987,17 @@ function aturDari(k, x) {
 const isiNote = (k, teks) => { $(k + '-note').value = teks || ''; tumbuhkan($(k + '-note')); };
 function pasangBaca() {
   Object.keys(isianBaca).forEach(pasangIsianBaca);
-  ['hibur', 'act-hibur'].forEach(k => kepingJenis(k + '-jenis', JENIS_HIBURAN, () => contohHibur(k)));
+  ['baca', 'hibur'].forEach(k => {
+    $('act-' + k + '-jenis').append(h('option', { value: '', hidden: true }, 'Pilih...'), ...Object.entries(DAFTAR_JENIS[k]).map(([v, n]) => h('option', { value: v }, n[0])));
+    $('act-' + k + '-jenis').addEventListener('change', () => gantiJenis('act-' + k));
+  });
   ['baca', 'hibur'].forEach(k => $(k + '-note').addEventListener('input', e => { const t = e.target, tinggi = t.offsetHeight; tumbuhkan(t); if (t.offsetHeight > tinggi) ikutiTulisan(t); }));
   const jam = k => S.edit[k] ? rapikanJam($(k + '-time').value) : jamAtauKini(k + '-time');
-  catatBaca = pasangDaftarSederhana({ kunci: 'baca', tabel: 'bacaan_logs', foto: true, lipat: 'catatan belajar', tambah: 'Simpan',
+  catatBaca = pasangDaftarSederhana({ kunci: 'baca', tabel: 'bacaan_logs', foto: true, lipat: 'catatan belajar', jenis: JENIS_BELAJAR, tambah: 'Simpan',
     kosongkan: () => { ['baca-time', 'baca-menit'].forEach(i => { $(i).value = ''; }); isiBaca('baca', null); isiNote('baca'); aturDari('baca', null); },
     isi: x => { isiBaca('baca', x); $('baca-time').value = x.time_label || ''; isiAngka('baca-menit', x.menit); isiNote('baca', x.note); aturDari('baca', x); },
     baca: () => ({ ...bacaBaca('baca'), time_label: jam('baca'), menit: bacaAngka('baca-menit', 'Lamanya', 1, 1440, 0), note: $('baca-note').value.trim() }) });
-  catatHibur = pasangDaftarSederhana({ kunci: 'hibur', tabel: 'hiburan_logs', foto: true, lipat: 'catatan hiburan', tambah: 'Simpan', saatBuka: () => { if (!S.orang) muatOrang(); },
+  catatHibur = pasangDaftarSederhana({ kunci: 'hibur', tabel: 'hiburan_logs', foto: true, lipat: 'catatan hiburan', jenis: JENIS_HIBURAN, tambah: 'Simpan', saatBuka: () => { if (!S.orang) muatOrang(); },
     kosongkan: () => { $('hibur-time').value = ''; $('hibur-bersama').value = ''; isiHibur('hibur', null); isiNote('hibur'); aturDari('hibur', null); S.orangSemua = false; gambarOrang('hibur'); },
     isi: x => { isiHibur('hibur', x); $('hibur-time').value = x.time_label || ''; $('hibur-bersama').value = x.bersama || ''; isiNote('hibur', x.note); aturDari('hibur', x); gambarOrang('hibur'); },
     baca: () => ({ ...bacaHibur('hibur'), time_label: jam('hibur'), bersama: rapikanOrang('hibur', S.edit.hibur) || null, note: $('hibur-note').value.trim() }) });
@@ -6767,29 +7022,28 @@ function gambarBaca() {
   gambarCatat('baca'); gambarCatat('hibur');
 }
 
-/* ---- Bagian Belajar atau Hiburan di form detail Aktivitas ----
-   Agenda berkategori Belajar atau Hiburan: terbuka sendiri di atas, untuk detail pertamanya. Agenda lain: lewat tautan kecil.
-   Isi act-bagian-k: 'baca', 'hibur', atau kosong = detail biasa. */
-let asalBagian = '';   // 'baca' atau 'hibur' menurut kategori agendanya
+/* ---- Umum, Belajar, atau Hiburan di form detail Aktivitas ----
+   Isi act-bagian-k: 'baca', 'hibur', atau kosong = Umum. Awalnya mengikuti kategori agendanya; detail yang sudah disimpan mengikuti isinya.
+   Kotak namanya satu di tiap pilihan: "Apa yang dikerjakan" di Umum, judul di yang lain. Yang sudah diketik ikut pindah saat pilihannya diganti. */
+let namaAwal = {};
+const kotakNama = k => $(k ? 'act-' + k + '-judul' : 'act-name');
 function aturBagian(kunci, a) {
   const K = S.hari && kelompokDetail(S.tanggal, S.hari.tasks, S.hari.activity_logs, false);
   const g = K && K.jadwal.concat(K.adhoc).find(x => a ? x.entri.some(y => y.id === a.id) : x.kunci === kunci), L = a && lekatDetail(a, S.hari);
-  const nama = g ? g.nama : a ? a.name : '', kategori = a ? a.category : g && (g.tugas || g.blok).category;
-  asalBagian = KATEGORI_CATAT[kategori] || '';
-  const buka = L ? L.k : a || S.tanpaHibur || !g || g.entri.some(y => lekatDetail(y, S.hari)) ? '' : asalBagian;
-  isiBaca('act-baca', L && L.k === 'baca' ? L.x : null, nama); isiHibur('act-hibur', L && L.k === 'hibur' ? L.x : null, nama);
-  if (buka) formDetail.prepend($('act-bagian')); else $('act-name-wrap').after($('act-bagian'));
-  pilihBagian(buka);
+  const agenda = g ? g.nama : '';
+  isiBaca('act-baca', L && L.k === 'baca' ? L.x : null, { agenda }); isiHibur('act-hibur', L && L.k === 'hibur' ? L.x : null, agenda);
+  namaAwal = { '': a ? a.name : '', baca: $('act-baca-judul').value, hibur: $('act-hibur-judul').value };
+  $('act-modul-wrap').hidden = !!S.tanpaHibur;
+  pilihBagian(L ? L.k : a || S.tanpaHibur || !g ? '' : KATEGORI_CATAT[(g.tugas || g.blok).category] || '');
 }
 function pilihBagian(k) {
-  $('act-bagian-k').value = k;
-  $('act-bagian').hidden = !k; $('act-tambah').hidden = !!k || !!S.tanpaHibur;
-  $('act-tambah').textContent = 'Tambah catatan ' + (asalBagian ? NAMA_CATAT[asalBagian] : 'belajar atau hiburan');
-  $('act-modul-wrap').hidden = !k || k === asalBagian; aturKeping('act-modul', k);
-  $('act-baca-isi').hidden = k !== 'baca'; $('act-hibur-isi').hidden = k !== 'hibur';
-  $('act-bagian-judul').textContent = k ? 'Catatan ' + NAMA_CATAT[k] : '';
-  $('act-lepas').textContent = k ? 'Tanpa catatan ' + NAMA_CATAT[k] : '';
-  $('act-name-label').textContent = 'Apa yang dikerjakan' + (k ? ' (opsional)' : ''); $('act-name').placeholder = k ? 'sama dengan judul' : 'mis. Rapat tim';
+  $('act-bagian-k').value = k; aturKeping('act-modul', k);
+  $('act-name-wrap').hidden = !!k; $('act-baca-isi').hidden = k !== 'baca'; $('act-hibur-isi').hidden = k !== 'hibur';
+}
+function gantiBagian(k) {
+  const dari = $('act-bagian-k').value, asal = kotakNama(dari), tuju = kotakNama(k);
+  if (asal.value.trim() !== namaAwal[dari] || !tuju.value.trim()) { tuju.value = asal.value; if (k === 'baca') tuju.dispatchEvent(new Event('input')); }
+  pilihBagian(k);
 }
 const bacaBagian = () => { const k = $('act-bagian-k').value; return k ? { k, isi: k === 'baca' ? bacaBaca('act-baca') : bacaHibur('act-hibur') } : null; };
 async function simpanBagian(a, B) {
@@ -7433,6 +7687,7 @@ const labelHari = hari => { const u = hari.slice().sort((a, b) => (a || 7) - (b 
 function gambarPengaturan() {
   const p = S.profil;
   if (S.bagian === 'user' && p.role !== 'Admin') S.bagian = '';
+  if (S.bagian === 'asli' && (p.role !== 'Admin' || !ASLI.terbuka)) { S.bagian = ''; history.replaceState(null, '', '#/pengaturan'); }   // hanya lewat ketukan di nama
   const bagian = S.bagian;
   $$('[data-bagian]').forEach(el => { el.hidden = el.dataset.bagian !== bagian; });
   $('bagian-kepala').hidden = !bagian;
@@ -7450,6 +7705,7 @@ function gambarPengaturan() {
   gambarBlok(); gambarDrive(); gambarCadangan();
   if (bagian === 'user') gambarAdmin();
   if (bagian === 'rekening') gambarRekening();
+  if (bagian === 'asli') gambarAsli();
   const lama = dataLamaPerangkat();
   $('lama-perangkat').hidden = !lama;
   $('menu-arsip').textContent = lama ? 'Ada data lama' : '';
@@ -7808,10 +8064,12 @@ function pasangPengaturan() {
     location.hash = '#/pengaturan';
     kabari('Kata sandi diganti.');
   });
+  pasangAsli();
   let tahuFoto = false;
   $('logout-btn').onclick = async () => {
     if (!await bolehLanjut()) return;
     if (KIRIM.size && !tahuFoto) { tahuFoto = true; setTimeout(() => { tahuFoto = false; }, 8000); kabari(KIRIM.size + ' foto belum terkirim ke Google Drive. Tunggu sampai selesai, atau ketuk Keluar sekali lagi; pengirimannya baru dilanjutkan setelah kamu masuk lagi di HP ini.', 'galat'); return; }
+    if (jumlahAsli() && !tahuFoto) { tahuFoto = true; setTimeout(() => { tahuFoto = false; }, 8000); kabari(jumlahAsli() + ' foto belum terkirim dan akan batal. Ketuk Keluar sekali lagi kalau tetap ingin keluar.', 'galat'); return; }
     keluar('Kamu sudah keluar.');
   };
   $('fixed-tambah').onclick = bukaTambahBlok;
