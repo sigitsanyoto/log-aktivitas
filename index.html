@@ -381,6 +381,7 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 
 /* Foto */
 .foto-baris { flex: 0 0 100%; display: flex; }
+.foto-struk { display: flex; flex-wrap: wrap; column-gap: var(--lg); }
 .lihat-foto { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--sm) 0 0; font: 400 13px/17px var(--teks); color: var(--primary); }
 .foto-mini { flex: none; width: 72px; height: 72px; padding: 0; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--outline-variant); border-radius: var(--r); background: var(--container); color: var(--outline); }
 .foto-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -423,6 +424,7 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .ikon-isian .redup > * { opacity: .45; }   /* Struk, selama belum ada yang dibayar */
 .ikon-isian .terisi:is([aria-expanded="true"], [aria-pressed="true"]) { box-shadow: inset 0 0 0 1px var(--adhoc); }
 [data-panel$=":foto"] > [data-foto] > .label { display: none; }
+[data-panel$=":struk"]:not([hidden]) + [data-panel$=":foto"] > [data-foto] > .label { display: block; }   /* supaya tidak tertukar dengan struknya */
 /* Isi satu detail Aktivitas: tiap bagian terlipat jadi satu baris */
 .bagian { border: 1px solid var(--outline-variant); border-radius: var(--r-md); }
 .bagian-kepala { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--sm); width: 100%; min-height: 48px; padding: var(--sm) var(--md); text-align: left; font: 400 15px/22px var(--teks); }
@@ -512,6 +514,15 @@ a.tombol { text-decoration: none; }
 .momen-macam { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 0 var(--sm); font-size: 13px; line-height: 20px; color: #5F6068; }
 .momen-macam > .ik { width: 18px; height: 18px; margin-top: 1px; }
 .momen-macam > .tautan.tautan { min-height: 0; margin: -10px 0; padding: 10px 0 10px var(--lg); }
+.momen-macam.berfoto { position: relative; grid-template-columns: 18px minmax(0, 1fr) auto 18px; padding: 10px 0; }
+.momen-macam.berfoto > button { font: inherit; color: inherit; text-align: left; }
+.momen-macam.berfoto > button::after { content: ''; position: absolute; inset: 0; }   /* seluruh barisnya bisa diketuk */
+.momen-macam.berfoto > button[aria-expanded="true"] ~ .tanda-foto { color: var(--adhoc); }
+.momen-macam.berfoto > .tautan { position: relative; z-index: 1; }
+.momen-macam.berfoto > .tanda-foto { grid-column: 4; grid-row: 1; pointer-events: none; }
+.momen-rincian:has(.berfoto) > .momen-macam { padding-block: 10px; }   /* jarak barisnya sama */
+.momen-macam + .momen-lebar { margin: 0 0 10px; }
+.momen-lebar[hidden] { display: none; }
 .momen-unggahan > .momen-isi { padding-top: 0; }
 .momen-rincian { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .momen-rincian p { white-space: pre-line; }
@@ -908,8 +919,9 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <button id="act-food-menu-tambah" type="button" class="tautan" style="align-self:flex-start;padding-left:0;min-height:40px">+ Tambah menu</button></div>
         <div data-bayar="act-food" hidden></div>
         <div class="tumpuk-xs"><span class="label">Rasanya<span id="act-food-rasa"> (opsional)</span></span><div data-ikon-pilih="act-food" data-nama-di="act-food-rasa" style="--kolom:5"></div></div>
-        <div class="ikon-isian" data-ikon-isian="act-food" role="group" aria-label="Isian tambahan"><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-food-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-food-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button></div>
+        <div class="ikon-isian" data-ikon-isian="act-food" role="group" aria-label="Isian tambahan"><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-food-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-food-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button><button type="button" data-isian="foto" aria-expanded="false" aria-controls="act-food-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span></button></div>
         <div id="act-food-panel-struk" data-panel="act-food:struk" hidden><div data-foto="act-food-struk" data-label="Struk"></div></div>
+        <div id="act-food-panel-foto" data-panel="act-food:foto" hidden><div data-foto="act-food"></div></div>
         </div>
         </div>
         <div id="act-baca-wadah" class="bagian" data-bagian-act="baca" hidden><div class="bagian-atas"><button type="button" class="bagian-kepala" aria-expanded="false" aria-controls="act-baca-isi"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg><span>Belajar</span><span id="act-baca-ringkas" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><button type="button" class="bagian-lepas"><svg class="ik" aria-hidden="true"><use href="#i-close"/></svg></button></div>
@@ -921,9 +933,10 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <label id="act-baca-hal-wrap" class="tumpuk-xs"><span class="label">Sampai halaman (opsional)</span><input id="act-baca-hal" class="isian" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="mis. 48"></label>
         <div id="act-baca-link-wrap" class="tumpuk-xs" hidden><label class="label" for="act-baca-link">Link (opsional)</label>
           <span class="isi-hapus"><input id="act-baca-link" class="isian" type="text" inputmode="url" maxlength="4000" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tempel link di sini"><button id="act-baca-link-hapus" type="button" aria-label="Kosongkan link" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-close"/></svg></button></span></div>
-        <div class="ikon-isian" data-ikon-isian="act-baca" role="group" aria-label="Isian tambahan"><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-baca-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-baca-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button></div>
+        <div class="ikon-isian" data-ikon-isian="act-baca" role="group" aria-label="Isian tambahan"><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-baca-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-baca-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button><button type="button" data-isian="foto" aria-expanded="false" aria-controls="act-baca-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span></button></div>
         <div data-bayar="act-baca" hidden></div>
         <div id="act-baca-panel-struk" data-panel="act-baca:struk" hidden><div data-foto="act-baca-struk" data-label="Struk"></div></div>
+        <div id="act-baca-panel-foto" data-panel="act-baca:foto" hidden><div data-foto="act-baca"></div></div>
         </div>
         </div>
         <div id="act-hibur-wadah" class="bagian" data-bagian-act="hibur" hidden><div class="bagian-atas"><button type="button" class="bagian-kepala" aria-expanded="false" aria-controls="act-hibur-isi"><svg class="ik" aria-hidden="true"><use href="#i-movie"/></svg><span>Hiburan</span><span id="act-hibur-ringkas" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><button type="button" class="bagian-lepas"><svg class="ik" aria-hidden="true"><use href="#i-close"/></svg></button></div>
@@ -934,9 +947,10 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <label id="act-hibur-tempat-wrap" class="tumpuk-xs"><span class="label">Tempat (opsional)</span><input id="act-hibur-tempat" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. bioskop, taman kota"></label>
         <div class="tumpuk-xs"><label class="label" for="act-hibur-link">Link (opsional)</label>
           <span class="isi-hapus"><input id="act-hibur-link" class="isian" type="text" inputmode="url" maxlength="4000" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tempel link di sini"><button id="act-hibur-link-hapus" type="button" aria-label="Kosongkan link" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-close"/></svg></button></span></div>
-        <div class="ikon-isian" data-ikon-isian="act-hibur" role="group" aria-label="Isian tambahan"><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-hibur-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-hibur-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button></div>
+        <div class="ikon-isian" data-ikon-isian="act-hibur" role="group" aria-label="Isian tambahan"><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-hibur-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-hibur-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button><button type="button" data-isian="foto" aria-expanded="false" aria-controls="act-hibur-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span></button></div>
         <div data-bayar="act-hibur" hidden></div>
         <div id="act-hibur-panel-struk" data-panel="act-hibur:struk" hidden><div data-foto="act-hibur-struk" data-label="Struk"></div></div>
+        <div id="act-hibur-panel-foto" data-panel="act-hibur:foto" hidden><div data-foto="act-hibur"></div></div>
         </div>
         </div>
         <div id="act-or-wadah" class="bagian" data-bagian-act="or" hidden><div class="bagian-atas"><button type="button" class="bagian-kepala" aria-expanded="false" aria-controls="act-or-isi"><svg class="ik" aria-hidden="true"><use href="#i-bola"/></svg><span>Olahraga</span><span id="act-or-ringkas" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><button type="button" class="bagian-lepas"><svg class="ik" aria-hidden="true"><use href="#i-close"/></svg></button></div>
@@ -952,7 +966,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <p id="act-or-hitung" class="kecil petunjuk" data-dinamis hidden></p>
         <p id="act-or-wajib" class="kecil"></p>
         <div class="tumpuk-xs"><span class="label">Bagaimana rasanya di badan? (opsional)</span><div data-ikon-pilih="act-or" style="--kolom:5"></div></div>
-        <div class="ikon-isian" data-ikon-isian="act-or" role="group" aria-label="Isian tambahan"><button type="button" data-isian="rincian" aria-expanded="false" aria-controls="act-or-panel-rincian"><svg class="ik" aria-hidden="true"><use href="#i-monitor_heart"/></svg><span>Rincian</span></button><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-or-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-or-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button></div>
+        <div class="ikon-isian" data-ikon-isian="act-or" role="group" aria-label="Isian tambahan"><button type="button" data-isian="rincian" aria-expanded="false" aria-controls="act-or-panel-rincian"><svg class="ik" aria-hidden="true"><use href="#i-monitor_heart"/></svg><span>Rincian</span></button><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-or-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-or-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button><button type="button" data-isian="foto" aria-expanded="false" aria-controls="act-or-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span></button></div>
         <div id="act-or-panel-rincian" data-panel="act-or:rincian" class="tumpuk" hidden>
         <div class="dua">
           <label class="tumpuk-xs"><span class="label">Denyut jantung</span><input id="act-or-denyut" class="isian" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="rata-rata"></label>
@@ -965,6 +979,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <div data-bayar="act-or" hidden></div>
         <div id="act-or-panel-struk" data-panel="act-or:struk" hidden><div data-foto="act-or-struk" data-label="Struk"></div></div>
+        <div id="act-or-panel-foto" data-panel="act-or:foto" hidden><div data-foto="act-or"></div></div>
         </div>
         </div>
         <div id="act-cek-wadah" class="bagian" data-bagian-act="cek" hidden><div class="bagian-atas"><button type="button" class="bagian-kepala" aria-expanded="false" aria-controls="act-cek-isi"><svg class="ik" aria-hidden="true"><use href="#i-monitor_heart"/></svg><span>Cek kesehatan</span><span id="act-cek-ringkas" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><button type="button" class="bagian-lepas"><svg class="ik" aria-hidden="true"><use href="#i-close"/></svg></button></div>
@@ -989,9 +1004,10 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <p class="kecil">Tinggi cukup diisi sekali. Berikutnya terisi sendiri dan dipakai untuk menghitung IMT.</p>
         <div class="tumpuk-xs"><span class="label">Bagaimana badanmu hari itu? (opsional)</span><div data-ikon-pilih="act-cek" style="--kolom:5"></div></div>
-        <div class="ikon-isian" data-ikon-isian="act-cek" role="group" aria-label="Isian tambahan"><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-cek-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-cek-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button></div>
+        <div class="ikon-isian" data-ikon-isian="act-cek" role="group" aria-label="Isian tambahan"><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-cek-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar</span></button><button type="button" data-isian="struk" aria-expanded="false" aria-controls="act-cek-panel-struk"><svg class="ik" aria-hidden="true"><use href="#i-struk"/></svg><span>Struk</span></button><button type="button" data-isian="foto" aria-expanded="false" aria-controls="act-cek-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span></button></div>
         <div data-bayar="act-cek" hidden></div>
         <div id="act-cek-panel-struk" data-panel="act-cek:struk" hidden><div data-foto="act-cek-struk" data-label="Struk"></div></div>
+        <div id="act-cek-panel-foto" data-panel="act-cek:foto" hidden><div data-foto="act-cek"></div></div>
         </div>
         </div>
         </div>
@@ -2932,9 +2948,11 @@ async function simpanHarian(tabel, isi) {   // satu catatan per tanggal
   const lengkap = Object.assign({}, isi, { user_id: S.uid, log_date: S.tanggal, is_demo: false });
   return pasang(tabel, await panggil(() => sb.from(tabel).upsert(lengkap, { onConflict: 'user_id,log_date' }).select().single()));
 }
-async function hapusBaris(tabel, id) {
+/* isi = catatan di dalam detail yang ikut terhapus oleh basis data, kalau bukan dari tanggal yang terbuka */
+async function hapusBaris(tabel, id, isi = []) {
   const dihapus = await panggil(() => sb.from(tabel).delete().eq('id', id).eq('user_id', S.uid).select());
-  (dihapus || []).forEach(x => fotoDari(x).forEach(buangFoto));
+  const ikutHapus = tabel === 'activity_logs' && S.hari ? Object.values(TABEL_CATAT).flatMap(t => S.hari[t].filter(x => x.activity_id === id)) : [];
+  new Set((dihapus || []).concat(isi, ikutHapus).flatMap(fotoDari)).forEach(buangFoto);
   S.rentang = {}; jadwalkanSalinan(tabel);
   if (tabel === 'finance_logs') { S.rekBasi = true; S.bayarSehat = S.bayarSehat.filter(x => x.id !== id); if ((dihapus || []).some(x => x.log_date !== S.tanggal)) S.uangBulan = null; }
   const tunjuk = Object.keys(TABEL_ASAL).find(k => TABEL_ASAL[k] === tabel);   // basis datanya mengosongkan tautannya juga
@@ -4137,7 +4155,7 @@ function lepasItem(x) {
 }
 const refForm = k => FOTO[k].isi.map(x => x.ref);
 function gambarIsianFoto(k) {
-  tandaBelum(k.endsWith('-struk') ? formDari(k.slice(0, -6)) : k);
+  tandaBelum(formDari(k.replace(/-struk$/, '')));
   const F = FOTO[k], w = document.querySelector('[data-foto="' + k + '"]'), isi = w.lastElementChild, n = F.isi.length;
   w.querySelector('input[type="hidden"]').value = refForm(k).join(' ');
   const asli = F.isi.filter(x => x.asli && !x.tersimpan).map(x => x.asli), baru = F.isi.some(x => x.job);
@@ -4384,6 +4402,8 @@ async function ambilKecil(ref, ambil) {
 
 /* Di daftar cukup tombol; fotonya baru diunduh saat diketuk */
 const tombolFoto = (refs, judul) => refs.length > 0 && h('button', { type: 'button', class: 'lihat-foto', 'aria-label': 'Lihat ' + (refs.length > 1 ? refs.length + ' foto ' : 'foto ') + judul, onclick: () => lihatFoto({ refs, judul }) }, ikon('photo_camera'), 'Lihat foto' + (refs.length > 1 ? ' (' + refs.length + ')' : ''));
+const tombolStruk = (refs, judul) => refs.length > 0 && h('button', { type: 'button', class: 'lihat-foto', 'aria-label': 'Lihat struk ' + judul, onclick: () => lihatFoto({ refs, judul: 'Struk ' + judul }) }, ikon('struk'), 'Lihat struk' + (refs.length > 1 ? ' (' + refs.length + ')' : ''));
+const fotoStruk = (refs, struk, judul) => (refs.length > 0 || struk.length > 0) && h('div', { class: 'foto-struk' }, tombolFoto(refs, judul), tombolStruk(struk, judul));
 const barisFoto = (refs, judul) => refs.length > 0 && h('div', { class: 'foto-baris' }, tombolFoto(refs, judul));
 
 /* ---- Foto penuh: satu lembar per foto, digeser ke samping ---- */
@@ -4952,7 +4972,7 @@ async function susunBulan(bulan) {
 }
 /* Hasilnya satu daftar menurut jam; yang tanpa jam di belakang: kegiatan, makan, kesehatan, belajar, hiburan, keuangan, catatan, jurnal. Yang diisi di detail hanya tampil di kegiatannya. Kosong bila tidak ada catatan.
    Butir: { jam, judul, kanan, label, blok, kecil, jurnal }
-   Blok: { nama, saat, ket, teks, isi: [[ikon, tulisan, link]], info, refs }; saat = jamnya, tidak ditulis kalau sama dengan jam butirnya. Ada foto = tampil seperti unggahan, kecuali kecil (struk, cek kesehatan). */
+   Blok: { nama, saat, ket, teks, isi: [[ikon, tulisan, link, foto]], info, refs }; saat = jamnya, tidak ditulis kalau sama dengan jam butirnya. Ada foto = tampil seperti unggahan, kecuali kecil (struk, cek kesehatan). */
 function susunHari(iso, d) {
   const urut = (daftar, jam) => daftar.slice().sort((a, b) => urutJam(jam)(a, b) || a.id - b.id), jam = x => x.time_label;
   const detail = (a, induk) => {
@@ -5035,6 +5055,7 @@ function tandaHari(d) {
 }
 function pasangHari(g, iso, daftar, tanda) {
   const diamati = [];
+  let isiTerbuka = null;   // menutup foto isi yang sedang terbuka; satu saja setiap kali
   const el = h('section', { id: 'galeri-hari', class: 'momen-daftar momen-hari' },
     h('div', {}, h('h3', { class: 'judul-besar' }, judulTanggal('Momen', iso)), h('div', { class: 'momen-kepala' }, h('p', { class: 'kecil' }, namaHari(iso, true)), tanda)),
     daftar.length ? h('div', {}, daftar.map(butir)) : h('p', { class: 'momen-kosong' }, 'Tidak ada catatan'));
@@ -5063,8 +5084,23 @@ function pasangHari(g, iso, daftar, tanda) {
     const teks = adaIsi(b.teks) && b.teks.trim();
     return [b.nama && h('p', { class: 'momen-cerita' }, b.nama), b.ket && h('p', { class: 'momen-ket momen-jam' }, b.ket),
       teks && h('div', { class: 'momen-cerita' }, ringkas ? catatanRingkas(teks, b) : adaDaftar(teks) ? teksBerdaftar(teks) : h('p', {}, teks)),
-      b.isi && b.isi.map(([gb, teks, link]) => h('div', { class: 'momen-macam' }, ikon(gb, 'ik'), h('span', {}, teks), link)),
+      b.isi && b.isi.map(barisIsi),
       b.info && h('p', { class: 'momen-ket' }, b.info)];
+  }
+  /* Yang punya foto bertanda kamera. Fotonya baru dimuat setelah barisnya diketuk, dan dilepas lagi oleh pengamat saat ditutup. */
+  function barisIsi([gb, teks, link, refs]) {
+    if (!refs || !refs.length) return h('div', { class: 'momen-macam' }, ikon(gb, 'ik'), h('span', {}, teks), link);
+    let foto = null;
+    const tutup = () => { foto.hidden = true; tombol.setAttribute('aria-expanded', 'false'); isiTerbuka = null; };
+    const tombol = h('button', { type: 'button', 'aria-expanded': 'false', 'aria-label': teks + ', ' + (refs.length > 1 ? refs.length + ' foto' : 'foto'), onclick: () => {
+      if (isiTerbuka === tutup) return tutup();
+      if (isiTerbuka) isiTerbuka();
+      if (!foto) { foto = fotoLebar(refs, teks); wadah.append(foto); g.pengamat.observe(diamati[diamati.length - 1]); }
+      foto.hidden = false; tombol.setAttribute('aria-expanded', 'true'); isiTerbuka = tutup;
+      foto.scrollIntoView({ block: 'nearest' });
+    } }, teks);
+    const wadah = h('div', {}, h('div', { class: 'momen-macam berfoto' }, ikon(gb, 'ik'), tombol, link, ikon('photo_camera', 'ik tanda-foto')));
+    return wadah;
   }
   function isiJurnal(j) {
     return h('div', { class: 'momen-isi momen-rincian' }, adaJurnal(j) && jurnal(j), (j.kebaikan || []).length > 0 && h('p', { class: 'momen-ket' }, 'Kebaikan: ' + namaBanyak('kebaikan', j.kebaikan)));
@@ -5936,12 +5972,12 @@ const tidurLain = daftar => daftar.filter(x => x.lain === true).sort(urutJam(x =
 const lamaBaris = x => lamaTidur(x.start_time, x.end_time);
 
 /* Hasil catatan: kiri = jam atau tanggal, judul = isi utamanya, ket = keterangan kecil di bawahnya */
-const barisHasil = ({ id, kiri, judul, nilai, ket, contoh, refs = [], nama, aksi }) => h('div', { class: 'hasil-baris', id },
+const barisHasil = ({ id, kiri, judul, nilai, ket, contoh, refs = [], struk = [], nama, aksi }) => h('div', { class: 'hasil-baris', id },
   h('div', { class: 'hasil-jam' }, [].concat(kiri).filter(Boolean).map(t => h('span', {}, t))),
   h('div', { class: 'hasil-atas' }, h('p', { class: 'judul-baris', style: 'min-width:0' }, [].concat(judul)[0]), nilai),
   h('div', { class: 'aksi' }, aksi),
   h('div', { class: 'hasil-isi' }, [].concat(judul).slice(1).map(t => h('p', { class: 'judul-baris' }, t)), (ket || []).filter(Boolean).map(t => t instanceof Node ? t : h('p', { class: 'kecil' }, t)),
-    lencanaContoh(contoh), refs.length > 0 && h('div', {}, tombolFoto(refs, nama))));
+    lencanaContoh(contoh), fotoStruk(refs, struk, nama)));
 const daftarHasil = (baris, kosong) => baris.length ? [h('h3', { class: 'label' }, 'Sudah dicatat'), baris] : kosongkan(kosong);
 
 /* Pola yang sama untuk air, makanan, keuangan, dan belajar: satu form + daftar */
@@ -6004,7 +6040,7 @@ function pasangDaftarSederhana(o) {
     } catch (e) {
       if (!(e instanceof Batal)) {
         if (!lama || !lama.detail) S.edit[o.kunci] = jadi;
-        if (o.foto) aturFoto(o.kunci, fotoDari(jadi));
+        if (o.foto) aturFoto(o.kunci, refForm(o.kunci));
         $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; aturTanggal(S.edit[o.kunci]); gambar(); tandaBelum(o.kunci);
       }
       throw galatBayar(e);
@@ -6013,7 +6049,7 @@ function pasangDaftarSederhana(o) {
     if (pindah && o.tabel === 'finance_logs') S.uangBulan = null;   // hari tujuannya di bulan yang sama ikut dibaca ulang
     gambar(); kePangkal('nearest'); kabari(id === null ? 'Tersimpan.' : pindah ? 'Dipindahkan ke ' + tglPanjang(pindah) + '.' : 'Perubahan tersimpan.');
   });
-  o.ubah = async x => { if (!await bolehGanti()) return; S.edit[o.kunci] = x; o.isi(x); aturBayar(o.kunci, bayarDari(o.kunci, x)); aturTanggal(x); if (o.foto) aturFoto(o.kunci, fotoDari(x)); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; lipat(false);
+  o.ubah = async x => { if (!await bolehGanti()) return; S.edit[o.kunci] = x; o.isi(x); aturBayar(o.kunci, bayarDari(o.kunci, x)); aturTanggal(x); if (o.foto) aturFoto(o.kunci, fotoForm(x)); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; lipat(false);
     if (o.lipat) kePangkal('start'); else $(o.kunci + '-form').scrollIntoView({ block: 'center' }); };
   const buang = async x => { await hapusBaris(o.tabel, x.id); if (S.edit[o.kunci] && S.edit[o.kunci].id === x.id) o.reset(); };
   const tombolBuang = (x, judul) => {
@@ -6022,7 +6058,7 @@ function pasangDaftarSederhana(o) {
     if (f) return tombolIkon('Hapus ' + judul, 'delete', e => aksi(e.currentTarget, async () => { if (await hapusBerbayar(f, judul, () => buang(x))) gambar(); }));
     return tombolHapus('Hapus ' + judul, async () => { await buang(x); gambar(); if (asal) kabari('Transaksinya dihapus. Catatannya di ' + NAMA_ASAL[asal] + ' tetap ada.'); });
   };
-  o.butir = (x, judul, sub, nilai, lagi) => barisHasil({ id: o.lipat && o.kunci + '-' + x.id, kiri: x.time_label || '–', judul, nilai, ket: [sub, lagi], contoh: x, refs: fotoDari(x), nama: judul, aksi: [
+  o.butir = (x, judul, sub, nilai, lagi) => barisHasil({ id: o.lipat && o.kunci + '-' + x.id, kiri: x.time_label || '–', judul, nilai, ket: [sub, lagi], contoh: x, refs: fotoIsi(x), struk: o.kunci === 'fin' ? [] : strukDari(o.kunci, x), nama: judul, aksi: [
       !x.is_demo && (o.kunci === 'fin' && asalUang(x) ? tombolIkon('Ubah ' + judul + ' di ' + NAMA_ASAL[asalUang(x)], 'edit', e => aksi(e.currentTarget, () => bukaAsal(x))) : tombolIkon('Edit ' + judul, 'edit', () => o.ubah(x))),
       tombolBuang(x, judul)] });
   return o;
@@ -6351,7 +6387,7 @@ function formSehat(k, labelBaru, isi) {
     $(k + '-tgl').max = hariIni();
     $(k + '-time').value = (x && x.time_label) || ''; $(k + '-note').value = (x && x.note) || '';
     isi(x); aturIkon(k, x && x.wajah); aturBayar(k, bayarDari(k, x));
-    if (FOTO[k]) aturFoto(k, fotoDari(x));
+    if (FOTO[k]) aturFoto(k, fotoForm(x));
     potretIsian(k);
     $(k + '-submit-label').textContent = x ? 'Simpan perubahan' : labelBaru;
     $(k + '-form').hidden = false; $(k + '-tambah').setAttribute('aria-expanded', 'true');
@@ -6364,7 +6400,7 @@ function formSehat(k, labelBaru, isi) {
   const lunas = async (P, lama, jadi, isi) => {
     const dari = lama && lama.detail;
     try { await simpanBayar(k, P, [BAYAR[k][0], dari ? lama.id : jadi.id], { log_date: jadi.log_date, time_label: dari ? lama.time_label : jadi.time_label, note: catatanBayar(k, isi) }); } catch (e) {
-      if (!(e instanceof Batal)) { if (!dari) S.edit[k] = jadi; aturFoto(k, fotoDari(jadi)); $(k + '-submit-label').textContent = 'Simpan perubahan'; gambar(); }
+      if (!(e instanceof Batal)) { if (!dari) S.edit[k] = jadi; aturFoto(k, refForm(k)); $(k + '-submit-label').textContent = 'Simpan perubahan'; gambar(); }
       throw galatBayar(e);
     }
   };
@@ -6420,10 +6456,10 @@ function pasangKesehatan() {
 /* Satu olahraga: nama, jarak, dan durasinya tampil; angka lain, catatan, dan fotonya setelah diketuk */
 const orBuka = new Set();
 function ringkasOr(x, ket) {
-  const rinci = ket.slice(1).filter(Boolean), refs = fotoDari(x), nama = judulOlahraga(x);
-  if (!rinci.length && !refs.length) return { judul: nama, ket };
+  const rinci = ket.slice(1).filter(Boolean), foto = fotoStruk(fotoIsi(x), strukDari('or', x), judulOlahraga(x)), nama = judulOlahraga(x);
+  if (!rinci.length && !foto) return { judul: nama, ket };
   if (S.sorot && S.sorot.k === 'or' && S.sorot.id === x.id) orBuka.add(x.id);
-  const isi = h('div', { class: 'tumpuk-xs' }, rinci.map(t => t instanceof Node ? t : h('p', { class: 'kecil' }, t)), refs.length > 0 && tombolFoto(refs, nama));
+  const isi = h('div', { class: 'tumpuk-xs' }, rinci.map(t => t instanceof Node ? t : h('p', { class: 'kecil' }, t)), foto);
   const ganti = () => { if (orBuka.has(x.id)) orBuka.delete(x.id); else orBuka.add(x.id); tata(); };
   const kepala = h('button', { type: 'button', class: 'buka-rinci', onclick: ganti }, nama), tautan = h('button', { type: 'button', class: 'tautan', onclick: ganti });
   function tata() { const buka = orBuka.has(x.id); isi.hidden = !buka; tautan.textContent = buka ? 'Ringkas' : 'Selengkapnya'; [kepala, tautan].forEach(b => b.setAttribute('aria-expanded', String(buka))); }
@@ -6443,15 +6479,15 @@ function gambarKesehatan() {
   const daftar = (k, tabel, kosong, nama, judul, baris, buka) => {
     const semua = D[tabel], dicari = S.sorot && S.sorot.k === k ? semua.findIndex(x => x.id === S.sorot.id) + 1 : 0;
     const n = S.banyak[k] = Math.max(S.banyak[k] || 5, dicari);
-    isiUlang($(k + '-list'), semua.length ? [daftarHasil(semua.slice(0, n).map(x => barisHasil({ id: k + '-' + x.id, ...(k === 'or' ? ringkasOr(x, baris(x)) : { judul: judul(x), ket: baris(x), refs: fotoDari(x) }), nilai: nilaiBayar(k, x), nama: nama(x),
+    isiUlang($(k + '-list'), semua.length ? [daftarHasil(semua.slice(0, n).map(x => barisHasil({ id: k + '-' + x.id, ...(k === 'or' ? ringkasOr(x, baris(x)) : { judul: judul(x), ket: baris(x), refs: fotoIsi(x), struk: strukDari(k, x) }), nilai: nilaiBayar(k, x), nama: nama(x),
       kiri: [tglPendek(x.log_date), x.log_date.slice(0, 4) !== kini.slice(0, 4) && x.log_date.slice(0, 4), x.time_label], aksi: [tombolIkon('Edit ' + nama(x) + ', ' + tglPendek(x.log_date), 'edit', () => buka(x)),
         x.detail ? tombolIkon('Hapus ' + nama(x) + ', ' + tglPendek(x.log_date), 'delete', e => aksi(e.currentTarget, () => hapusLewatDetail(k, x)))
           : bayarDari(k, x) ? tombolIkon('Hapus ' + nama(x) + ', ' + tglPendek(x.log_date), 'delete', e => aksi(e.currentTarget, async () => { if (!await hapusBerbayar(bayarDari(k, x), nama(x), () => hapusSehat(tabel, x))) return; if (S.edit[k] && S.edit[k].id === x.id) (k === 'or' ? formOr : formCek).tutup(); gambar(); kabari('Catatan dihapus.'); })) : tombolHapus('Hapus ' + nama(x) + ', ' + tglPendek(x.log_date), async () => { await hapusSehat(tabel, x); if (S.edit[k] && S.edit[k].id === x.id) (k === 'or' ? formOr : formCek).tutup(); gambar(); kabari('Catatan dihapus.'); })] }))),
       semua.length > n && h('button', { type: 'button', class: 'tombol', onclick: () => { S.banyak[k] = n + 20; gambarKesehatan(); } }, 'Tampilkan lagi (' + (semua.length - n) + ')')] : kosongkan(kosong));
   };
   daftar('or', 'olahraga_logs', 'Belum ada olahraga yang dicatat. Ketuk + untuk menambah.', judulOlahraga, judulOlahraga,
-    x => [x.durasi_detik && durasiTertulis(x.durasi_detik), kapital(gabung(hitunganOlahraga(x))), kapital(gabung(rincianOlahraga(x))), kapital(gabung(rasaBadan(x), teksBersama(x), x.detail && (x.agenda ? 'dari agenda ' + x.agenda : 'dari Aktivitas'))), adaIsi(x.note) && catatanRingkas(x.note, 'or' + x.id, 'kecil')], x => formOr.buka(x));
-  daftar('cek', 'cek_kesehatan', 'Belum ada hasil cek. Ketuk + untuk menambah.', () => 'hasil cek', teksCek, x => [kapital(gabung(rasaBadan(x), x.detail && (x.agenda ? 'dari agenda ' + x.agenda : 'dari Aktivitas'))), x.note], x => formCek.buka(x));
+    x => [x.durasi_detik && durasiTertulis(x.durasi_detik), kapital(gabung(hitunganOlahraga(x))), kapital(gabung(rincianOlahraga(x))), kapital(gabung(rasaBadan(x), teksBersama(x), x.detail && (x.agenda ? 'dari agenda ' + x.agenda : 'dari Aktivitas'))), adaIsi(catatanIsi(x)) && catatanRingkas(x.note, 'or' + x.id, 'kecil')], x => formOr.buka(x));
+  daftar('cek', 'cek_kesehatan', 'Belum ada hasil cek. Ketuk + untuk menambah.', () => 'hasil cek', teksCek, x => [kapital(gabung(rasaBadan(x), x.detail && (x.agenda ? 'dari agenda ' + x.agenda : 'dari Aktivitas'))), catatanIsi(x)], x => formCek.buka(x));
 
   const akhir = UKURAN.map(([, nama, satuan, d, ambil]) => {
     const [a, b] = D.cek_kesehatan.filter(ambil);
@@ -7426,7 +7462,7 @@ const BAYAR = { food: ['food_id', 'Makan'], act: ['activity_id', ''], baca: ['ba
 /* Isi satu detail Aktivitas. Isiannya di form detail berawalan "act-"; 'act' sendiri = "Bayar lain", milik detailnya.
    BARIS dan FORM_ACT bertambah kalau satu detail berisi beberapa yang sejenis: "hibur2", "act-hibur2". */
 const BAGIAN_ISI = ['food', 'baca', 'hibur', 'or', 'cek'], BARIS = BAGIAN_ISI.slice(), macam = s => s.replace(/\d+$/, '');
-BAGIAN_ISI.forEach(k => { BAYAR['act-' + k] = BAYAR[k]; NAMA_FORM[k + '-struk'] = NAMA_FORM['act-' + k + '-struk'] = 'Struk ' + NAMA_FORM[k]; });
+BAGIAN_ISI.forEach(k => { BAYAR['act-' + k] = BAYAR[k]; NAMA_FORM[k + '-struk'] = NAMA_FORM['act-' + k + '-struk'] = 'Struk ' + NAMA_FORM[k]; NAMA_FORM['act-' + k] = NAMA_FORM[k]; });
 const FORM_ACT = ['act'].concat(BAGIAN_ISI.map(k => 'act-' + k)), formDari = k => FORM_ACT.includes(k) ? 'act' : k, intinya = k => macam(k.replace(/^act-/, '')), bermenu = k => intinya(k) === 'food';
 const TABEL_ASAL = { food_id: 'food_logs', activity_id: 'activity_logs', bacaan_id: 'bacaan_logs', hiburan_id: 'hiburan_logs', olahraga_id: 'olahraga_logs', cek_id: 'cek_kesehatan' };
 const NAMA_ASAL = { food_id: 'Makan', activity_id: 'Aktivitas', bacaan_id: 'Belajar', hiburan_id: 'Hiburan', olahraga_id: 'Olahraga', cek_id: 'Cek kesehatan' };
@@ -7596,9 +7632,9 @@ function tandaBayar(k) {
 
 /* ---- Isian tambahan di balik ikon, dengan urutan dan tampilan yang sama di semua form ----
    Ikonnya berwarna kalau sudah terisi. Catatan yang dibuka untuk diubah langsung menampilkan isian yang berisi. */
-const PANEL = { act: ['jam', 'bersama', 'foto', 'bayar'], 'act-or': ['rincian', 'bayar', 'struk'], food: ['bayar', 'struk', 'foto'],
+const PANEL = { act: ['jam', 'bersama', 'foto', 'bayar'], 'act-or': ['rincian', 'bayar', 'struk', 'foto'], food: ['bayar', 'struk', 'foto'],
   baca: ['jam', 'bersama', 'bayar', 'struk', 'foto'], hibur: ['jam', 'bersama', 'bayar', 'struk', 'foto'], or: ['jam', 'bersama', 'rincian', 'bayar', 'struk', 'foto'], cek: ['jam', 'bayar', 'struk', 'foto'] };
-['food', 'baca', 'hibur', 'cek'].forEach(k => { PANEL['act-' + k] = ['bayar', 'struk']; });
+['food', 'baca', 'hibur', 'cek'].forEach(k => { PANEL['act-' + k] = ['bayar', 'struk', 'foto']; });
 const panelBuka = Object.fromEntries(Object.keys(PANEL).map(k => [k, new Set()]));
 const ISI_JAM = { act: ['act-start', 'act-end'], baca: ['baca-time', 'baca-menit'], hibur: ['hibur-time'], or: ['or-time'], cek: ['cek-time'] };
 const TERISI = {
@@ -7941,11 +7977,11 @@ const kesanHibur = x => teksWajah(x, 'Kesannya');
 const teksHibur = x => gabung(x.jenis && JENIS_HIBURAN[x.jenis][0], kesanHibur(x), x.tempat, teksBersama(x));
 /* "kursus Bahasa Inggris". Judul yang sudah diawali jenisnya tidak ditulis dua kali. */
 const judulSalin = x => (x.jenis && !(x.jenis in JENIS_OLAHRAGA && 'durasi_detik' in x) && x.jenis !== 'lainnya' && !x.judul.toLowerCase().startsWith(x.jenis) ? (x.jenis === 'jalan' ? 'jalan-jalan' : x.jenis) + ' ' : '') + x.judul;
-/* Untuk Momen: [ikon, tulisan, link], satu baris untuk tiap isi. judul = yang sudah tertulis di atasnya, jadi tidak diulang. */
+/* Untuk Momen: [ikon, tulisan, link, foto], satu baris untuk tiap isi. foto = foto isi di dalam detail; yang dicatat langsung fotonya sudah tampil besar. judul = yang sudah tertulis di atasnya, jadi tidak diulang. */
 function barisMomen({ k, x }, judul) {
-  const link = bukaLink(x), nama = k === 'cek' ? gabung(teksCek(x)) : samaJudul(x.judul, judul) ? '' : x.judul;
-  const teks = gabung(nama, k === 'or' && x.durasi_detik && durasiTertulis(x.durasi_detik), k === 'baca' && x.halaman && 'Sampai hal. ' + angka(x.halaman), k === 'hibur' && x.tempat) || link && namaMacam(k, x.jenis);
-  return teks ? [ikonMacam(k, x.jenis), teks, link] : null;
+  const link = bukaLink(x), refs = x.activity_id ? fotoDari(x) : [], nama = k === 'cek' ? gabung(teksCek(x)) : samaJudul(x.judul, judul) ? '' : x.judul;
+  const teks = gabung(nama, k === 'or' && x.durasi_detik && durasiTertulis(x.durasi_detik), k === 'baca' && x.halaman && 'Sampai hal. ' + angka(x.halaman), k === 'hibur' && x.tempat) || (link || refs.length) && namaMacam(k, x.jenis);
+  return teks ? [ikonMacam(k, x.jenis), teks, link, refs] : null;
 }
 const samaJudul = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
 /* Untuk teks yang disalin: hanya isian khususnya, karena jam dan catatannya sudah ditulis di sana */
@@ -7956,14 +7992,22 @@ const salinLekat = (a, d) => lekatSemua(a, d).map(L => NAMA_CATAT[L.k] + ': ' + 
 const lekatSemua = (a, d) => d ? BAGIAN_ISI.flatMap(k => (d[TABEL_CATAT[k]] || []).filter(y => y.activity_id === a.id).sort((x, y) => x.id - y.id).map(x => ({ k, x: berjudul(k, x) }))) : [];
 const isiItu = (k, x) => L => L.k === k && L.x.id === x.id;
 /* Yang diisi di detail dilengkapi dari detailnya; tanpa jam di detail berarti jam agendanya. Yang lain apa adanya.
+   foto dan foto_daftar tetap milik isinya sendiri; foto detailnya ada di detail.
    semua = isi detail itu. gabungan = isinya lebih dari satu; lamanya milik seluruh kejadian, jadi tidak dihitung lagi di sini. */
 function lengkapi(x, d) {
   const a = x.activity_id && d.activity_logs.find(y => y.id === x.activity_id);
   if (!a) return x;
   const b = pada(cariBlok(a.fixed_task_id), a.log_date), t = d.tasks.find(y => b ? y.fixed_task_id === b.id && y.task_date === a.log_date : a.task_id && y.id === a.task_id);
   const semua = lekatSemua(a, d), gabungan = semua.length > 1;
-  return Object.assign({}, x, { semua, gabungan, time_label: a.start_time || (b || t ? jamHariIni({ blok: b, tugas: t }) : null), menit: gabungan ? null : a.duration_minutes, note: a.note, bersama: a.bersama, foto: a.foto, foto_daftar: a.foto_daftar, detail: a, agenda: b ? b.title : t ? t.title : '' });
+  return Object.assign({}, x, { semua, gabungan, time_label: a.start_time || (b || t ? jamHariIni({ blok: b, tugas: t }) : null), menit: gabungan ? null : a.duration_minutes, note: a.note, bersama: a.bersama, detail: a, agenda: b ? b.title : t ? t.title : '' });
 }
+/* Yang tampil di menunya: foto dan catatan detail ikut hanya bila isinya satu, karena kalau lebih, itu milik seluruh kejadian */
+const fotoIsi = x => fotoDari(x).concat(x.detail && !x.gabungan ? fotoDari(x.detail) : []);
+const catatanIsi = x => x.gabungan ? '' : x.note;
+/* Foto yang diubah lewat form menunya: foto isinya sendiri, atau foto detailnya bila hanya itu yang ada dan isinya satu */
+const fotoDetailnya = x => !!x && !!x.detail && !x.gabungan && !fotoDari(x).length && fotoDari(x.detail).length > 0;
+const fotoForm = x => fotoDari(fotoDetailnya(x) ? x.detail : x);
+const strukDari = (k, x) => k in BAYAR ? fotoDari(bayarDari(k, x)) : [];
 const daftarCatat = (k, d) => d[TABEL_CATAT[k]].map(x => lengkapi(berjudul(k, x), d));
 const dicatatLangsung = (k, d) => daftarCatat(k, d).filter(x => !x.detail);
 const dariAgenda = x => x.detail && (x.agenda ? 'dari agenda' : 'dari Aktivitas');
@@ -7971,9 +8015,9 @@ const dariAgenda = x => x.detail && (x.agenda ? 'dari agenda' : 'dari Aktivitas'
 async function simpanLewatDetail(tabel, x, isi, kolom) {
   const { note, bersama, time_label, menit, log_date, ...sendiri } = isi, a = x.detail, k = Object.keys(TABEL_CATAT).find(j => TABEL_CATAT[j] === tabel);
   const judul = a.name === judulDetail(x.semua) && judulDetail(x.semua.map(L => isiItu(k, x)(L) ? { k, x: berjudul(k, sendiri) } : L));
-  const ubah = Object.assign({}, note !== undefined && { note }, bersama !== undefined && { bersama }, judul && judul !== a.name && { name: judul }, k === 'or' && !x.gabungan && !adaIsi(a.end_time) && isi.durasi_detik && { duration_minutes: menitDari(isi.durasi_detik) }, kolom);
+  const ubah = Object.assign({}, note !== undefined && { note }, bersama !== undefined && { bersama }, judul && judul !== a.name && { name: judul }, k === 'or' && !x.gabungan && !adaIsi(a.end_time) && isi.durasi_detik && { duration_minutes: menitDari(isi.durasi_detik) }, fotoDetailnya(x) && kolom);
   const jadi = Object.keys(ubah).length ? await simpanBaris('activity_logs', a.id, ubah) : a;
-  await simpanBaris(tabel, x.id, sendiri);
+  await simpanBaris(tabel, x.id, Object.assign(sendiri, !fotoDetailnya(x) && kolom));
   return jadi;
 }
 /* Form di halaman lain yang sedang membuka detail yang sama ditutup, supaya isi lamanya tidak menimpa. Yang sedang diketik dibiarkan. */
@@ -7989,7 +8033,7 @@ async function hapusLewatDetail(k, x) {
   const a = x.detail, F = x.gabungan ? [bayarDari(k, x)].filter(Boolean) : uangDetail(a, x.semua, sumberBayar(k));
   const isi = x.gabungan ? 'Detailnya di Aktivitas dan isi yang lain tetap ada. ' : 'Detailnya di Aktivitas ikut terhapus, termasuk catatan dan fotonya. ';
   const hapus = async pilih => {
-    if (!x.gabungan) return hapusBaris('activity_logs', a.id);
+    if (!x.gabungan) return hapusBaris('activity_logs', a.id, x.semua.map(L => L.x));
     if (pilih === 'satu') await lepasUang(F[0]);
     await hapusBaris(TABEL_CATAT[k], x.id);
     if (a.name === judulDetail(x.semua)) await simpanBaris('activity_logs', a.id, { name: judulDetail(x.semua.filter(L => !isiItu(k, x)(L))) });
@@ -8130,8 +8174,10 @@ const tebakJenis = (k, nama) => (TEBAK_JENIS[k].find(x => x[1].test(nama)) || ['
 /* Catatan dari detail: jam dan lamanya milik detail, jadi hanya diubah di sana */
 function aturDari(k, x) {
   const a = x && x.detail;
+  const cat = $(k + '-note'), bersama = !!a && x.gabungan;
+  if (cat) cat.closest('.tumpuk-xs').hidden = bersama;
   $(k + '-waktu').hidden = !!a; $(k + '-dari').hidden = !a;
-  $(k + '-dari').textContent = a ? (x.agenda ? 'Dari agenda ' + x.agenda : 'Dari Aktivitas') + '. ' + (k === 'or' || k === 'cek' ? 'Tanggal dan jamnya' : 'Jamnya') + ' diubah di Aktivitas; yang lain bisa diubah di sini.' : '';
+  $(k + '-dari').textContent = a ? (x.agenda ? 'Dari agenda ' + x.agenda : 'Dari Aktivitas') + '. ' + (k === 'or' || k === 'cek' ? 'Tanggal' + (bersama ? ', jam' : ' dan jam') : 'Jam') + (bersama ? ', catatan, dan foto kenangannya' : 'nya') + ' diubah di Aktivitas; yang lain bisa diubah di sini.' : '';
 }
 const isiNote = (k, teks) => { $(k + '-note').value = teks || ''; tumbuhkan($(k + '-note')); };
 function pasangIsianHibur(k) {
@@ -8165,7 +8211,7 @@ function gambarCatat(k) {
   wadah.hidden = !!S.hari && !S.hari[TABEL_CATAT[k]].length;   // belum ada catatan: cukup judul dan "+"
   if (!S.hari) { isiUlang(wadah, kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); return; }
   isiUlang(wadah, daftarHasil(daftarCatat(k, S.hari).sort((a, b) => urutJam(x => x.time_label)(a, b) || a.id - b.id)
-    .map(x => o.butir(x, x.judul, gabung(HASIL_CATAT[k](x), dariAgenda(x)), nilaiBayar(k, x), (adaIsi(x.note) || x.link) && h('div', {}, adaIsi(x.note) && catatanRingkas(x.note, k + x.id, 'kecil'), bukaLink(x))))));
+    .map(x => o.butir(x, x.judul, gabung(HASIL_CATAT[k](x), dariAgenda(x)), nilaiBayar(k, x), (adaIsi(catatanIsi(x)) || x.link) && h('div', {}, adaIsi(catatanIsi(x)) && catatanRingkas(x.note, k + x.id, 'kecil'), bukaLink(x))))));
   if (S.sorot && S.sorot.k === k) {   // dibuka dari Cari, atau kembali ke isian yang belum disimpan
     const el = k + '-' + S.sorot.id;
     S.sorot = null;
@@ -8180,7 +8226,7 @@ function gambarBaca() {
 /* ---- Isi detail Aktivitas: baris Makan, Belajar, Hiburan, Olahraga, dan Cek kesehatan, berapa pun dan boleh dua kali macam yang sama ----
    Ikonnya kelompok; macamnya dipilih di bawahnya, lalu satu baris bertambah. Yang dipilih ada di act-bagian-k, mis. "food,hibur,hibur2".
    Nama baris ("hibur2") = macamnya ditambah nomor; baris pertama tiap macam ada di halaman, yang berikutnya dibuat dari salinannya saat diperlukan.
-   Tiap baris disimpan di tabelnya sendiri dengan activity_id; jam, "Bersama siapa", foto, dan catatannya milik detailnya.
+   Tiap baris disimpan di tabelnya sendiri dengan activity_id, beserta fotonya sendiri; jam, "Bersama siapa", catatan, dan foto kenangannya milik detailnya.
    Baris yang terbuka tetapi tidak diisi apa-apa tidak ikut disimpan. Detail baru di agenda berkategori Belajar, Hiburan, atau Olahraga langsung membuka barisnya. */
 const NAMA_BAGIAN = { food: 'Makan', baca: 'Belajar', hibur: 'Hiburan', or: 'Olahraga', cek: 'Cek kesehatan' };
 const KELOMPOK = { food: ['Makan', [['food']]], belajar: ['Belajar', ['buku', 'video', 'kursus'].map(j => ['baca', j])], hiburan: ['Hiburan', Object.keys(JENIS_HIBURAN).map(j => ['hibur', j])], sehat: ['Kesehatan', [['or'], ['cek']]], ibadah: ['Ibadah', [['baca', 'kajian']]] };
@@ -8198,7 +8244,7 @@ const kelompokBaris = s => Object.keys(KELOMPOK).find(g => KELOMPOK[g][1].some((
 const bagianNyala = () => $('act-bagian-k').value.split(',').filter(s => BARIS.includes(s));
 /* Catatan yang sudah tersimpan untuk baris itu */
 const lekatKini = s => { const a = S.detail && S.detail.entri, L = a && rekam[s] && lekatSemua(a, S.hari).find(y => y.k === macam(s) && y.x.id === rekam[s]); return L ? L.x : null; };
-const kosongBagian = s => { const f = 'act-' + s, k = macam(s); return !ISI_BAGIAN[k].some(n => !(durasiOtomatis && s === 'or' && 'jmd'.includes(n)) && adaIsi($(f + '-' + n).value)) && !(k !== 'baca' && nilaiIkon(f).length) && !(bayar[f] && bayar[f].buka && totalKetik(f) > 0); };
+const kosongBagian = s => { const f = 'act-' + s, k = macam(s); return !ISI_BAGIAN[k].some(n => !(durasiOtomatis && s === 'or' && 'jmd'.includes(n)) && adaIsi($(f + '-' + n).value)) && !(k !== 'baca' && nilaiIkon(f).length) && !(bayar[f] && bayar[f].buka && totalKetik(f) > 0) && !(FOTO[f] && TERISI.foto(f)); };
 const bagianBerisi = () => bagianNyala().filter(s => lekatKini(s) || !kosongBagian(s));
 /* Detail yang hanya berisi catatan disimpan dengan nama agendanya; namanya tidak perlu ditampilkan dua kali */
 const tanpaNama = (a, agenda) => !!agenda && adaIsi(a.note) && samaJudul(a.name, agenda) && !lekatSemua(a, S.hari).length;
@@ -8220,7 +8266,7 @@ function buatBaris(s) {
   const el = w.content.firstElementChild;
   $('act-baris').append(el);
   if (PILIHAN_IKON['act-' + k]) PILIHAN_IKON[f] = PILIHAN_IKON['act-' + k];
-  BAYAR[f] = BAYAR[k]; PANEL[f] = PANEL['act-' + k]; panelBuka[f] = new Set(); NAMA_FORM[f + '-struk'] = NAMA_FORM['act-' + k + '-struk'];
+  BAYAR[f] = BAYAR[k]; PANEL[f] = PANEL['act-' + k]; panelBuka[f] = new Set(); NAMA_FORM[f + '-struk'] = NAMA_FORM['act-' + k + '-struk']; NAMA_FORM[f] = NAMA_FORM[k];
   BARIS.push(s); FORM_ACT.push(f);
   $$('[data-ikon-pilih]', el).forEach(pasangPilihan); $$('[data-bayar]', el).forEach(pasangBayarDi); $$('[data-isian]', el).forEach(pasangIsian); $$('[data-foto]', el).forEach(pasangFotoDi);
   pasangKepala(el);
@@ -8234,7 +8280,7 @@ function barisLuang(k, pakai) {
 function isiBagian(s, x, agenda, jenis) {
   const f = 'act-' + s, k = macam(s);
   if (k === 'food') isiMakan(f, x); else if (k === 'baca') isiBaca(f, x, { agenda, jenis }); else if (k === 'hibur') isiHibur(f, x, agenda, jenis); else if (k === 'or') isiOr(f, x, agenda); else isiCek(f, x);
-  aturBayar(f, x && bayarDari(f, x));
+  aturBayar(f, x && bayarDari(f, x)); aturFoto(f, fotoDari(x));
 }
 function aturBagian(kunci, a) {
   const K = S.hari && kelompokDetail(S.tanggal, S.hari.tasks, S.hari.activity_logs, false);
@@ -8314,7 +8360,7 @@ function bukaBagian(s) { bukaIsi(s); $('act-' + s + '-wadah').scrollIntoView({ b
 async function tanyaBuang(k, x, nama) {
   const judul = 'Hapus ' + nama + ' dari detail ini?';
   if (!x) return tanyaDialog(judul, 'Yang sudah diisi di baris ini dikosongkan. Baris lain tetap.', 'Ya, hapus');
-  const f = bayarDari('act-' + k, x), isi = '"' + x.judul + '" juga hilang dari ' + TEMPAT_CATAT[k] + ' saat detail ini disimpan. Baris lain tetap.';
+  const f = bayarDari('act-' + k, x), isi = '"' + x.judul + '" ' + (fotoDari(x).length ? 'beserta fotonya ' : '') + 'juga hilang dari ' + TEMPAT_CATAT[k] + ' saat detail ini disimpan. Baris lain tetap.';
   const pilih = f ? await tanyaDialog(judul, isi + ' Pembayarannya ' + rupiah(f.amount) + (fotoDari(f).length ? ' beserta struknya' : '') + ' juga tercatat di Keuangan.', 'Ya, hapus keduanya', 'Hapus catatannya saja') : await tanyaDialog(judul, isi, 'Ya, hapus');
   if (pilih) bagianBuang[k + x.id] = { uang: pilih !== 'satu' };
   return pilih;
@@ -8367,6 +8413,7 @@ function pasangBagian() {
 }
 /* Urutannya sama dengan yang nanti tersimpan (lekatSemua), supaya nama yang diambil dari isinya tetap dikenali */
 const bacaBagian = () => bagianBerisi().map(s => {
+  if (FOTO['act-' + s].sibuk) throw new Galat('Foto masih disiapkan. Tunggu sebentar.');
   const f = 'act-' + s, k = macam(s), lama = lekatKini(s), isi = k === 'food' ? bacaMakan(f, lama) : k === 'or' ? bacaOr(f) : k === 'baca' ? bacaBaca(f) : k === 'cek' ? bacaCek(f, lama) : bacaHibur(f);
   return { s, k, isi, x: berjudul(k, isi) };
 }).sort((a, b) => BAGIAN_ISI.indexOf(a.k) - BAGIAN_ISI.indexOf(b.k));
@@ -8393,8 +8440,13 @@ async function simpanBagian(a, B) {
     for (const b of milik) {
       const id = rekam[b.s] || pernahCoba.has(b.s) && luput.shift() || null;
       if (!id) pernahCoba.add(b.s);
-      const jadi = await simpanBaris(t, id, id ? b.isi : Object.assign({ activity_id: a.id, log_date: a.log_date }, b.isi));
-      rekam[b.s] = jadi.id; pernahCoba.delete(b.s);
+      const f = 'act-' + b.s;
+      await simpanDenganFoto(f, null, async kolom => {   // foto di barisnya milik catatan ini, bukan milik detailnya
+        const jadi = await simpanBaris(t, id, Object.assign(id ? {} : { activity_id: a.id, log_date: a.log_date }, b.isi, kolom));
+        rekam[b.s] = jadi.id; pernahCoba.delete(b.s);
+        return jadi;
+      });
+      aturFoto(f, refForm(f));
     }
   }));
 }
