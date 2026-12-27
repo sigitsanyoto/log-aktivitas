@@ -722,7 +722,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <main data-modul="tugas" class="tumpuk-lg" hidden>
     <section class="tumpuk-sm">
       <div class="antar">
-        <div style="min-width:0"><h2 id="tugas-judul" class="judul"></h2><p id="jadwal-count" class="kecil"></p></div>
+        <div style="min-width:0"><h2 id="tugas-judul" class="judul" data-hari="Rencana">Rencana hari ini</h2><p id="jadwal-count" class="kecil"></p></div>
         <div class="baris" style="gap:4px;flex:none">
         <div id="tambah-menu-wadah" class="wadah-menu">
           <button id="tugas-ke-form" type="button" class="tombol-ikon" aria-label="Tambah kegiatan atau catatan" aria-expanded="false" aria-controls="tambah-menu"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button>
@@ -880,7 +880,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- MAKANAN & AIR -->
   <main data-modul="makanan" class="tumpuk-lg" hidden>
     <section class="kartu">
-      <div class="antar"><h2 class="judul">Air putih</h2><span id="water-target-label" class="kecil" data-dinamis></span></div>
+      <div class="antar"><h2 class="judul" data-hari="Air putih">Air putih hari ini</h2><span id="water-target-label" class="kecil" data-dinamis></span></div>
       <div class="kotak tumpuk-sm tengah">
         <p id="water-total" class="angka-utama" data-dinamis></p>
         <div class="batang"><div id="water-progress" style="width:0%"></div></div>
@@ -903,7 +903,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <div id="water-list" class="hasil" data-dinamis></div>
     </section>
     <section class="kartu">
-      <h2 class="judul">Konsumsi makanan/minuman</h2>
+      <h2 class="judul" data-hari="Makanan/minuman">Makanan/minuman hari ini</h2>
       <form id="food-form" class="tumpuk" novalidate>
         <label id="food-tgl-wrap" class="tumpuk-xs" hidden><span class="label">Tanggal</span><input id="food-tgl" class="isian" type="date"></label>
         <div class="dua">
@@ -1006,7 +1006,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- TIDUR -->
   <main data-modul="tidur" class="tumpuk-lg" hidden>
     <form id="sleep-form" class="kartu" novalidate>
-      <div class="antar" style="align-items:flex-start"><div class="tumpuk-xs"><h2 class="judul">Tidur semalam</h2><p class="kecil">Malam sebelum tanggal ini.</p></div><span id="sleep-duration-pill" class="kecil nilai">belum diisi</span></div>
+      <div class="antar" style="align-items:flex-start"><div class="tumpuk-xs"><h2 class="judul" data-hari="Tidur semalam" data-kini="">Tidur semalam</h2><p class="kecil">Malam sebelum tanggal ini.</p></div><span id="sleep-duration-pill" class="kecil nilai">belum diisi</span></div>
       <div class="dua">
         <label class="tumpuk-xs"><span class="label">Jam tidur</span><span class="jam" data-jam="sleep-start" data-ikon="bedtime"></span></label>
         <label class="tumpuk-xs"><span class="label">Jam bangun</span><span class="jam" data-jam="sleep-end" data-ikon="sunny"></span></label>
@@ -1019,7 +1019,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
       <p id="sleep-contoh" class="kecil petunjuk" data-dinamis hidden></p>
     </form>
     <section class="kartu">
-      <div class="antar"><div class="tumpuk-xs"><h2 class="judul">Tidur lain</h2><p class="kecil">Tidur siang atau di waktu lain, pada tanggal ini.</p></div>
+      <div class="antar"><div class="tumpuk-xs"><h2 class="judul" data-hari="Tidur lain">Tidur lain hari ini</h2><p class="kecil">Tidur siang atau di waktu lain, pada tanggal ini.</p></div>
         <div class="baris" style="flex:none"><span id="lain-total" class="kecil nilai" hidden></span>
           <button id="lain-tambah" type="button" class="tombol-ikon" aria-label="Tambah tidur lain" aria-expanded="false" aria-controls="lain-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button></div></div>
       <form id="lain-form" class="kotak tumpuk" novalidate hidden>
@@ -1039,7 +1039,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- IBADAH -->
   <main data-modul="ibadah" class="tumpuk-lg" hidden>
     <form id="ibadah-form" class="kartu" novalidate>
-      <div class="antar"><h2 class="judul">Sholat 5 waktu</h2><span id="ibadah-badge" class="kecil nilai"></span></div>
+      <div class="antar"><h2 class="judul" data-hari="Sholat 5 waktu">Sholat 5 waktu hari ini</h2><span id="ibadah-badge" class="kecil nilai"></span></div>
       <div id="ibadah-baris"></div>
       <p class="kecil">Yang tidak ditandai dihitung "belum diisi", bukan "tidak sholat". Wirid ikut bertanda saat sholat dicentang; ketuk untuk melepasnya.</p>
       <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span>
@@ -1062,7 +1062,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- JURNAL -->
   <main data-modul="jurnal" class="tumpuk-lg" hidden>
    <div id="jurnal-bagian" class="tumpuk-lg">
-    <button id="galeri-buka" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-image"/></svg>Momen hari ini</button>
+    <button id="galeri-buka" type="button" class="tombol"><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-image"/></svg><span data-hari="Momen">Momen hari ini</span></button>
     <section id="jurnal-kartu" class="kartu" style="scroll-margin-top:calc(env(safe-area-inset-top) + 12px)">
       <div class="antar"><h2 id="jurnal-judul" class="judul" data-hari="Jurnal">Jurnal hari ini</h2><button id="jurnal-tombol" type="button" class="tombol-ikon" aria-label="Tulis jurnal" aria-expanded="false" aria-controls="jurnal-form"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button></div>
       <div id="jurnal-baca" class="cerita" data-dinamis hidden></div>
@@ -1151,7 +1151,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <!-- KEUANGAN -->
   <main data-modul="keuangan" class="tumpuk-lg" hidden>
     <section class="kartu">
-      <h2 class="judul">Catat transaksi</h2>
+      <h2 class="judul" data-hari="Catat transaksi">Catat transaksi hari ini</h2>
       <form id="fin-form" class="tumpuk" novalidate>
         <label class="tumpuk-xs"><span class="label">Jumlah (Rp)</span>
           <input id="fin-amount" class="isian" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 25.000"></label>
@@ -2809,16 +2809,17 @@ function gambar() {
 function gambarKepala() {
   const m = S.modul, kini = S.tanggal === hariIni();
   if (m === 'beranda') gambarSapaan();
-  $('tugas-judul').textContent = kini ? 'Rencana hari ini' : 'Rencana';
   $('jadwal-libur').textContent = kini ? 'Libur hari ini' : 'Libur tanggal ini';
   $('date-today-btn').hidden = kini;
   tulisHari();
   gambarGantiHari();
 }
-/* data-hari="Jurnal" = "Jurnal hari ini", atau "Jurnal" saja di tanggal lain. data-hari-itu: # = "ini" atau "itu". */
+/* "Jurnal hari ini", atau "Jurnal 26 Des 2026" di tanggal lain. Tanggalnya tidak terpotong di tengah saat judul turun baris. */
+function judulTanggal(nama, iso, kini) { return nama + (iso === hariIni() ? kini === undefined ? ' hari\u00a0ini' : kini : ' ' + tglPanjang(iso).replace(/ /g, '\u00a0')); }
+/* data-hari="Jurnal" memakai judulTanggal; data-kini = akhiran khusus untuk hari ini. data-hari-itu: # = "ini" atau "itu". */
 function tulisHari() {
   const kini = S.tanggal === hariIni();
-  $$('[data-hari]').forEach(e => { e.textContent = e.dataset.hari + (kini ? ' hari ini' : ''); });
+  $$('[data-hari]').forEach(e => { e.textContent = judulTanggal(e.dataset.hari, S.tanggal, e.dataset.kini); });
   $$('[data-hari-itu]').forEach(e => { e.textContent = e.dataset.hariItu.replace('#', kini ? 'ini' : 'itu'); });
 }
 /* Sapaan selalu untuk hari ini, menurut jam perangkat */
@@ -4619,7 +4620,7 @@ function tandaHari(d) {
 function pasangHari(g, iso, daftar, tanda) {
   const diamati = [];
   const el = h('section', { id: 'galeri-hari', class: 'momen-daftar momen-hari' },
-    h('div', {}, h('h3', { class: 'judul-besar' }, 'Momen hari ini'), h('div', { class: 'momen-kepala' }, h('p', { class: 'kecil' }, namaHari(iso, true)), tanda)),
+    h('div', {}, h('h3', { class: 'judul-besar' }, judulTanggal('Momen', iso)), h('div', { class: 'momen-kepala' }, h('p', { class: 'kecil' }, namaHari(iso, true)), tanda)),
     daftar.length ? h('div', {}, daftar.map(butir)) : h('p', { class: 'momen-kosong' }, 'Tidak ada catatan'));
   isiUlang($('galeri-isi'), el);
   diamati.forEach(x => g.pengamat.observe(x));
@@ -6135,7 +6136,7 @@ function gambarLuring() {
   const X = salinan, iso = tanggalLuring, isi = isiSalinan(X, iso);
   $('luring-teks').textContent = 'Tanpa internet, data terakhir ' + waktuSalinan(X.waktu) + '. Hanya bisa dibaca; mencentang dan mencatat menunggu ada sinyal.';
   $('luring-tanggal').textContent = HARI[hariKe(iso)] + ', ' + tglPanjang(iso);
-  $('luring-judul').textContent = iso === hariIni() ? 'Rencana hari ini' : 'Rencana';
+  $('luring-judul').textContent = judulTanggal('Rencana', iso);
   $('luring-hitung').textContent = isi.hitung;
   $('luring-lalu').disabled = iso <= X.dari; $('luring-lanjut').disabled = iso >= X.sampai;
   $('luring-rencana').hidden = false;
