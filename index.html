@@ -396,6 +396,20 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .foto-lepas { position: absolute; top: -10px; right: -10px; width: 36px; height: 36px; display: grid; place-items: center; }
 .foto-lepas span { width: 22px; height: 22px; border-radius: 50%; background: var(--on-surface); color: #fff; font: 400 15px/21px var(--teks); text-align: center; }
 #menu-nama { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+/* Pembayaran di dalam form catatan lain */
+.bayar { border-left: 2px solid var(--high); padding-left: var(--md); }
+.menu-harga { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: var(--sm); }
+.menu-harga .isian.nilai { text-align: right; font-variant-numeric: tabular-nums; }
+/* Isian yang belum disimpan: tepat di atas tombol Simpan */
+.belum { display: flex; align-items: center; gap: 6px; margin-bottom: -4px; font-size: 13px; line-height: 20px; color: #7A5600; }
+.belum::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #A8780A; }
+.asli-petak[aria-pressed] { position: relative; }
+.asli-petak[aria-pressed]::after { content: ""; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: rgba(27, 27, 30, .35); }
+.asli-petak[aria-pressed="true"]::after { background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.asli-petak[aria-pressed="true"] .asli-gambar { outline: 3px solid var(--primary); outline-offset: -3px; }
+.asli-petak[aria-pressed="true"] .asli-gambar img { opacity: .75; }
+#asli-daftar .daftar-menu { border-radius: var(--r-md); }
+#asli-tujuan { display: flex; flex-direction: column; max-height: 50vh; overflow-y: auto; }
 .asli-petak-petak { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sm); }
 .asli-petak { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0; text-align: center; }
 .asli-gambar { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; overflow: hidden; border-radius: var(--r); background: var(--low); color: var(--on-surface-variant); }
@@ -491,9 +505,9 @@ a.tombol { text-decoration: none; }
 #pdf-tutup { flex: none; min-height: 44px; padding-left: var(--lg); padding-right: var(--lg); }
 #pdf-isi { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
 #pdf-isi canvas { display: block; width: 100%; height: 100%; }
-#tanya, #tanya-hapus { width: min(384px, calc(100vw - 32px)); padding: var(--xl) var(--lg) var(--md); border: 0; border-radius: var(--r-lg); background: var(--lowest); color: var(--on-surface); }
-#tanya[open], #tanya-hapus[open] { display: flex; flex-direction: column; gap: var(--md); }
-#tanya::backdrop, #tanya-hapus::backdrop { background: rgba(27, 27, 30, .45); }
+#tanya, #tanya-hapus, #asli-pindah { width: min(384px, calc(100vw - 32px)); padding: var(--xl) var(--lg) var(--md); border: 0; border-radius: var(--r-lg); background: var(--lowest); color: var(--on-surface); }
+#tanya[open], #tanya-hapus[open], #asli-pindah[open] { display: flex; flex-direction: column; gap: var(--md); }
+#tanya::backdrop, #tanya-hapus::backdrop, #asli-pindah::backdrop { background: rgba(27, 27, 30, .45); }
 .pdf-halaman { width: 100%; max-width: 720px; margin: 0 auto; }
 .pdf-pesan { padding: var(--xl) var(--lg); display: flex; flex-direction: column; align-items: center; gap: var(--md); text-align: center; }
 button { touch-action: manipulation; }   /* ketukan cepat tidak memperbesar layar */
@@ -877,6 +891,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <input id="act-bersama" class="isian" type="text" maxlength="200" autocomplete="off" placeholder="mis. istri, anak">
           <div id="act-orang" data-dinamis></div></div>
         <div class="tumpuk-xs"><span class="label">Emosi (opsional)</span><div data-ikon-pilih="emosi" style="--kolom:3"></div></div>
+        <div data-bayar="act" hidden></div>
         <div data-foto="act"></div>
         <div class="baris">
           <button class="tombol utama" type="submit"><span id="act-submit-label">Simpan detail</span></button>
@@ -920,8 +935,9 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <label class="tumpuk-xs"><span class="label">Kategori</span>
             <select id="food-cat" class="isian"><option value="">Pilih...</option><option>Sarapan</option><option>Makan Siang</option><option>Makan Malam</option><option>Camilan</option><option>Minuman</option></select></label>
         </div>
-        <div class="tumpuk-xs"><span id="food-name-label" class="label">Makanan/minuman yang dikonsumsi</span>
+        <div id="food-nama-wrap" class="tumpuk-xs"><span id="food-name-label" class="label">Makanan/minuman yang dikonsumsi</span>
           <div class="tumbuh" style="--tinggi:46px"><textarea id="food-name" class="isian" rows="1" maxlength="1000" aria-labelledby="food-name-label" placeholder="mis. Nasi uduk"></textarea></div></div>
+        <div data-bayar="food" hidden></div>
         <div class="tumpuk-xs"><span class="label">Bagaimana rasanya? (opsional)</span><div data-ikon-pilih="food" style="--kolom:5"></div></div>
         <div data-foto="food"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="food-submit-label">Catat makanan/minuman</span></button>
@@ -968,6 +984,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <div class="tumpuk-xs"><span class="label">Bagaimana rasanya di badan? (opsional)</span><div data-ikon-pilih="or" style="--kolom:5"></div></div>
         <div class="tumpuk-xs"><label class="label" for="or-note">Catatan</label>
           <div class="tumbuh" style="--tinggi:46px"><textarea id="or-note" class="isian" rows="1" maxlength="20000" placeholder="mis. keliling kompleks"></textarea></div></div>
+        <div data-bayar="or" hidden></div>
         <div data-foto="or"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="or-submit-label">Simpan olahraga</span></button>
           <button id="or-cancel" class="tombol" type="button">Batal</button></div>
@@ -1003,6 +1020,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <p class="kecil">Tinggi cukup diisi sekali. Berikutnya terisi sendiri dan dipakai untuk menghitung IMT.</p>
         <div class="tumpuk-xs"><span class="label">Bagaimana badanmu hari itu? (opsional)</span><div data-ikon-pilih="cek" style="--kolom:5"></div></div>
         <label class="tumpuk-xs"><span class="label">Catatan (opsional)</span><input id="cek-note" class="isian" type="text" maxlength="500" placeholder="mis. cek di puskesmas"></label>
+        <div data-bayar="cek" hidden></div>
         <div data-foto="cek"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="cek-submit-label">Simpan hasil cek</span></button>
           <button id="cek-cancel" class="tombol" type="button">Batal</button></div>
@@ -1128,6 +1146,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <span class="isi-hapus"><input id="baca-link" class="isian" type="text" inputmode="url" maxlength="4000" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tempel link di sini"><button id="baca-link-hapus" type="button" aria-label="Kosongkan link" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-close"/></svg></button></span></div>
         <div class="tumpuk-xs"><label class="label" for="baca-note">Catatan (opsional)</label>
           <div class="tumbuh" style="--tinggi:72px"><textarea id="baca-note" class="isian" maxlength="20000" placeholder="mis. kutipan atau yang ingin diingat"></textarea></div></div>
+        <div data-bayar="baca" hidden></div>
         <div data-foto="baca"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="baca-submit-label">Simpan</span></button>
           <button id="baca-cancel" class="tombol" type="button">Batal</button></div>
@@ -1149,6 +1168,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <div id="hibur-orang" data-dinamis></div></div>
         <div class="tumpuk-xs"><label class="label" for="hibur-note">Catatan (opsional)</label>
           <div class="tumbuh" style="--tinggi:72px"><textarea id="hibur-note" class="isian" maxlength="20000" placeholder="mis. bagian yang paling berkesan"></textarea></div></div>
+        <div data-bayar="hibur" hidden></div>
         <div data-foto="hibur"></div>
         <div class="baris"><button class="tombol utama" type="submit"><span id="hibur-submit-label">Simpan</span></button>
           <button id="hibur-cancel" class="tombol" type="button">Batal</button></div>
@@ -1445,14 +1465,24 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     </section>
 
     <section data-bagian="asli" class="tumpuk-lg">
-      <div class="kartu">
-        <p class="kecil">Dikirim apa adanya, tidak dikecilkan, ke folder "Foto asli" di Google Drive-mu. Lebih enak lewat Wi-Fi.</p>
-        <button id="asli-pilih" type="button" class="tombol utama" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-image"/></svg>Pilih dari galeri</button>
-        <input id="asli-berkas" type="file" accept="image/*,image/heic,image/heif" multiple hidden>
+      <div id="asli-status" class="kartu">
+        <p id="asli-petunjuk" class="kecil">Fotonya dikirim apa adanya, tidak dikecilkan, ke folder "Foto asli" di Google Drive-mu. Buka satu folder, lalu tambahkan foto di dalamnya. Lebih enak lewat Wi-Fi.</p>
         <div id="asli-hubung" class="tumpuk-sm" data-dinamis></div>
         <div id="asli-kirim" class="pesan" role="status" data-dinamis hidden></div>
       </div>
-      <div class="kartu"><h3 class="judul">Tersimpan</h3><div id="asli-daftar" class="tumpuk" data-dinamis></div></div>
+      <div id="asli-kartu" class="kartu">
+        <div class="antar"><h3 id="asli-judul" class="judul" role="status"></h3>
+          <button id="asli-folder-baru" type="button" class="tombol ringkas">+ Folder baru</button><button id="asli-pilih-foto" type="button" class="tombol ringkas">Pilih</button></div>
+        <form id="asli-nama-form" class="kotak tumpuk-sm" novalidate hidden>
+          <label class="tumpuk-xs"><span id="asli-nama-label" class="label">Nama folder baru</span><input id="asli-nama" class="isian" type="text" maxlength="60" autocomplete="off" placeholder="mis. Keluarga"></label>
+          <div class="baris"><button class="tombol utama" type="submit">Simpan</button><button id="asli-nama-batal" class="tombol" type="button">Batal</button></div>
+        </form>
+        <button id="asli-pilih" type="button" class="tombol utama" hidden><svg class="ik ik-kecil" aria-hidden="true"><use href="#i-image"/></svg><span id="asli-pilih-label" style="min-width:0;overflow-wrap:anywhere">Tambah foto</span></button>
+        <button id="asli-pindahkan" type="button" class="tombol utama" hidden>Pindahkan</button>
+        <input id="asli-berkas" type="file" accept="image/*,image/heic,image/heif" multiple hidden>
+        <div id="asli-daftar" class="tumpuk" data-dinamis></div>
+        <div id="asli-atur" class="baris" style="justify-content:center" hidden><button id="asli-ganti-nama" type="button" class="tautan" style="min-height:44px">Ganti nama</button><button id="asli-hapus-folder" type="button" class="tautan bahaya" style="min-height:44px">Hapus folder</button></div>
+      </div>
     </section>
 
     <section data-bagian="contoh" class="kartu">
@@ -1503,11 +1533,18 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <button id="hub-tutup" type="button" class="tautan">Nanti saja</button>
 </dialog>
 
+<dialog id="asli-pindah" aria-labelledby="asli-pindah-judul">
+  <h2 id="asli-pindah-judul" class="judul"></h2>
+  <div id="asli-tujuan" data-dinamis></div>
+  <button id="asli-pindah-batal" type="button" class="tautan" style="min-height:44px">Batal</button>
+</dialog>
+
 <!-- Ditanyakan sebelum isian yang belum disimpan terbuang -->
 <dialog id="tanya-hapus" aria-labelledby="tanya-hapus-judul">
   <h2 id="tanya-hapus-judul" class="judul"></h2>
   <p id="tanya-hapus-isi"></p>
   <button id="tanya-hapus-ya" type="button" class="tombol utama">Ya, hapus keduanya</button>
+  <button id="tanya-hapus-satu" type="button" class="tombol" hidden></button>
   <button id="tanya-hapus-batal" type="button" class="tautan" style="min-height:44px">Batal</button>
 </dialog>
 <dialog id="tanya" aria-labelledby="tanya-judul">
@@ -2400,7 +2437,7 @@ const stateKosong = () => ({
   rentang: {}, modul: 'tugas', bagian: '', kembali: '#/pengaturan', tab: 'rekap', modeRekap: 'hari', saring: 'semua', cariTampil: 20,
   edit: {}, admin: null, userBaru: null, ubahJurnal: false, ubahCerita: false, detail: null, lihatLepas: false,
   drive: null, cadangan: null, cadanganPeriksa: 0, mencadangkan: false, sehat: null, galatSehat: '', memuatSehat: false, banyak: {}, sorot: null,
-  judulBaca: null, tanpaHibur: false, tanpaOr: null, sehatBasi: false, orang: null, orangSemua: false,
+  judulBaca: null, tanpaHibur: false, tanpaOr: null, tanpaBayar: null, bayarSehat: [], sehatBasi: false, orang: null, orangSemua: false,
   ingat: [], agenda: [], uangBulan: null, galatUang: null, memuatUang: '', batas: null,
   rekening: null, riwayat: null, riwayatTampil: 10, rekBasi: false, memuatRek: null, galatRek: '', tanpaRek: false, lihatSembunyi: false,
   draf: [], drafDetail: '', ikutHari: null, cariManual: false, rentangManual: false
@@ -2414,7 +2451,7 @@ let memasangSesi = false; // sedang memasang token dari tautan (khusus script.go
 function bersihkanState() {
   if ($('pdf-baca').open) $('pdf-baca').close();
   ['hubungkan', 'foto-lihat', 'galeri'].forEach(id => { if ($(id).open) $(id).close(); });
-  ['tanya', 'tanya-hapus'].forEach(id => { if ($(id).open) $(id).close(''); });
+  ['tanya', 'tanya-hapus', 'asli-pindah'].forEach(id => { if ($(id).open) $(id).close(''); });
   lupakanAsli(); ASLI = asliBaru();
   putusDrive.abort(); putusDrive = new AbortController(); izinKini = null; hitungKirim.total = hitungKirim.beres = 0;
   [simpananFoto, simpananKecil, simpananLayar, LETAK, KIRIM, folderDrive].forEach(m => m.clear());   // foto yang belum terkirim tetap ada di gudang HP
@@ -2596,7 +2633,11 @@ const TANPA_BELAJAR = 'Belum bisa disimpan karena basis data belum diperbarui. J
 const TANPA_BACA = 'Belajar belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_bacaan.sql di Supabase.';
 const TANPA_OR = 'Olahraga di agenda belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_olahraga_agenda.sql di Supabase.';
 const TANPA_HIBUR = 'Hiburan dan catatan di agenda belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_hiburan.sql di Supabase.';
+const TANPA_BAYAR = 'Pembayarannya belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_bayar.sql di Supabase.';
 const PESAN_GALAT = [
+  [/'(food_id|activity_id|bacaan_id|hiburan_id|olahraga_id|cek_id|rincian)' column of 'finance_logs'|column .*finance_logs\.(food_id|activity_id|bacaan_id|hiburan_id|olahraga_id|cek_id|rincian)\b.* does not exist/i, TANPA_BAYAR],
+  [/violates foreign key constraint "finance_logs_(food|activity|bacaan|hiburan|olahraga|cek)_id_fk"/i, 'Catatan asal pembayaran ini sudah tidak ada. Muat ulang data lalu coba lagi.'],
+  [/unique constraint "finance_logs_(food|activity|bacaan|hiburan|olahraga|cek)_id"/i, 'Pembayaran catatan ini sudah tercatat. Muat ulang data lalu periksa lagi.'],
   [/'activity_id' column of 'olahraga_logs'|column .*olahraga_logs\.activity_id\b.* does not exist/i, TANPA_OR],
   [/could not find the table .*hiburan_logs|"?(public\.)?hiburan_logs"? does not exist|'activity_id' column|column .*\bactivity_id\b.* does not exist/i, TANPA_HIBUR],
   [/'(jenis|link)' column of 'bacaan_logs'|'bersama' column|column .*(bacaan_logs\.(jenis|link)|\bbersama)\b.* does not exist/i, TANPA_BELAJAR],
@@ -2731,7 +2772,9 @@ async function hapusBaris(tabel, id) {
   const dihapus = await panggil(() => sb.from(tabel).delete().eq('id', id).eq('user_id', S.uid).select());
   (dihapus || []).forEach(x => fotoDari(x).forEach(buangFoto));
   S.rentang = {}; jadwalkanSalinan(tabel);
-  if (tabel === 'finance_logs') S.rekBasi = true;
+  if (tabel === 'finance_logs') { S.rekBasi = true; S.bayarSehat = S.bayarSehat.filter(x => x.id !== id); if ((dihapus || []).some(x => x.log_date !== S.tanggal)) S.uangBulan = null; }
+  const tunjuk = Object.keys(TABEL_ASAL).find(k => TABEL_ASAL[k] === tabel);   // basis datanya mengosongkan tautannya juga
+  if (tunjuk) [S.bayarSehat, S.hari && S.hari.finance_logs, S.uangBulan && S.uangBulan.baris].forEach(d => (d || []).forEach(f => { if (f[tunjuk] === id) f[tunjuk] = null; }));
   if (tabel === 'bacaan_logs' || tabel === 'activity_logs') S.judulBaca = null;   // diambil lagi saat diperlukan
   if (tabel === 'activity_logs' || tabel === 'tasks') S.sehatBasi = true;
   if (tabel === 'activity_logs' && S.hari) Object.values(TABEL_CATAT).forEach(t => { S.hari[t] = S.hari[t].filter(x => x.activity_id !== id); });   // basis datanya ikut menghapus
@@ -2748,7 +2791,7 @@ function pasang(tabel, baris) {
   if (tabel === 'finance_logs') catatTerakhir(baris);
   if (tabel === 'activity_logs' || tabel === 'tasks') S.sehatBasi = true;
   S.rentang = {}; jadwalkanSalinan(tabel);
-  if (tabel === 'finance_logs') S.rekBasi = true;
+  if (tabel === 'finance_logs') { S.rekBasi = true; S.bayarSehat = S.bayarSehat.filter(x => x.id !== baris.id).concat(asalUang(baris) ? baris : []); if (baris.log_date !== S.tanggal) S.uangBulan = null; }
   if (tabel === 'foto_catatan') S.ingat = S.ingat.filter(x => x.id !== baris.id).concat(baris.diingat ? baris : []);
   if (tabel === 'tasks') S.agenda = S.agenda.filter(x => x.id !== baris.id).concat(baris);
   if (S.hari && S.hari[tabel]) {
@@ -2782,6 +2825,7 @@ async function muatHari(iso) {
     if (CENTANG.size) await selesaiCentang();   // centang yang baru diketuk sampai dulu, baru dibaca lagi
     await antreSholat;
     if (S.tanpaOr !== false) periksaOr();
+    if (S.tanpaBayar !== false) periksaBayar();
     const olahraga = ambilSehat('olahraga_logs', iso, iso);   // untuk bahan cerita, yang disusun tanpa menunggu server
     const [[ingat, agenda], ...isi] = await Promise.all([ambilIngatAgenda()].concat(TABEL_HARIAN.map(t => ambilSemua(t, iso, iso, true)), olahraga, ambilSehat('foto_catatan', iso, iso), ambilSehat('bacaan_logs', iso, iso), ambilSehat('hiburan_logs', iso, iso)));
     if (ep !== epok || S.tanggal !== iso) return;
@@ -2901,9 +2945,9 @@ const ISIAN = [   // [kunci, form, nama, halaman]. Empat yang pertama diisi ulan
 const ISIAN_HARIAN = ISIAN.slice(0, 4);
 const potret = {};
 /* ganti = { id: isinya }: dihitung seolah-olah kotak itu berisi demikian */
-const isiForm = (id, ganti = {}) => $$('input:not([type=file]), select, textarea, button[aria-pressed]', $(id)).map(e =>
-  e.id in ganti ? ganti[e.id].trim() : e.tagName === 'BUTTON' ? e.getAttribute('aria-pressed') : ['checkbox', 'radio'].includes(e.type) ? e.checked : e.value.trim()).join('\u0001');
-const potretIsian = kunci => { potret[kunci] = isiForm(ISIAN.find(x => x[0] === kunci)[1]); };
+const isiForm = (id, ganti = {}) => $$('input:not([type=file]), select, textarea, button[aria-pressed]', $(id)).filter(e => !e.closest('[data-bayar]')).map(e =>
+  e.id in ganti ? ganti[e.id].trim() : e.tagName === 'BUTTON' ? e.getAttribute('aria-pressed') : ['checkbox', 'radio'].includes(e.type) ? e.checked : e.value.trim()).concat($$('[data-bayar]', $(id)).map(w => tandaBayar(w.dataset.bayar))).join('\u0001');
+const potretIsian = kunci => { potret[kunci] = isiForm(ISIAN.find(x => x[0] === kunci)[1]); tandaBelum(kunci); };
 const isianTertunda = daftar => (daftar || ISIAN).filter(([k, id]) => k in potret && potret[k] !== isiForm(id));
 const namaIsian = daftar => daftar.map(x => x[2]).join(', ');
 /* Keempat form harian dianggap belum terisi, jadi diisi lagi dari data yang baru dimuat */
@@ -2925,6 +2969,18 @@ async function bolehLanjut(daftar) {
 /* Sebelum satu form ditutup atau dipakai untuk catatan lain. Tanpa isian yang tertunda tidak ada yang ditunggu. */
 const kotor = k => isianTertunda(ISIAN.filter(x => x[0] === k)).length > 0;
 const bolehTinggal = k => bolehLanjut(ISIAN.filter(x => x[0] === k));
+/* ---- "Belum disimpan", tepat di atas tombol Simpan: ada selama isinya berbeda dari yang tersimpan, termasuk fotonya ---- */
+const BERTANDA = ['act', 'food', 'fin', 'tugas', 'foto', 'or', 'jurnal', 'baca', 'hibur', 'cek'];
+const fotoBerubah = k => !!FOTO[k] && refForm(k).join() !== FOTO[k].awal.join();
+function tandaBelum(k) { const e = $(k + '-belum'); if (e) e.hidden = !(kotor(k) || k in potret && fotoBerubah(k)); }
+function pasangBelum() {
+  BERTANDA.forEach(k => {
+    const f = $(ISIAN.find(x => x[0] === k)[1]);
+    tombolKirim(f).closest('.baris').before(h('p', { id: k + '-belum', class: 'belum', hidden: true }, 'Belum disimpan'));
+    ['input', 'change'].forEach(n => f.addEventListener(n, () => tandaBelum(k)));
+    f.addEventListener('click', () => setTimeout(() => tandaBelum(k)));   // pilihan berikon dan nama yang diketuk
+  });
+}
 
 /* ---- Tulisan sementara ----
    Jurnal dan detail Aktivitas yang belum disimpan dititipkan di gudang HP selagi ditulis, supaya tidak hilang bila aplikasinya tertutup.
@@ -2950,7 +3006,7 @@ function tulisDraf(k) {
   const f = $(DRAF[k][0]), D = S.detail, kunci = kunciDraf(k), x = catatanHarian('journal_logs').baris;
   const isi = { kunci, k, iso: S.tanggal, waktu: Date.now(), nilai: Object.fromEntries($$('input[id]:not([type=file]), select[id], textarea[id]', f).map(e => [e.id, e.type === 'checkbox' ? e.checked : e.value])),
     ikon: Object.fromEntries($$('[data-ikon-pilih]', f).map(w => [w.dataset.ikonPilih, nilaiIkon(w.dataset.ikonPilih)])) };
-  Object.assign(isi, k === 'act' ? { untuk: D.kunci, id: D.entri ? D.entri.id : null, durasiOtomatis } : { versi: x ? x.id + x.updated_at : '' });
+  Object.assign(isi, k === 'act' ? { untuk: D.kunci, id: D.entri ? D.entri.id : null, durasiOtomatis, bayar: { buka: bayar.act.buka, rek: bayar.act.rek } } : { versi: x ? x.id + x.updated_at : '' });
   diGudang('kecil', true, t => t.put(isi, kunci)).catch(() => {});   // mode privat: tetap bisa ditulis seperti biasa
 }
 /* Dipasang lagi begitu halamannya dibuka di tanggal yang sama; yang sudah mulai ditulis tidak ditimpa */
@@ -2980,6 +3036,8 @@ async function pasangDrafDetail(d) {
   await bukaDetail(a ? null : d.untuk, a || null);
   isiDariDraf(d); pilihBagian(d.nilai['act-bagian-k']); durasiOtomatis = d.durasiOtomatis;
   tumbuhkan($('act-note')); gambarOrang('act'); gambarJudul('act-baca'); contohHibur('act-hibur'); segarkanAct(); isiDariDraf(d); segarkanOlahraga('act-or');
+  if (d.bayar) { Object.assign(bayar.act, d.bayar); gambarDari('act'); tataBayar('act'); if (d.bayar.buka && !S.rekening) muatRekening(); }
+  tandaBelum('act');
   return kotor('act') || (resetAct(), gambar(), false);
 }
 /* Saat aplikasi dibuka: tulisan yang menunggu di tanggal mana pun disebutkan, yang sudah lewat 30 hari dibuang */
@@ -3063,6 +3121,7 @@ function pasangKerangka() {
   window.addEventListener('online', () => { if (S.galatHari && !isianTertunda(ISIAN_HARIAN).length) muatHari(S.tanggal); });
   window.addEventListener('beforeunload', e => { if (layarKini === 'app' && isianTertunda().length) { e.preventDefault(); e.returnValue = ''; } });
   $('tanya-hapus-ya').onclick = () => $('tanya-hapus').close('ya');
+  $('tanya-hapus-satu').onclick = () => $('tanya-hapus').close('satu');
   $('tanya-hapus-batal').onclick = () => $('tanya-hapus').close('');
   $('tanya-kembali').onclick = () => $('tanya').close('kembali');
   $('tanya-buang').onclick = () => $('tanya').close('buang');
@@ -3363,12 +3422,13 @@ async function hapusRencana(t, tanya) {
   if (tanya) kabari('Kegiatan dan persiapannya dihapus.');
 }
 const tanyaHapus = t => tanyaDialog('Hapus ' + t.title + ' beserta persiapannya?', 'Keduanya tidak bisa dikembalikan.' + (S.hari.activity_logs.some(a => a.task_id === t.id) ? ' Detail yang sudah ditulis di Aktivitas tetap ada.' : ''));
-function tanyaDialog(judul, isi, ya = 'Ya, hapus keduanya') {
+/* satu = tombol tengah (opsional), jawabannya 'satu' */
+function tanyaDialog(judul, isi, ya = 'Ya, hapus keduanya', satu = '') {
   const d = $('tanya-hapus');
   if (d.open) return Promise.resolve(false);
-  $('tanya-hapus-judul').textContent = judul; $('tanya-hapus-isi').textContent = isi; $('tanya-hapus-ya').textContent = ya;
+  $('tanya-hapus-judul').textContent = judul; $('tanya-hapus-isi').textContent = isi; $('tanya-hapus-ya').textContent = ya; $('tanya-hapus-satu').textContent = satu; $('tanya-hapus-satu').hidden = !satu;
   d.returnValue = '';
-  return new Promise(ok => { d.addEventListener('close', () => ok(d.returnValue === 'ya'), { once: true }); d.showModal(); });
+  return new Promise(ok => { d.addEventListener('close', () => ok(d.returnValue === 'ya' || d.returnValue === 'satu' && 'satu'), { once: true }); d.showModal(); });
 }
 
 /* Form ini tersembunyi sampai tombol "+", pensil, atau ikon geser diketuk, dan tertutup lagi setelah disimpan atau dibatalkan.
@@ -3867,6 +3927,7 @@ function lepasItem(x) {
 }
 const refForm = k => FOTO[k].isi.map(x => x.ref);
 function gambarIsianFoto(k) {
+  tandaBelum(k);
   const F = FOTO[k], w = document.querySelector('[data-foto="' + k + '"]'), isi = w.lastElementChild, n = F.isi.length;
   w.querySelector('input[type="hidden"]').value = refForm(k).join(' ');
   const asli = F.isi.filter(x => x.asli && !x.tersimpan).map(x => x.asli), baru = F.isi.some(x => x.job);
@@ -4906,8 +4967,8 @@ function pasangPetak(f) {
        Yang belum terkirim hanya ada di memori: kalau aplikasinya ditutup, fotonya dipilih lagi.
    ============================================================ */
 const POTONG_ASLI = 2 * 1024 * 1024;   // kelipatan 256 KB, aturan Google
-const KOLOM_ASLI = 'id,name,size,mimeType,createdTime,appProperties';
-const asliBaru = () => ({ terbuka: false, antre: [], jalan: false, beres: 0, daftar: null, lanjut: '', memuat: false, galat: '' });
+const KOLOM_ASLI = 'id,name,size,mimeType,createdTime,appProperties,parents';
+const asliBaru = () => ({ terbuka: false, antre: [], jalan: false, beres: 0, daftar: null, folder: null, baru: [], folderBaru: [], kini: null, tampil: 60, pilih: null, nama: '', memuat: false, galat: '' });
 let ASLI = asliBaru();
 const jumlahAsli = () => ASLI.antre.length;
 const teksUkuran = b => b >= 1048576 ? (b / 1048576).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
@@ -4915,7 +4976,7 @@ const TIPE_FOTO = { heic: 'image/heic', heif: 'image/heif', jpg: 'image/jpeg', j
 const tipeFoto = f => /^image\//.test(f.type) ? f.type : TIPE_FOTO[(f.name.split('.').pop() || '').toLowerCase()] || '';
 function lupakanAsli() {
   (ASLI.daftar || []).forEach(x => { if (x.url) URL.revokeObjectURL(x.url); });
-  ASLI.daftar = null; ASLI.lanjut = ''; ASLI.galat = '';
+  Object.assign(ASLI, { daftar: null, folder: null, baru: [], folderBaru: [], pilih: null, nama: '', galat: '' });
 }
 
 /* ---- Mengirim: satu per satu, sepotong demi sepotong, supaya sinyal yang putus tidak mengulang dari awal ---- */
@@ -4946,6 +5007,18 @@ function terimaPotong(j, { r, data }, akhir) {
   if (/storageQuotaExceeded/.test(JSON.stringify(data || ''))) throw new GalatDrive('Google Drive-mu penuh. Kosongkan sebagian isinya, lalu ketuk Kirim ulang.', 'penuh');
   throw new Galat(GALAT_DRIVE.google_gangguan);
 }
+const folderAsli = () => folder('asli', 'Foto asli', folderAkar);
+/* Folder tujuannya bisa saja dihapus lewat Google Drive selagi fotonya menunggu; foto yang masuk ke sana akan ikut terbuang */
+async function indukAsli(j) {
+  if (j.folder !== 'tanpa') {
+    const f = await drive(API_DRIVE + '/' + j.folder + '?fields=id,trashed').catch(e => { if (e.kode === 'hilang') return { trashed: true }; throw e; });
+    if (!f.trashed) return j.folder;
+    const hilang = j.folder; ASLI.antre.forEach(x => { if (x.folder === hilang) x.folder = 'tanpa'; });
+    [ASLI.folder, ASLI.folderBaru] = [ASLI.folder, ASLI.folderBaru].map(d => d && d.filter(x => x.id !== hilang));
+    kabari('Folder tujuannya sudah tidak ada di Google Drive, jadi fotonya masuk ke Tanpa folder.', 'galat'); gambarAsli();
+  }
+  return folderAsli();
+}
 async function unggahAsli(j) {
   const f = j.file, n = f.size;
   if (j.sesi) {   // melanjutkan yang terputus: tanya dulu sudah sampai mana
@@ -4954,12 +5027,12 @@ async function unggahAsli(j) {
   } else {
     if (j.kecil === undefined) j.kecil = await kecilkan(f, UKURAN_KECIL).catch(() => null);   // format yang tidak bisa dibuka di HP ini tetap dikirim
     if (j.kecil && !j.kecilId) j.kecilId = await unggahDrive(j.kecil, j.nama + ' (kecil).jpg', await folderKecil(), { asliKecil: S.uid });
-    const induk = await folder('asli', 'Foto asli', folderAkar), tanda = Object.assign({ asli: S.uid }, j.kecilId && { kecil: j.kecilId });
+    const induk = await indukAsli(j), tanda = Object.assign({ asli: S.uid }, j.kecilId && { kecil: j.kecilId });
     const r = await drive(UNGGAH_DRIVE + '?uploadType=resumable&fields=' + KOLOM_ASLI, { method: 'POST', mentah: true,
       headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': j.tipe, 'X-Upload-Content-Length': String(n) },
       body: JSON.stringify({ name: j.nama, mimeType: j.tipe, parents: [induk], appProperties: tanda }) });
     j.posisi = 0; j.sesi = r.headers.get('Location') || '';
-    if (!j.sesi) return { id: await unggahDrive(f, j.nama, induk, tanda, j.tipe, 30 * 60000), name: j.nama, size: n, mimeType: j.tipe, appProperties: tanda };   // alamat sesinya tidak terbaca: kirim sekaligus
+    if (!j.sesi) return { id: await unggahDrive(f, j.nama, induk, tanda, j.tipe, 30 * 60000), name: j.nama, size: n, mimeType: j.tipe, appProperties: tanda, parents: [induk] };   // alamat sesinya tidak terbaca: kirim sekaligus
   }
   for (let diam = 0; ;) {
     const dari = j.posisi, akhir = Math.min(n, dari + POTONG_ASLI);
@@ -4984,7 +5057,7 @@ async function jalankanAsli() {
           const jadi = await unggahAsli(j);
           if (A !== ASLI) return;
           A.antre.splice(A.antre.indexOf(j), 1); A.beres++;
-          if (A.daftar) A.daftar.unshift(jadi);
+          A.baru.unshift(jadi); if (A.daftar && !A.daftar.some(x => x.id === jadi.id)) A.daftar.unshift(jadi);
           gambarDaftarAsli();
           break;
         } catch (e) {
@@ -5010,70 +5083,177 @@ function ulangAsli() {
   jalankanAsli(); gambarKirimAsli();
 }
 function pilihAsli(berkas) {
+  const tujuan = folderKini() || 'tanpa';
   const foto = berkas.filter(f => f.size && tipeFoto(f));
-  foto.forEach(f => ASLI.antre.push({ file: f, nama: f.name || 'foto', tipe: tipeFoto(f), status: 'antre', pesan: '', posisi: 0, sesi: '', kecil: undefined, kecilId: '' }));
+  foto.forEach(f => ASLI.antre.push({ file: f, folder: tujuan, nama: f.name || 'foto', tipe: tipeFoto(f), status: 'antre', pesan: '', posisi: 0, sesi: '', kecil: undefined, kecilId: '' }));
   if (foto.length < berkas.length) kabari((berkas.length - foto.length) + ' berkas dilewati karena bukan foto.', 'galat');
   jalankanAsli(); gambarKirimAsli();
 }
 
-/* ---- Halamannya ---- */
+/* ---- Halamannya: daftar folder, lalu isi satu folder (#/pengaturan/asli/<kode folder>, atau /tanpa) ----
+   Foldernya folder sungguhan di Drive, di dalam "Foto asli", ditandai asliFolder. Hanya satu tingkat.
+   Semua datanya dibaca sekaligus, lalu dikelompokkan di sini: foto yang foldernya tidak dikenal (mis. dipindah lewat Drive) masuk "Tanpa folder", jadi tidak ada yang hilang dari daftar. */
+const TAMPIL_ASLI = 60;
 async function muatAsli() {
   const A = ASLI;
   if (A.memuat || !driveSiap()) return;
   A.memuat = true; A.galat = ''; gambarDaftarAsli();
-  const awal = !A.daftar, dulu = S.drive.sejak;
+  const dulu = S.drive.sejak;
+  const cari = async (kunci, kolom) => {
+    const hasil = [];
+    for (let lanjut = ''; ;) {
+      const r = await drive(API_DRIVE + '?' + new URLSearchParams(Object.assign({ q: "appProperties has { key='" + kunci + "' and value='" + S.uid + "' } and trashed = false", fields: 'nextPageToken,files(' + kolom + ')', orderBy: 'createdTime desc', pageSize: 1000 }, lanjut && { pageToken: lanjut })));
+      if (A !== ASLI || !S.drive || S.drive.sejak !== dulu) throw new Batal('akun Google berganti');
+      hasil.push(...r.files); lanjut = r.nextPageToken || '';
+      if (!lanjut) return hasil;
+    }
+  };
   try {
-    const r = await drive(API_DRIVE + '?' + new URLSearchParams(Object.assign({ q: "appProperties has { key='asli' and value='" + S.uid + "' } and trashed = false", fields: 'nextPageToken,files(' + KOLOM_ASLI + ')', orderBy: 'createdTime desc', pageSize: 60 }, !awal && A.lanjut && { pageToken: A.lanjut })));
-    if (A !== ASLI || !S.drive || S.drive.sejak !== dulu) return;
-    const ada = new Set((A.daftar || []).map(x => x.id));   // yang baru dikirim bisa muncul lagi di halaman berikutnya
-    A.daftar = (A.daftar || []).concat(r.files.filter(x => !ada.has(x.id))); A.lanjut = r.nextPageToken || '';
+    const [folder, foto] = await Promise.all([cari('asliFolder', 'id,name'), cari('asli', KOLOM_ASLI)]);
+    // yang baru saja dikirim atau dibuat bisa belum ada di hasil pencarian Google
+    const gabungkan = (ada, baru) => { const id = new Set(ada.map(x => x.id)); return baru.filter(x => !id.has(x.id)).concat(ada); };
+    A.daftar = gabungkan(foto, A.baru); A.folder = gabungkan(folder, A.folderBaru); urutFolder();
   } catch (e) {
     if (e instanceof Batal) return;
     if (!(e instanceof Galat)) console.error(e);
     A.galat = e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Daftarnya gagal dimuat.';
-  } finally { A.memuat = false; if (A === ASLI) gambarDaftarAsli(); }
+  } finally { A.memuat = false; if (A === ASLI) gambarAsli(); }
 }
+const urutFolder = () => ASLI.folder.sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true, sensitivity: 'base' }));
 const halamanAsli = () => S.modul === 'pengaturan' && S.bagian === 'asli';
+/* '' = daftar folder, 'tanpa' = Tanpa folder, selain itu kode foldernya */
+const folderKini = () => halamanAsli() && location.hash.replace(/^#\/?/, '').split('/')[2] || '';
+const cariFolder = id => (ASLI.folder || []).find(f => f.id === id) || null;
+const namaFolder = id => { const f = cariFolder(id); return f ? f.name : 'Tanpa folder'; };
+const folderMilik = x => { const p = (x.parents || []).find(cariFolder); return p || 'tanpa'; };
+const isiFolder = id => (ASLI.daftar || []).filter(x => folderMilik(x) === id);
+
 function gambarAsli() {
   if (!halamanAsli()) return;
-  const D = S.drive, siap = driveSiap();
-  $('asli-pilih').hidden = !siap;
+  const A = ASLI, D = S.drive, siap = driveSiap(), id = folderKini();
+  if (id !== A.kini) { A.kini = id; A.pilih = null; A.tampil = TAMPIL_ASLI; A.nama = ''; }
+  if (id && id !== 'tanpa' && A.folder && !cariFolder(id)) { A.kini = null; history.replaceState(null, '', '#/pengaturan/asli'); return gambarPengaturan(); }   // foldernya sudah tidak ada
+  $('bagian-judul').textContent = !id ? 'Foto asli' : A.folder ? namaFolder(id) : 'Foto asli';
+  if (id) $('bagian-kembali').setAttribute('href', '#/pengaturan/asli');
+  $('asli-petunjuk').hidden = !!id;
   $('asli-hubung').hidden = siap;
   isiUlang($('asli-hubung'), !siap && (!D ? h('p', { class: 'kecil' }, 'Memeriksa Google Drive…') : D.galat ? h('p', { class: 'kecil' }, D.galat)
     : [h('p', { class: 'kecil' }, D.ulang ? 'Izin Google Drive sudah berakhir. Hubungkan ulang dulu.' : 'Hubungkan Google Drive dulu, cukup sekali.'), h('button', { type: 'button', class: 'tombol aktif', onclick: bukaHubungkan }, D.ulang ? 'Hubungkan ulang' : 'Hubungkan Google Drive')]));
   gambarKirimAsli(); gambarDaftarAsli();
-  if (siap && !ASLI.daftar && !ASLI.galat) muatAsli();
+  if (siap && !A.daftar && !A.galat) muatAsli();
 }
 function gambarKirimAsli() {
   if (!halamanAsli()) return;
   const A = ASLI, gagal = A.antre.filter(j => j.status === 'gagal'), kini = A.antre.find(j => j.status === 'kirim'), el = $('asli-kirim');
+  $('asli-status').hidden = !!folderKini() && driveSiap() && !A.antre.length;
   el.hidden = !A.antre.length;
   if (el.hidden) return isiUlang(el);
   const macet = !kini && gagal.length > 0;
   el.className = 'pesan tumpuk-xs' + (macet ? ' galat' : '');
   isiUlang(el, h('span', {}, macet ? gagal.length + ' foto belum terkirim. ' + gagal[0].pesan
-    : 'Mengirim foto ' + (A.beres + 1) + ' dari ' + (A.beres + A.antre.length - gagal.length) + (kini && kini.file.size > POTONG_ASLI ? ' (' + Math.round(kini.posisi / kini.file.size * 100) + '% dari ' + teksUkuran(kini.file.size) + ')' : '') + '. Biarkan aplikasinya terbuka.'),
+    : 'Mengirim foto ' + (A.beres + 1) + ' dari ' + (A.beres + A.antre.length - gagal.length) + (kini ? ' ke ' + namaFolder(kini.folder) : '') + (kini && kini.file.size > POTONG_ASLI ? ' (' + Math.round(kini.posisi / kini.file.size * 100) + '% dari ' + teksUkuran(kini.file.size) + ')' : '') + '. Biarkan aplikasinya terbuka.'),
     macet && h('div', { class: 'baris' }, h('button', { type: 'button', class: 'tombol ringkas', onclick: ulangAsli }, 'Kirim ulang'),
       h('button', { type: 'button', class: 'tombol ringkas', onclick: () => { A.antre = A.antre.filter(j => j.status !== 'gagal'); gambarKirimAsli(); } }, 'Batalkan')));
 }
 function petakAsli(x) {
-  if (x.el) return x.el;
-  const jenis = (x.name.split('.').pop() || '').toUpperCase().slice(0, 5), gbr = h('span', { class: 'asli-gambar' }, ikon('image', 'ik')), kecil = x.appProperties && x.appProperties.kecil;
-  x.el = h('button', { type: 'button', class: 'asli-petak', 'aria-label': 'Buka ' + x.name + ', ' + teksUkuran(x.size), onclick: () => bukaAsli(x) }, gbr, h('span', { class: 'kecil' }, kecil ? teksUkuran(x.size) : jenis + ', ' + teksUkuran(x.size)));
-  if (kecil) ambilKecil('asli|' + x.id, () => drive(API_DRIVE + '/' + kecil + '?alt=media', { berkas: true })).then(b => {
-    if (ASLI.daftar && ASLI.daftar.includes(x)) isiUlang(gbr, h('img', { alt: '', src: x.url = URL.createObjectURL(b) }));
-  }).catch(() => { /* tetap bisa dibuka lewat ikonnya */ });
+  const jenis = (x.name.split('.').pop() || '').toUpperCase().slice(0, 5), kecil = x.appProperties && x.appProperties.kecil;
+  if (!x.el) {
+    const gbr = h('span', { class: 'asli-gambar' }, ikon('image', 'ik'));
+    x.el = h('button', { type: 'button', class: 'asli-petak', onclick: () => { const P = ASLI.pilih; if (!P) return bukaAsli(x); if (P.has(x.id)) P.delete(x.id); else P.add(x.id); gambarDaftarAsli(); } }, gbr, h('span', { class: 'kecil' }, kecil ? teksUkuran(x.size) : jenis + ', ' + teksUkuran(x.size)));
+    if (kecil) ambilKecil('asli|' + x.id, () => drive(API_DRIVE + '/' + kecil + '?alt=media', { berkas: true })).then(b => {
+      if (ASLI.daftar && ASLI.daftar.includes(x)) isiUlang(gbr, h('img', { alt: '', src: x.url = URL.createObjectURL(b) }));
+    }).catch(() => { /* tetap bisa dibuka lewat ikonnya */ });
+  }
+  const P = ASLI.pilih;
+  x.el.setAttribute('aria-label', (P ? 'Pilih ' : 'Buka ') + x.name + ', ' + teksUkuran(x.size));
+  if (P) x.el.setAttribute('aria-pressed', String(P.has(x.id))); else x.el.removeAttribute('aria-pressed');
   return x.el;
 }
 function gambarDaftarAsli() {
   if (!halamanAsli()) return;
-  const A = ASLI, d = A.daftar;
-  isiUlang($('asli-daftar'), d && d.length > 0 && h('div', { class: 'asli-petak-petak' }, d.map(petakAsli)), d && !d.length && !A.memuat && kosongkan('Belum ada foto.'),
-    A.memuat ? h('p', { class: 'kecil', role: 'status' }, 'Memuat…') : A.galat ? [h('p', { class: 'kecil' }, A.galat), h('button', { type: 'button', class: 'tombol ringkas', onclick: muatAsli }, 'Coba lagi')]
-      : A.lanjut && h('button', { type: 'button', class: 'tombol', onclick: muatAsli }, 'Muat foto sebelumnya'));
+  const A = ASLI, id = folderKini(), ada = !!A.daftar && !!A.folder, f = cariFolder(id), daftar = ada && id ? isiFolder(id) : [], P = A.pilih;
+  $('asli-kartu').hidden = !driveSiap();
+  $('asli-judul').textContent = !id ? 'Folder' : P ? (P.size ? P.size + ' dipilih' : 'Ketuk fotonya') : daftar.length + ' foto';
+  const baru = !id && ada && !A.nama, bisaPilih = !!id && daftar.length > 0;
+  $('asli-folder-baru').hidden = !baru; $('asli-pilih-foto').hidden = !bisaPilih; $('asli-pilih-foto').textContent = P ? 'Selesai' : 'Pilih';
+  $('asli-nama-form').hidden = !A.nama; $('asli-nama-label').textContent = A.nama === 'ganti' ? 'Nama folder' : 'Nama folder baru';
+  $('asli-pilih').hidden = !id || !ada || !!P; $('asli-pilih-label').textContent = 'Tambah foto' + (f ? ' ke ' + f.name : '');
+  $('asli-pindahkan').hidden = !P; $('asli-pindahkan').disabled = !P || !P.size; $('asli-pindahkan').textContent = P && P.size ? 'Pindahkan ' + P.size + ' foto' : 'Pindahkan';
+  $('asli-atur').hidden = !f || !!P || !!A.nama; $('asli-hapus-folder').hidden = daftar.length > 0;
+  const tanpa = ada ? isiFolder('tanpa').length : 0;
+  const baris = (kode, nama, n) => h('a', { class: 'baris-menu', href: '#/pengaturan/asli/' + kode }, h('span', {}, nama), h('span', { class: 'kecil' }, angka(n) + ' foto'), ikon('chevron_right', 'ik'));
+  isiUlang($('asli-daftar'),
+    ada && !id && [A.folder.length + tanpa > 0 && h('nav', { class: 'daftar-menu', 'aria-label': 'Folder' }, A.folder.map(x => baris(x.id, x.name, isiFolder(x.id).length)), tanpa > 0 && baris('tanpa', 'Tanpa folder', tanpa)),
+      !A.folder.length && kosongkan(tanpa ? 'Belum ada folder. Ketuk Folder baru untuk mulai mengelompokkan.' : 'Belum ada folder. Ketuk Folder baru, lalu tambahkan foto di dalamnya.')],
+    ada && id && (daftar.length ? [h('div', { class: 'asli-petak-petak' }, daftar.slice(0, A.tampil).map(petakAsli)), daftar.length > A.tampil && h('button', { type: 'button', class: 'tombol', onclick: () => { A.tampil += TAMPIL_ASLI; gambarDaftarAsli(); } }, 'Tampilkan lagi (' + angka(daftar.length - A.tampil) + ')')] : kosongkan('Belum ada foto di sini.')),
+    A.memuat ? h('p', { class: 'kecil', role: 'status' }, 'Memuat…') : A.galat && [h('p', { class: 'kecil' }, A.galat), h('button', { type: 'button', class: 'tombol ringkas', onclick: muatAsli }, 'Coba lagi')]);
 }
 function bukaAsli(x) {
   lihatFoto({ ambil: [() => drive(API_DRIVE + '/' + x.id + '?alt=media', { berkas: true, tunggu: 15 * 60000 })], judul: x.name, milik: x });
+}
+
+/* ---- Folder ---- */
+function isianNamaFolder(jenis) {
+  ASLI.nama = jenis; $('asli-nama').value = jenis === 'ganti' ? namaFolder(folderKini()) : '';
+  gambarDaftarAsli();
+  if (jenis) $('asli-nama').focus();
+}
+async function simpanNamaFolder() {
+  const A = ASLI, id = folderKini(), nama = satuBaris($('asli-nama').value);
+  if (!nama) throw salah('asli-nama', 'Tulis nama foldernya.');
+  if (samaJudul(nama, 'Tanpa folder') || A.folder.some(f => f.id !== (A.nama === 'ganti' ? id : '') && samaJudul(f.name, nama))) throw salah('asli-nama', 'Nama itu sudah dipakai. Pilih nama lain.');
+  if (A.nama === 'ganti') {
+    const f = cariFolder(id);
+    await drive(API_DRIVE + '/' + id + '?fields=id', Object.assign({ method: 'PATCH' }, isiJson({ name: nama })));
+    f.name = nama; kabari('Nama folder diganti.');
+  } else {
+    const induk = await folderAsli();
+    const f = await drive(API_DRIVE + '?fields=id,name', Object.assign({ method: 'POST' }, isiJson({ name: nama, mimeType: 'application/vnd.google-apps.folder', parents: [induk], appProperties: { asliFolder: S.uid } })));
+    if (A !== ASLI || !A.folder) return;
+    const jadi = { id: f.id, name: nama };
+    A.folder.push(jadi); A.folderBaru.push(jadi); kabari('Folder ' + nama + ' dibuat.');
+  }
+  if (A !== ASLI || !A.folder) return;
+  A.nama = ''; urutFolder(); gambarAsli();
+}
+async function hapusFolder() {
+  const A = ASLI, id = folderKini(), f = cariFolder(id);
+  if (!f) return;
+  if (A.antre.some(j => j.folder === id)) throw new Galat('Masih ada foto yang sedang dikirim ke folder ini.');
+  if (!await tanyaDialog('Hapus folder ' + f.name + '?', 'Di aplikasi folder ini kosong. Kalau kamu pernah menaruh berkas lain di dalamnya lewat Google Drive, berkas itu ikut ke Sampah Drive.', 'Ya, hapus foldernya')) return;
+  // dipastikan lagi ke Google: foto bisa saja ditambahkan dari perangkat lain
+  const sisa = await drive(API_DRIVE + '?' + new URLSearchParams({ q: "'" + id + "' in parents and trashed = false", fields: 'files(id)', pageSize: 1 }));
+  if (sisa.files.length) { lupakanAsli(); gambarAsli(); throw new Galat('Folder ini ternyata masih berisi foto, jadi tidak dihapus.'); }
+  try { await drive(API_DRIVE + '/' + id + '?fields=id', Object.assign({ method: 'PATCH' }, isiJson({ trashed: true }))); } catch (e) { if (e.kode !== 'hilang') throw e; }
+  if (A !== ASLI) return;
+  [A.folder, A.folderBaru] = [A.folder, A.folderBaru].map(d => (d || []).filter(x => x.id !== id));
+  if (folderKini() === id) location.replace('#/pengaturan/asli');
+  kabari('Folder dipindah ke Sampah Google Drive.');
+}
+function tanyaTujuan() {
+  const kini = folderKini(), tujuan = ASLI.folder.filter(f => f.id !== kini).concat(kini === 'tanpa' ? [] : { id: 'tanpa', name: 'Tanpa folder' });
+  if (!tujuan.length) throw new Galat('Belum ada folder tujuan. Buat dulu lewat Folder baru.');
+  $('asli-pindah-judul').textContent = 'Pindahkan ' + ASLI.pilih.size + ' foto ke';
+  isiUlang($('asli-tujuan'), tujuan.map(f => h('button', { type: 'button', class: 'menu-butir', onclick: () => { $('asli-pindah').close(); aksi($('asli-pindahkan'), () => pindahkanAsli(f.id)); } }, h('span', { style: 'min-width:0;overflow-wrap:anywhere' }, f.name))));
+  $('asli-pindah').showModal();
+}
+async function pindahkanAsli(ke) {
+  const A = ASLI, daftar = A.daftar.filter(x => A.pilih && A.pilih.has(x.id)), tuju = ke === 'tanpa' ? await folderAsli() : ke;
+  let n = 0;
+  try {
+    for (const x of daftar) {
+      $('asli-pindahkan').textContent = 'Memindahkan ' + (n + 1) + ' dari ' + daftar.length + '…';
+      const lama = (x.parents || []).filter(p => p !== tuju).join(',');
+      const r = await drive(API_DRIVE + '/' + x.id + '?' + new URLSearchParams(Object.assign({ addParents: tuju, fields: 'id,parents' }, lama && { removeParents: lama })), Object.assign({ method: 'PATCH' }, isiJson({})));
+      if (A !== ASLI) return;
+      x.parents = r.parents || [tuju]; n++; if (A.pilih) A.pilih.delete(x.id);
+    }
+  } catch (e) {
+    if (e instanceof Batal || A !== ASLI) throw e;
+    gambarDaftarAsli();
+    throw new Galat((n ? n + ' foto sudah dipindahkan, sisanya belum. ' : '') + (e instanceof Galat ? e.message : 'Coba lagi.'));
+  }
+  A.pilih = null; gambarDaftarAsli(); kabari(n + ' foto dipindahkan ke ' + namaFolder(ke) + '.');
 }
 async function hapusAsli() {
   const x = fotoKini && fotoKini.milik, A = ASLI;
@@ -5084,7 +5264,7 @@ async function hapusAsli() {
   diGudang('kecil', true, t => t.delete(S.uid + '|asli|' + x.id)).catch(() => {});
   if (A !== ASLI) return;
   if (x.url) URL.revokeObjectURL(x.url);
-  if (A.daftar) A.daftar = A.daftar.filter(y => y !== x);
+  A.baru = A.baru.filter(y => y.id !== x.id); if (A.daftar) A.daftar = A.daftar.filter(y => y !== x);
   if (fotoKini && fotoKini.milik === x) $('foto-lihat').close();
   gambarDaftarAsli(); kabari('Dipindah ke Sampah Google Drive.');
 }
@@ -5100,6 +5280,11 @@ function pasangAsli() {
   $('asli-pilih').onclick = () => $('asli-berkas').click();
   $('asli-berkas').onchange = e => { const b = Array.from(e.target.files); e.target.value = ''; if (b.length) pilihAsli(b); };
   tautanHapus($('foto-hapus'), hapusAsli);
+  $('asli-folder-baru').onclick = () => isianNamaFolder('baru'); $('asli-ganti-nama').onclick = () => isianNamaFolder('ganti'); $('asli-nama-batal').onclick = () => isianNamaFolder('');
+  saatKirim($('asli-nama-form'), simpanNamaFolder);
+  $('asli-pilih-foto').onclick = () => { ASLI.pilih = ASLI.pilih ? null : new Set(); gambarDaftarAsli(); };
+  $('asli-pindahkan').onclick = () => aksi(null, tanyaTujuan); $('asli-pindah-batal').onclick = () => $('asli-pindah').close();
+  $('asli-hapus-folder').onclick = e => aksi(e.currentTarget, hapusFolder);
   const sambung = () => { if (S.uid && !document.hidden && ASLI.antre.some(j => j.status === 'gagal') && !ASLI.jalan) ulangAsli(); };   // kembali dari aplikasi lain, atau sinyalnya ada lagi
   document.addEventListener('visibilitychange', sambung); window.addEventListener('online', sambung);
   window.addEventListener('beforeunload', e => { if (jumlahAsli()) { e.preventDefault(); e.returnValue = ''; } });
@@ -5348,7 +5533,8 @@ function gambarAktivitas() {
       adaIsi(a.note) && catatanRingkas(a.note, a.id, tanpaNama(a, agenda) ? '' : 'kecil'),
       fotoDari(a).length > 0 && h('div', {}, tombolFoto(fotoDari(a), a.name))),
       h('div', { class: 'aksi' }, !a.is_demo && tombolIkon('Edit detail ' + a.name, 'edit', () => bukaDetail(null, a)),
-        lekatDetail(a, S.hari) ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, () => hapusDetailLekat(a))) : tombolHapus('Hapus detail ' + a.name, async () => { await hapusBaris('activity_logs', a.id); if (adaIsi(a.bersama)) S.orang = null; tutupKembaran(a.id, true); gambar(); })));
+        lekatDetail(a, S.hari) ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, () => hapusDetailLekat(a)))
+          : bayarDari('act', a) ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, async () => { if (!await hapusBerbayar(bayarDari('act', a), a.name, () => hapusBaris('activity_logs', a.id))) return; if (adaIsi(a.bersama)) S.orang = null; tutupKembaran(a.id, true); gambar(); })) : tombolHapus('Hapus detail ' + a.name, async () => { await hapusBaris('activity_logs', a.id); if (adaIsi(a.bersama)) S.orang = null; tutupKembaran(a.id, true); gambar(); })));
   }
 }
 function segarkanAct() {
@@ -5389,7 +5575,7 @@ function catatanRingkas(teks, id, kelas) {
 }
 function kosongkanDetail() {
   ['act-name', 'act-start', 'act-end', 'act-note', 'act-bersama'].forEach(i => { $(i).value = ''; });
-  S.orangSemua = false; gambarOrang('act'); aturBagian(S.detail && S.detail.kunci, S.detail && S.detail.entri);
+  S.orangSemua = false; gambarOrang('act'); aturBagian(S.detail && S.detail.kunci, S.detail && S.detail.entri); aturBayar('act', null);
   tumbuhkan($('act-note')); tutupAlat('act-note');
   $('act-lewat').checked = false; aturFoto('act'); aturIkon('emosi', null);
   segarkanAct();
@@ -5408,7 +5594,7 @@ async function bukaDetail(kunci, a) {
     const x = menit(a.start_time), z = menit(a.end_time);
     if (x !== null && z !== null && z < x && a.duration_minutes === z - x + 1440) { segarkanAct(); $('act-lewat').checked = true; }
     $('act-note').value = a.note || ''; tumbuhkan($('act-note')); aturIkon('emosi', a.emosi); $('act-bersama').value = a.bersama || ''; gambarOrang('act');
-    segarkanAct(); aturFoto('act', fotoDari(a)); cocokkanDurasi(a);
+    segarkanAct(); aturFoto('act', fotoDari(a)); cocokkanDurasi(a); aturBayar('act', bayarDari('act', a));
     potretIsian('act');
   }
   if (!S.orang) muatOrang();
@@ -5490,6 +5676,9 @@ function pasangAktivitas() {
     }
     const jadi1 = !B ? 'Umum' : kapital(NAMA_CATAT[B.k]);
     if (L && (!B || B.k !== L.k) && !await tanyaDialog('Jadikan ' + jadi1 + '?', 'Catatannya hilang dari ' + { baca: 'Belajar di Jurnal, bersama jenis, halaman, dan link-nya.', hibur: 'Hiburan di Jurnal, bersama jenis, kesan, dan tempatnya.', or: 'Olahraga di Kesehatan, bersama jarak, denyut, dan isian olahraga lainnya.' }[L.k] + ' Detailnya tetap ada di Aktivitas.', 'Ya, jadikan ' + jadi1)) return;
+    const P = await siapBayar('act');
+    if (P === false) return;
+    const lunas = a => simpanBayar('act', P, ['activity_id', a.id], { log_date: a.log_date, time_label: jamDetail(a), note: B ? catatanBayar(B.k, B.isi) : a.name });
     const isi = { name: name || agenda, start_time: mulai, end_time: selesai, duration_minutes: durasiDetail(mulai, selesai, otomatis), note: rapikanDaftar($('act-note').value), ...kolomIkon(D.entri, 'emosi'), ...kolomBersama(D.entri) };
     if (B && B.k === 'or' && otomatis === null && B.isi.durasi_detik) isi.duration_minutes = menitDari(B.isi.durasi_detik);   // tanpa jam selesai, lamanya dari durasi olahraganya
     if (D.entri) {
@@ -5497,6 +5686,7 @@ function pasangAktivitas() {
       D.entri = S.hari.activity_logs.find(a => a.id === D.entri.id) || D.entri;
       aturFoto('act', fotoDari(D.entri));   // yang gagal di langkah berikutnya bisa diulang tanpa mengirim fotonya lagi
       await simpanBagian(D.entri, B);
+      await lunas(D.entri).catch(e => { throw galatBayar(e); });
       if ('bersama' in isi) muatOrang();
       const id = D.entri.id;
       hapusDraf('act'); resetAct(); tutupKembaran(id); gambar(); kabari('Perubahan tersimpan.');
@@ -5505,9 +5695,10 @@ function pasangAktivitas() {
     const K = kelompokDetail(S.tanggal, S.hari.tasks, S.hari.activity_logs, false), g = K.jadwal.concat(K.adhoc).find(x => x.kunci === D.kunci);
     if (!g) throw new Galat('Rencananya sudah tidak ada. Muat ulang data.');
     const jadi = await simpanDenganFoto('act', null, kolom => simpanBaris('activity_logs', null, Object.assign(isi, kolomRencana(g), { log_date: S.tanggal }, kolom)));
-    if (B) try { await simpanBagian(jadi, B); } catch (e) {   // detailnya sudah tersimpan: menyimpan lagi berarti melengkapinya, bukan menambah detail baru
+    let tahap = e => e;
+    try { if (B) await simpanBagian(jadi, B); tahap = galatBayar; await lunas(jadi); } catch (e) {   // detailnya sudah tersimpan: menyimpan lagi berarti melengkapinya, bukan menambah detail baru
       if (S.detail === D) { S.detail = { kunci: null, entri: jadi }; aturFoto('act', fotoDari(jadi)); $('act-submit-label').textContent = 'Simpan perubahan'; gambar(); }
-      throw e;
+      throw tahap(e);
     }
     if ('bersama' in isi) muatOrang();
     hapusDraf('act'); kosongkanDetail(); gambar(); kabari('Detail tersimpan. Bisa langsung tambah lagi.');   // form tetap terbuka untuk detail berikutnya
@@ -5547,7 +5738,7 @@ function pasangDaftarSederhana(o) {
   const aturTanggal = x => { $(o.kunci + '-form').classList.toggle('mengubah', !!x); const e = $(o.kunci + '-tgl'), boleh = !!x && !x.detail && !x.pindah_id; $(o.kunci + '-tgl-wrap').hidden = !boleh; e.max = x && x.log_date > hariIni() ? x.log_date : hariIni(); e.value = boleh ? x.log_date : ''; };
   const lipat = tutup => { if (!o.lipat) return; $(o.kunci + '-form').hidden = tutup; tombolLipat(o.kunci + '-tambah', !tutup, 'Tambah ' + o.lipat); $(o.kunci + '-cancel').hidden = false; if (!tutup && o.saatBuka) o.saatBuka(); };
   const kePangkal = letak => { if (o.lipat) $(o.kunci + '-kartu').scrollIntoView({ block: letak }); };
-  o.reset = () => { delete S.edit[o.kunci]; o.kosongkan(); aturTanggal(null); if (o.foto) aturFoto(o.kunci); $(o.kunci + '-submit-label').textContent = o.tambah; $(o.kunci + '-cancel').hidden = true; lipat(true); potretIsian(o.kunci); };
+  o.reset = () => { delete S.edit[o.kunci]; o.kosongkan(); aturBayar(o.kunci, null); aturTanggal(null); if (o.foto) aturFoto(o.kunci); $(o.kunci + '-submit-label').textContent = o.tambah; $(o.kunci + '-cancel').hidden = true; lipat(true); potretIsian(o.kunci); };
   const bolehGanti = () => bolehTinggal(o.kunci);
   $(o.kunci + '-cancel').onclick = async () => { if (!await bolehGanti()) return; o.reset(); kePangkal('nearest'); };
   if (o.lipat) $(o.kunci + '-tambah').onclick = async () => {
@@ -5574,19 +5765,39 @@ function pasangDaftarSederhana(o) {
   saatKirim($(o.kunci + '-form'), async () => {
     wajibTermuat(!S.edit[o.kunci]);
     if (o.siap) await o.siap();
-    const isi = o.baca(), lama = S.edit[o.kunci] || null, id = lama ? lama.id : null;
+    const isi = o.baca(), lama = S.edit[o.kunci] || null, id = lama ? lama.id : null, P = await siapBayar(o.kunci);
+    if (P === false) return;
     if (id === null) isi.log_date = S.tanggal;
     const pindah = lama && !$(o.kunci + '-tgl-wrap').hidden && $(o.kunci + '-tgl').value !== lama.log_date ? isi.log_date = bacaTanggal(o.kunci + '-tgl') : '';
     const simpan = kolom => lama && lama.detail ? simpanLewatDetail(o.tabel, lama, isi, kolom) : simpanBaris(o.tabel, id, Object.assign(isi, kolom));
-    await (o.foto ? simpanDenganFoto(o.kunci, lama, simpan) : simpan(null));
+    const jadi = await (o.foto ? simpanDenganFoto(o.kunci, lama, simpan) : simpan(null));
+    try {
+      if (lama && lama.detail) await simpanBayar(o.kunci, P, ['activity_id', jadi.id], { log_date: jadi.log_date, time_label: jamDetail(jadi), note: catatanBayar(o.kunci, isi, P) });
+      else if (o.kunci in BAYAR) await simpanBayar(o.kunci, P, [BAYAR[o.kunci][0], jadi.id], { log_date: jadi.log_date, time_label: jadi.time_label, note: catatanBayar(o.kunci, jadi, P) });
+    } catch (e) {
+      if (!(e instanceof Batal)) {
+        if (!lama || !lama.detail) S.edit[o.kunci] = jadi;
+        if (o.foto) aturFoto(o.kunci, fotoDari(jadi));
+        $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; aturTanggal(S.edit[o.kunci]); gambar(); tandaBelum(o.kunci);
+      }
+      throw galatBayar(e);
+    }
     o.reset(); if (lama && lama.detail) { tutupKembaran(lama.detail.id); if (lama.bersama !== isi.bersama) muatOrang(); } else if (isi.bersama) muatOrang();
     if (pindah && o.tabel === 'finance_logs') S.uangBulan = null;   // hari tujuannya di bulan yang sama ikut dibaca ulang
     gambar(); kePangkal('nearest'); kabari(id === null ? 'Tersimpan.' : pindah ? 'Dipindahkan ke ' + tglPanjang(pindah) + '.' : 'Perubahan tersimpan.');
   });
+  o.ubah = async x => { if (!await bolehGanti()) return; S.edit[o.kunci] = x; o.isi(x); aturBayar(o.kunci, bayarDari(o.kunci, x)); aturTanggal(x); if (o.foto) aturFoto(o.kunci, fotoDari(x)); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; lipat(false);
+    if (o.lipat) kePangkal('start'); else $(o.kunci + '-form').scrollIntoView({ block: 'center' }); };
+  const buang = async x => { await hapusBaris(o.tabel, x.id); if (S.edit[o.kunci] && S.edit[o.kunci].id === x.id) o.reset(); };
+  const tombolBuang = (x, judul) => {
+    const f = bayarDari(o.kunci, x), asal = o.kunci === 'fin' && asalUang(x);
+    if (x.detail) return tombolIkon('Hapus ' + judul, 'delete', e => aksi(e.currentTarget, () => hapusLewatDetail(x)));
+    if (f) return tombolIkon('Hapus ' + judul, 'delete', e => aksi(e.currentTarget, async () => { if (await hapusBerbayar(f, judul, () => buang(x))) gambar(); }));
+    return tombolHapus('Hapus ' + judul, async () => { await buang(x); gambar(); if (asal) kabari('Transaksinya dihapus. Catatannya di ' + NAMA_ASAL[asal] + ' tetap ada.'); });
+  };
   o.butir = (x, judul, sub, nilai, lagi) => barisHasil({ id: o.lipat && o.kunci + '-' + x.id, kiri: x.time_label || '–', judul, nilai, ket: [sub, lagi], contoh: x, refs: fotoDari(x), nama: judul, aksi: [
-      !x.is_demo && tombolIkon('Edit ' + judul, 'edit', async () => { if (!await bolehGanti()) return; S.edit[o.kunci] = x; o.isi(x); aturTanggal(x); if (o.foto) aturFoto(o.kunci, fotoDari(x)); potretIsian(o.kunci); $(o.kunci + '-submit-label').textContent = 'Simpan perubahan'; $(o.kunci + '-cancel').hidden = false; lipat(false);
-        if (o.lipat) kePangkal('start'); else $(o.kunci + '-form').scrollIntoView({ block: 'center' }); }),
-      x.detail ? tombolIkon('Hapus ' + judul, 'delete', e => aksi(e.currentTarget, () => hapusLewatDetail(x))) : tombolHapus('Hapus ' + judul, async () => { await hapusBaris(o.tabel, x.id); if (S.edit[o.kunci] && S.edit[o.kunci].id === x.id) o.reset(); gambar(); })] });
+      !x.is_demo && (o.kunci === 'fin' && asalUang(x) ? tombolIkon('Ubah ' + judul + ' di ' + NAMA_ASAL[asalUang(x)], 'edit', e => aksi(e.currentTarget, () => bukaAsal(x))) : tombolIkon('Edit ' + judul, 'edit', () => o.ubah(x))),
+      tombolBuang(x, judul)] });
   return o;
 }
 let air, makan, uang;
@@ -5624,8 +5835,10 @@ function pasangMakanan() {
     isi: x => { $('food-time').value = x.time_label || ''; $('food-cat').value = x.category; $('food-name').value = x.name; tumbuhkan($('food-name')); tutupAlat('food-name'); aturIkon('food', x.wajah); },
     baca: () => {
       if (!$('food-cat').value) throw salah('food-cat', 'Pilih kategorinya.');
+      if (bayar.food.buka) salinMenu();
       const nama = rapikanDaftar($('food-name').value);
-      if (!menuMakan(nama)) throw salah('food-name', 'Tulis apa yang dimakan atau diminum.');
+      if (nama.length > 1000) throw new Galat('Daftar menunya terlalu panjang. Pisahkan menjadi dua catatan.');
+      if (!menuMakan(nama)) throw salah(bayar.food.buka ? 'food-menu-0' : 'food-name', 'Tulis apa yang dimakan atau diminum.');
       return { time_label: S.edit.food ? bacaJam('food-time') : jamAtauKini('food-time'), category: $('food-cat').value, name: nama, ...kolomWajah(S.edit.food, 'food') };
     } });
   pasangAlat('food-name', ['titik']);
@@ -5651,7 +5864,7 @@ function gambarMakanan() {
   $('water-total').textContent = nyata(w).length ? angka(total) + ' ml' : 'Belum diisi';
   $('water-progress').style.width = Math.min(100, Math.round(total / target * 100)) + '%';
   isiUlang($('water-list'), daftarHasil(w.map(x => air.butir(x, angka(x.amount_ml) + ' ml')), 'Belum ada catatan air putih untuk tanggal ini.'));
-  isiUlang($('food-list'), daftarHasil(f.map(x => makan.butir(x, menuMakan(x.name), gabung(x.category, rasaMakan(x)))), 'Belum ada catatan makanan/minuman untuk tanggal ini.'));
+  isiUlang($('food-list'), daftarHasil(f.map(x => makan.butir(x, menuMakan(x.name), gabung(x.category, rasaMakan(x)), nilaiBayar('food', x))), 'Belum ada catatan makanan/minuman untuk tanggal ini.'));
 }
 
 /* Satu catatan per tanggal. Baris contoh ditampilkan terpisah, tidak pernah mengisi form. */
@@ -5792,8 +6005,9 @@ async function muatSehat() {
   S.memuatSehat = true; S.galatSehat = '';
   try {
     S.sehatBasi = false;
-    const isi = await Promise.all(TABEL_SEHAT.map(t => ambilSemua(t, null, null, false))), induk = await ambilInduk(isi[0]);
+    const isi = await Promise.all(TABEL_SEHAT.map(t => ambilSemua(t, null, null, false))), [induk, uang] = await Promise.all([ambilInduk(isi[0]), ambilBayarSehat()]);
     if (ep !== epok) return;
+    S.bayarSehat = uang;
     S.sehat = Object.fromEntries(TABEL_SEHAT.map((t, i) => [t, (i ? isi[i] : daftarCatat('or', Object.assign({ olahraga_logs: isi[0] }, induk))).sort(baruDulu)]));
   } catch (e) {
     if (ep !== epok || e instanceof Batal) return;
@@ -5887,7 +6101,7 @@ function bacaOr(k) {
 }
 /* Kedua form memakai pola yang sama: tersembunyi, dibuka lewat "+" atau pensil */
 function formSehat(k, labelBaru, isi) {
-  const tutup = () => { delete S.edit[k]; $(k + '-form').reset(); aturIkon(k, null); if (FOTO[k]) aturFoto(k); $(k + '-form').hidden = true; $(k + '-tambah').setAttribute('aria-expanded', 'false'); potretIsian(k); };
+  const tutup = () => { delete S.edit[k]; $(k + '-form').reset(); aturIkon(k, null); aturBayar(k, null); if (FOTO[k]) aturFoto(k); $(k + '-form').hidden = true; $(k + '-tambah').setAttribute('aria-expanded', 'false'); potretIsian(k); };
   const buka = async x => {
     if (!await bolehTinggal(k)) return;
     tutup();
@@ -5895,7 +6109,7 @@ function formSehat(k, labelBaru, isi) {
     $(k + '-tgl').value = x ? x.log_date : S.tanggal > hariIni() ? hariIni() : S.tanggal;
     $(k + '-tgl').max = hariIni();
     $(k + '-time').value = (x && x.time_label) || ''; $(k + '-note').value = (x && x.note) || '';
-    isi(x); aturIkon(k, x && x.wajah);
+    isi(x); aturIkon(k, x && x.wajah); aturBayar(k, bayarDari(k, x));
     if (FOTO[k]) aturFoto(k, fotoDari(x));
     potretIsian(k);
     $(k + '-submit-label').textContent = x ? 'Simpan perubahan' : labelBaru;
@@ -5905,7 +6119,17 @@ function formSehat(k, labelBaru, isi) {
   const batal = async () => { if (await bolehTinggal(k)) tutup(); };
   $(k + '-tambah').onclick = () => { if ($(k + '-form').hidden || S.edit[k]) buka(null); else batal(); };
   $(k + '-cancel').onclick = batal;
-  return { buka, tutup };
+  /* jadi = barisnya, atau detailnya bila dari agenda */
+  const lunas = async (P, lama, jadi, isi) => {
+    try {
+      const dari = lama && lama.detail;
+      await simpanBayar(k, P, dari ? ['activity_id', jadi.id] : [BAYAR[k][0], jadi.id], { log_date: jadi.log_date, time_label: dari ? lama.time_label : jadi.time_label, note: catatanBayar(k, isi) });
+    } catch (e) {
+      if (!(e instanceof Batal)) { if (!(lama && lama.detail)) S.edit[k] = jadi; aturFoto(k, fotoDari(jadi)); $(k + '-submit-label').textContent = 'Simpan perubahan'; gambar(); }
+      throw galatBayar(e);
+    }
+  };
+  return { buka, tutup, lunas };
 }
 let formOr, formCek;
 function pasangKesehatan() {
@@ -5923,11 +6147,14 @@ function pasangKesehatan() {
     const lama = S.edit.or, isi = { ...bacaOr('or'), note: $('or-note').value.trim() };
     if (!isi.wajah && !(lama && 'wajah' in lama)) delete isi.wajah;   // kolomnya ada setelah migrasi_wajah.sql
     if (!(lama && lama.detail)) Object.assign(isi, { log_date: bacaTanggal('or-tgl'), time_label: bacaJam('or-time') });
-    await simpanDenganFoto('or', lama, async kolom => {
+    const P = await siapBayar('or');
+    if (P === false) return;
+    const baris = await simpanDenganFoto('or', lama, async kolom => {
       if (!(lama && lama.detail)) return simpanSehat('olahraga_logs', lama, Object.assign(isi, kolom));
       const jadi = await simpanLewatDetail('olahraga_logs', lama, isi, kolom);
       S.sehatBasi = true; return jadi;
     });
+    await formOr.lunas(P, lama, baris, isi);
     formOr.tutup(); if (lama && lama.detail) tutupKembaran(lama.detail.id);
     gambar(); kabari(lama ? 'Perubahan tersimpan.' : 'Olahraga tersimpan.');
   });
@@ -5951,7 +6178,9 @@ function pasangKesehatan() {
     if (isi.sistolik && isi.sistolik <= isi.diastolik) throw salah(['cek-sis', 'cek-dia'], 'Tekanan darah atas harus lebih besar dari yang bawah.');
     // tinggi yang terisi sendiri belum berarti ada yang diperiksa
     if (![isi.gula, isi.kolesterol, isi.asam_urat, isi.sistolik, isi.berat_kg].some(Boolean) && !(isi.tinggi_cm && (lama || isi.tinggi_cm !== tinggiAkhir()))) throw new Galat('Isi minimal satu hasil cek.');
-    await simpanDenganFoto('cek', lama, kolom => simpanSehat('cek_kesehatan', lama, Object.assign(isi, kolom)));
+    const P = await siapBayar('cek');
+    if (P === false) return;
+    await formCek.lunas(P, lama, await simpanDenganFoto('cek', lama, kolom => simpanSehat('cek_kesehatan', lama, Object.assign(isi, kolom))), isi);
     formCek.tutup(); gambar(); kabari(lama ? 'Perubahan tersimpan.' : 'Hasil cek tersimpan.');
   });
 }
@@ -5981,9 +6210,10 @@ function gambarKesehatan() {
   const daftar = (k, tabel, kosong, nama, judul, baris, buka) => {
     const semua = D[tabel], dicari = S.sorot && S.sorot.k === k ? semua.findIndex(x => x.id === S.sorot.id) + 1 : 0;
     const n = S.banyak[k] = Math.max(S.banyak[k] || 5, dicari);
-    isiUlang($(k + '-list'), semua.length ? [daftarHasil(semua.slice(0, n).map(x => barisHasil({ id: k + '-' + x.id, ...(k === 'or' ? ringkasOr(x, baris(x)) : { judul: judul(x), ket: baris(x), refs: fotoDari(x) }), nama: nama(x),
+    isiUlang($(k + '-list'), semua.length ? [daftarHasil(semua.slice(0, n).map(x => barisHasil({ id: k + '-' + x.id, ...(k === 'or' ? ringkasOr(x, baris(x)) : { judul: judul(x), ket: baris(x), refs: fotoDari(x) }), nilai: nilaiBayar(k, x), nama: nama(x),
       kiri: [tglPendek(x.log_date), x.log_date.slice(0, 4) !== kini.slice(0, 4) && x.log_date.slice(0, 4), x.time_label], aksi: [tombolIkon('Edit ' + nama(x) + ', ' + tglPendek(x.log_date), 'edit', () => buka(x)),
-        x.detail ? tombolIkon('Hapus ' + nama(x) + ', ' + tglPendek(x.log_date), 'delete', e => aksi(e.currentTarget, () => hapusLewatDetail(x))) : tombolHapus('Hapus ' + nama(x) + ', ' + tglPendek(x.log_date), async () => { await hapusSehat(tabel, x); if (S.edit[k] && S.edit[k].id === x.id) (k === 'or' ? formOr : formCek).tutup(); gambar(); kabari('Catatan dihapus.'); })] }))),
+        x.detail ? tombolIkon('Hapus ' + nama(x) + ', ' + tglPendek(x.log_date), 'delete', e => aksi(e.currentTarget, () => hapusLewatDetail(x)))
+          : bayarDari(k, x) ? tombolIkon('Hapus ' + nama(x) + ', ' + tglPendek(x.log_date), 'delete', e => aksi(e.currentTarget, async () => { if (!await hapusBerbayar(bayarDari(k, x), nama(x), () => hapusSehat(tabel, x))) return; if (S.edit[k] && S.edit[k].id === x.id) (k === 'or' ? formOr : formCek).tutup(); gambar(); kabari('Catatan dihapus.'); })) : tombolHapus('Hapus ' + nama(x) + ', ' + tglPendek(x.log_date), async () => { await hapusSehat(tabel, x); if (S.edit[k] && S.edit[k].id === x.id) (k === 'or' ? formOr : formCek).tutup(); gambar(); kabari('Catatan dihapus.'); })] }))),
       semua.length > n && h('button', { type: 'button', class: 'tombol', onclick: () => { S.banyak[k] = n + 20; gambarKesehatan(); } }, 'Tampilkan lagi (' + (semua.length - n) + ')')] : kosongkan(kosong));
   };
   daftar('or', 'olahraga_logs', 'Belum ada olahraga yang dicatat. Ketuk + untuk menambah.', judulOlahraga, judulOlahraga,
@@ -6833,7 +7063,7 @@ function gambarKeuangan() {
   if (!S.hari) { isiUlang($('fin-list'), kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); return; }
   const semua = S.hari.finance_logs.slice().sort(urutJam(x => x.time_label));
   $('fin-list').classList.toggle('tanpa-jam', !semua.some(x => x.time_label));   // jamnya opsional: tanpa jam sama sekali, kolomnya hilang
-  isiUlang($('fin-list'), daftarHasil(semua.map(x => uang.butir(x, adaIsi(x.note) ? x.note : kategoriUang(x), gabung(x.tx_type, adaIsi(x.note) && kategoriUang(x), namaRek(x.rekening_id)),
+  isiUlang($('fin-list'), daftarHasil(semua.map(x => uang.butir(x, adaIsi(x.note) ? x.note : kategoriUang(x), gabung(x.tx_type, adaIsi(x.note) && kategoriUang(x), namaRek(x.rekening_id), asalUang(x) && 'dari ' + NAMA_ASAL[asalUang(x)]),
     h('span', { class: 'nilai ' + (x.tx_type === 'Masuk' ? 'hijau' : 'merah') }, (x.tx_type === 'Masuk' ? '+' : '-') + rupiah(x.amount)))), 'Belum ada transaksi untuk tanggal ini.'));
 }
 function gambarUangBulan() {
@@ -6896,6 +7126,7 @@ async function ambilRekening() {
     S.galatRek = e instanceof Galat ? e.message.replace(' Perubahan belum tersimpan.', '') : 'Rekening gagal dimuat.';
   }
   if (S.modul === 'keuangan') gambarKeuangan();
+  Object.keys(bayar).forEach(gambarDari);
   if (halaman()) gambarRekening();
 }
 /* Perpindahan terbaru beserta biaya adminnya, yang tersimpan sebagai transaksi di Keuangan */
@@ -6951,6 +7182,216 @@ function kolomRek(lama, jenis) {
   const id = $('fin-rek').value;
   if (!id && !(lama && !lama.rekening_id)) throw salah('fin-rek', jenis === 'Masuk' ? 'Pilih uangnya masuk ke mana.' : 'Pilih uangnya dari mana.');
   return { rekening_id: id ? Number(id) : null };
+}
+
+/* ---- Langsung bayar: pembayaran yang diisi bersama catatannya ----
+   Tersimpan sebagai satu transaksi Keluar di finance_logs, dengan kolom penunjuk ke catatan asalnya. Tidak ada jumlah yang disimpan di dua tempat:
+   jumlahnya hanya ada di transaksi itu, dan diubah dari catatan asalnya. Yang diisi di detail Aktivitas (juga Belajar, Hiburan, Olahraga dari agenda) menunjuk ke detailnya.
+   Harga per menu ada di kolom rincian: [{ nama, harga }]; harga null = tidak diisi. */
+const BAYAR = { food: ['food_id', 'Makan'], act: ['activity_id', ''], baca: ['bacaan_id', 'Belajar'], hibur: ['hiburan_id', 'Hiburan'], or: ['olahraga_id', 'Kesehatan'], cek: ['cek_id', 'Kesehatan'] };
+const TABEL_ASAL = { food_id: 'food_logs', activity_id: 'activity_logs', bacaan_id: 'bacaan_logs', hiburan_id: 'hiburan_logs', olahraga_id: 'olahraga_logs', cek_id: 'cek_kesehatan' };
+const NAMA_ASAL = { food_id: 'Makan', activity_id: 'Aktivitas', bacaan_id: 'Belajar', hiburan_id: 'Hiburan', olahraga_id: 'Olahraga', cek_id: 'Cek kesehatan' };
+const MAKS_MENU = 30;
+const bayar = {};   // per form: buka, lama = transaksi yang tersimpan, rek = rekening yang dipilih (null = ikuti yang terakhir dipakai)
+const asalUang = f => Object.keys(TABEL_ASAL).find(k => f[k]) || '';
+const kolomAsal = (k, x) => x.detail ? ['activity_id', x.detail.id] : [BAYAR[k][0], x.id];
+function bayarDari(k, x) {
+  if (!x || !BAYAR[k]) return null;
+  const [kolom, id] = kolomAsal(k, x);
+  return ((k === 'or' || k === 'cek' ? S.bayarSehat : S.hari && S.hari.finance_logs) || []).find(f => f[kolom] === id) || null;
+}
+const nilaiBayar = (k, x) => { const f = bayarDari(k, x); return f && h('span', { class: 'nilai kecil' }, rupiah(f.amount)); };
+
+/* Sebelum migrasi_bayar.sql dijalankan, "+ Bayar" tidak ditampilkan dan yang lain berjalan seperti biasa */
+async function periksaBayar() {
+  const s = S;
+  try { await panggil(() => sb.from('finance_logs').select('food_id,rincian').eq('user_id', S.uid).limit(1)); s.tanpaBayar = false; } catch (e) { s.tanpaBayar = true; }
+  if (S === s) Object.keys(bayar).forEach(tataBayar);
+}
+/* Pembayaran olahraga dan cek kesehatan dari tanggal mana pun, untuk halaman Kesehatan */
+const ambilBayarSehat = () => S.tanpaBayar ? [] : panggil(() => sb.from('finance_logs').select('*').eq('user_id', S.uid).or('olahraga_id.not.is.null,cek_id.not.is.null,activity_id.not.is.null').order('id', { ascending: false }).limit(1000)).catch(e => { if (e instanceof Batal) throw e; return []; });
+
+function pasangBayar() {
+  $$('[data-bayar]').forEach(w => {
+    const k = w.dataset.bayar, id = k + '-bayar', menu = k === 'food';
+    bayar[k] = { buka: false, lama: null, rek: null };
+    const jumlahnya = h('label', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Dibayar (Rp)'), h('input', { id: id + '-jumlah', class: 'isian', type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: 'mis. 25.000', oninput: e => { formatJumlah(e); ingatkanBayar(k); } }));
+    const kategori = k === 'act' && h('label', { id: id + '-kategori-wrap', class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Kategori'), h('select', { id: id + '-kategori', class: 'isian' }, h('option', { value: '' }, 'Pilih...'), KATEGORI_UANG.Keluar.map(n => h('option', { value: n }, n))));
+    w.append(
+      h('button', { id: id + '-tambah', type: 'button', class: 'tombol ringkas', style: 'align-self:flex-start;min-height:40px', 'aria-expanded': 'false', 'aria-controls': id + '-isi', onclick: () => aksi(null, () => bukaBayar(k)) }, '+ Bayar'),
+      h('div', { id: id + '-isi', class: 'tumpuk bayar', hidden: true },
+        menu ? [h('div', { class: 'tumpuk-xs' }, h('div', { class: 'menu-harga', 'aria-hidden': 'true' }, h('span', { class: 'label' }, 'Menu'), h('span', { class: 'label' }, 'Harga (Rp)')), h('div', { id: 'food-menu', class: 'tumpuk-sm' }),
+          h('button', { id: 'food-menu-tambah', type: 'button', class: 'tautan', style: 'align-self:flex-start;padding-left:0;min-height:40px', onclick: () => tambahMenu('', '', true) }, '+ Tambah menu')),
+          h('div', { class: 'antar garis-atas' }, h('span', {}, 'Total'), h('span', { id: 'food-bayar-total', class: 'nilai angka-utama', role: 'status' }))]
+          : kategori ? h('div', { id: id + '-dua' }, jumlahnya, kategori) : jumlahnya,
+        h('div', { id: id + '-dari', class: 'tumpuk-xs', hidden: true }, h('label', { class: 'tumpuk-xs' }, h('span', { class: 'label' }, 'Dari'), h('select', { id: id + '-rek', class: 'isian', onchange: e => { bayar[k].rek = e.target.value; ingatkanBayar(k); } }))),
+        h('p', { id: id + '-info', class: 'kecil merah', role: 'status', hidden: true }),
+        h('button', { id: id + '-tutup', type: 'button', class: 'tautan', style: 'align-self:flex-start;padding-left:0;min-height:40px;font-size:13px', onclick: () => tutupBayar(k) }, 'Tanpa bayar')));
+    tataBayar(k);
+  });
+}
+function tataBayar(k) {
+  const b = bayar[k], id = k + '-bayar';
+  document.querySelector('[data-bayar="' + k + '"]').hidden = S.tanpaBayar !== false && !b.lama;
+  $(id + '-tambah').hidden = b.buka; $(id + '-tambah').setAttribute('aria-expanded', String(b.buka)); $(id + '-isi').hidden = !b.buka;
+  if (k === 'food') $('food-nama-wrap').hidden = b.buka;
+  if (k === 'act') { const umum = !$('act-bagian-k').value; $('act-bayar-kategori-wrap').hidden = !umum; $('act-bayar-dua').className = umum ? 'dua' : ''; }   // Belajar, Hiburan, dan Olahraga sudah punya kategorinya
+}
+/* f = transaksi yang tersimpan untuk catatan yang sedang dibuka, atau null */
+function aturBayar(k, f) {
+  const b = bayar[k];
+  if (!b) return;
+  Object.assign(b, { buka: !!f, lama: f || null, rek: f ? String(f.rekening_id || '') : null });
+  if (k === 'food') isiMenu(f ? menuTersimpan(f) : []); else $(k + '-bayar-jumlah').value = f ? angka(f.amount) : '';
+  if (k === 'act') $('act-bayar-kategori').value = f && KATEGORI_UANG.Keluar.includes(f.kategori) ? f.kategori : '';
+  gambarDari(k); tataBayar(k);
+  if (f && (!S.rekening || S.rekBasi)) muatRekening();
+}
+async function bukaBayar(k) {
+  const b = bayar[k];
+  b.buka = true;
+  if (k === 'food') isiMenu(pisahMenu($('food-name').value).map(nama => ({ nama, harga: null })));
+  tataBayar(k); gambarDari(k);
+  const kosong = k === 'food' && $$('[data-menu]', $('food-menu')).find(e => !e.value);
+  (k === 'food' ? kosong || $$('[data-harga]', $('food-menu'))[0] : $(k + '-bayar-jumlah')).focus({ preventScroll: true });
+  $(k + '-bayar-isi').scrollIntoView({ block: 'nearest' });
+  if (!S.rekening && !S.tanpaRek || S.rekBasi) await muatRekening();
+}
+function tutupBayar(k) {
+  bayar[k].buka = false;
+  if (k === 'food') { salinMenu(); tumbuhkan($('food-name')); }
+  tataBayar(k);
+}
+
+/* ---- Harga per menu di Makan ---- */
+const tulisMenu = nama => nama.length > 1 ? nama.map(n => '• ' + n).join('\n') : nama[0] || '';
+/* Satu baris "Soto ayam, es teh" menjadi dua menu; "Kopi 1,5 liter" tidak ikut terpisah */
+function pisahMenu(teks) {
+  const b = String(teks || '').split('\n').map(x => uraiBaris(x).isi.trim()).filter(Boolean);
+  return b.length === 1 ? b[0].split(/[,;]\s+/).map(x => x.trim()).filter(Boolean) : b;
+}
+function menuTersimpan(f) {
+  const r = (Array.isArray(f.rincian) ? f.rincian : []).filter(x => x && adaIsi(x.nama)), teks = $('food-name').value;
+  if (r.length && tulisMenu(r.map(x => x.nama)) === teks) return r;
+  // nama makanannya diubah dari versi lama aplikasi: harganya dicocokkan lagi menurut nama
+  const sisa = r.slice(), menu = pisahMenu(teks).map(nama => { const i = sisa.findIndex(x => samaJudul(x.nama, nama)); return i < 0 ? { nama, harga: null } : { nama, harga: sisa.splice(i, 1)[0].harga }; });
+  if (!menu.some(x => x.harga) && menu.length) menu[0].harga = f.amount;
+  return menu;
+}
+const barisMenu = () => $$('.menu-harga', $('food-menu')).map(w => ({ nama: w.querySelector('[data-menu]'), harga: w.querySelector('[data-harga]') }));
+const menuTerisi = () => barisMenu().filter(x => adaIsi(x.nama.value) || adaIsi(x.harga.value));
+function salinMenu() { $('food-name').value = tulisMenu(barisMenu().map(x => satuBaris(x.nama.value)).filter(Boolean)); }
+function isiMenu(menu) { $('food-menu').replaceChildren(); (menu.length ? menu : [{ nama: '', harga: null }]).forEach(x => tambahMenu(x.nama, x.harga)); hitungMenu(); }
+function tambahMenu(nama, harga, fokus) {
+  const n = $('food-menu').children.length;
+  if (n >= MAKS_MENU) return kabari('Paling banyak ' + MAKS_MENU + ' menu dalam satu catatan.', 'galat');
+  const maju = e => {   // Enter pindah ke kotak berikutnya, bukan menyimpan
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const semua = $$('input', $('food-menu')), i = semua.indexOf(e.target);
+    if (semua[i + 1]) semua[i + 1].focus(); else if (adaIsi(semua[i - 1].value)) tambahMenu('', '', true);
+  };
+  const kotak = h('input', { id: 'food-menu-' + n, class: 'isian', type: 'text', maxlength: 200, autocomplete: 'off', placeholder: n ? '' : 'mis. Soto ayam', 'aria-label': 'Menu ' + (n + 1), 'data-menu': '', value: nama, onkeydown: maju, oninput: () => { salinMenu(); hitungMenu(); } });
+  $('food-menu').append(h('div', { class: 'menu-harga' }, kotak,
+    h('input', { id: 'food-harga-' + n, class: 'isian nilai', type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: 'opsional', 'aria-label': 'Harga menu ' + (n + 1), 'data-harga': '', value: harga ? angka(harga) : '', onkeydown: maju, oninput: e => { formatJumlah(e); hitungMenu(); } })));
+  if (fokus) kotak.focus();
+}
+const angkaKetik = teks => Number(String(teks).replace(/\D/g, '')) || 0;
+const totalKetik = k => k === 'food' ? jumlah(barisMenu(), x => angkaKetik(x.harga.value)) : angkaKetik($(k + '-bayar-jumlah').value);
+function hitungMenu() { $('food-bayar-total').textContent = rupiah(totalKetik('food')); ingatkanBayar('food'); }
+
+/* ---- "Dari" ---- */
+function gambarDari(k) {
+  const b = bayar[k], asli = b.lama && cariRek(b.lama.rekening_id), daftar = rekTampil().concat(asli && asli.sembunyi ? asli : []);
+  $(k + '-bayar-dari').hidden = !daftar.length;
+  pilihanRek($(k + '-bayar-rek'), daftar, b.rek === null ? rekTerakhir('Keluar') : b.rek, !b.lama ? 'Pilih...' : !b.lama.rekening_id && 'Tidak dicatat');
+  ingatkanBayar(k);
+}
+function ingatkanBayar(k) {
+  const b = bayar[k], r = cariRek($(k + '-bayar-rek').value), n = totalKetik(k), dulu = r && b.lama && String(b.lama.rekening_id) === String(r.id) ? b.lama.amount : 0, kurang = r && n > tersedia(r) + dulu;
+  $(k + '-bayar-info').hidden = !kurang; $(k + '-bayar-info').textContent = kurang ? kurangRek(r) : '';
+}
+
+/* Untuk isiForm: dibuka tanpa diisi belum dianggap perubahan, dan rekening yang terisi sendiri juga tidak */
+function tandaBayar(k) {
+  const b = bayar[k];
+  if (!b.buka) return '';
+  const isi = k === 'food' ? barisMenu().some(x => adaIsi(x.harga.value)) && menuTerisi().map(x => [x.nama.value.trim(), x.harga.value.trim()]) : $(k + '-bayar-jumlah').value.trim();
+  return isi ? JSON.stringify([isi, b.rek, k === 'act' && $('act-bayar-kategori').value]) : b.lama ? 'kosong' : '';
+}
+
+/* ---- Menyimpan ---- */
+/* Dipanggil sebelum catatannya disimpan. false = batal: pembayaran yang tersimpan tidak jadi dihapus. null = tanpa pembayaran. */
+async function siapBayar(k) {
+  const b = bayar[k];
+  if (!b) return null;
+  if (!b.buka) return !b.lama || await tanyaDialog('Hapus pembayarannya?', rupiah(b.lama.amount) + ' dihapus dari Keuangan. Catatannya tetap ada.', 'Ya, hapus pembayarannya') ? null : false;
+  await wajibRek();
+  let amount, rincian = null;
+  if (k === 'food') {
+    const baris = menuTerisi(), tanpaNama = baris.find(x => !adaIsi(x.nama.value));
+    if (tanpaNama) throw salah(tanpaNama.nama.id, 'Tulis nama menunya, atau kosongkan harganya.');
+    if (!baris.length) throw salah('food-menu-0', 'Tulis apa yang dimakan atau diminum.');
+    rincian = baris.map(x => ({ nama: satuBaris(x.nama.value), harga: adaIsi(x.harga.value) ? uangDi(x.harga.id) : null }));
+    amount = jumlah(rincian, x => x.harga);
+    if (!amount) throw salah(baris[0].harga.id, 'Isi harga minimal satu menu, atau ketuk "Tanpa bayar".');
+    if (amount > 1e10) throw new Galat('Jumlah melebihi Rp10 miliar. Periksa lagi angkanya.');
+  } else {
+    if (!adaIsi($(k + '-bayar-jumlah').value)) throw salah(k + '-bayar-jumlah', 'Isi jumlah yang dibayar, atau ketuk "Tanpa bayar".');
+    amount = uangDi(k + '-bayar-jumlah');
+  }
+  let kategori = BAYAR[k][1];
+  if (k === 'act') {
+    const bagian = $('act-bagian-k').value;
+    kategori = bagian ? BAYAR[bagian][1] : $('act-bayar-kategori').value;
+    if (!kategori) throw salah('act-bayar-kategori', 'Pilih kategori pembayarannya.');
+  }
+  const isi = { tx_type: 'Keluar', amount, kategori, rincian };
+  if (!$(k + '-bayar-dari').hidden) {
+    const id = $(k + '-bayar-rek').value;
+    if (!id && !(b.lama && !b.lama.rekening_id)) throw salah(k + '-bayar-rek', 'Pilih uangnya dari mana.');
+    isi.rekening_id = id ? Number(id) : null;
+  }
+  return isi;
+}
+/* asal = [kolom, id] catatan yang baru saja tersimpan. Dibaca dulu dari server, supaya menyimpan ulang sesudah sinyal putus tidak mencatat uangnya dua kali. */
+async function simpanBayar(k, P, asal, { log_date, time_label, note }) {
+  const b = bayar[k];
+  if (!b || !P && !b.lama) return;
+  const [ada] = await panggil(() => sb.from('finance_logs').select('*').eq('user_id', S.uid).eq(asal[0], asal[1]).limit(1));
+  if (P) await simpanBaris('finance_logs', ada ? ada.id : null, Object.assign({}, P, { log_date, time_label: time_label || null, note: satuBaris(note).slice(0, 300), [asal[0]]: asal[1] }));
+  else if (ada) await hapusBaris('finance_logs', ada.id);
+  if (ada && ada.log_date !== log_date) S.uangBulan = null;
+  if (S.modul !== 'keuangan') muatRekening();   // sisa saldo untuk peringatan berikutnya
+}
+/* Catatannya sudah tersimpan, uangnya belum: formnya tetap terbuka sebagai catatan itu, dan menyimpan lagi melengkapinya */
+const galatBayar = e => e instanceof Batal ? e : new Galat('Catatannya sudah tersimpan, tetapi pembayarannya belum. Ketuk Simpan lagi.' + (e instanceof Galat && !/tersambung/.test(e.message) ? ' (' + e.message + ')' : ''));
+const kecilAwal = x => x.slice(1) === x.slice(1).toLowerCase() ? x.charAt(0).toLowerCase() + x.slice(1) : x;
+const catatanBayar = (k, x, P) => k === 'food' ? (P && P.rincian || []).map((r, i) => (i ? kecilAwal(r.nama) : r.nama) + (r.harga ? ' ' + angka(r.harga) : '')).join(', ')
+  : k === 'cek' ? 'Cek kesehatan' : kapital(judulSalin(berjudul(k, x)));
+/* Jam detail; kalau kosong, jam agendanya */
+const jamDetail = a => lengkapi({ activity_id: a.id, log_date: a.log_date }, { activity_logs: [a], tasks: S.hari.tasks }).time_label;
+
+/* ---- Menghapus dan membuka asalnya ---- */
+/* Ditanya sekali: keduanya, atau catatannya saja. hapus = menghapus catatannya. */
+async function hapusBerbayar(f, nama, hapus, isi = '') {
+  const pilih = await tanyaDialog('Hapus ' + nama + '?', isi + 'Pembayarannya ' + rupiah(f.amount) + ' juga tercatat di Keuangan. Kalau hanya catatannya yang dihapus, uangnya tetap tercatat.', 'Ya, hapus keduanya', 'Hapus catatannya saja');
+  if (!pilih) return false;
+  if (pilih !== 'satu') await hapusBaris('finance_logs', f.id);
+  await hapus();
+  return true;
+}
+const HALAMAN_ASAL = { food_id: 'makanan', activity_id: 'aktivitas', bacaan_id: 'jurnal/bacaan', hiburan_id: 'jurnal/hiburan', olahraga_id: 'kesehatan', cek_id: 'kesehatan' };
+/* Dari Keuangan: jumlah, jam, dan rekeningnya diubah di catatan asalnya */
+async function bukaAsal(f) {
+  const kolom = asalUang(f), s = S;
+  await new Promise(ok => { window.addEventListener('hashchange', () => setTimeout(ok), { once: true }); location.hash = '#/' + HALAMAN_ASAL[kolom]; });
+  if (kolom === 'olahraga_id' || kolom === 'cek_id') for (let i = 0; i < 80 && S === s && (!S.sehat || S.memuatSehat) && !S.galatSehat; i++) await jeda(100);
+  if (S !== s || !S.hari) return;
+  const dari = kolom === 'olahraga_id' || kolom === 'cek_id' ? (S.sehat || {})[TABEL_ASAL[kolom]] || [] : kolom === 'bacaan_id' ? daftarCatat('baca', S.hari) : kolom === 'hiburan_id' ? daftarCatat('hibur', S.hari) : S.hari[TABEL_ASAL[kolom]];
+  const x = dari.find(y => y.id === f[kolom]);
+  if (!x) return kabari('Catatan asalnya tidak ditemukan. Muat ulang data lalu coba lagi.', 'galat');
+  await (kolom === 'food_id' ? makan.ubah(x) : kolom === 'activity_id' ? bukaDetail(null, x) : kolom === 'bacaan_id' ? catatBaca.ubah(x) : kolom === 'hiburan_id' ? catatHibur.ubah(x) : (kolom === 'cek_id' ? formCek : formOr).buka(x));
 }
 
 /* ---- Halaman Rekening ---- */
@@ -7196,16 +7637,18 @@ function tutupKembaran(idDetail, hapus) {
   if (S.detail && S.detail.entri && S.detail.entri.id === idDetail && (hapus || !isianTertunda(ISIAN.filter(x => x[0] === 'act')).length)) resetAct();
 }
 async function hapusLewatDetail(x) {
-  if (!await tanyaDialog('Hapus ' + x.judul + '?', 'Detailnya di Aktivitas ikut terhapus, termasuk catatan dan fotonya. Tidak bisa dikembalikan.')) return;
-  await hapusBaris('activity_logs', x.detail.id);
+  const isi = 'Detailnya di Aktivitas ikut terhapus, termasuk catatan dan fotonya. ', f = bayarDari(x.durasi_detik !== undefined ? 'or' : 'baca', x), hapus = () => hapusBaris('activity_logs', x.detail.id);
+  if (f) { if (!await hapusBerbayar(f, x.judul, hapus, isi)) return; }
+  else { if (!await tanyaDialog('Hapus ' + x.judul + '?', isi + 'Tidak bisa dikembalikan.')) return; await hapus(); }
   if (S.sehat) S.sehat.olahraga_logs = S.sehat.olahraga_logs.filter(y => y.activity_id !== x.detail.id);
   tutupKembaran(x.detail.id, true); gambar(); kabari('Catatan dan detailnya dihapus.');
 }
 /* Arah sebaliknya, dari Aktivitas */
 async function hapusDetailLekat(a) {
   const L = lekatDetail(a, S.hari);
-  if (!await tanyaDialog('Hapus ' + a.name + '?', 'Catatannya di ' + TEMPAT_CATAT[L.k] + ' ikut terhapus, bersama cerita dan fotonya. Tidak bisa dikembalikan.')) return;
-  await hapusBaris('activity_logs', a.id);
+  const isi = 'Catatannya di ' + TEMPAT_CATAT[L.k] + ' ikut terhapus, bersama cerita dan fotonya. ', f = bayarDari('act', a), hapus = () => hapusBaris('activity_logs', a.id);
+  if (f) { if (!await hapusBerbayar(f, a.name, hapus, isi)) return; }
+  else { if (!await tanyaDialog('Hapus ' + a.name + '?', isi + 'Tidak bisa dikembalikan.')) return; await hapus(); }
   if (adaIsi(a.bersama)) S.orang = null;
   tutupKembaran(a.id, true); gambar(); kabari('Detail dan catatannya dihapus.');
 }
@@ -7355,7 +7798,7 @@ function gambarCatat(k) {
   wadah.hidden = !!S.hari && !S.hari[TABEL_CATAT[k]].length;   // belum ada catatan: cukup judul dan "+"
   if (!S.hari) { isiUlang(wadah, kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); return; }
   isiUlang(wadah, daftarHasil(daftarCatat(k, S.hari).sort((a, b) => urutJam(x => x.time_label)(a, b) || a.id - b.id)
-    .map(x => o.butir(x, x.judul, gabung(HASIL_CATAT[k](x), x.detail && (x.agenda ? 'dari agenda' : 'dari Aktivitas')), null, (adaIsi(x.note) || x.link) && h('div', {}, adaIsi(x.note) && catatanRingkas(x.note, k + x.id, 'kecil'), bukaLink(x))))));
+    .map(x => o.butir(x, x.judul, gabung(HASIL_CATAT[k](x), x.detail && (x.agenda ? 'dari agenda' : 'dari Aktivitas')), nilaiBayar(k, x), (adaIsi(x.note) || x.link) && h('div', {}, adaIsi(x.note) && catatanRingkas(x.note, k + x.id, 'kecil'), bukaLink(x))))));
   if (S.sorot && S.sorot.k === k) {   // dibuka dari Cari, atau kembali ke isian yang belum disimpan
     const el = k + '-' + S.sorot.id;
     S.sorot = null;
@@ -7394,6 +7837,7 @@ function aturBagian(kunci, a) {
 function pilihBagian(k) {
   $('act-bagian-k').value = k; aturKeping('act-modul', k);
   $('act-name-wrap').hidden = !!k; $('act-baca-isi').hidden = k !== 'baca'; $('act-hibur-isi').hidden = k !== 'hibur'; $('act-or-isi').hidden = k !== 'or';
+  tataBayar('act');
 }
 function gantiBagian(k) {
   const dari = $('act-bagian-k').value, asal = kotakNama(dari), tuju = kotakNama(k);
@@ -8230,6 +8674,7 @@ async function susunArsip() {
   data.finance_logs.forEach(x => { if (x.rekening_id && !rek.has(x.rekening_id)) x.rekening_id = null; if (x.pindah_id && !pindah.has(x.pindah_id)) x.pindah_id = null; });
   const detail = new Set(data.activity_logs.map(x => x.id));
   Object.values(TABEL_CATAT).forEach(t => data[t].forEach(x => { if (x.activity_id && !detail.has(x.activity_id)) x.activity_id = null; }));
+  Object.entries(TABEL_ASAL).forEach(([k, t]) => { const ada = new Set(data[t].map(x => x.id)); data.finance_logs.forEach(x => { if (x[k] && !ada.has(x[k])) x[k] = null; }); });
   // catatan yang hanya berisi foto tidak ikut, karena fotonya memang tidak diarsipkan
   const kegiatan = new Set(data.tasks.map(t => t.id)), jadwal = new Set(data.fixed_tasks.map(b => b.id));
   data.foto_catatan = (await ambilSehat('foto_catatan')).filter(x => adaIsi(teksCatatan(x)));
@@ -8598,7 +9043,7 @@ function pasangGerbang() {
    12. MULAI
    ============================================================ */
 pasangIkon(); pasangKerangka();
-pasangFoto(); pasangCadangan();
+pasangBayar(); pasangFoto(); pasangCadangan(); pasangBelum();
 pasangSalah(); pasangTugas(); pasangAktivitas(); pasangMakanan(); pasangTidur(); pasangKesehatan(); pasangIbadah(); pasangJurnal(); pasangDraf(); pasangBaca(); pasangKeuangan(); pasangRekening();
 pasangRingkasan(); pasangPengaturan(); pasangGerbang();
 resetSemuaForm();
