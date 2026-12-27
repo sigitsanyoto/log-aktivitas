@@ -367,7 +367,19 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .rencana { display: flex; flex-direction: column; gap: var(--sm); }
 .rencana.contoh { opacity: .75; }
 .daftar-detail { display: flex; flex-direction: column; border-left: 2px solid var(--high); padding-left: var(--md); }
-.detail { display: flex; align-items: flex-start; gap: var(--sm); padding: 6px 0; overflow-wrap: anywhere; }
+.detail { overflow-wrap: anywhere; }
+.detail > .agenda-kepala { align-items: flex-start; gap: var(--sm); padding: 10px 0; }
+.detail .agenda-nama { flex: 1; min-width: 0; line-height: 24px; }
+.detail .agenda-nama > span { display: block; }
+.detail .panah { pointer-events: none; flex: none; display: grid; place-items: center; height: 24px; color: var(--outline); }
+.detail .panah .ik { width: 20px; height: 20px; transform: rotate(90deg); transition: transform 120ms ease-out; }
+.agenda-nama[aria-expanded="true"] + .panah .ik { transform: rotate(-90deg); }
+/* Detail tanpa judul: baris pertama catatannya jadi judul, dan seluruhnya tampil di tempat yang sama saat dibuka */
+.detail .agenda-nama > .satu-baris { display: -webkit-box; }
+.agenda-nama[aria-expanded="true"] > .satu-baris, .agenda-nama[aria-expanded="false"] > .penuh { display: none !important; }
+.detail > .laci { display: flex; flex-direction: column; margin-top: -8px; padding-bottom: 6px; }
+.detail > .laci[hidden] { display: none; }
+.detail .isi-detail { white-space: pre-line; }
 .detail + .detail { border-top: 1px solid var(--high); }
 
 /* Foto */
@@ -765,7 +777,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
   <main data-modul="tugas" class="tumpuk-lg" hidden>
     <section class="tumpuk-sm">
       <div class="antar">
-        <div style="min-width:0"><h2 id="tugas-judul" class="judul" data-hari="Rencana">Rencana hari ini</h2><p id="jadwal-count" class="kecil"></p></div>
+        <div style="min-width:0"><h2 id="tugas-judul" class="judul" data-hari="Rencana">Rencana hari ini</h2><p id="jadwal-count" class="kecil"></p><p id="petunjuk-tugas" class="kecil" hidden>Ketuk judul untuk melihat isinya</p></div>
         <div class="baris" style="gap:4px;flex:none">
         <div id="tambah-menu-wadah" class="wadah-menu">
           <button id="tugas-ke-form" type="button" class="tombol-ikon" aria-label="Tambah kegiatan atau catatan" aria-expanded="false" aria-controls="tambah-menu"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg></button>
@@ -852,6 +864,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
     <div class="tumpuk-xs">
       <h2 class="judul" data-hari="Aktivitas">Aktivitas hari ini</h2>
       <p class="kecil">Tulis apa saja yang dikerjakan di bawah rencananya. Yang tidak perlu detail, biarkan kosong.</p>
+      <p id="petunjuk-aktivitas" class="kecil" hidden>Ketuk judul untuk melihat isinya</p>
     </div>
     <div id="act-list" class="tumpuk-lg" data-dinamis></div>
     <div id="act-parkir" hidden>
@@ -3251,8 +3264,17 @@ function tataLaci() {
     el.querySelector('.laci').hidden = !buka; el.querySelector('.agenda-nama').setAttribute('aria-expanded', String(buka));
   });
 }
+const KUNCI_PETUNJUK = 'log-aktivitas-petunjuk', sudahKetuk = new Set();
+try { JSON.parse(localStorage.getItem(KUNCI_PETUNJUK) || '[]').forEach(k => sudahKetuk.add(k)); } catch (e) { /* abaikan */ }
+const tataPetunjuk = (k, daftar) => { $('petunjuk-' + k).hidden = sudahKetuk.has(k) || !daftar.querySelector('[data-laci]'); };
+function catatKetuk(k) {
+  if (sudahKetuk.has(k)) return;
+  sudahKetuk.add(k); $('petunjuk-' + k).hidden = true;
+  try { localStorage.setItem(KUNCI_PETUNJUK, JSON.stringify([...sudahKetuk])); } catch (e) { /* tidak bisa dicatat: hilang sampai aplikasi dibuka lagi */ }
+}
 function ketukNama(el) {
   const atas = el.getBoundingClientRect().top;
+  if (el.closest('#jadwal-list')) catatKetuk('tugas'); else if (el.closest('#act-list')) catatKetuk('aktivitas');
   laciBuka = laciBuka === el.dataset.laci ? '' : el.dataset.laci;
   tataLaci();
   window.scrollBy(0, el.getBoundingClientRect().top - atas);   // laci di atasnya tertutup: baris yang diketuk tetap di tempatnya
@@ -3326,7 +3348,7 @@ function gambarTugas() {
     const X = S.galatHari && salinan && S.tanggal >= salinan.dari && S.tanggal <= salinan.sampai ? isiSalinan(salinan, S.tanggal) : null;   // gagal dimuat: dibaca dari salinan di HP
     isiUlang(elJ, X ? [h('p', { class: 'kecil dari-salinan' }, 'Dari salinan di HP, data terakhir ' + waktuSalinan(salinan.waktu) + '. Hanya bisa dibaca.'), X.rencana] : kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…'));
     $('jadwal-libur').hidden = true; isiUlang($('jadwal-lepas'), []); isiUlang($('foto-list'), X ? X.catatan : []);
-    $('jadwal-count').textContent = X ? X.hitung : '…';
+    $('jadwal-count').textContent = X ? X.hitung : '…'; $('petunjuk-tugas').hidden = true;
     return;
   }
   const { tasks, activity_logs: entri } = S.hari;
@@ -3350,6 +3372,7 @@ function gambarTugas() {
     !tampil.length && semua.length > 0 && kosongkan(lepas.length ? 'Tidak ada lagi rencana yang belum selesai.' : 'Semua rencana tanggal ini sudah selesai.'),
     !semua.length && jadwal.length > 0 && kosongkan('Semua jadwal dilepas dari tanggal ini.'),
     !jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan/jadwal' }, 'Susun jadwal ideal'), '.'));
+  tataPetunjuk('tugas', elJ);
 
   // sekali ketuk melepas semua yang belum dicentang; bisa dikembalikan dari baris "dilepas" di bawah daftar
   const libur = $('jadwal-libur');
@@ -5538,7 +5561,7 @@ let formDetail = null;
 function gambarAktivitas() {
   parkirDetail();
   const wadah = $('act-list');
-  if (!S.hari) { isiUlang(wadah, kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); return; }
+  if (!S.hari) { isiUlang(wadah, kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); $('petunjuk-aktivitas').hidden = true; return; }
   const K = kelompokDetail(S.tanggal, S.hari.tasks, S.hari.activity_logs, true), D = S.detail;
   // jadwal yang dilepas tidak ditampilkan, kecuali sudah punya detail
   const jadwal = K.jadwal.filter(g => !dilewati(g.tugas) || g.entri.length);
@@ -5550,6 +5573,7 @@ function gambarAktivitas() {
       !semua.length && K.jadwal.length > 0 && kosongkan('Semua jadwal dilepas dari tanggal ini.'),
       !K.jadwal.length && h('p', { class: 'kosong' }, 'Belum ada jadwal untuk ' + HARI[hariKe(S.tanggal)] + '. ', h('a', { href: '#/pengaturan/jadwal' }, 'Susun jadwal ideal'), '.')),
     K.lepas.length > 0 && bagian('Tanpa rencana', [h('p', { class: 'kecil' }, 'Aktivitas yang tidak terhubung ke rencana mana pun.'), h('div', { class: 'daftar-detail' }, K.lepas.map(a => detail(a)))]));
+  tataPetunjuk('aktivitas', wadah);
   aturAmbil();
   if (D) {
     const slot = wadah.querySelector('[data-slot]');
@@ -5569,13 +5593,19 @@ function gambarAktivitas() {
   }
   function detail(a, agenda) {
     if (D && D.entri && D.entri.id === a.id) return h('div', { 'data-slot': '' });
-    // hanya judul, cerita, dan foto; jam, durasi, emosi, pemicu, dan "Bersama siapa" tetap ada di isiannya, di Momen, dan di Analisa
-    return h('div', { class: 'detail' }, h('div', { class: 'isi-butir' }, !tanpaNama(a, agenda) && h('span', {}, a.name),
-      adaIsi(a.note) && catatanRingkas(a.note, a.id, tanpaNama(a, agenda) ? '' : 'kecil'),
-      fotoDari(a).length > 0 && h('div', {}, tombolFoto(fotoDari(a), a.name))),
+    // hanya judulnya; cerita, foto, pensil, dan tempat sampah muncul saat diketuk, satu detail saja setiap kali.
+    // Jam, durasi, emosi, pemicu, dan "Bersama siapa" tetap ada di isiannya, di Momen, dan di Analisa.
+    const kunci = 'd' + a.id, buka = laciBuka === kunci, polos = tanpaNama(a, agenda), foto = fotoDari(a), cerita = adaIsi(a.note) && a.note.trim();
+    const tulisan = cerita && (adaDaftar(cerita) ? teksBerdaftar(cerita) : cerita);
+    const nama = pembukaLaci('Detail ' + (polos ? cerita.split('\n')[0] : a.name), polos ? [h('span', { class: 'satu-baris' }, cerita.split('\n')[0]), h('span', { class: 'isi-detail penuh' }, tulisan)] : a.name);
+    nama.setAttribute('aria-expanded', String(buka));
+    return h('div', { class: 'detail', 'data-laci': kunci },
+      h('div', { class: 'agenda-kepala' }, nama, h('span', { class: 'panah', 'aria-hidden': 'true' }, ikon('chevron_right'))),
+      h('div', { class: 'laci', hidden: !buka }, !polos && tulisan && h('div', { class: 'kecil isi-detail' }, tulisan),
+      foto.length > 0 && h('div', {}, tombolFoto(foto, a.name)),
       h('div', { class: 'aksi' }, !a.is_demo && tombolIkon('Edit detail ' + a.name, 'edit', () => bukaDetail(null, a)),
         lekatDetail(a, S.hari) ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, () => hapusDetailLekat(a)))
-          : bayarDari('act', a) ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, async () => { if (!await hapusBerbayar(bayarDari('act', a), a.name, () => hapusBaris('activity_logs', a.id))) return; if (adaIsi(a.bersama)) S.orang = null; tutupKembaran(a.id, true); gambar(); })) : tombolHapus('Hapus detail ' + a.name, async () => { await hapusBaris('activity_logs', a.id); if (adaIsi(a.bersama)) S.orang = null; tutupKembaran(a.id, true); gambar(); })));
+          : bayarDari('act', a) ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, async () => { if (!await hapusBerbayar(bayarDari('act', a), a.name, () => hapusBaris('activity_logs', a.id))) return; if (adaIsi(a.bersama)) S.orang = null; tutupKembaran(a.id, true); gambar(); })) : tombolHapus('Hapus detail ' + a.name, async () => { await hapusBaris('activity_logs', a.id); if (adaIsi(a.bersama)) S.orang = null; tutupKembaran(a.id, true); gambar(); }))));
   }
 }
 function segarkanAct() {
@@ -8563,7 +8593,7 @@ async function gambarCari() {
     const kas = hasil.filter(r => r.modul === 'keuangan').map(r => r.x);
     isiUlang($('search-count'), hasil.length + ' hasil', [['Masuk', 'hijau'], ['Keluar', 'merah']].map(([jenis, warna]) => kas.some(x => x.tx_type === jenis) && [' · ', h('span', { class: 'nilai ' + warna }, jenis + ' ' + rupiah(totalUang(kas, jenis)))]));
     if (!hasil.length) return [kosongkan('Tidak ada catatan yang cocok pada rentang ini.')];
-    return [hasil.slice(0, S.cariTampil).map(r => h('button', { type: 'button', class: 'metrik', onclick: () => { S.sorot = r.ke === 'kesehatan' || ['foto', 'baca', 'hibur'].includes(r.modul) ? { k: r.modul, id: r.x.id } : null; bukaTanggal(r.iso, r.ke); } },
+    return [hasil.slice(0, S.cariTampil).map(r => h('button', { type: 'button', class: 'metrik', onclick: () => { S.sorot = r.ke === 'kesehatan' || ['foto', 'baca', 'hibur'].includes(r.modul) ? { k: r.modul, id: r.x.id } : null; if (r.modul === 'aktivitas') laciBuka = 'd' + r.x.id; bukaTanggal(r.iso, r.ke); } },
       h('span', { class: 'judul-baris' }, r.judul.length > 120 ? r.judul.slice(0, 120) + '…' : r.judul),
       h('span', { class: 'kecil' }, gabung(tglPanjang(r.iso), MODUL_CARI.find(m => m[0] === r.modul)[1], r.sub)))),
       hasil.length > S.cariTampil && h('button', { type: 'button', class: 'tombol', onclick: () => { S.cariTampil += 40; gambarCari(); } }, 'Tampilkan lagi (' + (hasil.length - S.cariTampil) + ')')];
