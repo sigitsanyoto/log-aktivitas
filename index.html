@@ -265,6 +265,10 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .menu-butir { display: flex; align-items: center; width: 100%; min-height: 44px; padding: var(--sm); border-radius: var(--r); font: 400 15px/20px var(--teks); color: var(--on-surface); text-align: left; text-decoration: none; }
 .menu-butir:hover { background: var(--low); }
 
+.menu.kiri { left: 0; right: auto; }
+.menu.naik { top: auto; bottom: calc(100% + 4px); }
+.menu-butir.berbatas { margin-top: 4px; border-top: 1px solid var(--high); border-top-left-radius: 0; border-top-right-radius: 0; }
+
 /* Daftar menu di Profil & pengaturan */
 .daftar-menu { background: var(--lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-lg); overflow: hidden; }
 .daftar-menu > * + * { border-top: 1px solid var(--high); }
@@ -399,11 +403,19 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .foto-lembar > * { margin: auto; }
 .foto-lembar img { display: block; max-width: 100%; max-height: 100%; cursor: zoom-in; }
 .foto-lembar img.besar { max-width: none; max-height: none; width: 250%; flex: none; cursor: zoom-out; }
+#foto-bawah:has(+ #foto-nomor:not([hidden])) { padding-bottom: var(--sm); }
+.foto-lembar img.sementara { width: 100%; height: 100%; object-fit: contain; cursor: default; }
+.foto-lembar { position: relative; }
+.foto-tunggu { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 4px 12px; border-radius: 99px; background: rgba(27, 27, 30, .7); color: #fff; font: 400 13px/20px var(--teks); }
 #foto-nomor { flex: none; padding: var(--sm) var(--lg) max(var(--sm), env(safe-area-inset-bottom)); border-top: 1px solid var(--outline-variant); }
 #foto-nomor button:disabled { cursor: default; opacity: .35; }
 .foto-deret { display: flex; flex-wrap: wrap; gap: 12px; }
 .foto-petak { position: relative; width: 72px; display: flex; flex-direction: column; gap: 2px; }
 .foto-petak .kecil { line-height: 16px; text-align: center; }
+.foto-tambah { width: 72px; height: 72px; padding: 0; display: grid; place-items: center; border: 1px dashed var(--outline); border-radius: var(--r); background: none; color: var(--primary); }
+.foto-tambah .ik { width: 26px; height: 26px; }
+.foto-deret .menu { width: 200px; }
+.foto-deret .wadah-menu .foto-ambil:not(.foto-tambah) { gap: 12px; }
 .foto-lepas { position: absolute; top: -10px; right: -10px; width: 36px; height: 36px; display: grid; place-items: center; }
 .foto-lepas span { width: 22px; height: 22px; border-radius: 50%; background: var(--on-surface); color: #fff; font: 400 15px/21px var(--teks); text-align: center; }
 #menu-nama { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -417,12 +429,15 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .bayar-dua > .penuh { grid-column: 1 / -1; }
 /* Isian tambahan di balik ikon bernama kecil: garis tebal = terbuka, biru = sudah terisi */
 .ikon-isian { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
-.ikon-isian button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 0; border: 1px solid var(--outline-variant); border-radius: var(--r-md); background: var(--lowest); color: var(--on-surface); font: 400 13px/17px var(--teks); }
+.ikon-isian > .wadah-menu { display: grid; min-width: 0; }
+.ikon-isian .menu-butir > .ik:last-child { width: 18px; height: 18px; margin-left: auto; color: var(--outline); }
+#act-isi { color: var(--primary); border-color: var(--primary); }
+.ikon-isian button:not(.menu-butir) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 0; border: 1px solid var(--outline-variant); border-radius: var(--r-md); background: var(--lowest); color: var(--on-surface); font: 400 13px/17px var(--teks); }
 .ikon-isian .ik { width: 22px; height: 22px; }
-.ikon-isian :is([aria-expanded="true"], [aria-pressed="true"]) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
-.ikon-isian .terisi { border-color: var(--adhoc); color: var(--adhoc); }
+.ikon-isian :is([aria-expanded="true"], [aria-pressed="true"]):not(.menu-butir) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.ikon-isian .terisi:not(.menu-butir) { border-color: var(--adhoc); color: var(--adhoc); }
 .ikon-isian .redup > * { opacity: .45; }   /* Struk, selama belum ada yang dibayar */
-.ikon-isian .terisi:is([aria-expanded="true"], [aria-pressed="true"]) { box-shadow: inset 0 0 0 1px var(--adhoc); }
+.ikon-isian .terisi:is([aria-expanded="true"], [aria-pressed="true"]):not(.menu-butir) { box-shadow: inset 0 0 0 1px var(--adhoc); }
 [data-panel$=":foto"] > [data-foto] > .label { display: none; }
 [data-panel$=":struk"]:not([hidden]) + [data-panel$=":foto"] > [data-foto] > .label { display: block; }   /* supaya tidak tertukar dengan struknya */
 /* Isi satu detail Aktivitas: tiap bagian terlipat jadi satu baris */
@@ -445,7 +460,7 @@ input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-colo
 .ikon-grup[data-enam] { --kolom: 6; column-gap: 0; }
 @media (max-width: 399px) { .ikon-grup[data-enam] .ikon-pilih { font-size: 11.5px; } .ikon-grup[data-enam] .ikon-pilih > span:first-child { width: 40px; height: 40px; } }
 @media (max-width: 359px) { .ikon-grup[data-enam] { --kolom: 3; } .bagian > .tumpuk, .bagian > [data-bayar] > .tumpuk { padding-inline: var(--sm); } }
-@media (max-width: 374px) { .ikon-isian { gap: 4px; } .ikon-isian button { font-size: 11.5px; } .ikon-isian.sempit button { font-size: 10.5px; letter-spacing: -.2px; } .ikon-isian[data-ikon-isian="or"] { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 374px) { .ikon-isian { gap: 4px; } .ikon-isian button:not(.menu-butir) { font-size: 11.5px; } .ikon-isian.sempit button { font-size: 10.5px; letter-spacing: -.2px; } .ikon-isian[data-ikon-isian="or"] { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 339px) { #act-form { padding-inline: 10px; } }
 .ikon-grup[data-nama-di] .ikon-pilih { position: relative; }
 .menu-harga .isian.nilai { text-align: right; font-variant-numeric: tabular-nums; }
@@ -905,9 +920,6 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
           <div class="tumbuh" style="--tinggi:96px"><textarea id="act-note" class="isian" maxlength="20000" placeholder="Ceritakan apa saja: jalannya, hasilnya, atau yang kamu rasakan"></textarea></div>
           <button id="act-ambil" type="button" class="tombol ringkas" style="align-self:flex-start;min-height:40px;margin-top:4px" hidden>Ambil dari Persiapan</button></div>
         <div class="tumpuk-xs"><span class="label">Emosi (opsional)</span><div data-ikon-pilih="emosi" data-enam></div></div>
-        <div class="tumpuk-xs"><span class="label">Isinya apa saja? Boleh lebih dari satu</span>
-          <div class="ikon-isian sempit" role="group" aria-label="Isinya apa saja"><button type="button" data-kelompok="food"><svg class="ik" aria-hidden="true"><use href="#i-restaurant"/></svg><span>Makan</span></button><button type="button" data-kelompok="belajar" aria-expanded="false" aria-controls="act-macam"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg><span>Belajar</span></button><button type="button" data-kelompok="hiburan" aria-expanded="false" aria-controls="act-macam"><svg class="ik" aria-hidden="true"><use href="#i-movie"/></svg><span>Hiburan</span></button><button type="button" data-kelompok="sehat" aria-expanded="false" aria-controls="act-macam"><svg class="ik" aria-hidden="true"><use href="#i-monitor_heart"/></svg><span>Kesehatan</span></button><button type="button" data-kelompok="ibadah"><svg class="ik" aria-hidden="true"><use href="#i-mosque"/></svg><span>Ibadah</span></button></div>
-          <div id="act-macam" class="judul-lama" role="group" aria-label="Pilih macamnya" data-dinamis hidden></div></div>
         <div id="act-baris" class="tumpuk-sm" hidden>
         <div id="act-food-wadah" class="bagian" data-bagian-act="food" hidden><div class="bagian-atas"><button type="button" class="bagian-kepala" aria-expanded="false" aria-controls="act-food-isi"><svg class="ik" aria-hidden="true"><use href="#i-restaurant"/></svg><span>Makan</span><span id="act-food-ringkas" class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><button type="button" class="bagian-lepas"><svg class="ik" aria-hidden="true"><use href="#i-close"/></svg></button></div>
         <div id="act-food-isi" class="tumpuk">
@@ -1010,8 +1022,11 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         <div id="act-cek-panel-foto" data-panel="act-cek:foto" hidden><div data-foto="act-cek"></div></div>
         </div>
         </div>
+        <div class="bagian" data-lipat="bayar" hidden><div class="bagian-atas"><button type="button" class="bagian-kepala" aria-expanded="false" aria-controls="act-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar lain</span><span class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><button type="button" class="bagian-lepas" aria-label="Hapus Bayar lain dari detail ini"><svg class="ik" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+        <div data-bayar="act" hidden></div>
         </div>
-        <div class="tumpuk-xs"><span class="label">Berlaku untuk semuanya</span><div class="ikon-isian" data-ikon-isian="act" role="group" aria-label="Isian tambahan"><button type="button" data-isian="jam" aria-expanded="false" aria-controls="act-panel-jam"><svg class="ik" aria-hidden="true"><use href="#i-schedule"/></svg><span>Jam</span></button><button type="button" data-isian="bersama" aria-expanded="false" aria-controls="act-panel-bersama"><svg class="ik" aria-hidden="true"><use href="#i-group"/></svg><span>Bersama</span></button><button type="button" data-isian="foto" aria-expanded="false" aria-controls="act-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span></button><button type="button" data-isian="bayar" aria-expanded="false" aria-controls="act-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar lain</span></button></div></div>
+        </div>
+        <div class="ikon-isian" data-ikon-isian="act" role="group" aria-label="Isian tambahan"><div class="wadah-menu"><button id="act-isi" type="button" aria-expanded="false" aria-controls="act-menu"><svg class="ik" aria-hidden="true"><use href="#i-add"/></svg><span>Isi</span></button><div id="act-menu" class="menu menu-jenis kiri" role="group" aria-label="Tambah isi" hidden><div id="act-menu-kelompok"><button type="button" class="menu-butir" data-kelompok="food" style="gap:12px"><svg class="ik" aria-hidden="true"><use href="#i-restaurant"/></svg><span>Makan</span></button><button type="button" class="menu-butir" data-kelompok="belajar" style="gap:12px"><svg class="ik" aria-hidden="true"><use href="#i-menu_book"/></svg><span>Belajar</span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><button type="button" class="menu-butir" data-kelompok="hiburan" style="gap:12px"><svg class="ik" aria-hidden="true"><use href="#i-movie"/></svg><span>Hiburan</span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><button type="button" class="menu-butir" data-kelompok="sehat" style="gap:12px"><svg class="ik" aria-hidden="true"><use href="#i-monitor_heart"/></svg><span>Kesehatan</span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><button type="button" class="menu-butir" data-kelompok="ibadah" style="gap:12px"><svg class="ik" aria-hidden="true"><use href="#i-mosque"/></svg><span>Ibadah</span></button><button type="button" class="menu-butir berbatas" data-isian="bayar" style="gap:12px"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar lain</span></button></div><div id="act-macam" data-dinamis hidden></div></div></div><button type="button" data-isian="jam" aria-expanded="false" aria-controls="act-panel-jam"><svg class="ik" aria-hidden="true"><use href="#i-schedule"/></svg><span>Jam</span></button><button type="button" data-isian="bersama" aria-expanded="false" aria-controls="act-panel-bersama"><svg class="ik" aria-hidden="true"><use href="#i-group"/></svg><span>Bersama</span></button><button type="button" data-isian="foto" aria-expanded="false" aria-controls="act-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span></button></div>
         <div class="bagian" data-lipat="jam" hidden><div class="bagian-atas"><button type="button" class="bagian-kepala" aria-expanded="false" aria-controls="act-panel-jam"><svg class="ik" aria-hidden="true"><use href="#i-schedule"/></svg><span>Jam</span><span class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button></div>
         <div id="act-panel-jam" data-panel="act:jam" class="tumpuk" hidden>
         <div class="dua">
@@ -1032,9 +1047,6 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
         </div>
         <div class="bagian" data-lipat="foto" hidden><div class="bagian-atas"><button type="button" class="bagian-kepala" aria-expanded="false" aria-controls="act-panel-foto"><svg class="ik" aria-hidden="true"><use href="#i-photo_camera"/></svg><span>Foto</span><span class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button></div>
         <div id="act-panel-foto" data-panel="act:foto" class="tumpuk" hidden><div data-foto="act"></div></div>
-        </div>
-        <div class="bagian" data-lipat="bayar" hidden><div class="bagian-atas"><button type="button" class="bagian-kepala" aria-expanded="false" aria-controls="act-bayar-isi"><svg class="ik" aria-hidden="true"><use href="#i-payments"/></svg><span>Bayar lain</span><span class="kecil" data-dinamis></span><svg class="ik" aria-hidden="true"><use href="#i-chevron_right"/></svg></button></div>
-        <div data-bayar="act" hidden></div>
         </div>
         <div id="act-total" class="antar bagian-total" hidden><span>Total bayar</span><span class="nilai angka-utama" role="status" data-dinamis></span></div>
         <div class="baris">
@@ -2582,6 +2594,7 @@ function tautanHapus(el, kerja) {
     if (!el.dataset.yakin) { el.dataset.yakin = '1'; el.textContent = 'Ketuk lagi untuk menghapus'; timer = setTimeout(batal, 3500); }
     else { batal(); aksi(el, kerja); }
   });
+  el.batal = batal;
 }
 const tombolIkon = (label, nama, saat) => h('button', { type: 'button', 'aria-label': label, title: label, onclick: saat }, ikon(nama));
 
@@ -3311,6 +3324,16 @@ function tutupMenuJenis() {
   const b = m.parentNode.querySelector('button');
   m.hidden = true; b.setAttribute('aria-expanded', 'false');
   return b;
+}
+
+/* Menu melayang di dalam form. tombol = yang membukanya, di wadah yang sama. */
+function bukaMenuForm(m, tombol) {
+  tutupMenuJadwal();
+  m.classList.remove('naik'); m.style.left = '';
+  m.hidden = false; tombol.setAttribute('aria-expanded', 'true');
+  const b = tombol.getBoundingClientRect(), r = m.getBoundingClientRect(), tepi = m.closest('form').getBoundingClientRect().right;
+  if (r.right > tepi) m.style.left = Math.round(tepi - r.right) + 'px';
+  if (r.bottom > window.innerHeight - 8 && b.top - r.height - 12 > 0) m.classList.add('naik'); else m.scrollIntoView({ block: 'nearest' });
 }
 
 function pasangKerangka() {
@@ -4099,7 +4122,14 @@ const keteranganKirim = x => !x.job || x.job.status === 'selesai' ? '✓' : x.jo
 function pasangFotoDi(w) {
   w.className = 'tumpuk-xs';
   w.append(h('span', { class: 'label' }, w.dataset.label || 'Foto (opsional)'), h('input', { type: 'hidden' }), h('div', { class: 'tumpuk-sm' }));
+  const f = w.closest('form');   // keterangannya cukup satu di bawah form, berapa pun tempat fotonya
+  if (!f.querySelector('.foto-ket')) tombolKirim(f).closest('.baris').before(h('p', { class: 'kecil foto-ket', hidden: true }));
   aturFoto(w.dataset.foto);
+}
+function ketFoto(w) {
+  const f = w.closest('form'), p = f.querySelector('.foto-ket'), isi = $$('[data-foto]', f).flatMap(x => FOTO[x.dataset.foto] ? FOTO[x.dataset.foto].isi : []);
+  p.hidden = !isi.some(x => x.job);
+  p.textContent = 'Foto yang disimpan di Google Drive adalah salinan sekitar 1 MB. ' + (isi.some(x => x.asli && !x.tersimpan) ? 'Simpan yang asli kalau fotonya penting.' : 'Foto aslinya tetap ada di HP.');
 }
 function pasangFoto() {
   $$('[data-foto]').forEach(pasangFotoDi);
@@ -4158,7 +4188,7 @@ function gambarIsianFoto(k) {
   tandaBelum(formDari(k.replace(/-struk$/, '')));
   const F = FOTO[k], w = document.querySelector('[data-foto="' + k + '"]'), isi = w.lastElementChild, n = F.isi.length;
   w.querySelector('input[type="hidden"]').value = refForm(k).join(' ');
-  const asli = F.isi.filter(x => x.asli && !x.tersimpan).map(x => x.asli), baru = F.isi.some(x => x.job);
+  const asli = F.isi.filter(x => x.asli && !x.tersimpan).map(x => x.asli);
   const petak = F.isi.map((x, i) => {
     const el = h('div', { class: 'foto-petak' },
       h('button', { type: 'button', class: 'foto-mini', 'aria-label': 'Lihat foto ' + (i + 1), onclick: () => x.job ? lihatFoto({ berkas: [x.asli || x.job.isi], judul: x.asli ? 'Foto asli' : 'Foto', asli: !!x.asli }) : lihatFoto({ refs: [x.ref], judul: 'Foto' }) },
@@ -4167,26 +4197,32 @@ function gambarIsianFoto(k) {
     if (x.job) el.append(x.elStatus = h('span', { class: 'kecil', role: 'status' }, keteranganKirim(x)));
     return el;
   });
-  const ambil = (teks, nama, kamera) => {
+  const ambil = (teks, nama, kamera, kelas) => {
     let ketuk = 0;
-    return h('label', { class: 'tombol foto-ambil' }, ikon(nama), teks, h('input', { type: 'file', accept: 'image/*', capture: kamera && 'environment', multiple: !kamera, 'aria-label': teks + ' foto', onclick: () => { ketuk = Date.now(); },
-      onchange: e => { const f = Array.from(e.target.files); e.target.value = ''; if (f.length) pilihFoto(k, f.map(b => ({ b, kamera: kamera || b.lastModified >= ketuk - 1000 }))); } }));
+    return h('label', { class: kelas + ' foto-ambil' }, ikon(nama, 'ik'), kelas === 'menu-butir' && teks, h('input', { type: 'file', accept: 'image/*', capture: kamera && 'environment', multiple: !kamera, 'aria-label': teks, onclick: () => { ketuk = Date.now(); }, oncancel: tutupMenuJadwal,
+      onchange: e => { const f = Array.from(e.target.files); e.target.value = ''; tutupMenuJadwal(); if (f.length) pilihFoto(k, f.map(b => ({ b, kamera: kamera || b.lastModified >= ketuk - 1000 }))); } }));
+  };
+  /* Kotak "+" di ujung deretnya. Di komputer "Potret" hanya membuka berkas, jadi di sana langsung memilih berkas. */
+  const tambah = () => {
+    const nama = 'Tambah ' + (w.dataset.label === 'Struk' ? 'struk' : 'foto');
+    if (!window.matchMedia('(any-pointer: coarse)').matches) return ambil(nama, 'add', false, 'foto-tambah');
+    const m = h('div', { class: 'menu menu-jenis kiri', role: 'group', 'aria-label': nama, hidden: true }, ambil('Potret', 'photo_camera', true, 'menu-butir'), ambil('Pilih dari galeri', 'image', false, 'menu-butir'));
+    return h('div', { class: 'wadah-menu' }, h('button', { type: 'button', class: 'foto-tambah', 'aria-label': nama, 'aria-expanded': 'false', onclick: e => { if (m.hidden) bukaMenuForm(m, e.currentTarget); else tutupMenuJadwal(); } }, ikon('add', 'ik')), m);
   };
   const D = S.drive;
+  const bisa = n < MAKS_FOTO && !F.sibuk && driveSiap();
   isiUlang(isi,
-    n > 0 && h('div', { class: 'foto-deret' }, petak),
+    (n > 0 || bisa) && h('div', { class: 'foto-deret' }, petak, bisa && tambah()),
     F.sibuk > 0 && h('p', { class: 'kecil', role: 'status' }, 'Menyiapkan ' + (F.sibuk > 1 ? F.sibuk + ' foto…' : 'foto…')),
     asli.length > 0 && h('button', { type: 'button', class: 'tombol ringkas aktif', style: 'min-height:44px;align-self:flex-start', onclick: () => { simpanAsli(asli); if (diIphone() && !F.petunjuk) { F.petunjuk = true; gambarIsianFoto(k); } } }, asli.length > 1 ? 'Simpan ' + asli.length + ' foto asli ke HP' : 'Simpan foto asli ke HP'),
     F.petunjuk && asli.length > 0 && h('p', { class: 'kecil' }, 'Di menu itu pilih "Simpan Gambar". Kalau tidak ada, ketuk foto kecilnya lalu tekan lama fotonya.'),
-    baru && h('p', { class: 'kecil' }, 'Yang disimpan di Google Drive adalah salinan sekitar 1 MB. ' + (asli.length ? 'Simpan yang asli kalau foto ini penting.' : 'Foto aslinya tetap ada di HP.')),
-    n < MAKS_FOTO && !F.sibuk && (driveSiap()
-      // di komputer pilihan "Potret" hanya membuka berkas, jadi cukup satu tombol
-      ? h('div', { class: 'dua' }, window.matchMedia('(any-pointer: coarse)').matches && ambil(n ? 'Potret lagi' : 'Potret', 'photo_camera', true), ambil(n ? 'Tambah' : 'Dari galeri', 'image', false))
-      : !D ? h('p', { class: 'kecil' }, 'Memeriksa Google Drive…')
+    n < MAKS_FOTO && !F.sibuk && !bisa && (
+      !D ? h('p', { class: 'kecil' }, 'Memeriksa Google Drive…')
       : D.galat ? h('div', { class: 'tumpuk-xs' }, h('p', { class: 'kecil' }, D.galat), h('button', { type: 'button', class: 'tombol ringkas', style: 'align-self:flex-start', onclick: () => { aturStatusDrive(null); muatStatusDrive(); } }, 'Coba lagi'))
       : h('div', { class: 'foto-hubung' }, h('p', { class: 'kecil' }, D.ulang ? 'Izin Google Drive sudah berakhir. Hubungkan ulang untuk menambah foto.' : 'Foto disimpan di Google Drive milikmu sendiri. Hubungkan dulu, cukup sekali.'),
           h('button', { type: 'button', class: 'tombol aktif', onclick: bukaHubungkan }, D.ulang ? 'Hubungkan ulang' : 'Hubungkan Google Drive'))),
     n >= MAKS_FOTO && h('p', { class: 'kecil' }, 'Sudah ' + MAKS_FOTO + ' foto, paling banyak untuk satu catatan.'));
+  ketFoto(w);
 }
 /* kamera: tombol "Potret", atau berkas yang baru dibuat setelah tombol galeri diketuk (menu galeri iPhone juga punya "Ambil Foto").
    Bila ragu dianggap dari kamera, karena foto kamera yang tidak disimpan akan hilang. */
@@ -4409,19 +4445,19 @@ const barisFoto = (refs, judul) => refs.length > 0 && h('div', { class: 'foto-ba
 /* ---- Foto penuh: satu lembar per foto, digeser ke samping ---- */
 let fotoKini = null;
 function lepasFoto() {
-  if (fotoKini) fotoKini.lembar.forEach(l => { if (l.url) URL.revokeObjectURL(l.url); });
+  if (fotoKini) fotoKini.lembar.forEach(l => { [l.url, l.kecil].forEach(u => { if (u) URL.revokeObjectURL(u); }); });
   fotoKini = null;
   $('foto-isi').replaceChildren();
 }
-function lihatFoto({ refs, berkas, ambil: sendiri, judul, asli, mulai, milik }) {   // milik: berkas di halaman Foto asli
+function lihatFoto({ refs, berkas, ambil: sendiri, judul, asli, mulai, milik }) {   // milik: daftar berkas di halaman Foto asli, seurut fotonya
   lepasFoto();
   const ambil = sendiri || berkas ? sendiri || berkas.map(b => async () => b) : refs.map(r => () => ambilFoto(r));
-  const kini = fotoKini = { judul, milik, bagikan: !berkas, no: -1, lembar: ambil.map(a => ({ ambil: a, el: h('div', { class: 'foto-lembar' }), url: '', isi: null, muat: false })) };
-  $('foto-lihat-judul').textContent = judul;
+  const kini = fotoKini = { judul, milik: null, bagikan: !berkas, no: -1, lembar: ambil.map((a, i) => ({ ambil: a, milik: milik && milik[i], el: h('div', { class: 'foto-lembar' }), url: '', isi: null, muat: false })) };
+  if (!milik) $('foto-lihat-judul').textContent = judul;
   $('foto-petunjuk').hidden = !asli;
   $('foto-petunjuk').textContent = asli ? 'Tekan lama fotonya, lalu pilih "Simpan ke Foto".' : '';
   $('foto-nomor').hidden = ambil.length < 2;
-  $('foto-bawah').hidden = !milik; $('foto-ukuran').textContent = milik ? teksUkuran(milik.size) : '';
+  $('foto-bawah').hidden = !milik;
   $('foto-bagikan').textContent = milik ? 'Simpan' : 'Bagikan';
   isiUlang($('foto-isi'), kini.lembar.map(l => l.el));
   bukaDialog('foto-lihat', 'foto');
@@ -4440,12 +4476,33 @@ function keFoto(n) {
   w.scrollTo({ left: no * w.clientWidth, behavior: 'smooth' });
 }
 function pilihLembar(no) {
-  const kini = fotoKini, n = kini.lembar.length;
+  const kini = fotoKini, n = kini.lembar.length, dulu = kini.no;
   kini.no = no;
-  $('foto-hitung').textContent = (no + 1) + ' dari ' + n;
+  $('foto-hitung').textContent = kini.lembar[no].milik ? (no + 1) + '/' + n : (no + 1) + ' dari ' + n;
   $('foto-sebelum').disabled = no === 0; $('foto-sesudah').disabled = no === n - 1;
+  if (kini.lembar[no].milik) return pilihAsliKe(kini, no, dulu);
   aturBagikan();
   [no, no + 1, no - 1].forEach(i => { if (kini.lembar[i]) muatLembar(kini, kini.lembar[i]); });
+}
+/* Foto asli besar-besar: tetangganya cukup gambar kecil, yang asli dimuat setelah geserannya berhenti, dan yang sudah jauh dilepas dari memori */
+function pilihAsliKe(kini, no, dulu) {
+  const l = kini.lembar[no], x = kini.milik = l.milik;
+  $('foto-lihat-judul').textContent = kini.judul = x.name; $('foto-ukuran').textContent = teksUkuran(x.size);
+  $('foto-hapus').batal();   // ketukan pertama untuk foto sebelumnya tidak berlaku di sini
+  aturBagikan();
+  kini.lembar.forEach((y, i) => { if (y.isi && Math.abs(i - no) > 1) { URL.revokeObjectURL(y.url); y.url = ''; y.isi = null; gambarSementara(y); } });
+  [no, no + 1, no - 1].forEach(i => { if (kini.lembar[i]) muatSementara(kini, kini.lembar[i]); });
+  setTimeout(() => { if (fotoKini === kini && kini.no === no) muatLembar(kini, l); }, dulu < 0 ? 0 : 250);
+}
+const gambarSementara = l => isiUlang(l.el, l.kecil && h('img', { class: 'sementara', alt: l.milik.name, src: l.kecil }), h('p', { class: l.kecil ? 'foto-tunggu' : 'pdf-pesan', role: 'status' }, 'Memuat…'));
+async function muatSementara(kini, l) {
+  if (l.minta) return;
+  l.minta = true;
+  if (!l.isi) gambarSementara(l);
+  const b = await kecilAsli(l.milik).catch(() => null);
+  if (!b || fotoKini !== kini) return;
+  l.kecil = URL.createObjectURL(b);
+  if (!l.isi && !l.galat) gambarSementara(l);
 }
 function aturBagikan() {
   const l = fotoKini.lembar[fotoKini.no];
@@ -4454,21 +4511,22 @@ function aturBagikan() {
 }
 async function muatLembar(kini, l) {
   if (l.isi || l.muat) return;
-  l.muat = true;
-  isiUlang(l.el, h('p', { class: 'pdf-pesan', role: 'status' }, 'Memuat…'));
+  l.muat = true; l.galat = false;
+  if (l.milik) gambarSementara(l); else isiUlang(l.el, h('p', { class: 'pdf-pesan', role: 'status' }, 'Memuat…'));
   try {
     const isi = await l.ambil();
-    if (fotoKini !== kini) return;
-    const g1 = h('img', { alt: kini.judul, src: l.url = URL.createObjectURL(l.isi = isi) }), wadah = l.el;
+    if (fotoKini !== kini || l.milik && Math.abs(kini.lembar.indexOf(l) - kini.no) > 1) return;
+    const g1 = h('img', { alt: l.milik ? l.milik.name : kini.judul, src: l.url = URL.createObjectURL(l.isi = isi) }), wadah = l.el;
     g1.onclick = e => {   // ketuk untuk memperbesar di titik yang diketuk, ketuk lagi untuk mengecilkan
       const r = g1.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       if (g1.classList.toggle('besar')) { wadah.scrollLeft = x * g1.offsetWidth - wadah.clientWidth / 2; wadah.scrollTop = y * g1.offsetHeight - wadah.clientHeight / 2; }
     };
-    if (kini.milik) g1.onerror = () => isiUlang(wadah, h('div', { class: 'pdf-pesan' }, h('p', {}, 'Format foto ini tidak bisa ditampilkan di sini, tapi tetap bisa disimpan.')));
+    if (l.milik) g1.onerror = () => isiUlang(wadah, h('div', { class: 'pdf-pesan' }, h('p', {}, 'Format foto ini tidak bisa ditampilkan di sini, tapi tetap bisa disimpan.')));
     isiUlang(wadah, g1);
     if (kini.no >= 0) aturBagikan();
   } catch (e) {
     if (fotoKini !== kini || e instanceof Batal) return;
+    l.galat = true;
     isiUlang(l.el, pesanFoto(e, () => muatLembar(kini, l)));
   } finally { l.muat = false; }
 }
@@ -5407,12 +5465,13 @@ function gambarKirimAsli() {
     macet && h('div', { class: 'baris' }, h('button', { type: 'button', class: 'tombol ringkas', onclick: ulangAsli }, 'Kirim ulang'),
       h('button', { type: 'button', class: 'tombol ringkas', onclick: () => { A.antre = A.antre.filter(j => j.status !== 'gagal'); gambarKirimAsli(); } }, 'Batalkan')));
 }
+const kecilAsli = async x => { const id = x.appProperties && x.appProperties.kecil; return id ? ambilKecil('asli|' + x.id, () => drive(API_DRIVE + '/' + id + '?alt=media', { berkas: true })) : null; };
 function petakAsli(x) {
   const jenis = (x.name.split('.').pop() || '').toUpperCase().slice(0, 5), kecil = x.appProperties && x.appProperties.kecil;
   if (!x.el) {
     const gbr = h('span', { class: 'asli-gambar' }, ikon('image', 'ik'));
     x.el = h('button', { type: 'button', class: 'asli-petak', onclick: () => { const P = ASLI.pilih; if (!P) return bukaAsli(x); if (P.has(x.id)) P.delete(x.id); else P.add(x.id); gambarDaftarAsli(); } }, gbr, h('span', { class: 'kecil' }, kecil ? teksUkuran(x.size) : jenis + ', ' + teksUkuran(x.size)));
-    if (kecil) ambilKecil('asli|' + x.id, () => drive(API_DRIVE + '/' + kecil + '?alt=media', { berkas: true })).then(b => {
+    if (kecil) kecilAsli(x).then(b => {
       if (ASLI.daftar && ASLI.daftar.includes(x)) isiUlang(gbr, h('img', { alt: '', src: x.url = URL.createObjectURL(b) }));
     }).catch(() => { /* tetap bisa dibuka lewat ikonnya */ });
   }
@@ -5441,7 +5500,8 @@ function gambarDaftarAsli() {
     A.memuat ? h('p', { class: 'kecil', role: 'status' }, 'Memuat…') : A.galat && [h('p', { class: 'kecil' }, A.galat), h('button', { type: 'button', class: 'tombol ringkas', onclick: muatAsli }, 'Coba lagi')]);
 }
 function bukaAsli(x) {
-  lihatFoto({ ambil: [() => drive(API_DRIVE + '/' + x.id + '?alt=media', { berkas: true, tunggu: 15 * 60000 })], judul: x.name, milik: x });
+  const milik = isiFolder(folderMilik(x));   // digeser di folder yang sama, seurut daftarnya
+  lihatFoto({ ambil: milik.map(y => () => drive(API_DRIVE + '/' + y.id + '?alt=media', { berkas: true, tunggu: 15 * 60000 })), judul: x.name, milik, mulai: milik.indexOf(x) });
 }
 
 /* ---- Folder ---- */
@@ -5517,7 +5577,7 @@ async function hapusAsli() {
   if (A !== ASLI) return;
   if (x.url) URL.revokeObjectURL(x.url);
   A.baru = A.baru.filter(y => y.id !== x.id); if (A.daftar) A.daftar = A.daftar.filter(y => y !== x);
-  if (fotoKini && fotoKini.milik === x) $('foto-lihat').close();
+  if (fotoKini && fotoKini.lembar.some(l => l.milik === x)) $('foto-lihat').close();
   gambarDaftarAsli(); kabari('Dipindah ke Sampah Google Drive.');
 }
 function pasangAsli() {
@@ -7651,7 +7711,7 @@ const jamMilikDetail = k => !!$(k + '-dari') && !$(k + '-dari').hidden;
 function tataPanel(k) {
   if (!panelSiap(k)) return;
   PANEL[k].forEach(n => {
-    const b = document.querySelector('[data-ikon-isian="' + k + '"] [data-isian="' + n + '"]'), tiada = n === 'jam' && jamMilikDetail(k), terisi = TERISI[n](k), nama = b.lastElementChild.textContent;
+    const b = document.querySelector('[data-ikon-isian="' + k + '"] [data-isian="' + n + '"]'), tiada = n === 'jam' && jamMilikDetail(k), terisi = TERISI[n](k), nama = b.querySelector('span').textContent;
     const buka = k === 'act' ? isiBuka === 'act:' + n : n === 'bayar' ? bayar[k].buka : !tiada && panelBuka[k].has(n) && (n !== 'struk' || bayar[k].buka), uang = n === 'bayar' || n === 'struk';
     b.setAttribute('aria-expanded', String(buka)); b.classList.toggle('terisi', terisi); b.setAttribute('aria-label', nama + (terisi ? ', sudah terisi' : ''));
     if (n === 'struk') b.classList.toggle('redup', !terisi && !TERISI.bayar(k));
@@ -7672,7 +7732,12 @@ function aturPanel(k) {
   if (panelBuka[k].has('bersama') && !S.orang) muatOrang();
 }
 async function ketukPanel(k, n) {
-  if (n === 'bayar') return k === 'act' && bayar.act.buka && isiBuka !== 'act:bayar' ? bukaIsi('act:bayar') : bayar[k].buka ? batalBayar(k) : bukaBayar(k);
+  if (k === 'act' && n === 'bayar') {   // dipilih dari "+ Isi": barisnya dibuka, dan dibuang lewat tanda silangnya
+    tutupMenuJadwal();
+    if (bayar.act.buka) bukaIsi('act:bayar'); else await bukaBayar('act');
+    return document.querySelector('[data-lipat="bayar"]').scrollIntoView({ block: 'nearest' });
+  }
+  if (n === 'bayar') return bayar[k].buka ? batalBayar(k) : bukaBayar(k);
   if (n === 'struk' && !TERISI.bayar(k) && !TERISI.struk(k)) return kabari('Isi dulu yang dibayar, lalu lampirkan struknya.');
   const s = panelBuka[k], buka = k === 'act' ? isiBuka !== 'act:' + n : !s.has(n);
   if (k === 'act') bukaIsi(buka ? 'act:' + n : ''); else { if (buka) s.add(n); else s.delete(n); tataPanel(k); }
@@ -7709,7 +7774,7 @@ async function siapBayar(k) {
     if (!amount) throw salah(baris[0].harga.id, 'Isi harga minimal satu menu, atau ketuk ikon Bayar kalau tidak jadi bayar.');
     if (amount > 1e10) throw new Galat('Jumlah melebihi Rp10 miliar. Periksa lagi angkanya.');
   } else {
-    if (!adaIsi($(k + '-bayar-jumlah').value)) throw salah(k + '-bayar-jumlah', 'Isi jumlah yang dibayar, atau ketuk ikon ' + (k === 'act' ? 'Bayar lain' : 'Bayar') + ' kalau tidak jadi bayar.');
+    if (!adaIsi($(k + '-bayar-jumlah').value)) throw salah(k + '-bayar-jumlah', 'Isi jumlah yang dibayar, atau ketuk ' + (k === 'act' ? '× di barisnya' : 'ikon Bayar') + ' kalau tidak jadi bayar.');
     amount = uangDi(k + '-bayar-jumlah');
   }
   const kategori = BAYAR[k][1] || $('act-bayar-kategori').value;
@@ -8224,7 +8289,7 @@ function gambarBaca() {
 }
 
 /* ---- Isi detail Aktivitas: baris Makan, Belajar, Hiburan, Olahraga, dan Cek kesehatan, berapa pun dan boleh dua kali macam yang sama ----
-   Ikonnya kelompok; macamnya dipilih di bawahnya, lalu satu baris bertambah. Yang dipilih ada di act-bagian-k, mis. "food,hibur,hibur2".
+   Kelompok dan macamnya dipilih di menu "+ Isi", lalu satu baris bertambah. Yang dipilih ada di act-bagian-k, mis. "food,hibur,hibur2".
    Nama baris ("hibur2") = macamnya ditambah nomor; baris pertama tiap macam ada di halaman, yang berikutnya dibuat dari salinannya saat diperlukan.
    Tiap baris disimpan di tabelnya sendiri dengan activity_id, beserta fotonya sendiri; jam, "Bersama siapa", catatan, dan foto kenangannya milik detailnya.
    Baris yang terbuka tetapi tidak diisi apa-apa tidak ikut disimpan. Detail baru di agenda berkategori Belajar, Hiburan, atau Olahraga langsung membuka barisnya. */
@@ -8264,7 +8329,7 @@ function buatBaris(s) {
   const k = macam(s), f = 'act-' + s, w = h('template');
   w.innerHTML = CETAKAN[k].replaceAll('act-' + k, f).replace('data-bagian-act="' + k + '"', 'data-bagian-act="' + s + '"');
   const el = w.content.firstElementChild;
-  $('act-baris').append(el);
+  $('act-baris').insertBefore(el, document.querySelector('[data-lipat="bayar"]'));
   if (PILIHAN_IKON['act-' + k]) PILIHAN_IKON[f] = PILIHAN_IKON['act-' + k];
   BAYAR[f] = BAYAR[k]; PANEL[f] = PANEL['act-' + k]; panelBuka[f] = new Set(); NAMA_FORM[f + '-struk'] = NAMA_FORM['act-' + k + '-struk']; NAMA_FORM[f] = NAMA_FORM[k];
   BARIS.push(s); FORM_ACT.push(f);
@@ -8301,7 +8366,7 @@ function nyalakan(daftar) {
   $('act-bagian-k').value = daftar.join(',');
   if (Array.from(w.children).filter(e => urut.includes(e)).some((e, i) => e !== urut[i])) {
     if (w.contains(document.activeElement)) document.activeElement.blur();   // kotak yang sedang diketik selesai dulu, sebelum barisnya dipindah
-    w.append(...urut);
+    w.append(...urut, document.querySelector('[data-lipat="bayar"]'));   // Bayar lain selalu paling bawah
   }
   segarkanAct(); tataBagian();
 }
@@ -8318,12 +8383,12 @@ function ringkasBagian(s) {
   else isi = [v('judul')];
   return gabungKoma(...isi, bayar[f].buka && totalKetik(f) > 0 && rupiah(totalKetik(f))) || 'Belum lengkap';
 }
-/* "18.00–20.00 • 2 jam", "Istri, anak", "2 foto", "Transportasi, Rp10.000" */
+/* "18.00–20.00 • 2 jam", "Istri, anak", "2 foto", "Rp10.000, Transportasi" */
 function ringkasLipat(n) {
   if (n === 'jam') return gabung([$('act-start').value.trim(), $('act-end').value.trim()].filter(Boolean).join('–'), $('act-durasi').textContent.replace(/^Durasi /, ''));
   if (n === 'bersama') return $('act-bersama').value.trim();
   if (n === 'foto') return FOTO.act.sibuk ? 'Menyiapkan…' : FOTO.act.isi.length + ' foto';
-  return gabungKoma($('act-bayar-kategori').value, totalKetik('act') > 0 && rupiah(totalKetik('act'))) || 'Belum diisi';
+  return gabungKoma(totalKetik('act') > 0 && rupiah(totalKetik('act')), $('act-bayar-kategori').value) || 'Belum diisi';
 }
 function tataBagian() {
   if (!panelSiap('act')) return;
@@ -8336,12 +8401,11 @@ function tataBagian() {
     $(f + '-ringkas').textContent = buka ? '' : ringkasBagian(s);
     w.querySelector('.bagian-lepas').setAttribute('aria-label', 'Hapus ' + nama + ' dari detail ini');
   });
-  $('act-baris').hidden = !nyala.length;
+  $('act-baris').hidden = !nyala.length && document.querySelector('[data-lipat="bayar"]').hidden;
   $$('[data-kelompok]').forEach(b => {
-    const g = b.dataset.kelompok, isi = macamKelompok(g), milik = nyala.filter(s => kelompokBaris(s) === g), terisi = milik.some(s => !kosongBagian(s));
-    b.hidden = !isi.length && !milik.length; b.classList.toggle('terisi', terisi); b.setAttribute('aria-label', KELOMPOK[g][0] + (terisi ? ', sudah terisi' : ''));
-    if (KELOMPOK[g][1].length > 1) b.setAttribute('aria-expanded', String(kelompokBuka === g));
+    b.hidden = !macamKelompok(b.dataset.kelompok).length;
   });
+  $('act-menu-kelompok').hidden = !!kelompokBuka;
   $('act-macam').hidden = !kelompokBuka;
   $('act-name-info').hidden = !nyala.length && !agendaDetail(S.detail);
   const total = jumlah(FORM_ACT.filter(k => bayar[k].buka && (k === 'act' || nyala.includes(k.slice(4)))), totalKetik);
@@ -8370,8 +8434,9 @@ const macamKelompok = g => KELOMPOK[g][1].filter(([k]) => !((k === 'baca' || k =
 function ketukKelompok(g) {
   const isi = macamKelompok(g);
   if (KELOMPOK[g][1].length === 1) return tambahBaris(...isi[0]);
-  kelompokBuka = kelompokBuka === g ? '' : g;
-  if (kelompokBuka) isiUlang($('act-macam'), isi.map(([k, j]) => h('button', { type: 'button', class: 'pil', 'data-macam': j || k, onclick: () => aksi(null, () => tambahBaris(k, j)) }, ikon(ikonMacam(k, j), 'ik'), namaMacam(k, j))));
+  kelompokBuka = g;
+  isiUlang($('act-macam'), h('button', { type: 'button', class: 'menu-butir', style: 'gap:12px', 'aria-label': 'Kembali ke semua isi', onclick: () => { kelompokBuka = ''; tataBagian(); } }, ikon('chevron_left', 'ik'), h('span', { class: 'label' }, KELOMPOK[g][0])),
+    isi.map(([k, j], i) => h('button', { type: 'button', class: 'menu-butir' + (i ? '' : ' berbatas'), style: 'gap:12px', 'data-macam': j || k, onclick: () => aksi(null, () => tambahBaris(k, j)) }, ikon(ikonMacam(k, j), 'ik'), h('span', {}, namaMacam(k, j)))));
   tataBagian();
 }
 function tambahBaris(k, jenis) {
@@ -8381,7 +8446,7 @@ function tambahBaris(k, jenis) {
     if (S.tanpaBanyak && (k === 'cek' || nyala.some(s => macam(s) === k))) throw new Galat(TANPA_BANYAK);
   }
   const s = luang || barisLuang(k, nyala);
-  kelompokBuka = '';
+  kelompokBuka = ''; tutupMenuJadwal();
   if (!luang) {
     delete rekam[s]; pernahCoba.delete(s);
     isiBagian(s, null, agendaDetail(S.detail), jenis);
@@ -8407,6 +8472,8 @@ function pasangKepala(w) {
   w.querySelector('.bagian-lepas').onclick = () => aksi(null, () => lepasBaris(s));
 }
 function pasangBagian() {
+  $('act-isi').onclick = e => { if (!$('act-menu').hidden) return tutupMenuJadwal(); kelompokBuka = ''; tataBagian(); bukaMenuForm($('act-menu'), e.currentTarget); };
+  document.querySelector('[data-lipat="bayar"] .bagian-lepas').onclick = () => aksi(null, async () => { await batalBayar('act'); if (!bayar.act.buka && isiBuka === 'act:bayar') bukaIsi(''); });
   $$('[data-kelompok]').forEach(b => { b.onclick = () => aksi(null, () => ketukKelompok(b.dataset.kelompok)); });
   $$('[data-bagian-act]').forEach(pasangKepala);
   $$('[data-lipat]').forEach(w => { w.querySelector('.bagian-kepala').onclick = () => { const v = 'act:' + w.dataset.lipat; bukaIsi(isiBuka === v ? '' : v); if (isiBuka) w.scrollIntoView({ block: 'nearest' }); }; });
