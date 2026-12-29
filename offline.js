@@ -55,18 +55,23 @@ self.addEventListener('fetch', e => {
   else if (['fonts.googleapis.com', 'fonts.gstatic.com'].includes(alamat.hostname)) e.respondWith(huruf(r));
 });
 
-/* Pengingat. iPhone mewajibkan setiap kiriman menampilkan notifikasi, jadi yang isinya tidak terbaca pun tetap ditampilkan. */
+/* Pengingat. iPhone mewajibkan setiap kiriman menampilkan notifikasi, jadi yang isinya tidak terbaca pun tetap ditampilkan.
+   angka = jumlah tugas yang deadlinenya hari ini atau sudah lewat, tampil di ikon aplikasi. */
 self.addEventListener('push', e => {
   let x = {};
   try { x = e.data.json() || {}; } catch (err) { /* pakai kalimat umum di bawah */ }
-  e.waitUntil(self.registration.showNotification(x.judul || 'Ada deadline', { body: x.isi || 'Buka Rencana untuk melihatnya.', tag: x.tanda || 'deadline', icon: FOLDER + 'ikon.png', lang: 'id' }));
+  const kerja = [self.registration.showNotification(x.judul || 'Ada deadline', { body: x.isi || 'Buka Rencana untuk melihatnya.', tag: x.tanda || 'deadline', icon: FOLDER + 'ikon.png', lang: 'id', data: x.dl ? { dl: x.dl, lid: x.lid || '' } : null })];
+  if (Number.isInteger(x.angka) && self.navigator.setAppBadge) kerja.push((x.angka > 0 ? self.navigator.setAppBadge(x.angka) : self.navigator.clearAppBadge()).catch(() => {}));
+  e.waitUntil(Promise.all(kerja));
 });
+/* Diketuk: langsung terbuka tugasnya */
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  const d = e.notification.data;
   e.waitUntil((async () => {
     const terbuka = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).find(c => c.url.startsWith(FOLDER));
-    if (!terbuka) return self.clients.openWindow(FOLDER + '#/pengingat');
-    terbuka.postMessage({ buka: 'rencana' });
+    if (!terbuka) return self.clients.openWindow(FOLDER + '#/pengingat' + (d ? '/' + d.dl + '-' + d.lid : ''));
+    terbuka.postMessage(Object.assign({ buka: 'rencana' }, d));
     return terbuka.focus();
   })());
 });
