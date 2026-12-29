@@ -1,0 +1,12 @@
+{
+  "name": "Log Aktivitas",
+  "short_name": "Log Aktivitas",
+  "lang": "id",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF8FC",
+  "theme_color": "#FBF8FC",
+  "icons": [{ "src": "ikon.png", "sizes": "512x512", "type": "image/png" }]
+}

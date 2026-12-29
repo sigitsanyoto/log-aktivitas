@@ -3,6 +3,7 @@
 
    - index.html: selalu diambil yang terbaru. Salinan di HP hanya dipakai bila internet tidak ada atau tidak menjawab.
    - Huruf (Google Fonts): disimpan sekali, lalu dipakai dari HP.
+   - Pengingat Deadline: menampilkan notifikasi yang dikirim fungsi "ingatkan" di Supabase. Diketuk = Rencana terbuka.
    - PDF bacaan disimpan oleh index.html sendiri. Permintaan lain, termasuk ke Supabase, tidak disentuh. */
 const RUANG = 'log-aktivitas-aplikasi';
 const FOLDER = new URL('./', self.location.href).href;
@@ -52,4 +53,20 @@ self.addEventListener('fetch', e => {
   const alamat = new URL(r.url);
   if (r.mode === 'navigate' && HALAMAN.includes(alamat.origin + alamat.pathname)) e.respondWith(halaman(e));
   else if (['fonts.googleapis.com', 'fonts.gstatic.com'].includes(alamat.hostname)) e.respondWith(huruf(r));
+});
+
+/* Pengingat. iPhone mewajibkan setiap kiriman menampilkan notifikasi, jadi yang isinya tidak terbaca pun tetap ditampilkan. */
+self.addEventListener('push', e => {
+  let x = {};
+  try { x = e.data.json() || {}; } catch (err) { /* pakai kalimat umum di bawah */ }
+  e.waitUntil(self.registration.showNotification(x.judul || 'Ada deadline', { body: x.isi || 'Buka Rencana untuk melihatnya.', tag: x.tanda || 'deadline', icon: FOLDER + 'ikon.png', lang: 'id' }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const terbuka = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).find(c => c.url.startsWith(FOLDER));
+    if (!terbuka) return self.clients.openWindow(FOLDER + '#/pengingat');
+    terbuka.postMessage({ buka: 'rencana' });
+    return terbuka.focus();
+  })());
 });
