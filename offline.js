@@ -56,12 +56,12 @@ self.addEventListener('fetch', e => {
 });
 
 /* Pengingat. iPhone mewajibkan setiap kiriman menampilkan notifikasi, jadi yang isinya tidak terbaca pun tetap ditampilkan.
-   angka = jumlah tugas yang deadlinenya hari ini atau sudah lewat, tampil di ikon aplikasi. */
+   angka = jumlah tugas yang deadlinenya hari ini atau sudah lewat, tampil di ikon aplikasi, kecuali dimatikan di Profil > Notifikasi. */
 self.addEventListener('push', e => {
   let x = {};
   try { x = e.data.json() || {}; } catch (err) { /* pakai kalimat umum di bawah */ }
   const kerja = [self.registration.showNotification(x.judul || 'Ada deadline', { body: x.isi || 'Buka Rencana untuk melihatnya.', tag: x.tanda || 'deadline', icon: FOLDER + 'ikon.png', lang: 'id', data: x.dl ? { dl: x.dl, lid: x.lid || '' } : null })];
-  if (Number.isInteger(x.angka) && self.navigator.setAppBadge) kerja.push((x.angka > 0 ? self.navigator.setAppBadge(x.angka) : self.navigator.clearAppBadge()).catch(() => {}));
+  if (Number.isInteger(x.angka) && self.navigator.setAppBadge) kerja.push(caches.match(FOLDER + 'angka-mati').catch(() => null).then(mati => x.angka > 0 && !mati ? self.navigator.setAppBadge(x.angka) : self.navigator.clearAppBadge()).catch(() => {}));
   e.waitUntil(Promise.all(kerja));
 });
 /* Diketuk: langsung terbuka tugasnya */
