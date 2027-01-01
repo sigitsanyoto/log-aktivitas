@@ -533,6 +533,8 @@ body.akun-anak [data-bukan-anak] { display: none !important; }
 .persiapan-nanti > .persiapan { flex: none; width: 100%; margin: 0 0 -4px; }
 .pil { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px 0 8px; border: 1px solid var(--outline); border-radius: 99px; background: var(--lowest); font: 400 13px/20px var(--teks); color: var(--on-surface); white-space: nowrap; }
 .persiapan > .kecil { margin-top: 6px; }
+.daftar-agenda { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 4px; }
+.daftar-agenda > .persiapan { flex: none; width: 100%; margin: 0; }
 .bendera { position: relative; display: inline-flex; margin-left: 6px; padding: 0; border: 0; background: none; color: #A8780A; vertical-align: -2px; }
 .bendera .ik { width: 16px; height: 16px; }
 .bendera::after { content: ""; position: absolute; inset: -14px -12px -14px -6px; }
@@ -3237,7 +3239,9 @@ const TANPA_RENCANA = 'Ini belum bisa disimpan karena basis data belum diperbaru
 const TANPA_ULTAH = 'Ulang tahun belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_akun.sql di Supabase.';
 const TANPA_AKUN = 'Ini belum bisa dipakai karena basis data belum diperbarui. Jalankan migrasi_akun.sql di Supabase.';
 const TANPA_AGENDA = 'Ini belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_agenda.sql di Supabase.';
+const TANPA_MUNDUR = 'Ini belum bisa disimpan karena basis data belum diperbarui. Jalankan migrasi_riwayat_asli.sql di Supabase.';
 const PESAN_GALAT = [
+  [/could not find the '(mundur|jadwal)' column/i, TANPA_MUNDUR],
   [/could not find the '(jam_selesai|task_id|mulai)' column of '(tasks|deadlines)'/i, TANPA_AGENDA],
   [/could not find .*(akun_anak|tunjuk_anak|atur_jam_ingat)/i, TANPA_AKUN], [/label_dipakai/, 'Sudah ada akun lain dengan sebutan itu. Ubah dulu akun yang lama menjadi "Bukan".'], [/bukan_anggota/, 'Akun anak harus Anggota yang aktif, bukan Admin.'],
   [/could not find .*ulang_tahun|ulang_tahun\b.* does not exist/i, TANPA_ULTAH],
@@ -3889,7 +3893,59 @@ const diLibur = (b, iso) => !!b && !b.is_demo && S.libur.some(l => l.dari <= iso
 /* S.pindah = satu pertemuan yang dipindah, { fixed_task_id, dari, ke, jam }: tidak ada di "dari", ada sekali di "ke" */
 const pindahDari = (b, iso) => !!b && S.pindah.find(p => p.fixed_task_id === b.id && p.dari === iso) || null, pindahKe = (b, iso) => S.pindah.find(p => p.fixed_task_id === b.id && p.ke === iso) || null;
 /* mulai dan sampai: masa berlakunya, dari "Ganti semester". Kosong = tanpa batas. */
-const berlaku = (b, iso) => (!b.mulai || b.mulai <= iso) && (!b.sampai || iso <= b.sampai);
+const berlaku = (b, iso) => { const z = batasPada(b, iso); return (!b.mulai || b.mulai <= iso) && (!z || iso <= z); };
+/* mundur = perubahan yang mulai di hari lampau, urut dari yang paling dulu ditulis:
+   [{ id, dari, per: hari menulisnya, akhir, hari, jam, jam_hari, selesai, batas: tanggal selesai sebelum diubah, isi: true = hanya di hari yang belum punya jadwal }].
+   Berlaku dari "dari" sampai sehari sebelum "per", hanya di hari yang belum punya catatan untuk agenda itu, dan tidak dihitung terlewat.
+   Jadwal aslinya (riwayat) tidak ditimpa, jadi hari yang sudah tercatat tetap seperti semula. */
+const mundurDari = b => Array.isArray(b.mundur) ? b.mundur : [];
+const adaMundur = () => !!S.blok.length && 'mundur' in S.blok[0];
+function batasPada(b, iso) { const m = mundurDari(b).find(m => iso < m.per && 'batas' in m); return m ? m.batas : b.sampai; }
+/* Jam jadwal disimpan bersama centang dan detailnya: { jam, selesai, nama, lapis }. lapis = perubahan mundur yang dipakai hari itu. Yang sudah tercatat tidak ditulis ulang. */
+const isiJadwal = (b, t) => adaMundur() && !b.is_demo && !(t && adaTanda(t) && t.jadwal) ? { jadwal: Object.assign({ jam: b.time_label, selesai: b.jam_selesai || null, nama: b.title }, b.lapis && { lapis: b.lapis }) } : null;
+/* Jadwal dengan jam yang tercatat. Centang lama menyimpan jam mulainya di time_label; yang tidak tercatat dibaca dari riwayat jadwal. */
+function sepertiCatatan(b, tugas, entri) {
+  if (!b || b.is_demo) return b;
+  const t = tugas && adaTanda(tugas) ? tugas : null;
+  const c = t && t.jadwal || t && t.schedule_fit === 'sesuai_jadwal' && t.time_label && { jam: t.time_label } || (entri || []).map(a => a.jadwal).find(Boolean), m = c ? menit(c.jam) : null;
+  if (m === null) return b;
+  const sama = m === menit(b.time_label), selesai = 'selesai' in c ? c.selesai : sama ? b.jam_selesai || null : null, nama = c.lapis && c.nama || b.title;
+  return sama && selesai === (b.jam_selesai || null) && nama === b.title ? b : Object.assign({}, b, { time_label: sama ? b.time_label : c.jam, jam_selesai: selesai, title: nama });
+}
+/* Agenda yang jadwalnya di hari lampau itu mengikuti perubahan mundur. buang = baris jadwal aslinya, tambah = penggantinya. */
+function mundurPada(iso, tugas, entri) {
+  const R = { buang: new Set(), tambah: [] };
+  if (iso >= hariIni()) return R;
+  const kena = new Map(S.blok.filter(b => !b.is_demo && mundurDari(b).some(m => m.dari <= iso && iso < m.per)).map(b => [kunciGrup(b), b]));
+  let asli = null;
+  kena.forEach(contoh => {
+    const grup = sekelompok(contoh), id = new Set(grup.map(b => b.id)), semua = grup.flatMap(mundurDari).filter(m => m.dari <= iso && iso < m.per);
+    const catat = tugas.filter(t => id.has(t.fixed_task_id) && adaTanda(t)).concat(entri.filter(a => id.has(a.fixed_task_id))).map(x => x.jadwal && x.jadwal.lapis || '');
+    const pakai = catat.length ? catat.includes('') ? '' : catat[0] : semua.map(m => m.id).sort().pop();
+    const inti = pakai && semua.find(m => m.id === pakai);
+    if (!inti) return;   // sudah tercatat dengan jadwal aslinya
+    if (inti.isi && (asli = asli || blokPadaHari(iso)).some(b => id.has(b.id))) return;
+    grup.forEach(b => {
+      R.buang.add(String(b.id));
+      if (pindahKe(b, iso)) return R.tambah.push(Object.assign({}, pada(b, iso), { lapis: pakai }));
+      const m = mundurDari(b).find(m => m.id === pakai);
+      if (!m || diLibur(b, iso) || pindahDari(b, iso) || m.akhir && iso > m.akhir || !m.hari.includes(hariKe(iso))) return;
+      R.tambah.push(Object.assign({}, b, { time_label: jamDiHari(m.jam, m.jam_hari, iso), jam_selesai: m.selesai || null, lapis: pakai }));
+    });
+  });
+  return R;
+}
+/* Satu perubahan mundur untuk satu sesi. waktu = jam dan harinya yang baru, atau null kalau sesinya tidak ada lagi. */
+const nomorMundur = G => hariIni() + '-' + String(Math.max(0, ...G.map(b => mundurDari(b).length)) + 1).padStart(3, '0');
+const lapisBaru = (L, waktu) => Object.assign({}, L, { per: hariIni(), hari: waktu ? waktu.days : [], jam: waktu ? waktu.time_label : null, selesai: waktu && waktu.jam_selesai || null }, waktu && waktu.jam_hari && { jam_hari: waktu.jam_hari });
+function tambahMundur(b, L, waktu) {
+  const dulu = mundurDari(b), lama = [];
+  if (!dulu.length && b.awal && b.awal_per) {   // tanggal mulai lampau yang ditulis di versi sebelumnya
+    const r = riwayatSusulan(b);
+    lama.push({ id: b.awal_per + '-000', isi: true, dari: b.awal, per: b.awal_per, akhir: b.sampai || null, hari: r ? r.hari : b.days, jam: r ? r.jam : b.time_label, jam_hari: r ? r.jam_hari || null : b.jam_hari || null, selesai: r ? r.selesai || null : b.jam_selesai || null });
+  }
+  return dulu.concat(lama, Object.assign(lapisBaru(L, b.active ? waktu : null), { batas: b.sampai || null }));
+}
 const blokKini = b => b.active && !b.is_demo && berlaku(b, hariIni());
 const terjadwal = (b, iso) => !diLibur(b, iso) && (!!pindahKe(b, iso) || !pindahDari(b, iso) && berlaku(b, iso) && hariBerlaku(b, iso).includes(hariKe(iso)));
 /* Jadwal tidak dihitung mundur: tanggal sebelum jadwal itu dibuat tidak memuatnya (contoh dikecualikan, karena boleh dimuat di tanggal mana pun) */
@@ -3898,16 +3954,17 @@ const blokPadaHari = iso => S.blok.filter(b => terjadwal(b, iso) && (b.is_demo |
    Hari yang sudah memuat agenda itu (atau sesinya yang lain) tetap memakai jadwalnya sendiri. Jam dan harinya yang berlaku saat tanggal itu ditulis. */
 function susulanPada(iso) {
   if (iso >= hariIni()) return [];
-  const calon = S.blok.filter(b => b.awal && b.awal <= iso && !b.is_demo && !(b.sampai && iso > b.sampai) && !diLibur(b, iso) && !pindahDari(b, iso));
+  const calon = S.blok.filter(b => b.awal && b.awal <= iso && !mundurDari(b).length && !b.is_demo && !(b.sampai && iso > b.sampai) && !diLibur(b, iso) && !pindahDari(b, iso));
   if (!calon.length) return [];
   const ada = blokPadaHari(iso);
   return calon.map(b => {
-    const r = (Array.isArray(b.riwayat) ? b.riwayat : []).find(y => y.jam && y.hari.length && y.sampai >= (b.awal_per || ''));
+    const r = riwayatSusulan(b);
     const hari = r ? r.hari : b.days;
     if (!hari.includes(hariKe(iso)) || ada.some(y => y.id === b.id || b.kelompok && y.kelompok === b.kelompok)) return null;
     return Object.assign({}, b, { time_label: jamDiHari(r ? r.jam : b.time_label, r ? r.jam_hari : b.jam_hari, iso), jam_selesai: r ? r.selesai || null : b.jam_selesai || null });
   }).filter(Boolean);
 }
+function riwayatSusulan(b) { return (Array.isArray(b.riwayat) ? b.riwayat : []).find(y => y.jam && y.hari.length && y.sampai >= (b.awal_per || '')); }
 /* Susulan yang tidak dikerjakan: tampil, tetapi di luar semua hitungan */
 const susulanKosong = x => !!x.susulan && !x.entri.length && !(x.tugas && (x.tugas.done || dilewati(x.tugas)));
 /* Jam atau harinya berganti lagi: tanggal mulai yang dulu ditulis tetap disimpan, supaya hari lampaunya tetap tampil */
@@ -4007,18 +4064,19 @@ function judulAgenda(nama, kelas, duluan, laci, bersiap) {
    ============================================================ */
 /* Gabungan blok jadwal dengan catatan hari itu, urut jam blok */
 function barisJadwal(iso, tugas, entri, denganContoh) {
-  const peta = new Map();
-  blokPadaHari(iso).filter(b => denganContoh || !b.is_demo).forEach(b => peta.set(String(b.id), { blok: b, tugas: null, entri: [] }));
-  susulanPada(iso).forEach(b => peta.set(String(b.id), { blok: b, tugas: null, entri: [], susulan: true }));
+  const peta = new Map(), M = mundurPada(iso, tugas, entri);
+  blokPadaHari(iso).filter(b => (denganContoh || !b.is_demo) && !M.buang.has(String(b.id))).forEach(b => peta.set(String(b.id), { blok: b, tugas: null, entri: [] }));
+  M.tambah.concat(susulanPada(iso)).forEach(b => peta.set(String(b.id), { blok: b, tugas: null, entri: [], susulan: true }));
   const ambil = id => {
     const k = String(id);
     if (!peta.has(k)) { const b = pada(cariBlok(id), iso); if (!b) return null; peta.set(k, { blok: b, tugas: null, entri: [], luarHari: !terjadwal(b, iso), libur: diLibur(cariBlok(id), iso) }); }
     return peta.get(k);
   };
   // hari libur, atau pertemuannya dipindah: yang belum dicentang dan tanpa detail tidak muncul dan tidak dihitung
-  tugas.filter(t => t.fixed_task_id && (t.done || !diLibur(cariBlok(t.fixed_task_id), iso) && !pindahDari(cariBlok(t.fixed_task_id), iso) || entri.some(a => a.fixed_task_id === t.fixed_task_id))).forEach(t => { const x = ambil(t.fixed_task_id); if (x) x.tugas = t; });
+  tugas.filter(t => t.fixed_task_id && (t.done || !diLibur(cariBlok(t.fixed_task_id), iso) && !pindahDari(cariBlok(t.fixed_task_id), iso) || entri.some(a => a.fixed_task_id === t.fixed_task_id)))
+    .filter(t => adaTanda(t) || peta.has(String(t.fixed_task_id)) || !M.buang.has(String(t.fixed_task_id))).forEach(t => { const x = ambil(t.fixed_task_id); if (x) x.tugas = t; });
   entri.filter(a => a.fixed_task_id).forEach(a => { const x = ambil(a.fixed_task_id); if (x) x.entri.push(a); });
-  return Array.from(peta.values()).sort(urutJam(x => x.blok.time_label));
+  return Array.from(peta.values()).map(x => Object.assign(x, { blok: sepertiCatatan(x.blok, x.tugas, x.entri) })).sort(urutJam(x => x.blok.time_label));
 }
 /* Tugas/entri yang bukan bagian dari blok jadwal mana pun */
 const bukanBlok = x => !x.fixed_task_id;
@@ -4108,12 +4166,12 @@ function gambarTugas() {
       pindah: !b.is_demo && !selesai && !x.entri.length && !x.luarHari && !x.susulan && !S.tanpaRencana && (b.pindahan || hariBerlaku(b, S.tanggal).length < 7) && pilTeks('Pindah ke hari lain', 'Pindah ke hari lain: ' + b.title, () => aksi(null, () => bukaPdh(b))),
       ubah: !b.is_demo && !x.luarHari && !x.susulan && !!b.riwayat && tombolUbah(b),
       // jadwal ideal tidak pernah diubah atau dihapus dari sini; keduanya hanya berlaku untuk tanggal ini
-      aksi: !b.is_demo && [(!selesai || t) && tombolIkon('Ubah jadwal ' + b.title, 'edit', () => bukaTugas(t || rancangan(b))),
+      aksi: !b.is_demo && [(!selesai || t) && tombolIkon('Ubah jadwal ' + b.title, 'edit', () => bukaTugas(t || rancangan(b), b)),
         !selesai && tombolHapus('Lepas dari tanggal ini: ' + b.title, async () => {
           try { await tandaiBanyak([x], true); } finally { gambar(); }
           kabari('Jadwal dilepas dari tanggal ini. Ketuk Tampilkan untuk mengembalikan.');
         }, 'Lepas?')],
-      ket: [teksUbah(b, S.tanggal), gabung(b.pindahan && 'Pindahan dari ' + tanggalSingkat(b.pindahan.dari), x.luarHari && (x.libur ? 'Hari libur' : 'Dari hari lain'), t && t.parent_goal, mnt > 0 && 'Log ' + lamaTertulis(mnt)), t && adaIsi(t.shift_tradeoff) && 'Dikorbankan: ' + t.shift_tradeoff] });
+      ket: [teksUbah(b, S.tanggal), gabung(b.pindahan && 'Pindahan dari ' + tanggalSingkat(b.pindahan.dari), x.luarHari && (x.libur ? 'Hari libur' : !(t && t.jadwal) && 'Dari hari lain'), t && t.parent_goal, mnt > 0 && 'Log ' + lamaTertulis(mnt)), t && adaIsi(t.shift_tradeoff) && 'Dikorbankan: ' + t.shift_tradeoff] });
   }
 
   function butirTugas(t) {
@@ -4135,19 +4193,22 @@ function gambarTugas() {
 const rancangan = b => ({ id: null, fixed_task_id: b.id, schedule_fit: 'sesuai_jadwal', title: b.title, time_label: b.time_label,
   category: b.category, context_scope: b.context_scope, priority_tier: b.priority_tier, parent_goal: '', shift_tradeoff: '' });
 const kolomDariBlok = b => ({ fixed_task_id: b.id, title: b.title, time_label: b.time_label, category: b.category, context_scope: b.context_scope,
-  priority_tier: b.priority_tier, priority: PRIORITAS_LAMA[b.priority_tier] || b.priority, is_demo: b.is_demo });
+  priority_tier: b.priority_tier, priority: PRIORITAS_LAMA[b.priority_tier] || b.priority, is_demo: b.is_demo, ...isiJadwal(b) });
+/* Centang yang pernah dibatalkan lalu dicentang lagi: jamnya yang berlaku sekarang */
+const catatUlang = (b, t) => adaMundur() && !b.is_demo && !adaTanda(t) ? Object.assign({ title: b.title, time_label: b.time_label }, isiJadwal(b, t)) : null;
 
 async function centangBlok(blok, tugas, selesai) {
   wajibTermuat();
   // mencentang selesai sekaligus membatalkan "dilepas"
-  if (tugas) return simpanBaris('tasks', tugas.id, Object.assign({ done: selesai }, tugas.tidak_dikerjakan ? { tidak_dikerjakan: false } : null));
+  if (tugas) return simpanBaris('tasks', tugas.id, Object.assign({ done: selesai }, tugas.tidak_dikerjakan ? { tidak_dikerjakan: false } : null, selesai && catatUlang(blok, tugas)));
   return simpanBaris('tasks', null, Object.assign(kolomDariBlok(blok), { task_date: S.tanggal, schedule_fit: 'sesuai_jadwal', done: selesai }));
 }
 /* Melepas atau mengembalikan jadwal di tanggal yang sedang dibuka: satu permintaan untuk yang sudah punya catatan, satu untuk yang belum */
 async function tandaiBanyak(daftar, tidak) {
   wajibTermuat();
   const siap = daftar.flatMap(x => persiapanDi('b' + x.blok.id));
-  const ada = daftar.filter(x => x.tugas).map(x => x.tugas.id);
+  const ulang = tidak ? daftar.filter(x => x.tugas && catatUlang(x.blok, x.tugas)) : [], ada = daftar.filter(x => x.tugas && !ulang.includes(x)).map(x => x.tugas.id);
+  for (const x of ulang) await simpanBaris('tasks', x.tugas.id, Object.assign({ done: false, tidak_dikerjakan: true }, catatUlang(x.blok, x.tugas)));
   const baru = daftar.filter(x => tidak && !x.tugas).map(x => Object.assign(kolomDariBlok(x.blok), { user_id: S.uid, task_date: S.tanggal, schedule_fit: 'sesuai_jadwal', done: false, tidak_dikerjakan: true }));
   if (ada.length) {
     const baris = await panggil(() => sb.from('tasks').update(tidak ? { done: false, tidak_dikerjakan: true } : { tidak_dikerjakan: false }).in('id', ada).eq('user_id', S.uid).select());
@@ -4259,9 +4320,9 @@ function aturSelesai2() {
   $('tugas-selesai').value = keJam(menit(kini) + (lama || 60)); formT.jam = kini;
 }
 /* Hanya untuk mengubah jadwal ideal di satu tanggal; agenda lainnya lewat bukaFormDl() */
-async function bukaTugas(t) {
+async function bukaTugas(t, blok) {
   if (kotor('tugas') && !await bolehTinggal('tugas')) return;
-  const b = pada(cariBlok(t.fixed_task_id), t.task_date || S.tanggal);
+  const b = blok || sepertiCatatan(pada(cariBlok(t.fixed_task_id), t.task_date || S.tanggal), t, []);
   resetTugas();
   S.edit.tugas = t;
   formT = { blok: b, buka: new Set(), jam: '', jamBiasa: b ? (t.schedule_fit === 'sesuai_jadwal' && t.time_label) || b.time_label : null };
@@ -4416,6 +4477,7 @@ function pasangTugas() {
     const isi = Object.assign({ schedule_fit: fit, fixed_task_id: b.id, title: b.title, adhoc_label: null, adhoc_trigger: null, time_label: jam }, bacaCiri(lama));
     // jadwal yang sudah punya catatan hari ini diperbarui, bukan digandakan
     const ada = lama.id === null && S.hari.tasks.find(t => t.fixed_task_id === b.id), id = ada ? ada.id : lama.id;
+    Object.assign(isi, isiJadwal(b, id === null ? null : ada || lama));
     if (id === null) isi.task_date = S.tanggal;
     const jadi = await simpanBaris('tasks', id, isi);
     await samakanDetail(Object.assign({}, lama), jadi);
@@ -5651,7 +5713,7 @@ async function bukaUbh(b) {
   if (!kotor('pdh')) resetPdh();
   resetUbh();
   ubhF = b;
-  $('ubh-judul').textContent = 'Ubah ' + b.title; $('ubh-kini').textContent = 'Sekarang ' + sebutHari(b.days) + '. Berlaku seterusnya mulai tanggal yang dipilih; sebelum itu tetap hari lama.';
+  $('ubh-judul').textContent = 'Ubah ' + b.title; $('ubh-kini').textContent = 'Sekarang ' + sebutHari(b.days) + '. Berlaku seterusnya mulai tanggal yang dipilih; sebelum itu tetap hari lama. Hari lampau yang sudah tercatat tidak berubah.';
   $$('input', $('ubh-hari')).forEach(e => { e.checked = b.days.includes(Number(e.value)); });
   $('ubh-mulai').value = S.tanggal > hariIni() ? S.tanggal : hariIni();
   $('ubh-form').hidden = false; gambarUbh(); potretIsian('ubh');
@@ -5666,19 +5728,25 @@ function gambarUbh() {
   $('ubh-info').textContent = p ? 'Pertemuan pertama: ' + tanggalSingkat(p) + '.' : '';
 }
 async function simpanUbh() {
-  const b = cariBlok(ubhF.id), hari = hariUbh().sort((x, y) => x - y), mulai = $('ubh-mulai').value, dulu = b.days, sampai = mulai && geser(mulai, -1), R = Array.isArray(b.riwayat) ? b.riwayat : [], akhir = riwayatAkhir(b);
+  const b = cariBlok(ubhF.id), hari = hariUbh().sort((x, y) => x - y), mulai = $('ubh-mulai').value, dulu = b.days, tercatat = mulai && mulai < hariIni() ? hariIni() : mulai, sampai = mulai && geser(tercatat, -1), R = Array.isArray(b.riwayat) ? b.riwayat : [], akhir = riwayatAkhir(b);
   if (!hari.length) throw salah('ubh-hari', 'Pilih hari barunya.');
   if (!mulai) throw salah('ubh-mulai', 'Pilih tanggal mulainya.');
-  if (mulai < hariIni()) throw salah('ubh-mulai', 'Pilih hari ini atau sesudahnya, supaya hari yang sudah lewat tidak berubah.');
+  const kini = hariIni(), lampau = mulai < kini;
+  if (lampau && !adaMundur()) throw new Galat(TANPA_MUNDUR);
   if (b.sampai && mulai > b.sampai) throw salah('ubh-mulai', 'Jadwal ini berakhir ' + tanggalSingkat(b.sampai) + '.');
   const jeda = jedaKini(b), paling = jeda ? geser(jeda.sampai, 1) : b.mulai;
-  if (paling && mulai < paling) throw salah('ubh-mulai', 'Jadwal ini baru mulai ' + tanggalSingkat(paling) + '.');
+  if (paling && paling > kini && mulai < paling) throw salah('ubh-mulai', 'Jadwal ini baru mulai ' + tanggalSingkat(paling) + '.');
   if (hari.join() === dulu.slice().sort((x, y) => x - y).join()) throw salah('ubh-hari', 'Harinya masih sama. Pilih hari yang baru.');
   const keluar = dulu.filter(d => !hari.includes(d)), masuk = hari.filter(d => !dulu.includes(d)), J = b.jam_hari || null;
   const jamBaru = J && Object.fromEntries(hari.map(d => [d, J[d] || (keluar.length === 1 && masuk.length === 1 && d === masuk[0] ? J[keluar[0]] : null)]).filter(x => x[1]));
-  const riwayat = akhir && akhir.sampai >= sampai ? R.slice(0, -1).concat(Object.assign({}, akhir, { ubah: mulai }))   // tadi sudah diubah hari ini: yang kemarin sudah tercatat
-    : R.concat(Object.assign({ sampai, hari: dulu, ubah: mulai }, isiRiwayat(b)));
-  await simpanBaris('fixed_tasks', b.id, Object.assign({ days: hari, riwayat }, b.awal && mulai <= hariIni() && tahanAwal(b), J && { jam_hari: Object.keys(jamBaru).length ? jamBaru : null }));
+  const riwayat = akhir && akhir.sampai >= sampai ? R.slice(0, -1).concat(Object.assign({}, akhir, { ubah: tercatat }))   // tadi sudah diubah hari ini: yang kemarin sudah tercatat
+    : R.concat(Object.assign({ sampai, hari: dulu, ubah: tercatat }, isiRiwayat(b)));
+  const isi = Object.assign({ days: hari, riwayat }, b.awal && mulai <= kini && tahanAwal(b), J && { jam_hari: Object.keys(jamBaru).length ? jamBaru : null });
+  if (!lampau) await simpanBaris('fixed_tasks', b.id, isi);
+  else {   // hari lampau yang belum tercatat ikut hari baru; sesi lainnya tetap dengan jadwalnya sendiri
+    const grup = sekelompok(b), L = { id: nomorMundur(grup), dari: mulai, akhir: b.sampai || null }, awal = { awal: mulai, awal_per: kini };
+    await simpanJadwal(grup.map(y => y.id === b.id ? Object.assign({ id: y.id }, isi, awal, { mundur: tambahMundur(y, L, Object.assign({}, y, isi)) }) : Object.assign({ id: y.id, mundur: tambahMundur(y, L, y.sampai && y.sampai < kini ? null : y) }, !(y.sampai && y.sampai < kini) && awal)), [], []);
+  }
   const batal = S.pindah.filter(p => p.fixed_task_id === b.id && p.dari >= mulai && p.dari > hariIni() && !hari.includes(hariKe(p.dari)));   // pertemuan asalnya sudah tidak ada
   for (const p of batal) await hapusBaris('jadwal_pindah', p.id);
   await segarkanBlok(); resetUbh(); gambar(); window.scrollTo(0, gulirU);
@@ -5789,7 +5857,7 @@ function tanyaJam({ g, jam }, mulai) {
 /* Hanya untuk tanggal yang terbuka; jadwal idealnya tidak berubah */
 async function geserJadwal(g, jam) {
   const b = g.blok, t = g.tugas, isi = { time_label: jam };
-  if (b) isi.schedule_fit = jam === b.time_label ? 'sesuai_jadwal' : 'geser_slot';
+  if (b) Object.assign(isi, { schedule_fit: jam === b.time_label ? 'sesuai_jadwal' : 'geser_slot' }, isiJadwal(b, t));
   const baru = await simpanBaris('tasks', t ? t.id : null, t ? isi : Object.assign(kolomDariBlok(b), { task_date: S.tanggal, done: false }, isi));
   await samakanDetail(t || rancangan(b), baru);
 }
@@ -5883,12 +5951,12 @@ const sesiDari = b => b.jam_hari && Object.keys(b.jam_hari).length ? Array.from(
 /* true = ada jam, hari, atau sesi yang berubah di agenda yang sudah berjalan */
 const waktuBerubah = () => !!S.edit.blok && S.edit.grup.some(b => !b.mulai || b.mulai <= hariIni()) && tandaSesi() !== sesiAwal;
 let mulaiAwal = '', mulaiSendiri = false;   // mulaiSendiri: tanggal mulainya sudah dipilih sendiri
-/* Jam, hari, atau sesinya berubah: berlaku mulai besok, kecuali tanggalnya dipilih sendiri */
+/* Jam, hari, atau sesinya berubah: berlaku mulai hari ini, kecuali tanggalnya dipilih sendiri */
 function segarBerlaku() {
   const ubah = waktuBerubah(), e = $('fixed-berlaku'), s = $('fixed-sampai'), kini = hariIni();
-  if (!mulaiSendiri) e.value = ubah && mulaiAwal <= kini ? geser(kini, 1) : mulaiAwal;
+  if (!mulaiSendiri) e.value = ubah && mulaiAwal <= kini ? kini : mulaiAwal;
   tulisKotakTgl(e); tulisKotakTgl(s); $('fixed-sampai-kosong').hidden = !s.value;
-  const teks = ubah ? 'Sebelum tanggal mulai tetap memakai jam dan hari yang lama.' : e.value && e.value < kini && e.value !== mulaiAwal ? 'Tampil juga di hari yang sudah lewat sejak tanggal itu. Yang tidak dicentang tidak dihitung terlewat.' : '';
+  const teks = e.value && e.value < kini && (ubah || e.value !== mulaiAwal) ? 'Hari lampau yang sudah tercatat tidak berubah. Yang belum tercatat mengikuti jadwal ini sejak tanggal itu, dan tidak dihitung terlewat.' : ubah ? (e.value === kini ? 'Langsung berlaku hari ini. Hari sebelumnya' : 'Sebelum tanggal mulai') + ' tetap memakai jam dan hari yang lama.' : '';
   $('fixed-berlaku-info').textContent = teks; $('fixed-berlaku-info').hidden = !teks;
 }
 function gambarSesi() {
@@ -5928,13 +5996,13 @@ const simpanJadwal = (ubah, baru, hapus) => panggil(() => sb.rpc('simpan_jadwal'
 async function simpanAgenda(umum) {
   const kini = hariIni(), kemarin = geser(kini, -1), grup = S.edit.grup || [], mulai = $('fixed-berlaku').value, sampai = $('fixed-sampai').value || null;
   if (S.blok.length && !('awal' in S.blok[0])) throw new Galat(TANPA_TANGGAL);
+  if (S.blok.length && !adaMundur()) throw new Galat(TANPA_MUNDUR);
   if (!mulai) throw salah('fixed-berlaku', 'Pilih tanggal mulainya.');
   if (sampai && sampai < mulai) throw salah('fixed-sampai', 'Tanggal selesai tidak boleh sebelum tanggal mulai.');
   const mundur = mulai < kini ? { awal: mulai, awal_per: kini } : { awal: null, awal_per: null };
   if (!S.edit.blok) {
-    if (sampai && sampai < kini) throw salah('fixed-sampai', 'Tanggal selesainya sudah lewat. Pilih hari ini atau sesudahnya.');
     const kelompok = sesiF.length > 1 ? idBaru() + idBaru() : null;
-    await simpanJadwal([], sesiF.map(x => Object.assign({ active: true, kelompok, mulai: mulai > kini ? mulai : null, sampai }, mundur, umum, kolomSesi(x))), []);
+    await simpanJadwal([], sesiF.map(x => Object.assign({ active: true, kelompok, mulai: mulai > kini ? mulai : null, sampai }, mundur, umum, kolomSesi(x), mulai < kini && { mundur: [lapisBaru({ id: nomorMundur([]), dari: mulai, akhir: sampai }, kolomSesi(x))] })), []);
     return segarkanBlok();
   }
   grup.forEach(b => { if (!cariBlok(b.id)) throw new Galat('Jadwal ini sudah berubah. Muat ulang data.'); });
@@ -5942,9 +6010,12 @@ async function simpanAgenda(umum) {
   const contoh = grup[0], berubah = tandaSesi() !== sesiAwal, dulu = mulaiGrup(grup), akhir = batasGrup(grup) || null, geserMulai = mulai !== dulu;
   const belum = grup.every(b => b.mulai && b.mulai > kini), habis = !!akhir && akhir < kini, henti = habis || grup.some(jedaKini), nanti = berubah && !belum && !henti && mulai > kini;
   if (grup.some(b => b.semester && b.semester > kini) && (sampai !== akhir || geserMulai && (!berubah || belum))) throw salah(sampai !== akhir ? 'fixed-sampai' : 'fixed-berlaku', 'Tanggal jadwal ini diatur oleh Ganti semester yang belum mulai. Batalkan dulu yang itu.');
-  if (berubah && !belum && mulai < kini) throw salah('fixed-berlaku', 'Jam atau harinya berubah, jadi pilih hari ini atau sesudahnya. Hari yang sudah lewat tidak berubah.');
+  // sejak kapan hari lampau yang belum tercatat ikut jadwal ini: dari tanggal mulainya, atau dari tanggal selesai yang diganti
+  const ujung = [sampai, akhir].filter(Boolean).sort()[0];
+  const sejak = mulai < kini && (berubah || geserMulai) ? mulai : mulai < kini && sampai !== akhir && ujung < kini && geser(ujung, 1) < kini ? geser(ujung, 1) : '';
+  const L = sejak && { id: nomorMundur(sekelompok(contoh)), dari: sejak, akhir: sampai };
   const lanjut = henti && !(habis && !berubah && sampai && sampai <= akhir && !(mulai > kini));   // yang berhenti jalan lagi
-  const awal = belum ? geserMulai ? mundur : {} : nanti ? {} : berubah && !henti ? tahanAwal(contoh) : berubah || geserMulai ? { awal: mulai, awal_per: kini } : {};
+  const awal = belum ? geserMulai ? mundur : {} : nanti ? {} : berubah && !henti && mulai >= kini ? tahanAwal(contoh) : berubah || geserMulai ? { awal: mulai, awal_per: kini } : {};
   const terpakai = new Set(), ubah = [], baru = [], bubar = [];
   const milik = new Map(grup.map(b => [b.id, sesiF.filter(x => x.id === b.id)]));
   const beda = b => berubah && JSON.stringify(sesiDari(b).map(x => [x.jam, x.selesai, urutHari(x.hari)])) !== JSON.stringify(milik.get(b.id).map(x => [x.jam, x.selesai, urutHari(x.hari)]));
@@ -5953,11 +6024,16 @@ async function simpanAgenda(umum) {
     const M = milik.get(b.id), ganti = beda(b), asal = Array.isArray(b.riwayat) ? b.riwayat : [], R = habis ? tutupRiwayat(b, asal, akhir) : riwayatBaru(b, umum);
     if (!M.length) {   // sesinya dibuang
       if (belum) return bubar.push(b.id);
-      return ubah.push(Object.assign({ id: b.id, sampai: habis ? b.sampai : geser(mulai > kini && !henti ? mulai : kini, -1), semester: null, sampai_lama: null }, tahanAwal(b), nanti && { ubah_sesi: mulai }, umum, R && { riwayat: R }));
+      let z = habis ? b.sampai : geser(mulai > kini && !henti ? mulai : kini, -1);
+      if (sampai && z >= sampai) z = geser(sampai, -1);   // bukan tanggal selesai agendanya, supaya sesinya tidak terbuka lagi
+      return ubah.push(Object.assign({ id: b.id, sampai: z, semester: null, sampai_lama: null }, tahanAwal(b), nanti && { ubah_sesi: mulai }, umum, R && { riwayat: R }, L && { mundur: tambahMundur(b, L, null) }));
     }
     M.slice(0, ganti ? 1 : M.length).forEach(x => terpakai.add(x));
-    const waktu = ganti ? kolomSesi(M[0]) : {}, isi = Object.assign({ id: b.id, sampai }, awal, umum, waktu);
-    if (belum) return ubah.push(Object.assign(isi, geserMulai && { mulai: mulai > kini ? mulai : kini }));
+    const waktu = ganti ? kolomSesi(M[0]) : {}, isi = Object.assign({ id: b.id, sampai }, awal, umum, waktu, L && { mundur: tambahMundur(b, L, Object.assign({}, b, waktu)) });
+    if (belum) {
+      if (L && sampai && sampai < kini) { isi.mundur[isi.mundur.length - 1].batas = geser(sampai, -1); return ubah.push(Object.assign(isi, { mulai: sampai })); }   // belum pernah berjalan, dan sudah selesai
+      return ubah.push(Object.assign(isi, geserMulai && { mulai: mulai > kini ? mulai : kini }));
+    }
     let riwayat = R;
     if (lanjut) riwayat = denganJeda(R || asal, mulai > kini ? geser(mulai, -1) : kemarin);
     else if (nanti && ganti) riwayat = (R || asal).concat(Object.assign({ sampai: geser(mulai, -1), hari: hariAktif(b) }, isiRiwayat(Object.assign({}, b, umum)), { ubah: mulai }));
@@ -5965,9 +6041,10 @@ async function simpanAgenda(umum) {
     else if (!berubah && geserMulai && mulai > kini) riwayat = denganJeda(tutupRiwayat(b, R || asal, kemarin), geser(mulai, -1));   // berhenti dulu sampai tanggal itu
     ubah.push(Object.assign(isi, riwayat && { riwayat }));
   });
-  sesiF.filter(x => !terpakai.has(x)).forEach(x => baru.push(Object.assign({ active: grup.some(b => b.active) }, umum, kolomSesi(x), berubah && !henti ? { awal: null, awal_per: null } : awal, { mulai: mulai > kini ? mulai : null, ubah_sesi: nanti ? mulai : null, sampai, semester: contoh.semester || null, sampai_lama: contoh.sampai_lama || null })));
+  sesiF.filter(x => !terpakai.has(x)).forEach(x => baru.push(Object.assign({ active: grup.some(b => b.active) }, umum, kolomSesi(x), berubah && !henti && mulai >= kini ? { awal: null, awal_per: null } : awal, L && { mundur: [lapisBaru(L, kolomSesi(x))] }, { mulai: mulai > kini ? mulai : null, ubah_sesi: nanti ? mulai : null, sampai, semester: contoh.semester || null, sampai_lama: contoh.sampai_lama || null })));
   if (baru.length && !kelompok) { kelompok = idBaru() + idBaru(); ubah.forEach(x => { x.kelompok = kelompok; }); }
   baru.forEach(x => { x.kelompok = kelompok; });
+  if (L) sekelompok(contoh).filter(y => !grup.includes(y)).forEach(y => ubah.push({ id: y.id, mundur: tambahMundur(y, L, null) }));   // sesi yang sudah lama dibuang
   // pertemuan yang dipindah, tetapi asalnya sudah tidak ada
   const D = new Map(ubah.map(x => [x.id, x])), lepas = S.pindah.filter(p => { const x = D.get(p.fixed_task_id); return x && p.dari > kini && (x.sampai && p.dari > x.sampai || berubah && p.dari >= mulai && x.days && !x.days.includes(hariKe(p.dari)) || !berubah && geserMulai && p.dari < mulai); });
   await simpanJadwal(ubah, baru, bubar);
@@ -6991,7 +7068,7 @@ const terisiPersiapan = (x, agenda) => adaIsi(x.isi) || fotoPersiapan(x, agenda)
    { milik: 't12' atau 'b3' -> persiapannya, nanti: [{ x, agenda }] yang harinya belum tiba, ingat, selesai: catatan biasa } */
 function bagiCatatan(daftar, tasks, iso) {
   const hari = tasks.filter(t => t.task_date === iso), R = { milik: new Map(), nanti: [], ingat: [], selesai: [] };
-  const tampil = new Set(barisJadwal(iso, hari, [], true).map(x => 'b' + x.blok.id).concat(hari.filter(bukanBlok).map(t => 't' + t.id)));
+  const tampil = new Set(barisJadwal(iso, hari, S.hari && iso === S.tanggal ? S.hari.activity_logs : [], true).map(x => 'b' + x.blok.id).concat(hari.filter(bukanBlok).map(t => 't' + t.id)));
   Array.from(new Map(daftar.map(x => [x.id, x])).values()).forEach(x => {
     const agenda = adaPersiapan(x) ? agendaDari(x, tasks) : null, kunci = x.task_id ? 't' + x.task_id : 'b' + x.fixed_task_id;
     if (agenda && agenda.tgl === iso && tampil.has(kunci)) { R.milik.set(kunci, (R.milik.get(kunci) || []).concat(x)); return; }
@@ -7013,10 +7090,11 @@ const pilPersiapan = (kelas, label, saat, ...isi) => h('button', { type: 'button
 const tombolPersiapan = untuk => pilPersiapan('persiapan-tambah', 'Tambah persiapan untuk ' + untuk.nama, () => bukaPersiapan(untuk, null), ikon('add'), sebutDaftar(untuk.kolom));
 const sebutDaftar = x => x && x.task_id ? 'Daftar' : 'Persiapan';
 /* { tombol, isi }: "Persiapan · 2 dari 3", dan daftarnya yang terbuka bila diketuk. aktif = boleh dicentang dan diubah, kecuali agendanya sudah selesai. */
-function bagianPersiapan(x, agenda, aktif) {
+function bagianPersiapan(x, agenda, aktif, diAktivitas) {
+  const kunciBuka = (diAktivitas ? 'a' : '') + x.id;
   const kunci = !!agenda.selesai, bisa = aktif && !kunci, diubah = !!S.edit.foto && S.edit.foto.id === x.id, tulisan = h('span');
   const hitung = () => { const n = jumlahCentang(x); tulisan.textContent = sebutDaftar(x) + (n && ' · ' + n); };
-  const isi = h('div', { class: 'persiapan isi-catatan', id: 'foto-' + x.id },
+  const isi = h('div', { class: 'persiapan isi-catatan', id: diAktivitas ? null : 'foto-' + x.id },
     (x.isi || '').split('\n').map((b, no) => adaIsi(b) && barisTulis(x, b, no, bisa && !diubah, hitung)),
     tombolFoto(fotoPersiapan(x, agenda), 'persiapan ' + agenda.nama),
     kunci && aktif && h('span', { class: 'kecil' }, 'Terkunci karena kegiatannya selesai. Perubahan ditulis di detail Aktivitas.'),
@@ -7028,10 +7106,10 @@ function bagianPersiapan(x, agenda, aktif) {
         if (S.edit.foto && S.edit.foto.id === x.id) resetFoto();
         gambar(); kabari('Persiapan dihapus.');
       })));
-  const tombol = pilPersiapan('persiapan-buka ' + (kunci ? 'terkunci' : 'terisi'), null, () => { if (persiapanBuka.has(x.id)) persiapanBuka.delete(x.id); else persiapanBuka.add(x.id); tata(); },
+  const tombol = pilPersiapan('persiapan-buka ' + (kunci ? 'terkunci' : 'terisi'), null, () => { if (persiapanBuka.has(kunciBuka)) persiapanBuka.delete(kunciBuka); else persiapanBuka.add(kunciBuka); tata(); },
     ikon(kunci ? 'lock' : 'check'), tulisan, kunci && h('span', { class: 'sr' }, ' (terkunci)'), ikon('chevron_right', 'panah'));
-  tombol.dataset.persiapan = x.id;
-  const tata = () => { isi.hidden = !persiapanBuka.has(x.id); tombol.setAttribute('aria-expanded', String(!isi.hidden)); };
+  if (!diAktivitas) tombol.dataset.persiapan = x.id;
+  const tata = () => { isi.hidden = !persiapanBuka.has(kunciBuka); tombol.setAttribute('aria-expanded', String(!isi.hidden)); };
   hitung(); tata();
   return { tombol, isi };
 }
@@ -8075,6 +8153,7 @@ function gambarAktivitas() {
   const wadah = $('act-list');
   if (!S.hari) { isiUlang(wadah, kosongkan(S.galatHari ? 'Belum termuat.' : 'Memuat…')); $('petunjuk-aktivitas').hidden = true; return; }
   const K = kelompokDetail(S.tanggal, S.hari.tasks, S.hari.activity_logs, true), D = S.detail;
+  const siap = bagiKini().milik;
   // jadwal yang dilepas tidak ditampilkan, kecuali sudah punya detail
   const jadwal = K.jadwal.filter(g => !dilewati(g.tugas) || g.entri.length);
   // jadwal dan ad-hoc satu daftar, urutannya sama dengan Rencana
@@ -8101,8 +8180,14 @@ function gambarAktivitas() {
         h('div', { class: 'isi-butir' }, h('span', { class: 'judul-baris' + (g.blok ? '' : ' judul-adhoc') }, g.nama),
           (adaIsi(jamRencana(g)) || tanda) && h('span', { class: 'kecil' }, jamRencana(g), adaIsi(jamRencana(g)) && tanda && ' ', tanda), lencanaContoh(g.contoh && { is_demo: true })),
         !g.contoh && h('button', { type: 'button', class: 'tombol ringkas isian-baru', style: 'flex:none', 'aria-label': 'Tambah detail untuk ' + g.nama, onclick: () => bukaDetail(g.kunci, null) }, '+ Detail')),
+      daftarAgenda(g),
       g.entri.length > 0 && h('div', { class: 'daftar-detail' }, g.entri.map(a => detail(a, g.nama))),
       D && D.kunci === g.kunci && !D.entri && h('div', { 'data-slot': '' }));
+  }
+  /* Daftar atau Persiapan agenda ini: catatan yang sama dengan di Rencana, hanya dibaca. Mencentangnya tetap di Rencana. */
+  function daftarAgenda(g) {
+    const agenda = { nama: g.nama, tgl: S.tanggal, selesai: !!g.tugas && g.tugas.done, tugas: g.blok ? null : g.tugas };
+    return (siap.get(g.kunci) || []).filter(x => terisiPersiapan(x, agenda)).map(x => { const b = bagianPersiapan(x, agenda, false, true); return h('div', { class: 'daftar-agenda' }, b.tombol, b.isi); });
   }
   /* Tugas yang dicentang di luar kegiatan lain: baris sendiri di jam dicentangnya */
   function sendiri(a) { const el = h('div', { class: 'rencana' }, h('div', { class: 'daftar-detail' }, detail(a))), kepala = el.querySelector('.agenda-kepala .panah'); if (kepala && adaIsi(a.start_time)) kepala.before(h('span', { class: 'agenda-jam' }, rentangJam(a))); return el; }
@@ -8236,7 +8321,7 @@ function kolomRencana(g) {
   const s = g.tugas || g.blok;
   return { fixed_task_id: g.blok ? g.blok.id : null, task_id: g.tugas ? g.tugas.id : null, adhoc_label: g.blok ? null : g.nama,
     schedule_fit: !g.blok ? 'ad_hoc' : g.tugas && g.tugas.schedule_fit === 'geser_slot' ? 'geser_slot' : 'sesuai_jadwal',
-    context_scope: s.context_scope, priority_tier: s.priority_tier, category: s.category };
+    context_scope: s.context_scope, priority_tier: s.priority_tier, category: s.category, ...(g.blok && isiJadwal(g.blok)) };
 }
 function pasangAktivitas() {
   formDetail = $('act-form'); pasangAlat('act-note', ['titik', 'nomor']);
@@ -10341,7 +10426,8 @@ const isiItu = (k, x) => L => L.k === k && L.x.id === x.id;
 function lengkapi(x, d) {
   const a = x.activity_id && d.activity_logs.find(y => y.id === x.activity_id);
   if (!a) return x;
-  const b = pada(cariBlok(a.fixed_task_id), a.log_date), t = d.tasks.find(y => b ? y.fixed_task_id === b.id && y.task_date === a.log_date : a.task_id && y.id === a.task_id);
+  let b = pada(cariBlok(a.fixed_task_id), a.log_date); const t = d.tasks.find(y => b ? y.fixed_task_id === b.id && y.task_date === a.log_date : a.task_id && y.id === a.task_id);
+  b = sepertiCatatan(b, t, [a]);
   const semua = lekatSemua(a, d), gabungan = semua.length > 1;
   return Object.assign({}, x, { semua, gabungan, time_label: a.start_time || (b || t ? jamHariIni({ blok: b, tugas: t }) : null), menit: gabungan ? null : a.duration_minutes, note: a.note, bersama: a.bersama, detail: a, agenda: b ? b.title : t ? t.title : '' });
 }
@@ -10835,8 +10921,8 @@ function hariUtuh(iso, data) {
     .map(x => {
       // selesai hanya dari centang di Rencana; detail aktivitas tidak ikut menandai
       const t = x.tugas, digeser = !!t && t.schedule_fit === 'geser_slot' && !dilewati(t);
-      const status = t && t.done ? (digeser ? 'geser' : 'sesuai') : dilewati(t) ? 'lewati' : iso < kini ? tertinggal : 'berjalan';
-      return { blok: x.blok, tugas: t, entri: x.entri, status, digeser, jenis: 'blok', nama: x.blok.title, tuntas: status === 'sesuai' || status === 'geser',
+      const status = t && t.done ? (digeser ? 'geser' : 'sesuai') : dilewati(t) ? 'lewati' : iso < kini ? x.susulan ? 'nihil' : tertinggal : 'berjalan';
+      return { blok: x.blok, tugas: t, entri: x.entri, status, digeser, susulan: !!x.susulan, jenis: 'blok', nama: x.blok.title, tuntas: status === 'sesuai' || status === 'geser',
         konteks: (t && t.context_scope) || x.blok.context_scope, tier: (t && t.priority_tier) || x.blok.priority_tier, iso };
     });
   const adhocTugas = tugas.filter(bukanBlok).map(t => ({ jenis: 'tugas', id: t.id, nama: t.title, tuntas: t.done, konteks: t.context_scope, tier: t.priority_tier,
@@ -10860,7 +10946,7 @@ function periksaRentang(dari, sampai) {
 }
 /* Yang dilepas dari hari itu, dan jadwal di hari yang tidak ada catatannya sama sekali, tidak ikut dihitung */
 const dihitung = x => x.status !== 'lewati' && x.status !== 'nihil', dilepasHari = x => x.status === 'lewati';
-const tanpaCatatan = hari => hari.filter(x => x.blok.some(b => b.status === 'nihil')).length;
+const tanpaCatatan = hari => hari.filter(x => x.blok.some(b => b.status === 'nihil' && !b.susulan)).length;
 function hitungRekap(dari, sampai, d) {
   const semua = deretTanggal(dari, sampai), n = semua.length;
   const hari = semua.map(iso => hariUtuh(iso, d));
@@ -11391,7 +11477,7 @@ function kumpulkanCari(d, belum = []) {
   const r = [], t = (modul, ke, iso, jam, judul, sub, x, teks) => r.push({ modul, ke, iso, jam: jam || '', judul, sub, x, teks: teks.filter(Boolean).join(' ').replace(/\u00a0/g, ' ').toLowerCase() });
   const namaAgenda = a => { const b = pada(cariBlok(a.fixed_task_id), a.log_date), g = b || a.task_id && d.tasks.find(y => y.id === a.task_id); return g ? g.title : ''; }, dari = nama => nama && 'Dari agenda ' + nama;
   // jam dan namanya seperti yang tampil di Rencana tanggal itu
-  d.tasks.concat(belum).map(x => ({ x, g: { blok: pada(cariBlok(x.fixed_task_id), x.task_date), tugas: x } })).forEach(({ x, g }) => t('tugas', 'tugas', x.task_date, jamHariIni(g), g.blok ? g.blok.title : x.title, gabung(jamRencana(g), NAMA_STATUS[statusTugas(x)], golongan(x), NAMA[x.priority_tier], NAMA[x.schedule_fit]), x, [x.title, g.blok && g.blok.title, x.category, x.adhoc_trigger, x.parent_goal, x.shift_tradeoff, dilewati(x) && 'dilepas tidak dikerjakan']));
+  d.tasks.concat(belum).map(x => ({ x, g: { blok: sepertiCatatan(pada(cariBlok(x.fixed_task_id), x.task_date), x, []), tugas: x } })).forEach(({ x, g }) => t('tugas', 'tugas', x.task_date, jamHariIni(g), g.blok ? g.blok.title : x.title, gabung(jamRencana(g), NAMA_STATUS[statusTugas(x)], golongan(x), NAMA[x.priority_tier], NAMA[x.schedule_fit]), x, [x.title, g.blok && g.blok.title, x.category, x.adhoc_trigger, x.parent_goal, x.shift_tradeoff, dilewati(x) && 'dilepas tidak dikerjakan']));
   d.activity_logs.forEach(x => t('aktivitas', 'aktivitas', x.log_date, x.start_time, x.name, gabung(!samaJudul(namaAgenda(x), x.name) && dari(namaAgenda(x)), rentangJam(x), x.duration_minutes && lamaTertulis(x.duration_minutes), teksBersama(x), namaIkon('emosi', x.emosi), golongan(x), NAMA[x.schedule_fit]), x, [x.name, namaAgenda(x), teksBersama(x), x.category, namaIkon('emosi', x.emosi), x.note, x.physical_note, x.adhoc_trigger, x.shift_tradeoff, ...cariLog(x)]));
   const catatanDi = x => !x.gabungan && adaIsi(x.note) && satuBaris(x.note);   // di detail yang isinya beberapa, catatannya milik detailnya
   daftarCatat('food', d).forEach(x => t('makanan', 'makanan', x.log_date, x.time_label, x.judul, gabung(x.time_label, dari(x.agenda), x.category, rasaMakan(x)), x, [x.judul, x.agenda, x.category, rasaMakan(x), catatanDi(x)]));
