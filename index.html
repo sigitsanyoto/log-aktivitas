@@ -315,15 +315,19 @@ header .judul-app.bernama { font-size: 22px; }
 .dl-baris > .dl-tanggal { padding: 0; }
 .dl-tanggal .ik { width: 16px; height: 16px; flex: none; }
 .dl-tanggal input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.detail > .kartu-tugas { margin: 0 0 10px; padding: 0 12px; border: 1px solid var(--outline-variant); border-radius: var(--r-lg); background: var(--lowest); }
+.detail > .kartu-tugas, .detail > .laci > *, .detail > .detail-kaki { border-top: 1px solid var(--high); }
+.detail > .laci > * { padding: 12px 0; }
+.detail > .detail-kaki { justify-content: flex-end; padding: 2px 0; }
+.detail > .detail-kaki[hidden] { display: none; }
+.detail-isi { display: flex; align-items: flex-start; gap: var(--md); font: 400 15px/22px var(--teks); }
+.detail-isi > * { flex: none; }
+.detail-isi > .ik { width: 20px; height: 20px; margin: 1px 2px 0 0; }
+.detail-isi > .kecil { flex: 1; min-width: 0; line-height: 22px; overflow-wrap: anywhere; }
+.kartu-tugas .agenda-nama { font-size: 13px; line-height: 20px; color: var(--on-surface-variant); }
+.kartu-tugas .agenda.terlambat .agenda-nama { color: var(--error); }
 .kartu-tugas .agenda-nama > span { display: inline; }
-#act-dl .baris-tugas { display: flex; align-items: center; gap: var(--sm); }
-#act-dl .baris-tugas > span { min-width: 0; overflow-wrap: anywhere; }
-#act-dl .tunggu { display: flex; align-items: center; gap: var(--sm); }
-#act-dl .tunggu-buka { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: var(--sm); text-align: left; font: 400 13px/20px var(--teks); color: var(--on-surface); }
-#act-dl .tunggu-buka > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-#act-dl .tunggu-buka > .ik { flex: none; }
-#act-dl .tunggu > .tunggu-buang { flex: none; width: 40px; height: 44px; display: grid; place-items: center; color: var(--on-surface-variant); }
+#act-dl .tunggu { display: flex; }
+#act-dl .tunggu > .bagian-kepala { flex: 1; min-width: 0; }
 .detail > .dl-ringkas { margin-top: -10px; padding-bottom: 10px; }
 .detail > .dl-ringkas + .dl-ringkas { margin-top: -8px; }
 .kecil.dl-pil, .dl-pil { padding: 0 12px; }
@@ -419,8 +423,11 @@ h3 > .dl-lipat.dl-lipat { font: 400 13px/20px var(--teks); color: var(--on-surfa
 .tanpa-kotak > .agenda-kepala { padding-left: 34px; }
 .jam-sholat { flex: none; min-width: 64px; min-height: 44px; padding: 0 8px; text-align: center; background: none; font: 400 13px/20px var(--teks); color: var(--on-surface-variant); }
 
-.judul-tugas { display: flex; align-items: center; justify-content: space-between; gap: var(--sm); padding-top: 8px; }
-.judul-tugas .pil { padding: 0 12px; align-self: center; }
+.kepala-kotak > .dl-tipis { padding: 10px 0; }
+.dl-tipis > .jumlah-telat { flex: none; color: var(--error); }
+.bingkai-daftar > .ke-timeline { padding: 8px 0; font-size: 13px; color: var(--on-surface-variant); }
+.bingkai-daftar > .catatan-tambah { padding: 10px 0; }
+.bingkai-daftar > .sub-kotak { padding: 12px 0 8px; }
 /* Timeline: tanggalnya berjalan terus, digeser ke samping */
 .tl-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sm); }
 .tl-rentang { display: flex; border: 1px solid var(--outline); border-radius: var(--r-md); overflow: hidden; background: var(--lowest); }
@@ -584,7 +591,7 @@ body.akun-anak [data-bukan-anak] { display: none !important; }
 /* Detail tanpa judul: baris pertama catatannya jadi judul, dan seluruhnya tampil di tempat yang sama saat dibuka */
 .detail .agenda-nama > .satu-baris { display: -webkit-box; }
 .agenda-nama[aria-expanded="true"] > .satu-baris, .agenda-nama[aria-expanded="false"] > .penuh { display: none !important; }
-.detail > .laci { display: flex; flex-direction: column; margin-top: -8px; padding-bottom: 6px; }
+.detail > .laci { display: flex; flex-direction: column; margin-top: 0; }
 .detail > .laci[hidden] { display: none; }
 .detail .isi-detail { white-space: pre-line; }
 .detail + .detail { border-top: 1px solid var(--high); }
@@ -843,6 +850,7 @@ summary { cursor: pointer; min-height: 32px; display: list-item; }
 <symbol id="i-bar_chart" viewBox="0 -960 960 960"><path d="M660-160v-280h140v280H660Zm-250 0v-640h140v640H410Zm-250 0v-440h140v440H160Z"/></symbol>
 <symbol id="i-bedtime" viewBox="0 -960 960 960"><path d="M484-80q-84 0-157.5-32t-128-86.5Q144-253 112-326.5T80-484q0-146 93-257.5T410-880q-18 98 11 192.63 29 94.64 100 165.74 71 71.1 165.5 100.14Q781-392.45 880-410.47q-26 144.2-138 237.34Q630-80 484-80Zm0-60q100 0 182-57t132-145q-90-8-173-41.5T478.5-480Q415-543 382-625.5T341-797q-88 48-144.5 130.5T140-484q0 143.33 100.33 243.67Q340.67-140 484-140Zm-6-340Z"/></symbol>
 <symbol id="i-cake" viewBox="0 -960 960 960"><path fill="none" stroke="currentColor" stroke-width="60" stroke-linejoin="round" d="M150-150v-190a70 70 0 0 1 70-70h520a70 70 0 0 1 70 70v190ZM230-410v-110a60 60 0 0 1 60-60h380a60 60 0 0 1 60 60v110M150-270c55 0 55 45 110 45s55-45 110-45 55 45 110 45 55-45 110-45 55 45 110 45 55-45 110-45M480-580v-110"/><path d="M480-890q55 62 55 100 0 24-16 40t-39 16q-23 0-39-16t-16-40q0-38 55-100Z"/></symbol>
+<symbol id="i-kotak" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Z"/></symbol>
 <symbol id="i-check_box" viewBox="0 -960 960 960"><path d="m419-321 289-289-43-43-246 246-119-119-43 43 162 162ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Z"/></symbol>
 <symbol id="i-chevron_left" viewBox="0 -960 960 960"><path d="M561-240 320-481l241-241 43 43-198 198 198 198-43 43Z"/></symbol>
 <symbol id="i-chevron_right" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></symbol>
@@ -4061,7 +4069,8 @@ const bingkaiDaftar = (...baris) => baris.flat(Infinity).some(Boolean) && h('div
 function tataLaci() {
   $$('[data-laci]').forEach(el => {
     const buka = el.dataset.laci === laciBuka;
-    el.querySelector('.laci').hidden = !buka; el.querySelector('.agenda-nama').setAttribute('aria-expanded', String(buka));
+    el.querySelector('.laci').hidden = !buka; const kaki = el.querySelector(':scope > .detail-kaki'); if (kaki) kaki.hidden = !buka;
+    el.querySelector('.agenda-nama').setAttribute('aria-expanded', String(buka));
   });
 }
 const KUNCI_PETUNJUK = 'log-aktivitas-petunjuk', sudahKetuk = new Set();
@@ -4087,13 +4096,13 @@ const pilTeks = (tulisan, label, saat) => h('button', { type: 'button', class: '
 /* Isi laci: kiri = persiapan atau tombol bertulisan, ikon = pensil dan tempat sampah */
 const barisLaci = (kiri, ikon) => [h('div', { class: 'laci-kiri' }, kiri), h('div', { class: 'aksi' }, ikon)];
 /* kunci = penanda lacinya; siap = [{ tombol, isi }] persiapannya; tambah = tombol "+ Persiapan"; aksi = ikonnya; ket = keterangan. Semuanya di dalam laci. */
-function barisAgenda({ kunci, centang, nama, adhoc, selesai, duluan, jam, siap, tambah, pindah, ubah, aksi, foto, ket, contoh, bentrok }) {
+function barisAgenda({ kunci, centang, nama, adhoc, selesai, duluan, jam, siap, tambah, pindah, aksi, foto, ket, contoh, bentrok }) {
   const ada = isi => [].concat(isi || []).filter(Boolean), tabrak = ada(bentrok), milik = ada(siap), tombol = ada(aksi), info = (tabrak.length ? ['Bentrok dengan ' + tabrak.join(', ')] : []).concat(ada(ket));
-  const laci = !!(milik.length || tambah || pindah || ubah || tombol.length || info.length || foto), buka = laci && laciBuka === kunci;
+  const laci = !!(milik.length || tambah || pindah || tombol.length || info.length || foto), buka = laci && laciBuka === kunci;
   const el = h('div', { class: 'agenda' + (selesai ? ' selesai' : '') + (contoh ? ' contoh' : ''), 'data-laci': laci && kunci },
     h('label', { class: 'centang' }, centang),
     h('div', { class: 'agenda-kepala' }, judulAgenda(nama, adhoc ? ' judul-adhoc' : '', duluan, laci, milik.length > 0), lencanaContoh({ is_demo: contoh }), adaIsi(jam) && h('span', { class: 'agenda-jam' }, tabrak.length > 0 && tandaBentrok(), jam)),
-    laci && h('div', { class: 'agenda-bawah laci', hidden: !buka }, (milik.length || tambah || pindah || ubah || tombol.length) && barisLaci([milik.length ? milik.map(y => y.tombol) : tambah, pindah, ubah], tombol),
+    laci && h('div', { class: 'agenda-bawah laci', hidden: !buka }, (milik.length || tambah || pindah || tombol.length) && barisLaci([milik.length ? milik.map(y => y.tombol) : tambah, pindah], tombol),
       milik.map(y => y.isi), foto, info.map(x => h('span', { class: 'kecil' }, x))));
   centang.setAttribute('aria-label', nama);
   if (buka) el.querySelector('.agenda-nama').setAttribute('aria-expanded', 'true');
@@ -4147,6 +4156,7 @@ const dilewati = t => !!(t && t.tidak_dikerjakan && !t.done);
 
 function gambarTugas() {
   if (S.sorot && S.sorot.k === 'deadline' && !S.sorot.atas) { S.saring = 'semua'; laciBuka = S.sorot.id.replace(/-.*$/, '-'); }   // tahap ada di dalam tugasnya
+  if (S.sorot && S.sorot.k === 'deadline') tugasTerbuka = true;
   if (S.sorot && S.sorot.k === 'foto') { S.saring = 'semua'; ingatTerbuka = true; persiapanBuka.add(S.sorot.id); }   // catatan selesai yang dibuka dari Cari harus terlihat
   segarkanTugas();
   [['tugas-filter-active', 'belum'], ['tugas-filter-all', 'semua']].forEach(([id, nilai]) => {
@@ -4224,7 +4234,6 @@ function gambarTugas() {
     return barisAgenda({ kunci: S.tanggal + 'b' + b.id, centang: cb, nama: b.title, selesai, duluan: !selesai && tier === 'wajib_sekarang', jam: jamRencana(x), contoh: b.is_demo, bentrok: bentrok.get('b' + b.id), siap: milik,
       tambah: !b.is_demo && !selesai && tombolPersiapan(agenda),
       pindah: !b.is_demo && !selesai && !x.entri.length && !x.luarHari && !x.susulan && !S.tanpaRencana && (b.pindahan || hariBerlaku(b, S.tanggal).length < 7) && pilTeks('Pindah ke hari lain', 'Pindah ke hari lain: ' + b.title, () => aksi(null, () => bukaPdh(b))),
-      ubah: !b.is_demo && !x.luarHari && !x.susulan && !!b.riwayat && tombolUbah(b),
       // jadwal ideal tidak pernah diubah atau dihapus dari sini; keduanya hanya berlaku untuk tanggal ini
       aksi: !b.is_demo && [(!selesai || t) && tombolIkon('Ubah jadwal ' + b.title, 'edit', () => bukaTugas(t || rancangan(b), b)),
         !selesai && tombolHapus('Lepas dari tanggal ini: ' + b.title, async () => {
@@ -4508,6 +4517,7 @@ async function simpanAgendaAdhoc() {
   if (pindah) await Promise.all(ikut.map(x => simpanBaris('foto_catatan', x.id, { log_date: tgl, task_id: t.id }).catch(() => {})));
   if (kerja && lama && !lagi) await samakanDetail(semula, t);
   if (F.dari) await tandaiPindah(F.dari, kerja ? tgl : d.tenggat || tgl).catch(() => {});
+  if (baru && tugas) tugasTerbuka = true;
   const perluNyala = tugas && isiDl.tenggat && pakaiIngat(isiDl) && statusPengingat() === 'mati', gulir = gulirT;
   resetTugas();
   try {
@@ -4806,12 +4816,17 @@ function susunDl(iso) {
 }
 const tampilDl = x => S.saring !== 'belum' || !x.selesai || S.baruCentang === x.d.id + '-' + x.id;   // yang baru dicentang tetap ada, supaya tanggalnya bisa diganti
 const barisTugas = ({ x, tahap }) => { const el = barisDl(x, tahap.filter(y => (!y.selesai || y.selesai === S.tanggal) && tampilDl(y))); if (!x.selesai && telatDi(x, S.tanggal)) el.classList.add('terlambat'); return el; };
+let tugasTerbuka = false;   // kotak "Tugas" terlipat sampai diketuk
+/* Baris judul kotak yang dilipat: nama, jumlah, panah */
+const kepalaKotak = (id, nama, n, merah, buka, saat) => { const b = barisTipis(id, nama, n ? String(n) : '', buka, saat), k = merah && b.querySelector('.kecil'); if (k) { k.className = 'jumlah-telat'; k.setAttribute('aria-label', n + ', ada yang terlambat'); } return h('h3', { class: 'kepala-kotak' }, b); };
 /* nanti = persiapan untuk agenda di hari lain, di antara yang bertanggal dan yang tanpa deadline */
 function daftarDeadline(nanti = []) {
   const D = susunDl(S.tanggal).filter(r => tampilDl(r.x)), ada = r => !!r.acuan;
   if (!D.length && !nanti.length && !S.deadline.some(d => !d.is_demo && d.tenggat)) return [];
-  return [h('div', { class: 'judul-tugas' }, h('h3', { id: 'judul-deadline', class: 'label' }, 'Tugas'), pilTeks('Timeline', 'Buka timeline tugas', () => { location.hash = '#/timeline'; })),
-    bingkaiDaftar(D.filter(ada).map(barisTugas), barisNanti(nanti, true), D.filter(r => !ada(r)).map(barisTugas)) || h('p', { class: 'kecil' }, 'Tidak ada tugas.')];
+  const sisa = D.filter(r => !r.x.selesai), telat = sisa.some(r => [r.x].concat(r.tahap).some(y => !y.selesai && telatDi(y, S.tanggal)));
+  return [bingkaiDaftar(kepalaKotak('tugas-lipat', 'Tugas', sisa.length + nanti.length, telat, tugasTerbuka, () => { tugasTerbuka = !tugasTerbuka; gambar(); }),
+    tugasTerbuka && [D.filter(ada).map(barisTugas), barisNanti(nanti, true), D.filter(r => !ada(r)).map(barisTugas), !D.length && !nanti.length && h('p', { class: 'kecil', style: 'padding:12px 0' }, 'Tidak ada tugas.'),
+      h('button', { type: 'button', class: 'dl-tipis ke-timeline', 'aria-label': 'Buka timeline tugas', onclick: () => { location.hash = '#/timeline'; } }, h('span', {}, 'Timeline'), ikon('chevron_right', 'ik'))])];
 }
 /* Sisa waktunya di kanan, atau "Selesai hari ini · ganti" di bawah namanya */
 function isiKanan(el, x) {
@@ -5090,7 +5105,8 @@ async function simpanTunggu(a) {
 }
 /* Baris dari versi sebelumnya bernama "Tugas baru: Bikin X, deadline Jum, 8 Jan" */
 const namaAct = a => tugasMasuk(a) && a.name.startsWith(TUGAS_MASUK + ': ') ? TUGAS_MASUK : a.name;
-const kartuTugas = a => logDetail(a).filter(L => terimaLog(L) && L.deadline_id && cariDl(L.deadline_id)).map(L => { const d = cariDl(L.deadline_id), x = butirDl(d)[0], el = barisDl(x, tahapDl(d)); if (!x.selesai && telatDi(x, hariIni())) el.classList.add('terlambat'); return h('div', { class: 'kartu-tugas' }, el); });
+const kartuTugas = a => logDetail(a).filter(L => terimaLog(L) && L.deadline_id && cariDl(L.deadline_id)).map(L => { const d = cariDl(L.deadline_id), x = butirDl(d)[0], el = barisDl(x, tahapDl(d)); if (!x.selesai && telatDi(x, hariIni())) el.classList.add('terlambat');
+  el.querySelector('.agenda-kepala').prepend(h('span', {}, 'Tugas')); el.querySelector('.agenda-jam').replaceChildren(x.tenggat ? teksTenggat(x) : ''); return h('div', { class: 'kartu-tugas' }, el); });
 const TUGAS_BARU = 'Deadline baru';
 const logDetail = a => a ? S.dlog.filter(L => L.activity_id === a.id).sort((x, y) => x.id - y.id) : [];
 /* baru = catatan saat tugasnya diterima. Selain itu saat dikerjakan: cek = tugasnya (atau tahap itu) selesai di hari itu, tahap = nama tahap yang selesai di hari itu,
@@ -5126,12 +5142,13 @@ const cariLog = a => logDetail(a).flatMap(L => { const k = ketLog(L); return ['d
 
 /* Di form detail tidak ada isian deadline. Yang sudah tertulis di detail itu hanya dibaca. */
 function aturDlDetail(a) {
-  const T = centangSendiri(a) ? [] : logDetail(a), tugas = x => h('p', { class: 'kecil baris-tugas' }, ikon('check_box', 'ik ik-kecil'), h('span', {}, gabungKoma('Tugas: ' + x.nama, x.tenggat ? 'deadline ' + teksTenggat(x) : 'tanpa deadline', x.selesai && 'selesai')));
+  const T = centangSendiri(a) ? [] : logDetail(a), isi = (nama, kapan, usai) => [ikon(usai ? 'check_box' : 'kotak', 'ik'), h('span', {}, 'Tugas'), h('span', { class: 'kecil' }, nama), h('span', { class: 'kecil' }, kapan)],
+    baris = (...x) => h('div', { class: 'bagian baris-tugas' }, h('div', { class: 'bagian-kepala' }, isi(...x))), hariRencana = teks => teks.replace(/^di Rencana /, '').replace(/ \d\d\.\d\d.*$/, ''), tugas = x => baris(x.nama, x.tenggat ? teksTenggat(x) : 'tanpa deadline', x.selesai);
   isiUlang($('act-dl'), T.filter(L => !terimaLog(L)).map(L => h('p', { class: 'kecil' }, kalimatLog(ketLog(L), '') + (adaIsi(L.teks) ? ': ' + L.teks : ''))),
-    T.filter(agendaLog).map(L => h('p', { class: 'kecil baris-tugas' }, ikon('check_box', 'ik ik-kecil'), h('span', {}, 'Tugas: ' + L.judul + ', ' + ketLog(L).teks))),
+    T.filter(agendaLog).map(L => baris(L.judul, hariRencana(ketLog(L).teks))),
     T.filter(L => terimaLog(L) && cariDl(L.deadline_id)).map(L => L.deadline_id).concat(semuaTunggu().filter(x => typeof x === 'number')).map(id => tugas(butirDl(cariDl(id))[0])),
-    agendaTunggu().map(x => h('div', { class: 'tunggu', 'data-tunggu': x.u }, h('button', { type: 'button', class: 'tunggu-buka', 'aria-label': 'Ubah agenda ' + x.nama, onclick: () => aksi(null, () => bukaTunggu(x.u)) }, ikon('edit', 'ik ik-kecil'), h('span', {}, 'Tugas: ' + x.nama + ', ' + ketTunggu(x))),
-      h('button', { type: 'button', class: 'tunggu-buang', 'aria-label': 'Buang agenda ' + x.nama, title: 'Buang agenda ' + x.nama, onclick: () => buangTunggu(x.u) }, ikon('close', 'ik ik-kecil')))));
+    agendaTunggu().map(x => h('div', { class: 'bagian tunggu', 'data-tunggu': x.u }, h('button', { type: 'button', class: 'bagian-kepala tunggu-buka', 'aria-label': 'Ubah agenda ' + x.nama + ', ' + ketTunggu(x), onclick: () => aksi(null, () => bukaTunggu(x.u)) }, isi(x.nama, x.d && x.d.tenggat ? teksTenggat(x.d) : x.t ? tanggalSingkat(x.tgl) : 'tanpa deadline')),
+      h('button', { type: 'button', class: 'bagian-lepas tunggu-buang', 'aria-label': 'Buang agenda ' + x.nama, title: 'Buang agenda ' + x.nama, onclick: () => buangTunggu(x.u) }, ikon('close', 'ik')))));
   $('act-dl').hidden = !$('act-dl').firstChild;
 }
 
@@ -5840,7 +5857,6 @@ function teksUbah(b, iso) {
   const y = r && cariBlok(b.id);
   return r ? 'Mulai ' + tanggalSingkat(r.ubah) + ': ' + sebutHari(y.days) + (y.time_label === r.jam && (y.jam_selesai || null) === (r.selesai || null) ? '' : ', ' + rentangBlok(y)) : t ? 'Jadwal berubah ' + tglPendek(t) : '';
 }
-const tombolUbah = b => { const r = ubahNanti(b), p = pilTeks(r ? 'Batal ubah' : 'Ubah mulai tanggal', (r ? 'Batal ubah: ' : 'Ubah mulai tanggal: ') + b.title, () => aksi(r ? p : null, () => r ? batalAgenda(cariBlok(b.id)) : (tahanUbah(cariBlok(b.id)), bukaUbh(cariBlok(b.id))))); return p; };
 async function bukaUbh(b) {
   tutupMenuJadwal();
   if (!$('ubh-form').hidden && kotor('ubh') && !await bolehTinggal('ubh')) return;
@@ -7157,12 +7173,10 @@ let ingatTerbuka = false;   // "Catatan Penting" terlipat sampai diketuk
 function gambarCatatan() {
   if (!S.hari) return isiUlang($('foto-list'), []);
   const { nanti, ingat, selesai: sudah } = bagiKini(), selesai = S.saring === 'belum' ? [] : sudah.filter(x => !(x.pilah === 'tugas' && cariDl(x.deadline_id)));   // yang menjadi tugas terbaca di tugasnya
-  const judul = teks => h('h3', { class: 'label', style: 'padding-top:8px' }, teks);
-  const lipat = barisTipis('ingat-lipat', 'Catatan Penting', ingat.length ? String(ingat.length) : '', ingatTerbuka, () => { ingatTerbuka = !ingatTerbuka; gambar(); });
-  lipat.classList.add('dl-lipat');
-  isiUlang($('foto-list'), daftarDeadline(nanti), S.deadline.some(d => !d.selesai && d.tenggat && pakaiIngat(d)) && ajakPengingat(), [h('h3', { class: 'label' }, lipat),
-    ingatTerbuka && h('div', { class: 'catatan-tambah' }, pilTeks('+ Catatan', 'Tambah catatan', () => bukaFormFoto(null)), tombolFotoCatatan()),
-    ingatTerbuka && bingkaiDaftar(ingat.map(x => butir(x, true))), ingatTerbuka && selesai.length > 0 && [judul('Disembunyikan'), bingkaiDaftar(selesai.map(x => butir(x, false)))]]);
+  isiUlang($('foto-list'), daftarDeadline(nanti), S.deadline.some(d => !d.selesai && d.tenggat && pakaiIngat(d)) && ajakPengingat(), bingkaiDaftar(
+    kepalaKotak('ingat-lipat', 'Catatan Penting', ingat.length, false, ingatTerbuka, () => { ingatTerbuka = !ingatTerbuka; gambar(); }),
+    ingatTerbuka && [h('div', { class: 'catatan-tambah' }, pilTeks('+ Catatan', 'Tambah catatan', () => bukaFormFoto(null)), tombolFotoCatatan()),
+      ingat.map(x => butir(x, true)), selesai.length > 0 && [h('h3', { class: 'label sub-kotak' }, 'Disembunyikan'), selesai.map(x => butir(x, false))]]));
   if (S.sorot && S.sorot.k === 'foto') {   // dibuka dari Cari
     const el = 'foto-' + S.sorot.id;
     S.sorot = null;
@@ -8352,13 +8366,13 @@ function gambarAktivitas() {
       h('div', { class: 'agenda-kepala' }, nama, h('span', { class: 'panah', 'aria-hidden': 'true' }, ikon('chevron_right'))),
       ringkasLog(a),
       h('div', { class: 'laci', hidden: !buka }, isiLog(a), !polos && tulisan && h('div', { class: 'kecil isi-detail' }, tulisan),
-      lekatSemua(a, S.hari).map(L => { const link = bukaLink(L.x); return h('p', { class: 'kecil isi-bagian' }, (L.x.jenis === 'kajian' ? 'Kajian' : NAMA_BAGIAN[L.k]) + ': ' + (L.k === 'cek' ? teksCek(L.x).join(', ') : L.x.judul), link && [' · ', link]); }),
-      foto.length > 0 && h('div', {}, tombolFoto(foto, a.name)),
-      h('div', { class: 'aksi' }, !a.is_demo && tombolIkon('Edit detail ' + a.name, 'edit', () => bukaDetail(null, a)),
+      lekatSemua(a, S.hari).map(L => { const link = bukaLink(L.x); return h('div', { class: 'detail-isi isi-bagian' }, ikon(ikonMacam(L.k, L.x.jenis), 'ik'), h('span', {}, namaMacam(L.k, L.x.jenis)), h('span', { class: 'kecil' }, L.k === 'cek' ? teksCek(L.x).join(', ') : L.x.judul), link); }),
+      foto.length > 0 && h('div', {}, tombolFoto(foto, a.name))),
+      kartuTugas(a),
+      h('div', { class: 'aksi detail-kaki', hidden: !buka }, !a.is_demo && tombolIkon('Edit detail ' + a.name, 'edit', () => bukaDetail(null, a)),
         tugasDetail(a).length ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, () => hapusDetailTugas(a, () => lekatSemua(a, S.hari).length ? hapusDetailLekat(a) : bayarDari('act', a) ? hapusDetailBayar(a) : hapusDetailPolos(a))))
           : lekatSemua(a, S.hari).length ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, () => hapusDetailLekat(a)))
-          : bayarDari('act', a) ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, () => hapusDetailBayar(a))) : tombolHapus('Hapus detail ' + a.name, () => hapusDetailPolos(a)))),
-      kartuTugas(a));
+          : bayarDari('act', a) ? tombolIkon('Hapus detail ' + a.name, 'delete', e => aksi(e.currentTarget, () => hapusDetailBayar(a))) : tombolHapus('Hapus detail ' + a.name, () => hapusDetailPolos(a))));
   }
 }
 function segarkanAct() {
