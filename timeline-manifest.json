@@ -1,0 +1,13 @@
+{
+  "name": "Timeline LA",
+  "short_name": "Timeline LA",
+  "description": "Timeline deadline dari Log Aktivitas",
+  "lang": "id",
+  "id": "/log-aktivitas/timeline",
+  "start_url": "./timeline",
+  "scope": "./timeline",
+  "display": "standalone",
+  "background_color": "#FBF8FC",
+  "theme_color": "#FBF8FC",
+  "icons": [{ "src": "timeline-ikon.png", "sizes": "512x512", "type": "image/png" }]
+}
